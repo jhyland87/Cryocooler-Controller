@@ -561,7 +561,7 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Ground",
-        "pcb_color": "rgb(110, 110, 110)",
+        "pcb_color": "rgba(110, 110, 110, 1.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.25,
@@ -580,9 +580,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Power",
-        "pcb_color": "rgb(255, 140, 0)",
+        "pcb_color": "rgba(255, 140, 0, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(215, 110, 0)",
+        "schematic_color": "rgba(215, 110, 0, 1.000)",
         "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
@@ -599,9 +599,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Power12V",
-        "pcb_color": "rgb(255, 220, 0)",
+        "pcb_color": "rgba(255, 220, 0, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(175, 140, 0)",
+        "schematic_color": "rgba(175, 140, 0, 1.000)",
         "track_width": 0.8,
         "tuning_profile": "",
         "via_diameter": 0.7,
@@ -618,9 +618,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "Power5V",
-        "pcb_color": "rgb(255, 40, 40)",
+        "pcb_color": "rgba(255, 40, 40, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(200, 0, 0)",
+        "schematic_color": "rgba(200, 0, 0, 1.000)",
         "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
@@ -637,9 +637,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "PowerAnalogNeg",
-        "pcb_color": "rgb(60, 120, 255)",
+        "pcb_color": "rgba(60, 120, 255, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(0, 60, 200)",
+        "schematic_color": "rgba(0, 60, 200, 1.000)",
         "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
@@ -656,9 +656,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "PowerAnalogPos",
-        "pcb_color": "rgb(190, 40, 40)",
+        "pcb_color": "rgba(190, 40, 40, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(130, 0, 0)",
+        "schematic_color": "rgba(130, 0, 0, 1.000)",
         "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
@@ -675,9 +675,9 @@
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
         "name": "PowerIso",
-        "pcb_color": "rgb(190, 90, 255)",
+        "pcb_color": "rgba(190, 90, 255, 1.000)",
         "priority": -1,
-        "schematic_color": "rgb(130, 0, 170)",
+        "schematic_color": "rgba(130, 0, 170, 1.000)",
         "track_width": 0.3,
         "tuning_profile": "",
         "via_diameter": 0.6,
@@ -798,6 +798,10 @@
         "pattern": "USB_VBUS"
       },
       {
+        "netclass": "Power5V",
+        "pattern": "*/USB_VBUS"
+      },
+      {
         "netclass": "PowerAnalogPos",
         "pattern": "+15V"
       },
@@ -850,6 +854,66 @@
         "pattern": "CS_EN_N"
       },
       {
+        "netclass": "SPI",
+        "pattern": "*/ACS_MISO"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/ACS_SCK"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_A"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_B"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_C"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{ACS_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{AD5453_SYNC}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{AD9833_FSYNC}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{ADS1220_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{CS_EN}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{DISP_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{EXPANDER_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{IMU_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{INA239_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{TOUCH_CS}"
+      },
+      {
         "netclass": "Analog",
         "pattern": "SIG_SINE"
       },
@@ -872,6 +936,18 @@
       {
         "netclass": "Analog",
         "pattern": "*/TOUCH_Y?"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/DDS_SINE"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/NTC_ADC"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/SIG_SINE"
       },
       {
         "netclass": "Control",
@@ -952,6 +1028,122 @@
       {
         "netclass": "Control",
         "pattern": "DISP_BL_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AMP_REM_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO11"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO12"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO13"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO5"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO7"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/COMP_RELAY_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_BL_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_DC"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_DC_1V8"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/ESP_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FAN_PWM"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FAN_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FLOW_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/IMU_INT1"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/IMU_INT2"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PGN_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PGP_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PG_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PUMP_PWM"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PUMP_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/STATUS_RGB"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{DISP_RST}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{ESP_BOOT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{INA239_ALERT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PG_15V}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PWR_INT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PWR_KILL}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{TOUCH_IRQ}"
       },
       {
         "netclass": "Ground",
@@ -1163,6 +1355,10 @@
       "Rails +-15V"
     ],
     [
+      "f71e1acf-9cc9-5435-aed0-b009922acd8f",
+      "LDO +-15V"
+    ],
+    [
       "76f0855a-f763-53c4-bae1-f4998ef2ad89",
       "Power Good"
     ],
@@ -1197,10 +1393,6 @@
     [
       "00dc38f6-6e2e-535b-91be-df8825d85f9f",
       "General Purpose IO"
-    ],
-    [
-      "85e79b00-c261-5cd9-b677-e89185086bd9",
-      "Bodge"
     ]
   ],
   "text_variables": {},

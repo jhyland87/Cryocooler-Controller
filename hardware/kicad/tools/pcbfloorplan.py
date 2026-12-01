@@ -33,6 +33,7 @@ MODULE_OF_SHEET = {
     'Amp Control': 'AMP CONTROL',
     'Amp Current': 'AMP CURRENT (ISOLATED)',
     'Rails +-15V': 'RAILS ±15V',
+    'LDO +-15V': 'RAILS ±15V',
     'Compressor Relay': 'COMPRESSOR RELAY',
     'IMU': 'IMU CABLE',
     'Water Cooling I2C Bridge': 'WATER COOLING',

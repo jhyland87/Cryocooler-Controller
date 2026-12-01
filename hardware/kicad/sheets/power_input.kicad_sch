@@ -1268,17 +1268,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "12 V input from a Dell XYK93 (DPS-2000EB class, ~12.2 V, ~160 A available): use the main 12 V rail with PS_ON held low."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "761492d4-f071-58a9-97ce-826b94d4102b")
-	)
 	(text "F1 is a backup only: add an inline high-breaking-capacity fuse (7.5-10 A) at the PSU end. Reverse polarity: TVS forward-clamps and blows the fuse."
 		(exclude_from_sim no)
 		(at 20 21 0)
@@ -1288,87 +1277,48 @@
 			)
 			(justify left top)
 		)
-		(uuid "9ba4fc4d-f2f7-5010-b20f-cddcb8f22941")
+		(uuid "a2812ff4-e839-591c-942c-c4bb909daa16")
 	)
-	(junction
-		(at 88.9 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2fe6a3fb-1f1b-5124-bf40-6c30bbe7c75f")
+	(text "12 V input from a Dell XYK93 (DPS-2000EB class, ~12.2 V, ~160 A available): use the main 12 V rail with PS_ON held low."
+		(exclude_from_sim no)
+		(at 20 15 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "de835491-8e32-5e38-93e1-04a54d6620b5")
 	)
 	(junction
 		(at 114.3 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "335652d3-8027-5c46-8908-6fab70c07c13")
-	)
-	(junction
-		(at 124.46 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5185621f-06fe-5634-a5ba-be83cb402a8f")
+		(uuid "1813efcb-82fd-5fa7-b321-dbb5f5489797")
 	)
 	(junction
 		(at 44.45 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ec5dbeff-661c-5a58-8261-2b198696370d")
+		(uuid "3f2c66ee-5361-5b50-b361-90960919be10")
+	)
+	(junction
+		(at 88.9 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "69e47aec-8bc1-5d90-86b0-af819eb77261")
 	)
 	(junction
 		(at 76.2 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ec7e53ad-fe0c-5c68-a2de-a8b98f422c3d")
+		(uuid "6f3ce081-fc21-5de7-afd8-f9fc5884c93f")
 	)
-	(wire
-		(pts
-			(xy 43.18 81.28) (xy 48.26 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0bceed79-cd84-52e8-b04f-76e8897e6d28")
-	)
-	(wire
-		(pts
-			(xy 48.26 81.28) (xy 52.07 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1859a5f4-6a45-5664-a822-f0e96bbea20a")
-	)
-	(wire
-		(pts
-			(xy 124.46 73.66) (xy 124.46 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20716281-f8ab-5d75-b183-d0d45c6e7b33")
-	)
-	(wire
-		(pts
-			(xy 114.3 76.2) (xy 129.54 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "37d517df-fb6e-5bcd-bb38-1da751431974")
-	)
-	(wire
-		(pts
-			(xy 62.23 76.2) (xy 76.2 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8adc8989-6d88-5ba1-bb9d-6d729ccb2d1c")
+	(junction
+		(at 124.46 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "86d859bf-ed2d-5916-8305-be6236d4de86")
 	)
 	(wire
 		(pts
@@ -1378,27 +1328,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8b8169a9-c32a-5fec-83e3-a4ad7422e33c")
-	)
-	(wire
-		(pts
-			(xy 88.9 76.2) (xy 114.3 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93b361cb-9970-5924-b6a6-32ffc5e90755")
-	)
-	(wire
-		(pts
-			(xy 76.2 76.2) (xy 88.9 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba1bf25f-a2f7-5a0f-885f-9859152a5c29")
+		(uuid "3f710929-8a2a-5b0b-bb3e-926a82a4c712")
 	)
 	(wire
 		(pts
@@ -1408,17 +1338,47 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb73dbe3-591b-5490-8188-2694e40e0d7a")
+		(uuid "4bc5e9b4-116c-5000-8d9a-ee73622b0159")
 	)
 	(wire
 		(pts
-			(xy 44.45 78.74) (xy 44.45 81.28)
+			(xy 62.23 76.2) (xy 76.2 76.2)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c8309d50-1f33-5f83-8a8d-88d2c848a686")
+		(uuid "608632f8-5c42-5a67-8151-f8846f463550")
+	)
+	(wire
+		(pts
+			(xy 48.26 81.28) (xy 52.07 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62addeb6-8e5d-5b52-b7c6-6bf78ed76c8f")
+	)
+	(wire
+		(pts
+			(xy 114.3 76.2) (xy 129.54 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7f9a08cf-b37f-5c13-a968-2e4ce0857951")
+	)
+	(wire
+		(pts
+			(xy 43.18 81.28) (xy 48.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8932643c-8dfe-50ef-996d-66d3b9a99467")
 	)
 	(wire
 		(pts
@@ -1428,7 +1388,47 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "dcc2edf3-1089-57eb-88ca-4d54511d1e25")
+		(uuid "a2a96758-edb5-597c-9931-59c0f5d51cbe")
+	)
+	(wire
+		(pts
+			(xy 76.2 76.2) (xy 88.9 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c27a6a7a-2c72-5708-ab03-5bb6ffa8f6d9")
+	)
+	(wire
+		(pts
+			(xy 88.9 76.2) (xy 114.3 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3900667-a946-5381-b439-391979697d71")
+	)
+	(wire
+		(pts
+			(xy 44.45 78.74) (xy 44.45 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f28deb95-c044-5cd9-8b67-dca1da3e4c98")
+	)
+	(wire
+		(pts
+			(xy 124.46 73.66) (xy 124.46 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7ae3660-ff9d-52f1-bcb1-b15dbf7ed11d")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1497,7 +1497,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "777d1909-7e83-5f19-b6f2-48f474e94183")
+			(uuid "b378e094-8708-5bfd-87a1-ae8c32829589")
 		)
 		(instances
 			(project "cryocooler"
@@ -1575,7 +1575,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "32647266-4c7b-5e20-a668-e608572b73ed")
+			(uuid "d6645f16-3a7e-5e6d-a5c6-51e3ac338a7f")
 		)
 		(instances
 			(project "cryocooler"
@@ -1662,10 +1662,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1951a00b-48ac-5b31-8bcd-4bf194afc5f2")
+			(uuid "d18629d1-e73b-5105-b80f-b6148c2c3153")
 		)
 		(pin "2"
-			(uuid "bae9a9ea-916a-5192-9c65-5eec317196c1")
+			(uuid "49ee6f2d-67eb-57b3-860f-6c1f82c5480f")
 		)
 		(instances
 			(project "cryocooler"
@@ -1743,7 +1743,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb3ff691-1a7d-5dce-8887-e292a27dbcb9")
+			(uuid "0b3fee55-51a6-51b8-841c-7c13a03e3e78")
 		)
 		(instances
 			(project "cryocooler"
@@ -1821,7 +1821,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eccafa96-81bd-5da1-8dea-de4825c2563f")
+			(uuid "ebd78967-af60-5697-9c28-39ee4daf06d3")
 		)
 		(instances
 			(project "cryocooler"
@@ -1908,10 +1908,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed59f163-3b84-5b6f-9ba3-94ba28a22013")
+			(uuid "cdc510da-6dd3-5521-bfd3-69dae0719513")
 		)
 		(pin "2"
-			(uuid "f3eea313-974f-5aee-9e96-85dac23ef6bf")
+			(uuid "4793f752-475a-50dc-bb34-44e944bb8dbb")
 		)
 		(instances
 			(project "cryocooler"
@@ -1989,7 +1989,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ace67d88-17f9-5260-b5a4-2fd647a20b09")
+			(uuid "c7679327-3bd4-5542-8980-f482893bffd2")
 		)
 		(instances
 			(project "cryocooler"
@@ -2078,13 +2078,13 @@
 			)
 		)
 		(pin "1"
-			(uuid "c9278a3a-2cdd-58a3-9be9-89862d1090e9")
+			(uuid "65082828-b1f4-5590-a158-65d280f84c40")
 		)
 		(pin "2"
-			(uuid "2cc2e9fd-413a-5ea0-a8b7-91641f46d8b0")
+			(uuid "321be49d-cffc-57ef-b371-3c2d96f951b4")
 		)
 		(pin "3"
-			(uuid "1ee86e6b-6722-5a3e-b91a-fe0cd93c0523")
+			(uuid "7d524ad7-5801-5508-9cc1-e586a65576fd")
 		)
 		(instances
 			(project "cryocooler"
@@ -2162,7 +2162,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4ee226f5-add1-5049-bec0-c46aa3c0b0ed")
+			(uuid "7bc740a9-f82e-55eb-9724-78d623c9aded")
 		)
 		(instances
 			(project "cryocooler"
@@ -2251,10 +2251,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c1e41b3e-28a6-5506-8990-83c38862ae79")
+			(uuid "79737d45-d943-5dcf-8659-ae4996648e88")
 		)
 		(pin "2"
-			(uuid "c6dda624-262c-5c8d-b126-549125f4f6ac")
+			(uuid "f44930f0-5223-52e9-b7f3-f257276c7bc7")
 		)
 		(instances
 			(project "cryocooler"
@@ -2343,10 +2343,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5535ab23-acb3-567d-855f-931e878b1479")
+			(uuid "0163089a-d800-5ed5-8a08-737011277db9")
 		)
 		(pin "2"
-			(uuid "14e35353-44a6-556e-9f98-b5d21bfc2530")
+			(uuid "72dd0cc5-9ad8-51a8-b3d1-9294192a9ee9")
 		)
 		(instances
 			(project "cryocooler"
@@ -2423,7 +2423,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3413a280-cff0-52a7-adca-bb3c1fc2c481")
+			(uuid "35c9d863-fe8c-5245-9a5e-88a3372d666a")
 		)
 		(instances
 			(project "cryocooler"
@@ -2501,7 +2501,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fc9849b-2754-582d-8815-52b8b11cd22f")
+			(uuid "0a1d6fd8-142e-5b23-a87a-24c385da69e2")
 		)
 		(instances
 			(project "cryocooler"

@@ -8,8 +8,8 @@ description: Regenerate the KiCad schematic, symbol library, footprints or BOM f
 The `.kicad_sch` files, `lib/cryocooler.kicad_sym` and `lib/cryocooler.pretty` are
 generated. Edit the Python and re-run; never hand-edit the outputs. How a sheet should be drawn
 is in the `kicad-schematic-design` skill; the helpers in `gen_schematic.py` are in
-`hardware/kicad/README.md` ("Drawing conventions", "Regenerating"). Layout rules are in `.claude/rules/hardware-pcb.md`. Current
-board state: `hardware/HANDOFF_rev3.md`.
+`hardware/kicad/README.md` ("Schematic profile", "Drawing conventions", "Regenerating"). Layout rules are in `.claude/rules/hardware-pcb.md`. Current
+board state: `hardware/HANDOFF_ucs125_rev4.md`; schematic check counts: `hardware/HANDOFF_rev4_schematic.md`.
 
 These scripts don't need `pcbnew`, so the system `python3` works. Run from
 `hardware/kicad/`:
@@ -28,8 +28,8 @@ python3 tools/make_footprints.py   # lib/cryocooler.pretty (only when a vendor f
 python3 tools/gen_schematic.py     # root + sheets/*.kicad_sch; in cryocooler.kicad_pro the sheet list, SPI bus alias and net-class colours
 ```
 
-`gen_schematic.py` exits 1 on any text overlap, duplicate reference or 4-way
-junction. It prints the count for each check, so read the output, not just the
+`gen_schematic.py` exits 1 on any text overlap, wire across a label, missing
+description, duplicate reference or 4-way junction. It prints the count for each check, so read the output, not just the
 exit code.
 
 - Every sheet is rewritten. UUIDs reshuffle after an inserted part (diff noise).
@@ -48,20 +48,25 @@ $KC sch export netlist --format kicadsexpr -o $OUT/new.net cryocooler.kicad_sch
 python3 tools/datasheet_rules.py $OUT/new.net     # exits 1 on any failed rule
 python3 tools/verify_netlist.py $OUT/new.net      # GPIO map vs pin_config.h, footprints, single-pin nets
 python3 tools/check_symbols.py cryocooler.kicad_sch
+python3 tools/check_sheet_structure.py --project cryocooler.kicad_pro   # label scope, label pairs, sheet size; must exit 0
 python3 sim/run_ngspice.py sim/sine_chain_ideal.cir   # only when the signal chain changed
 ```
 
-Expected (from `HANDOFF_rev3.md` "Checks", 2026-11-06): ERC 0, `datasheet_rules`
-319 of 319, `verify_netlist` no mismatches with 306 parts and 211 nets,
-`check_symbols` 0 in all four checks. Sine chain: 0, 2.49, 4.98, 7.47 and 9.96 Vpp
+Expected counts are in `hardware/HANDOFF_rev4_schematic.md` ("Checks"). Sine chain: 0, 2.49, 4.98, 7.47 and 9.96 Vpp
 at codes 0, 4096, 8192, 12288 and 16383. If the counts change, make sure the change
 was intended and update the handoff.
 
 - Run ERC on the root. Sub-sheets can't be checked on their own. ERC JSON positions
   are in 1/100 mm.
-- **Layout-only change** (moved symbols or wires): export a baseline netlist before
-  editing, then `python3 tools/compare_netlists.py $OUT/base.net $OUT/new.net`.
-  Connectivity must match. Two-pin passives may be flipped.
+- **Drawing-only change** (moved symbols, wires or labels): export a baseline
+  netlist before editing, then
+  `python3 tools/compare_netlists.py --strict $OUT/base.net $OUT/new.net`: references,
+  pins, values, footprints and net names must match (0 differences).
+- **A change that renames nets** (a label changes type, a part moves to another
+  sheet): add `--renamed` to the comparison, then carry the names to the routed
+  board with `python3 tools/rename_board_nets.py $OUT/base.net $OUT/new.net` and
+  `python3 tools/relink_board_sheets.py $OUT/new.net`, and run DRC with schematic
+  parity (the `kicad-pcb-edit` skill). Neither tool moves copper.
 - **Look at it:** `$KC sch export pdf -o $OUT/sch.pdf cryocooler.kicad_sch`, then
   `gs -sDEVICE=png16m -r150 -o $OUT/page%02d.png $OUT/sch.pdf` (there's no pdftoppm).
   Check the page you changed.

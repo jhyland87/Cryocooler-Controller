@@ -1146,27 +1146,49 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "GROUND (scope loops)"
+	(text "GROUND (scope loop)"
 		(exclude_from_sim no)
-		(at 25.4 63.5 0)
+		(at 25.4 66.04 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "00f803d9-874e-5e0c-a0cb-a71e32e2e4b9")
+		(uuid "13ac6013-1302-5f4b-8475-c4eb0eba766b")
 	)
-	(text "FAN, PUMP, INTERRUPTS AND CONTROL"
+	(text "Debug aids: test points (pad per net, a loop for ground) and rail LEDs. Each test point sits on a labelled net or power symbol; the PCB generator places it beside a pad on the same net."
 		(exclude_from_sim no)
-		(at 25.4 93.98 0)
+		(at 20 15 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "07afc374-b11d-5dad-9487-1f333b85c29c")
+		(uuid "216c76ed-9844-5f86-817c-bff39a6edc81")
+	)
+	(text "ANALOG AND SENSORS"
+		(exclude_from_sim no)
+		(at 25.4 96.52 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "304d2eda-ccf3-5aff-9d05-3b81c9239421")
+	)
+	(text "RAIL LEDS"
+		(exclude_from_sim no)
+		(at 25.4 134.62 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "b0545eae-3e16-5a6d-aa0a-e87b17231589")
 	)
 	(text "POWER RAILS"
 		(exclude_from_sim no)
@@ -1177,170 +1199,137 @@
 			)
 			(justify left top)
 		)
-		(uuid "2c7bf811-2a61-58f7-9f68-19357672b5ff")
-	)
-	(text "ANALOG AND SENSORS"
-		(exclude_from_sim no)
-		(at 25.4 124.46 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "4cd52ae3-b2a7-5262-a4f3-c1fa2a22fe0a")
-	)
-	(text "Debug aids: test points (pad per net, loops for ground) and rail LEDs. Each test point sits on a global label or power symbol; the PCB generator places it beside a pad on the same net."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "bdea2e66-5ce7-591b-9cd9-d6c6da61ff2d")
-	)
-	(text "RAIL LEDS"
-		(exclude_from_sim no)
-		(at 25.4 162.56 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "ee23197b-9f84-57dc-8815-bafacbefc111")
+		(uuid "ce4cb00f-9e21-51ac-a879-40b71bacd9ff")
 	)
 	(no_connect
-		(at 78.74 175.26)
-		(uuid "ba7cf110-3de6-53d9-bdc2-6bbbaa48b9a0")
+		(at 78.74 147.32)
+		(uuid "027bcad0-efa5-5d1e-8240-f8052e7b3129")
 	)
 	(no_connect
-		(at 63.5 175.26)
-		(uuid "c1817eb0-72b9-59d0-9ab6-e9c179efeb58")
+		(at 63.5 147.32)
+		(uuid "b982a197-cd48-5863-88c3-b3c68d2cdcd0")
 	)
 	(wire
 		(pts
-			(xy 198.12 45.72) (xy 198.12 49.53)
+			(xy 30.48 76.2) (xy 30.48 80.01)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "097adfe7-e522-58cb-98b8-4f7cb4909832")
+		(uuid "029939f7-bf39-56e2-bd51-b552c41ec3ce")
 	)
 	(wire
 		(pts
-			(xy 226.06 45.72) (xy 226.06 49.53)
+			(xy 58.42 45.72) (xy 58.42 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "336dd501-b5af-5c90-8b52-2d91ee9ea416")
+		(uuid "371decc4-7a1f-57e9-ae8f-973a52470566")
 	)
 	(wire
 		(pts
-			(xy 81.28 134.62) (xy 81.28 138.43)
+			(xy 30.48 45.72) (xy 30.48 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "37a9ed5e-32f4-571d-a0e8-9230c217d10e")
+		(uuid "3efc7e50-52ae-5787-8d22-a56f6f0cb47b")
 	)
 	(wire
 		(pts
-			(xy 170.18 45.72) (xy 170.18 49.53)
+			(xy 45.72 106.68) (xy 45.72 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "56dc9b3a-74a8-5bf0-999c-56105f11d3d6")
+		(uuid "4adc13b9-6a24-553c-b28c-775da623a57c")
 	)
 	(wire
 		(pts
-			(xy 78.74 172.72) (xy 83.82 172.72)
+			(xy 78.74 144.78) (xy 83.82 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "612ce305-51ac-57be-9f92-be7493478366")
+		(uuid "83010c92-2812-5695-8321-22e622c1e980")
 	)
 	(wire
 		(pts
-			(xy 45.72 134.62) (xy 45.72 138.43)
+			(xy 44.45 144.78) (xy 63.5 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6423a44b-745f-552c-b913-fbca1622bfee")
+		(uuid "8e86f96f-c388-5eaa-a836-b0f3b0d3a4be")
 	)
 	(wire
 		(pts
-			(xy 254 45.72) (xy 254 49.53)
+			(xy 114.3 45.72) (xy 114.3 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "80557eb1-1c6d-533e-862e-24363a9a3f96")
+		(uuid "93bb5b48-439e-5177-83aa-72922a32a320")
 	)
 	(wire
 		(pts
-			(xy 30.48 172.72) (xy 34.29 172.72)
+			(xy 86.36 45.72) (xy 86.36 49.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "96298c10-477a-5c42-a1b3-2c66569a714a")
+		(uuid "a20e1f4f-36fc-55ab-a173-9221147e5972")
 	)
 	(wire
 		(pts
-			(xy 44.45 172.72) (xy 63.5 172.72)
+			(xy 41.91 144.78) (xy 44.45 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bf3be7d1-8d28-5be0-b48b-ebb14788cd2e")
+		(uuid "ac5c65df-3676-5449-b3c1-1331ff8e030a")
 	)
 	(wire
 		(pts
-			(xy 41.91 172.72) (xy 44.45 172.72)
+			(xy 81.28 106.68) (xy 81.28 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ca5e361e-4db4-55d8-a316-b39dfbf03e3a")
+		(uuid "b1ba2a17-0b17-54f8-b154-bab33a407ad2")
 	)
 	(wire
 		(pts
-			(xy 30.48 73.66) (xy 30.48 77.47)
+			(xy 30.48 144.78) (xy 34.29 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d4a619a8-31f4-5b2a-81e1-04cf1742a485")
+		(uuid "f628f171-d4d8-5334-b745-ccef8142d461")
 	)
 	(label "ISO_5V_LED_A"
-		(at 44.45 172.72 0)
+		(at 44.45 144.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "9621cca0-cca1-56f5-895e-8cc096558b75")
+		(uuid "7da9a860-22ad-5b96-84bf-b565569bd427")
 		(property "Description" "Anode of the isolated 5 V indicator LED D10"
-			(at 44.45 172.72 0)
+			(at 44.45 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1352,31 +1341,18 @@
 			)
 		)
 	)
-	(global_label "DDS_SINE"
-		(shape bidirectional)
-		(at 45.72 134.62 180)
-		(fields_autoplaced yes)
+	(hierarchical_label "SIG_SINE"
+		(shape input)
+		(at 81.28 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "46f5dc48-36b8-561c-b734-00d0bd6556df")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.72 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Description" "Sine output of the AD9837 DDS, before the gain stage"
-			(at 45.72 134.62 0)
+		(uuid "3813e257-2004-51eb-9589-2f0b4bbb1725")
+		(property "Description" "Sine drive signal out to the amplifier input jack J9, amplitude set by the AD5453"
+			(at 81.28 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1388,31 +1364,18 @@
 			)
 		)
 	)
-	(global_label "SIG_SINE"
-		(shape bidirectional)
-		(at 81.28 134.62 180)
-		(fields_autoplaced yes)
+	(hierarchical_label "DDS_SINE"
+		(shape input)
+		(at 45.72 106.68 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "662461d7-5ccc-5704-8d56-d98ace74c454")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 81.28 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Description" "Sine drive signal out to the amplifier input jack J9, amplitude set by the AD5453"
-			(at 81.28 134.62 0)
+		(uuid "7a1166ed-9c2f-5107-8893-5b2e14aefe70")
+		(property "Description" "Sine output of the AD9837 DDS, before the gain stage"
+			(at 45.72 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1426,7 +1389,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 30.48 77.47 0)
+		(at 30.48 80.01 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1436,7 +1399,7 @@
 		(dnp no)
 		(uuid "0388a5b4-beaf-580d-ae64-19a1abf543a9")
 		(property "Reference" "#PWR273"
-			(at 30.48 77.47 0)
+			(at 30.48 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1447,7 +1410,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 30.48 77.47 0)
+			(at 30.48 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1458,7 +1421,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 77.47 0)
+			(at 30.48 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1469,7 +1432,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 77.47 0)
+			(at 30.48 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1480,7 +1443,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 30.48 77.47 0)
+			(at 30.48 80.01 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1491,7 +1454,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2310b51-e18b-5cd4-a93f-ddf2c4e458f0")
+			(uuid "612ce305-51ac-57be-9f92-be7493478366")
 		)
 		(instances
 			(project "cryocooler"
@@ -1504,7 +1467,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 30.48 73.66 0)
+		(at 30.48 76.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1514,7 +1477,7 @@
 		(dnp no)
 		(uuid "39b651a4-5e4f-5284-a61b-9f0599334eef")
 		(property "Reference" "TP14"
-			(at 33.442 70.578 0)
+			(at 33.442 73.118 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1525,7 +1488,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 33.442 72.678 0)
+			(at 33.442 75.218 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1536,7 +1499,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5015_Micro_Mini"
-			(at 30.48 73.66 0)
+			(at 30.48 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1547,7 +1510,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=5015"
-			(at 30.48 73.66 0)
+			(at 30.48 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1558,7 +1521,7 @@
 			)
 		)
 		(property "Description" "Ground loop for the scope ground clip"
-			(at 30.48 73.66 0)
+			(at 30.48 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1569,7 +1532,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=5015"
-			(at 30.48 73.66 0)
+			(at 30.48 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1580,7 +1543,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea8bac55-e76d-5d88-8cb9-e6179fea4bc3")
+			(uuid "bf3be7d1-8d28-5be0-b48b-ebb14788cd2e")
 		)
 		(instances
 			(project "cryocooler"
@@ -1593,7 +1556,7 @@
 	)
 	(symbol
 		(lib_id "cryocooler:APGB0607G22R23C")
-		(at 71.12 175.26 0)
+		(at 71.12 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1603,7 +1566,7 @@
 		(dnp no)
 		(uuid "49002e3a-65e5-5302-9070-255ff6543090")
 		(property "Reference" "D10"
-			(at 63.5 165.08 0)
+			(at 63.5 137.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1614,7 +1577,7 @@
 			)
 		)
 		(property "Value" "ISO 5V (green)"
-			(at 63.5 167.18 0)
+			(at 63.5 139.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1625,7 +1588,7 @@
 			)
 		)
 		(property "Footprint" "cryocooler:LED_Kingbright_APGB0607"
-			(at 71.12 175.26 0)
+			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1636,7 +1599,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.kingbrightusa.com/images/catalog/SPEC/APGB0607G22R23C.pdf"
-			(at 71.12 175.26 0)
+			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1647,7 +1610,7 @@
 			)
 		)
 		(property "Description" "Isolated 5 V rail indicator LED (green)"
-			(at 71.12 175.26 0)
+			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1658,7 +1621,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/detail/kingbright/APGB0607G22R23C/22561020"
-			(at 71.12 175.26 0)
+			(at 71.12 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1669,16 +1632,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd43a833-8320-5f61-8bdc-de31938e743d")
+			(uuid "6423a44b-745f-552c-b913-fbca1622bfee")
 		)
 		(pin "4"
-			(uuid "be949480-ceb2-58f0-9efc-b5f4710f4751")
+			(uuid "37a9ed5e-32f4-571d-a0e8-9230c217d10e")
 		)
 		(pin "2"
-			(uuid "3cf869ce-7740-55a0-b97f-6b9537c262a9")
+			(uuid "ba7cf110-3de6-53d9-bdc2-6bbbaa48b9a0")
 		)
 		(pin "3"
-			(uuid "05f71eae-ff1c-59e1-92b7-ecb7c7a1b98a")
+			(uuid "c1817eb0-72b9-59d0-9ab6-e9c179efeb58")
 		)
 		(instances
 			(project "cryocooler"
@@ -1691,7 +1654,7 @@
 	)
 	(symbol
 		(lib_id "power:+15V")
-		(at 170.18 45.72 0)
+		(at 30.48 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1701,7 +1664,7 @@
 		(dnp no)
 		(uuid "7b68fef5-b471-5225-bf8c-f30726efe5bd")
 		(property "Reference" "#PWR269"
-			(at 170.18 45.72 0)
+			(at 30.48 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1712,7 +1675,7 @@
 			)
 		)
 		(property "Value" "+15V"
-			(at 170.18 42.164 0)
+			(at 30.48 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1722,7 +1685,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 45.72 0)
+			(at 30.48 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1733,7 +1696,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 45.72 0)
+			(at 30.48 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1744,7 +1707,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+15V\\\""
-			(at 170.18 45.72 0)
+			(at 30.48 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1755,7 +1718,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d05014d-6cae-52b5-b3ba-fee44f874d09")
+			(uuid "0bcef72d-7efb-5229-8c0f-8bb88d2209f1")
 		)
 		(instances
 			(project "cryocooler"
@@ -1768,7 +1731,7 @@
 	)
 	(symbol
 		(lib_id "power:+5VA")
-		(at 30.48 172.72 0)
+		(at 30.48 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1778,7 +1741,7 @@
 		(dnp no)
 		(uuid "7fab5c19-60b1-542e-a56d-bfd8da6c0708")
 		(property "Reference" "#PWR274"
-			(at 30.48 172.72 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1789,7 +1752,7 @@
 			)
 		)
 		(property "Value" "ISO_5V"
-			(at 30.48 169.164 0)
+			(at 30.48 141.224 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1799,7 +1762,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 172.72 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1810,7 +1773,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 172.72 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1821,7 +1784,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+5VA\\\""
-			(at 30.48 172.72 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1832,7 +1795,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "885a19ba-21da-54e2-8b57-7aad1cd9bdc5")
+			(uuid "336dd501-b5af-5c90-8b52-2d91ee9ea416")
 		)
 		(instances
 			(project "cryocooler"
@@ -1845,7 +1808,7 @@
 	)
 	(symbol
 		(lib_id "power:GNDREF")
-		(at 83.82 172.72 0)
+		(at 83.82 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1855,7 +1818,7 @@
 		(dnp no)
 		(uuid "8339395f-72bc-5022-8b25-4a86b0d8c729")
 		(property "Reference" "#PWR275"
-			(at 83.82 172.72 0)
+			(at 83.82 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1866,7 +1829,7 @@
 			)
 		)
 		(property "Value" "ISO_GND"
-			(at 86.22 173.82 0)
+			(at 86.22 145.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1877,7 +1840,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 172.72 0)
+			(at 83.82 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1888,7 +1851,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 172.72 0)
+			(at 83.82 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1899,7 +1862,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GNDREF\\\" , reference supply ground"
-			(at 83.82 172.72 0)
+			(at 83.82 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1910,7 +1873,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1472810-fa55-574f-809d-8fba50c6850b")
+			(uuid "46f5dc48-36b8-561c-b734-00d0bd6556df")
 		)
 		(instances
 			(project "cryocooler"
@@ -1923,7 +1886,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 170.18 49.53 180)
+		(at 30.48 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1933,7 +1896,7 @@
 		(dnp no)
 		(uuid "9d795a5b-9ef7-5412-b48b-315f84bfd442")
 		(property "Reference" "TP9"
-			(at 173.142 50.512 0)
+			(at 33.442 50.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1944,7 +1907,7 @@
 			)
 		)
 		(property "Value" "+15V"
-			(at 173.142 52.612 0)
+			(at 33.442 52.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1955,7 +1918,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 170.18 49.53 0)
+			(at 30.48 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1966,7 +1929,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 49.53 0)
+			(at 30.48 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1977,7 +1940,7 @@
 			)
 		)
 		(property "Description" "Test point: +15 V rail"
-			(at 170.18 49.53 0)
+			(at 30.48 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1988,7 +1951,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4abfa59a-5967-5e0c-9a75-696f45af4def")
+			(uuid "24f24d33-15d3-55e2-9c89-d3d8a2a6d3cf")
 		)
 		(instances
 			(project "cryocooler"
@@ -2001,7 +1964,7 @@
 	)
 	(symbol
 		(lib_id "power:+15V")
-		(at 226.06 45.72 0)
+		(at 86.36 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2011,7 +1974,7 @@
 		(dnp no)
 		(uuid "aa3ab220-1254-547e-8b69-e2afecfe47d6")
 		(property "Reference" "#PWR271"
-			(at 226.06 45.72 0)
+			(at 86.36 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2022,7 +1985,7 @@
 			)
 		)
 		(property "Value" "+16V5"
-			(at 226.06 42.164 0)
+			(at 86.36 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2032,7 +1995,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 226.06 45.72 0)
+			(at 86.36 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2043,7 +2006,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 45.72 0)
+			(at 86.36 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2054,7 +2017,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+15V\\\""
-			(at 226.06 45.72 0)
+			(at 86.36 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2065,7 +2028,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "519db0be-ec40-5b84-bc56-e38cd96ce1b7")
+			(uuid "e79a3e26-ea38-51e8-9c86-7401d55b5742")
 		)
 		(instances
 			(project "cryocooler"
@@ -2078,7 +2041,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 226.06 49.53 180)
+		(at 86.36 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2088,7 +2051,7 @@
 		(dnp no)
 		(uuid "b1f149a4-4bca-507d-b978-0bdf85f8c641")
 		(property "Reference" "TP11"
-			(at 229.022 50.512 0)
+			(at 89.322 50.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2099,7 +2062,7 @@
 			)
 		)
 		(property "Value" "+16V5"
-			(at 229.022 52.612 0)
+			(at 89.322 52.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2110,7 +2073,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 226.06 49.53 0)
+			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2121,7 +2084,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 49.53 0)
+			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2132,7 +2095,7 @@
 			)
 		)
 		(property "Description" "Test point: +16.5 V pre-regulated rail"
-			(at 226.06 49.53 0)
+			(at 86.36 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2143,7 +2106,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "64637500-c3dc-50f7-887f-7e7261c4d83c")
+			(uuid "49669341-8748-558c-a422-bd465906b9e6")
 		)
 		(instances
 			(project "cryocooler"
@@ -2156,7 +2119,7 @@
 	)
 	(symbol
 		(lib_id "power:-15V")
-		(at 254 45.72 0)
+		(at 114.3 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2166,7 +2129,7 @@
 		(dnp no)
 		(uuid "b4b11b93-753c-5641-89b3-d368d632d143")
 		(property "Reference" "#PWR272"
-			(at 254 45.72 0)
+			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2177,7 +2140,7 @@
 			)
 		)
 		(property "Value" "-16V5"
-			(at 254 42.164 0)
+			(at 114.3 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2187,7 +2150,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 254 45.72 0)
+			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2198,7 +2161,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 45.72 0)
+			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2209,7 +2172,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"-15V\\\""
-			(at 254 45.72 0)
+			(at 114.3 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2220,7 +2183,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b461fd4-ff96-5ae1-8371-0814e8de6568")
+			(uuid "96298c10-477a-5c42-a1b3-2c66569a714a")
 		)
 		(instances
 			(project "cryocooler"
@@ -2233,7 +2196,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 198.12 49.53 180)
+		(at 58.42 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2243,7 +2206,7 @@
 		(dnp no)
 		(uuid "bbe4d78d-700c-5676-a07c-6ede7fc14aa7")
 		(property "Reference" "TP10"
-			(at 201.082 50.512 0)
+			(at 61.382 50.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2254,7 +2217,7 @@
 			)
 		)
 		(property "Value" "-15V"
-			(at 201.082 52.612 0)
+			(at 61.382 52.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2265,7 +2228,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 198.12 49.53 0)
+			(at 58.42 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2276,7 +2239,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 49.53 0)
+			(at 58.42 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2287,7 +2250,7 @@
 			)
 		)
 		(property "Description" "Test point: -15 V rail"
-			(at 198.12 49.53 0)
+			(at 58.42 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2298,7 +2261,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f7239b9b-628f-5e7f-a381-0fa7ac37b4ff")
+			(uuid "77b4f003-7863-5ab2-9d8d-11c20a5f2b65")
 		)
 		(instances
 			(project "cryocooler"
@@ -2311,7 +2274,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 254 49.53 180)
+		(at 114.3 49.53 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2321,7 +2284,7 @@
 		(dnp no)
 		(uuid "d47cb441-eb11-5f1f-8353-140892461523")
 		(property "Reference" "TP12"
-			(at 256.962 50.512 0)
+			(at 117.262 50.512 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2332,7 +2295,7 @@
 			)
 		)
 		(property "Value" "-16V5"
-			(at 256.962 52.612 0)
+			(at 117.262 52.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2343,7 +2306,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 254 49.53 0)
+			(at 114.3 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2354,7 +2317,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 49.53 0)
+			(at 114.3 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2365,7 +2328,7 @@
 			)
 		)
 		(property "Description" "Test point: -16.5 V pre-regulated rail"
-			(at 254 49.53 0)
+			(at 114.3 49.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2376,7 +2339,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "380ac7f3-4682-5b92-860c-f46e4c370a89")
+			(uuid "ca5e361e-4db4-55d8-a316-b39dfbf03e3a")
 		)
 		(instances
 			(project "cryocooler"
@@ -2389,7 +2352,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 38.1 172.72 90)
+		(at 38.1 144.78 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2399,7 +2362,7 @@
 		(dnp no)
 		(uuid "e7ad2a1a-9628-5932-a91d-7da9fb1aa3b3")
 		(property "Reference" "R38"
-			(at 38.1 166.604 270)
+			(at 38.1 138.664 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2409,7 +2372,7 @@
 			)
 		)
 		(property "Value" "3.3k"
-			(at 38.1 168.704 270)
+			(at 38.1 140.764 270)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2419,7 +2382,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 38.1 172.72 0)
+			(at 38.1 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2430,7 +2393,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-073K3L"
-			(at 38.1 172.72 0)
+			(at 38.1 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2441,7 +2404,7 @@
 			)
 		)
 		(property "Description" "Current-limit resistor for the isolated 5 V LED D10"
-			(at 38.1 172.72 0)
+			(at 38.1 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2452,7 +2415,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-073K3L"
-			(at 38.1 172.72 0)
+			(at 38.1 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2463,10 +2426,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "987e1649-112c-5767-85b0-5dac14ff99dd")
+			(uuid "80557eb1-1c6d-533e-862e-24363a9a3f96")
 		)
 		(pin "2"
-			(uuid "e1396afa-5bf2-59b1-9938-290e82032880")
+			(uuid "d4a619a8-31f4-5b2a-81e1-04cf1742a485")
 		)
 		(instances
 			(project "cryocooler"
@@ -2479,7 +2442,7 @@
 	)
 	(symbol
 		(lib_id "power:-15V")
-		(at 198.12 45.72 0)
+		(at 58.42 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2489,7 +2452,7 @@
 		(dnp no)
 		(uuid "e7e5cecf-77d0-59c2-85a1-da2ebed6e134")
 		(property "Reference" "#PWR270"
-			(at 198.12 45.72 0)
+			(at 58.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2500,7 +2463,7 @@
 			)
 		)
 		(property "Value" "-15V"
-			(at 198.12 42.164 0)
+			(at 58.42 42.164 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2510,7 +2473,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 198.12 45.72 0)
+			(at 58.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2521,7 +2484,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 45.72 0)
+			(at 58.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2532,7 +2495,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"-15V\\\""
-			(at 198.12 45.72 0)
+			(at 58.42 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2543,7 +2506,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff17a250-13d4-5902-9175-adedd2d7aa5c")
+			(uuid "b82fd68a-47f8-5f2e-a194-dff391241025")
 		)
 		(instances
 			(project "cryocooler"
@@ -2556,7 +2519,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 81.28 138.43 180)
+		(at 81.28 110.49 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2566,7 +2529,7 @@
 		(dnp no)
 		(uuid "ecb587a6-a515-554c-85b8-2fc458b23df1")
 		(property "Reference" "TP38"
-			(at 84.242 139.412 0)
+			(at 84.242 111.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2577,7 +2540,7 @@
 			)
 		)
 		(property "Value" "SINE"
-			(at 84.242 141.512 0)
+			(at 84.242 113.572 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2588,7 +2551,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 81.28 138.43 0)
+			(at 81.28 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2599,7 +2562,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 138.43 0)
+			(at 81.28 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2610,7 +2573,7 @@
 			)
 		)
 		(property "Description" "Test point: sine drive signal at the amplifier output jack"
-			(at 81.28 138.43 0)
+			(at 81.28 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2621,7 +2584,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "448b20c7-6f21-5a2c-bcc9-5629370d7480")
+			(uuid "097adfe7-e522-58cb-98b8-4f7cb4909832")
 		)
 		(instances
 			(project "cryocooler"
@@ -2634,7 +2597,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 45.72 138.43 180)
+		(at 45.72 110.49 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2644,7 +2607,7 @@
 		(dnp no)
 		(uuid "fb6e6f14-8199-5993-a468-6467bbd3d6d7")
 		(property "Reference" "TP37"
-			(at 48.682 139.412 0)
+			(at 48.682 111.472 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2655,7 +2618,7 @@
 			)
 		)
 		(property "Value" "DDS"
-			(at 48.682 141.512 0)
+			(at 48.682 113.572 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2666,7 +2629,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 45.72 138.43 0)
+			(at 45.72 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2677,7 +2640,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 138.43 0)
+			(at 45.72 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2688,7 +2651,7 @@
 			)
 		)
 		(property "Description" "Test point: DDS output sine (AD9837 VOUT)"
-			(at 45.72 138.43 0)
+			(at 45.72 110.49 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2699,7 +2662,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "dcb5a334-1268-59a4-b580-ef213088f835")
+			(uuid "56dc9b3a-74a8-5bf0-999c-56105f11d3d6")
 		)
 		(instances
 			(project "cryocooler"

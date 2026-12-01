@@ -72,7 +72,7 @@ _named_parts = []
 # ids the sheet took from the shared sequence before its redraw (rev 6,
 # bb886ee); the shared sequence still skips that many. Add a sheet when it is
 # redrawn. Once every sheet is listed, drop the shared sequence from render.
-OWN_UUID_SEQUENCE = {}
+OWN_UUID_SEQUENCE = {'ldo_15v.kicad_sch': 0}
 _uuid_scope = []
 
 
@@ -426,6 +426,10 @@ LABEL_DIRECTION = {
     'IMU_CS': 'out',
     'INA239_CS': 'out',
     'EXPANDER_CS': 'out',
+    'DISP_CS': 'out',
+    'TOUCH_CS': 'out',
+    'DISP_DC_1V8': 'out',
+    'DISP_RST': 'out',
     'CS_ADDR_A': 'out',
     'CS_ADDR_B': 'out',
     'CS_ADDR_C': 'out',
@@ -459,7 +463,17 @@ PASSED_BETWEEN_SHEETS = {
     'SIG_SINE': {
         'signal_gen.kicad_sch': 'output',
         'amp_control.kicad_sch': 'input',
+        'debug.kicad_sch': 'input',
     },
+    'DDS_SINE': {'signal_gen.kicad_sch': 'output', 'debug.kicad_sch': 'input'},
+    'PG_15V': {'power_good.kicad_sch': 'output', 'amp_control.kicad_sch': 'input'},
+    # open-drain flags shared by the regulators and the guard on the Power
+    # Good sheet: only the expander is a plain input
+    'PGP_15V': {'ldo_15v.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
+    'PGN_15V': {'ldo_15v.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
+    'TOUCH_IRQ': {'display.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
+    'DISP_BL_EN': {'gpio_expander.kicad_sch': 'output', 'display.kicad_sch': 'input'},
+    'INA239_ALERT': {'system_current.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
 }
 
 
@@ -471,7 +485,7 @@ IO_NET_SHAPES = ()
 
 # Draw active-low nets with an overbar (`active_low.py`). The IMU board's
 # generator turns this off until its board nets are renamed too.
-BAR_ACTIVE_LOW = False
+BAR_ACTIVE_LOW = True
 
 
 def label_text(net):
@@ -856,22 +870,17 @@ class Sheet:
                 # pad test points are bare copper: nothing to order
                 '\t\t(in_bom yes)'
                 if not getattr(part, 'is_power', False)
-                and not getattr(part, 'off_board', False)
                 and not part.ref.startswith('#')
                 and 'TestPoint_Pad' not in (part.footprint or '')
-                and not getattr(part, 'dnp', False)
                 else '\t\t(in_bom no)'
             ),
             (
-                # off_board: drawn for reference only, e.g. the display's terminals
                 '\t\t(on_board yes)'
                 if not part.ref.startswith('#')
-                and not getattr(part, 'off_board', False)
                 else '\t\t(on_board no)'
             ),
             '\t\t(in_pos_files yes)',
-            # dnp: a land left empty at assembly, e.g. the unfitted jumper of a pair
-            '\t\t(dnp yes)' if getattr(part, 'dnp', False) else '\t\t(dnp no)',
+            '\t\t(dnp no)',
             f'\t\t(uuid {q(part.uid)})',
         ]
         is_power = part.ref.startswith('#')

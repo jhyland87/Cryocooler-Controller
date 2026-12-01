@@ -257,8 +257,7 @@ DESCRIPTIONS = {
     'U20': 'Dual switching converter: boosts 5 V to +16.5 V and inverts it to '
            '-16.5 V ahead of the linear regulator',
     'U21': 'Dual low-noise linear regulator: makes the +-15 V analog rails (about '
-           '+-14.7 V) and their power-good flags. Not fitted on rev 4: the Bodge '
-           'sheet parts U91 / U92 stand in for it',
+           '+-14.7 V) and their power-good flags',
     'L2': 'Boost inductor of the ADP5071 positive converter (+16.5 V)',
     'L3': 'Inductor of the ADP5071 inverting converter (-16.5 V)',
     'D4': 'Rectifier diode of the ADP5071 boost converter (+16.5 V)',
@@ -296,25 +295,6 @@ DESCRIPTIONS = {
            'sets the soft start',
     'C82': 'Capacitor across the LT3097 SETN resistor: filters reference noise and '
            'sets the soft start',
-    # ── bodge: LT3097 replacement daughterboard (not on the PCB) ─────────
-    'U91': 'Bodge: +15 V low-noise regulator (LT3045) standing in for the positive half of '
-           'the unfitted LT3097 U21',
-    'U92': 'Bodge: -15 V low-noise regulator (LT3094) standing in for the negative half of '
-           'the unfitted LT3097 U21',
-    'R901': 'Bodge: upper resistor of the U91 PGFB divider (power-good trips near 13.3 V)',
-    'R902': 'Bodge: lower resistor of the U91 PGFB divider',
-    'R903': 'Bodge: U91 SET resistor (147 k x 100 uA = 14.7 V output)',
-    'R904': 'Bodge: upper resistor of the U92 PGFB divider (power-good trips near -13.3 V)',
-    'R905': 'Bodge: lower resistor of the U92 PGFB divider',
-    'R906': 'Bodge: U92 SET resistor (147 k x 100 uA = -14.7 V output)',
-    'C901': 'Bodge: input capacitor of the +15 V regulator U91 (+16V5)',
-    'C902': 'Bodge: output capacitor of the +15 V regulator U91',
-    'C903': 'Bodge: output capacitor of the +15 V regulator U91',
-    'C904': 'Bodge: U91 SET capacitor: filters reference noise and sets the soft start',
-    'C905': 'Bodge: input capacitor of the -15 V regulator U92 (-16V5)',
-    'C906': 'Bodge: output capacitor of the -15 V regulator U92',
-    'C907': 'Bodge: output capacitor of the -15 V regulator U92',
-    'C908': 'Bodge: U92 SET capacitor: filters reference noise and sets the soft start',
     # ── 5 V and 3.3 V rails ──────────────────────────────────────────────
     'U15': 'Buck regulator: 12 V to the +5V rail',
     'U16': 'Buck regulator: +5V_OR to the +3V3 logic rail',

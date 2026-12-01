@@ -53,13 +53,26 @@ build, not a warning.
 
 ## Drawing conventions
 
-Load the `kicad-schematic-design` skill before drawing or tidying a sheet. The rules
-that are never bent: supplies point up and grounds point down; no text, wire or symbol
-overlaps another; a reference, value or label sits beside its own part; no 4-way
-junctions; resistors are US zig-zag (`Device:R_US`); every part and label has a
-description of its job. Join nearby points with a wire and keep label pairs for long
-runs and global signals. Project-specific detail (helpers, buses, net-class colours)
-is in `hardware/kicad/README.md`, "Drawing conventions".
+The drawing rules for every schematic are in `schematic-drawing.md` and the
+`kicad-schematic-design` skill. This project's schematic profile (generator, checks,
+helpers) is in `hardware/kicad/README.md`, "Schematic profile". What is specific to
+this project:
+
+- **Allowed global labels:** only the `{SPI}` bus (`allowed_globals` in
+  `hardware/kicad/schematic_checks.json`), drawn by `spi_bus()` as a bus with one
+  global label. Every other net between sheets has a sheet pin (`SHEET_PINS`). A net
+  label must not share its name with a global label anywhere in the project.
+- **Active-low nets:** C++ names can't hold a bar, so firmware and the generator
+  keep the plain or `_N` name. List the net in `ACTIVE_LOW` in
+  `tools/active_low.py`, which adds the bar when the label is drawn. An enable that
+  is high when on stays unbarred (`ESP_EN`). `tools/verify_netlist.py` fails on an
+  unbarred active-low net.
+- **The board is routed, so net names matter.** When a drawing change renames nets,
+  rename them on the board in the same step with `tools/rename_board_nets.py`, and
+  after moving a part to another sheet run `tools/relink_board_sheets.py`. Both
+  change names in the board file and nothing else. No pad, track, via or zone may
+  move. `tools/compare_netlists.py --strict --renamed` must then show 0 differences.
+- **Descriptions** live in `tools/part_descriptions.py`.
 
 ## Keep hardware and firmware in sync
 

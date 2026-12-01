@@ -1388,7 +1388,7 @@
 		)
 		(symbol "cryocooler:SP3422-04UTG"
 			(pin_names
-				(offset 1.016)
+				(offset 0.508)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1396,7 +1396,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 7.62 10.16 0)
+				(at 3.81 1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1407,7 +1407,7 @@
 				)
 			)
 			(property "Value" "SP3422-04UTG"
-				(at -7.62 10.16 0)
+				(at 3.81 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -1439,7 +1439,7 @@
 					)
 				)
 			)
-			(property "Description" "Littelfuse 4-channel 5 V ESD clamp, 0.2 pF, +22/-10 kV IEC contact, 1 uA max leakage at 5 V, DFN-5 1.0 x 0.6 mm. Each I/O clamps to GND"
+			(property "Description" "Littelfuse 4-channel 5 V ESD clamp, 0.2 pF, +22/-10 kV IEC contact, 1 uA max leakage at 5 V, DFN-5 1.0 x 0.6 mm. Each I/O clamps to GND; one unit per I/O, ground on unit E"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1461,10 +1461,10 @@
 					)
 				)
 			)
-			(symbol "SP3422-04UTG_0_1"
+			(symbol "SP3422-04UTG_1_1"
 				(rectangle
-					(start -7.62 7.62)
-					(end 7.62 -7.62)
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1473,10 +1473,8 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "SP3422-04UTG_1_1"
 				(pin passive line
-					(at -10.16 5.08 0)
+					(at 0 5.08 270)
 					(length 2.54)
 					(name "IO1"
 						(effects
@@ -1493,26 +1491,21 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -10.16 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+			)
+			(symbol "SP3422-04UTG_2_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
 					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
+					(fill
+						(type background)
 					)
 				)
 				(pin passive line
-					(at -10.16 2.54 0)
+					(at 0 5.08 270)
 					(length 2.54)
 					(name "IO2"
 						(effects
@@ -1529,8 +1522,21 @@
 						)
 					)
 				)
+			)
+			(symbol "SP3422-04UTG_3_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
 				(pin passive line
-					(at -10.16 0 0)
+					(at 0 5.08 270)
 					(length 2.54)
 					(name "IO3"
 						(effects
@@ -1547,8 +1553,21 @@
 						)
 					)
 				)
+			)
+			(symbol "SP3422-04UTG_4_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
 				(pin passive line
-					(at -10.16 -2.54 0)
+					(at 0 5.08 270)
 					(length 2.54)
 					(name "IO4"
 						(effects
@@ -1558,6 +1577,37 @@
 						)
 					)
 					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "SP3422-04UTG_5_1"
+				(rectangle
+					(start -2.54 2.54)
+					(end 2.54 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1971,29 +2021,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "00520a2b-074e-51c7-bbf7-ccf33c37fc56")
-	)
-	(text "SPARE 10k ELEMENT"
-		(exclude_from_sim no)
-		(at 55.88 167.64 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left top)
-		)
-		(uuid "260299f5-1c91-506e-bce5-aee713ed4999")
-	)
-	(text "ESD CLAMP (GPIO SIDE)"
-		(exclude_from_sim no)
-		(at 190.5 142.24 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "6d9beca3-ecc8-5192-ae1e-686806455d3e")
+		(uuid "08c6da63-0138-5c32-bbf6-e30efdb79e3f")
 	)
 	(text "Tach: open collector, 2 pulses/rev, counted with PCNT. Alphacool ES: tach -> GPIO18, NTC -> GPIO4."
 		(exclude_from_sim no)
@@ -2004,137 +2032,143 @@
 			)
 			(justify left top)
 		)
-		(uuid "83c7dccc-c6fc-5bc5-8ff8-99431a5d118e")
+		(uuid "341bf89b-7a23-50c9-98dc-40546ce7b94c")
 	)
-	(junction
-		(at 109.22 154.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3b2a7843-4bfd-5b5c-8f04-1a074507a8e1")
+	(text "ESD CLAMP GROUND (ONE UNIT ON EACH GPIO LINE)"
+		(exclude_from_sim no)
+		(at 190.5 142.24 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "8e304853-5c1c-54a6-8858-ae92e7657e2e")
 	)
-	(junction
-		(at 127 68.58)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3e4c26e0-d0dc-5b01-97b3-0295625da8b0")
-	)
-	(junction
-		(at 160.02 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "4cfde9da-8e21-5e3a-b405-4826a9b5bf7e")
+	(text "SPARE 10k ELEMENT"
+		(exclude_from_sim no)
+		(at 55.88 167.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "df64d022-8471-5729-9e31-48f9ab2aae91")
 	)
 	(junction
 		(at 43.18 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "92691d24-6573-5f2f-bf89-4a10ae8534ae")
+		(uuid "2426eb60-3a86-55e9-9038-d60c796c3578")
 	)
 	(junction
-		(at 162.56 86.36)
+		(at 124.46 190.5)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "955137df-02ff-547b-86d4-f1e06a817240")
-	)
-	(junction
-		(at 160.02 83.82)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "afa9d070-736a-56a8-b480-7b8b07a9cf05")
-	)
-	(junction
-		(at 43.18 76.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bfa87e5f-8a99-5576-abff-19583e2391ae")
-	)
-	(junction
-		(at 116.84 190.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c890cdbf-b2d2-57ec-acfe-8b2036a2b95f")
-	)
-	(junction
-		(at 106.68 190.5)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "deb86d55-cb5f-5bc2-8918-0ad790fb64f0")
-	)
-	(junction
-		(at 127 101.6)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e9223c27-2f93-512b-9ebf-fd4b6b63b45d")
+		(uuid "2b0b7143-92eb-5fba-b886-0c2a8d274464")
 	)
 	(junction
 		(at 162.56 119.38)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ebba1e9e-d8db-5af7-a5c8-1e543256cd1f")
+		(uuid "36c45702-1cb6-5086-8c95-d75762948738")
+	)
+	(junction
+		(at 116.84 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "40562d15-f9dc-515f-ae20-a075437499af")
+	)
+	(junction
+		(at 43.18 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "46974812-f0c2-506b-ae16-f8f01709acc8")
+	)
+	(junction
+		(at 127 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "48a2a5f0-1813-5ac1-b22d-90d69c3b339e")
+	)
+	(junction
+		(at 127 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6bccfa2b-f897-5964-a6a5-a088cf4e23df")
+	)
+	(junction
+		(at 160.02 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6c217d26-679f-5467-8a75-f1f89495d6f1")
+	)
+	(junction
+		(at 101.6 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7f860ce6-f375-5022-9db9-0dd602ef50aa")
+	)
+	(junction
+		(at 160.02 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "abc1b9f2-bc77-5fa1-baee-19bcedb34d62")
+	)
+	(junction
+		(at 101.6 190.5)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "caf31e43-c240-53bc-81e9-8f660e8559d6")
+	)
+	(junction
+		(at 109.22 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e0398c82-fc72-5617-bf4a-738be85d0391")
+	)
+	(junction
+		(at 162.56 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e17a675a-7328-522c-96d5-7c63ea520d04")
+	)
+	(junction
+		(at 101.6 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f926b8d1-9860-5743-8d87-f2bbc90a8434")
+	)
+	(junction
+		(at 101.6 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fbdc683a-ab42-576b-a24a-ad00fa9cd02f")
 	)
 	(no_connect
 		(at 134.62 152.4)
-		(uuid "f2956f38-75bc-5607-9dd6-bf513e684bfb")
+		(uuid "269c0fa3-7590-54d8-875b-afffd3f65b60")
 	)
 	(wire
 		(pts
-			(xy 119.38 163.83) (xy 124.46 163.83)
+			(xy 88.9 116.84) (xy 101.6 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "03b3166a-d16c-58a1-9a22-35666eae5829")
+		(uuid "00520a2b-074e-51c7-bbf7-ccf33c37fc56")
 	)
 	(wire
 		(pts
-			(xy 162.56 86.36) (xy 185.42 86.36)
+			(xy 96.52 154.94) (xy 101.6 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "09270e4e-2cce-577c-9372-04ea4be19ca6")
-	)
-	(wire
-		(pts
-			(xy 106.68 190.5) (xy 116.84 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1566187e-524b-5d00-93b0-ec73da76418a")
-	)
-	(wire
-		(pts
-			(xy 154.94 86.36) (xy 154.94 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1681d657-88a6-5654-bb0e-7f89e2375821")
-	)
-	(wire
-		(pts
-			(xy 76.2 172.72) (xy 76.2 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "168e0239-b3f5-5420-8467-e85846a26e88")
-	)
-	(wire
-		(pts
-			(xy 35.56 109.22) (xy 43.18 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1acee0e5-827f-5adc-9ba7-21c4c4dbf93d")
+		(uuid "11d1c7d6-4190-5be4-9055-c5421d72869a")
 	)
 	(wire
 		(pts
@@ -2144,87 +2178,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "208e8720-68a8-5228-9782-995b4c0604e3")
-	)
-	(wire
-		(pts
-			(xy 71.12 180.34) (xy 76.2 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23b1e025-d4f7-55c2-9679-a7b815daef11")
-	)
-	(wire
-		(pts
-			(xy 154.94 86.36) (xy 162.56 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27a517f8-99b7-57b1-bcc3-fdc7889ca412")
-	)
-	(wire
-		(pts
-			(xy 127 68.58) (xy 175.26 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2ab38b81-5aaa-571e-93b9-83d73a45aa14")
-	)
-	(wire
-		(pts
-			(xy 175.26 81.28) (xy 185.42 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f428bc3-1aea-5e40-806b-00f4f198cc85")
-	)
-	(wire
-		(pts
-			(xy 214.63 157.48) (xy 218.44 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3060e429-0b25-50fb-8a2a-8a5468831f9c")
-	)
-	(wire
-		(pts
-			(xy 154.94 119.38) (xy 154.94 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3204f403-cff3-5da3-87cb-90da7f0aa4db")
-	)
-	(wire
-		(pts
-			(xy 214.63 162.56) (xy 218.44 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33d33aad-e65a-5ce1-8bef-bb6c974b6d21")
-	)
-	(wire
-		(pts
-			(xy 149.86 92.71) (xy 154.94 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ac0b19a-8d8d-5260-a55d-e37d0af38ff2")
+		(uuid "133a17f9-cc26-547f-bb5c-e78d27e7a105")
 	)
 	(wire
 		(pts
@@ -2234,37 +2188,17 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4049ee91-a331-531b-85c6-5a4cd981998c")
+		(uuid "18e3b5a7-a359-50b8-931b-3d8fd2e17a49")
 	)
 	(wire
 		(pts
-			(xy 109.22 154.94) (xy 119.38 154.94)
+			(xy 154.94 119.38) (xy 154.94 125.73)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "42723f06-83e4-5261-82c0-b0e695b4148e")
-	)
-	(wire
-		(pts
-			(xy 175.26 68.58) (xy 175.26 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44ac4f77-ec40-526e-8306-bd8950d0a18e")
-	)
-	(wire
-		(pts
-			(xy 175.26 101.6) (xy 175.26 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50bc73ef-5160-5c88-83ed-43c7d9e6b9da")
+		(uuid "22211299-4665-56ee-b4f1-b3d8c40b6e6a")
 	)
 	(wire
 		(pts
@@ -2274,257 +2208,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5db375b0-527b-5bc8-8183-9c5e982282d2")
-	)
-	(wire
-		(pts
-			(xy 175.26 114.3) (xy 185.42 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ee92c51-b2f1-54fa-9814-aceb55610a7e")
-	)
-	(wire
-		(pts
-			(xy 43.18 76.2) (xy 48.26 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a5e7254-6890-5fd4-ac9b-fceb4423a895")
-	)
-	(wire
-		(pts
-			(xy 96.52 190.5) (xy 106.68 190.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6dcc5eb6-dc68-5ccb-94a9-8562b477c01a")
-	)
-	(wire
-		(pts
-			(xy 132.08 193.04) (xy 134.62 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e616ace-b34a-563e-964b-41e55d9d89e0")
-	)
-	(wire
-		(pts
-			(xy 66.04 68.58) (xy 66.04 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74283b12-00da-5fd2-bf92-7582b30047b3")
-	)
-	(wire
-		(pts
-			(xy 162.56 119.38) (xy 185.42 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b30fff3-342d-546b-9b3a-6932d578f4a7")
-	)
-	(wire
-		(pts
-			(xy 66.04 101.6) (xy 66.04 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81c710d9-7141-5c63-a686-badcafd3f0b7")
-	)
-	(wire
-		(pts
-			(xy 55.88 76.2) (xy 58.42 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b4ac76d-a1a5-5095-b9fa-b787dad6711c")
-	)
-	(wire
-		(pts
-			(xy 66.04 68.58) (xy 127 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8e45fbdd-312a-5580-b18c-291d063c9a0e")
-	)
-	(wire
-		(pts
-			(xy 88.9 83.82) (xy 144.78 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9543d3dc-fc25-5386-9b63-829fe9fb3c0d")
-	)
-	(wire
-		(pts
-			(xy 160.02 116.84) (xy 185.42 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a8633c0-dccf-5728-98ef-e5b0c9aa5815")
-	)
-	(wire
-		(pts
-			(xy 66.04 81.28) (xy 66.04 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9d58043b-2f34-52fa-ba08-110740e92baf")
-	)
-	(wire
-		(pts
-			(xy 96.52 154.94) (xy 109.22 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a468446f-e03e-53ed-af41-8c547a5ec038")
-	)
-	(wire
-		(pts
-			(xy 88.9 116.84) (xy 144.78 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4dd1657-e142-5717-bee0-78b4d52072bd")
-	)
-	(wire
-		(pts
-			(xy 66.04 114.3) (xy 66.04 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab8b4f9e-f122-5e11-98fa-cd6acc36d1ff")
-	)
-	(wire
-		(pts
-			(xy 160.02 83.82) (xy 185.42 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5c67de7-7688-515f-a0bd-9dbe5fd370a8")
-	)
-	(wire
-		(pts
-			(xy 124.46 157.48) (xy 124.46 163.83)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc8b6b6e-3344-5518-83f1-210a0c8c1d2e")
-	)
-	(wire
-		(pts
-			(xy 182.88 88.9) (xy 185.42 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5308c18-1986-5aa2-9da9-17babd0a71b7")
-	)
-	(wire
-		(pts
-			(xy 152.4 83.82) (xy 160.02 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc2e1582-f0ea-5c5e-bcff-6817c16a22f5")
-	)
-	(wire
-		(pts
-			(xy 182.88 121.92) (xy 185.42 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d069fb22-e6ef-565a-9eae-93a875c62e8e")
-	)
-	(wire
-		(pts
-			(xy 228.6 172.72) (xy 228.6 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d4279220-cc69-55a0-958d-f3e285a0d5e9")
-	)
-	(wire
-		(pts
-			(xy 154.94 119.38) (xy 162.56 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d64c9f18-bd78-54fc-abbc-85e9aa3b4f4d")
-	)
-	(wire
-		(pts
-			(xy 127 154.94) (xy 134.62 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d7aaa38b-b619-543b-9056-0a1f581c7c1f")
-	)
-	(wire
-		(pts
-			(xy 214.63 160.02) (xy 218.44 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9fb1652-b1a8-5b59-8b38-a5e58882defd")
-	)
-	(wire
-		(pts
-			(xy 149.86 125.73) (xy 154.94 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4d595fa-3288-5d74-934f-859a12a6becb")
+		(uuid "260299f5-1c91-506e-bce5-aee713ed4999")
 	)
 	(wire
 		(pts
@@ -2534,57 +2218,157 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e71b2661-8e7b-5abe-b81f-329fab38d95b")
+		(uuid "289d0ec6-c116-558b-b526-43e072ab3307")
 	)
 	(wire
 		(pts
-			(xy 116.84 190.5) (xy 134.62 190.5)
+			(xy 71.12 180.34) (xy 76.2 180.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e7b25016-1ec2-507a-97e0-4f1a2b5d8e79")
+		(uuid "2b6b1efd-9cd0-544a-b410-a3db6d874357")
 	)
 	(wire
 		(pts
-			(xy 124.46 157.48) (xy 134.62 157.48)
+			(xy 182.88 88.9) (xy 185.42 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed6bf8e4-e845-5131-ba80-0ea05ab7d664")
+		(uuid "3132fa3c-1211-5273-a002-963ed43242e7")
 	)
 	(wire
 		(pts
-			(xy 43.18 109.22) (xy 48.26 109.22)
+			(xy 88.9 83.82) (xy 101.6 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f069d298-75e2-5050-a169-6dc0460ad1e5")
+		(uuid "3b2a7843-4bfd-5b5c-8f04-1a074507a8e1")
 	)
 	(wire
 		(pts
-			(xy 214.63 165.1) (xy 218.44 165.1)
+			(xy 66.04 68.58) (xy 66.04 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f4411102-d70a-5b8c-8a34-5803f68d65be")
+		(uuid "44ce6fa0-057e-5c1b-983e-7ec464c045d0")
 	)
 	(wire
 		(pts
-			(xy 35.56 76.2) (xy 43.18 76.2)
+			(xy 109.22 154.94) (xy 119.38 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f734d99c-006c-5cab-a40a-71d43595bdbc")
+		(uuid "46131902-038f-5042-9c95-473233a0aab1")
+	)
+	(wire
+		(pts
+			(xy 127 68.58) (xy 175.26 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cfde9da-8e21-5e3a-b405-4826a9b5bf7e")
+	)
+	(wire
+		(pts
+			(xy 162.56 119.38) (xy 185.42 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50207182-0f20-53a7-ac38-efb65501dd1e")
+	)
+	(wire
+		(pts
+			(xy 66.04 101.6) (xy 66.04 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53e6965f-64e8-5189-84ae-5832d1e73837")
+	)
+	(wire
+		(pts
+			(xy 198.12 160.02) (xy 198.12 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54a10f39-4e91-58e3-8298-0757e0472429")
+	)
+	(wire
+		(pts
+			(xy 175.26 114.3) (xy 185.42 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55479627-2802-5bff-8f35-6f9a8d712e78")
+	)
+	(wire
+		(pts
+			(xy 154.94 86.36) (xy 162.56 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "661e2261-e4ad-5e65-8984-04deed184723")
+	)
+	(wire
+		(pts
+			(xy 175.26 101.6) (xy 175.26 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "68a94801-6a92-5fc9-a4d7-76cdc4924cda")
+	)
+	(wire
+		(pts
+			(xy 127 154.94) (xy 134.62 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c17dbde-cf74-5760-981e-7f99e0bf0e27")
+	)
+	(wire
+		(pts
+			(xy 160.02 116.84) (xy 185.42 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d9beca3-ecc8-5192-ae1e-686806455d3e")
+	)
+	(wire
+		(pts
+			(xy 124.46 157.48) (xy 124.46 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7612ae35-3935-5091-8a17-dba09e847105")
 	)
 	(wire
 		(pts
@@ -2594,7 +2378,87 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f86f274c-5e06-5a38-9cec-031d33073f95")
+		(uuid "7f1d8f7e-0865-56c3-b330-2628b831d93c")
+	)
+	(wire
+		(pts
+			(xy 132.08 193.04) (xy 134.62 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8300be71-88c8-5a6f-a955-fd0850403b54")
+	)
+	(wire
+		(pts
+			(xy 101.6 116.84) (xy 144.78 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83c7dccc-c6fc-5bc5-8ff8-99431a5d118e")
+	)
+	(wire
+		(pts
+			(xy 124.46 157.48) (xy 134.62 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a3413b7-3e02-592f-b14b-a5324de6f9e6")
+	)
+	(wire
+		(pts
+			(xy 149.86 92.71) (xy 154.94 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8daa4819-f45f-5823-8f7e-abb4eb38eb7b")
+	)
+	(wire
+		(pts
+			(xy 55.88 76.2) (xy 58.42 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92691d24-6573-5f2f-bf89-4a10ae8534ae")
+	)
+	(wire
+		(pts
+			(xy 43.18 76.2) (xy 48.26 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "955137df-02ff-547b-86d4-f1e06a817240")
+	)
+	(wire
+		(pts
+			(xy 154.94 86.36) (xy 154.94 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a37dd956-72c0-5fd1-b3ae-126ff9c7ce6a")
+	)
+	(wire
+		(pts
+			(xy 43.18 109.22) (xy 48.26 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a89a6fa3-1b14-5417-b07d-60df79c3ee11")
 	)
 	(wire
 		(pts
@@ -2604,139 +2468,228 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fe131db9-bd23-5334-b13d-ae515e5567e8")
+		(uuid "ab357978-3004-507a-a109-6903c26ee24a")
 	)
-	(global_label "FLOW_TACH"
-		(shape output)
-		(at 214.63 162.56 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 101.6 154.94) (xy 109.22 154.94)
 		)
-		(uuid "133a17f9-cc26-547f-bb5c-e78d27e7a105")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 214.63 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "Coolant flow sensor pulses to GPIO18"
-			(at 214.63 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "aca5fd1f-f76a-5b99-a9b2-2678851fc1e7")
 	)
-	(global_label "PUMP_TACH"
-		(shape output)
-		(at 214.63 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 35.56 76.2) (xy 43.18 76.2)
 		)
-		(uuid "18e3b5a7-a359-50b8-931b-3d8fd2e17a49")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 214.63 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
-			(at 214.63 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "afa9d070-736a-56a8-b480-7b8b07a9cf05")
 	)
-	(global_label "FAN_TACH"
-		(shape output)
-		(at 214.63 157.48 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
+	(wire
+		(pts
+			(xy 149.86 125.73) (xy 154.94 125.73)
 		)
-		(uuid "289d0ec6-c116-558b-b526-43e072ab3307")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 214.63 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
-			(at 214.63 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "b41f1fef-0754-5cd7-b646-c4cf46cc3cb8")
 	)
-	(global_label "PUMP_TACH"
+	(wire
+		(pts
+			(xy 66.04 81.28) (xy 66.04 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb9ef8f1-46ad-5dae-8e7f-0366be1f7528")
+	)
+	(wire
+		(pts
+			(xy 182.88 121.92) (xy 185.42 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0f39d5d-56ad-5b3e-9ed6-0975e48cbb29")
+	)
+	(wire
+		(pts
+			(xy 76.2 172.72) (xy 76.2 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4106e67-a013-575b-9372-849df7a8a875")
+	)
+	(wire
+		(pts
+			(xy 154.94 119.38) (xy 162.56 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4376579-ae98-59f5-bd89-534ebcbd63e6")
+	)
+	(wire
+		(pts
+			(xy 152.4 83.82) (xy 160.02 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c890cdbf-b2d2-57ec-acfe-8b2036a2b95f")
+	)
+	(wire
+		(pts
+			(xy 35.56 109.22) (xy 43.18 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbe3a04a-6cc3-5027-8500-3878b43c1066")
+	)
+	(wire
+		(pts
+			(xy 162.56 86.36) (xy 185.42 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd96fe7c-6b9b-53b6-8f67-a2e56aa823ec")
+	)
+	(wire
+		(pts
+			(xy 119.38 163.83) (xy 124.46 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbf077ad-5e40-5d10-85e2-9bbdd4c44db7")
+	)
+	(wire
+		(pts
+			(xy 96.52 190.5) (xy 101.6 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd3a5e89-1446-5690-8157-5f145945e90a")
+	)
+	(wire
+		(pts
+			(xy 101.6 83.82) (xy 144.78 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "deb86d55-cb5f-5bc2-8918-0ad790fb64f0")
+	)
+	(wire
+		(pts
+			(xy 175.26 68.58) (xy 175.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3954a02-30f5-5b4c-9e62-00d880c2440d")
+	)
+	(wire
+		(pts
+			(xy 66.04 68.58) (xy 127 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9223c27-2f93-512b-9ebf-fd4b6b63b45d")
+	)
+	(wire
+		(pts
+			(xy 175.26 81.28) (xy 185.42 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebba1e9e-d8db-5af7-a5c8-1e543256cd1f")
+	)
+	(wire
+		(pts
+			(xy 124.46 190.5) (xy 134.62 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eeb48976-61c9-5df8-92cb-1364271d7510")
+	)
+	(wire
+		(pts
+			(xy 66.04 114.3) (xy 66.04 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f11eb77f-65a9-5429-be17-4e36c550d790")
+	)
+	(wire
+		(pts
+			(xy 160.02 83.82) (xy 185.42 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2956f38-75bc-5607-9dd6-bf513e684bfb")
+	)
+	(wire
+		(pts
+			(xy 101.6 190.5) (xy 116.84 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb7f8310-9055-5721-abef-3b509c175958")
+	)
+	(wire
+		(pts
+			(xy 116.84 190.5) (xy 124.46 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdbcd34f-789e-5a3f-8974-0e42c57f153b")
+	)
+	(hierarchical_label "PUMP_TACH"
 		(shape output)
 		(at 88.9 116.84 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "3132fa3c-1211-5273-a002-963ed43242e7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "08552ac3-799e-559b-a783-91c85c35b31e")
 		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
 			(at 88.9 116.84 0)
 			(hide yes)
@@ -2750,31 +2703,18 @@
 			)
 		)
 	)
-	(global_label "NTC_ADC"
+	(hierarchical_label "FAN_TACH"
 		(shape output)
-		(at 214.63 165.1 180)
-		(fields_autoplaced yes)
+		(at 88.9 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "55479627-2802-5bff-8f35-6f9a8d712e78")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 214.63 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
-			(at 214.63 165.1 0)
+		(uuid "5f0600d9-9aab-5e3c-b352-509173879c59")
+		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
+			(at 88.9 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2786,65 +2726,16 @@
 			)
 		)
 	)
-	(global_label "FAN_PWM"
-		(shape input)
-		(at 35.56 76.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "661e2261-e4ad-5e65-8984-04deed184723")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
-			(at 35.56 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "PUMP_PWM"
+	(hierarchical_label "PUMP_PWM"
 		(shape input)
 		(at 35.56 109.22 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "8daa4819-f45f-5823-8f7e-abb4eb38eb7b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 35.56 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "76eea31f-e2f7-55b7-80dc-f779e2d5bd2b")
 		(property "Description" "GPIO14: pump PWM to the open-drain driver (high = 0 % drive)"
 			(at 35.56 109.22 0)
 			(hide yes)
@@ -2858,29 +2749,16 @@
 			)
 		)
 	)
-	(global_label "NTC_ADC"
+	(hierarchical_label "NTC_ADC"
 		(shape output)
 		(at 96.52 190.5 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "a89a6fa3-1b14-5417-b07d-60df79c3ee11")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "bf658f01-df2f-5ceb-b03a-740f8a0acd74")
 		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
 			(at 96.52 190.5 0)
 			(hide yes)
@@ -2894,29 +2772,16 @@
 			)
 		)
 	)
-	(global_label "FLOW_TACH"
+	(hierarchical_label "FLOW_TACH"
 		(shape output)
 		(at 96.52 154.94 180)
-		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cbe3a04a-6cc3-5027-8500-3878b43c1066")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
+		(uuid "e10f87ca-797c-57f9-ab91-f59ba46b7b4f")
 		(property "Description" "Coolant flow sensor pulses to GPIO18"
 			(at 96.52 154.94 0)
 			(hide yes)
@@ -2930,31 +2795,18 @@
 			)
 		)
 	)
-	(global_label "FAN_TACH"
-		(shape output)
-		(at 88.9 83.82 180)
-		(fields_autoplaced yes)
+	(hierarchical_label "FAN_PWM"
+		(shape input)
+		(at 35.56 76.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right)
 		)
-		(uuid "cd96fe7c-6b9b-53b6-8f67-a2e56aa823ec")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
-			(at 88.9 83.82 0)
+		(uuid "eee152b0-2447-55b6-aa7e-92530603a267")
+		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
+			(at 35.56 76.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3044,10 +2896,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c4376579-ae98-59f5-bd89-534ebcbd63e6")
+			(uuid "39e44e31-67b7-57ce-80dc-88cba3dbc141")
 		)
 		(pin "2"
-			(uuid "50207182-0f20-53a7-ac38-efb65501dd1e")
+			(uuid "1a720ba5-c844-5036-9433-e924620835b8")
 		)
 		(instances
 			(project "cryocooler"
@@ -3125,7 +2977,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d43b4dbc-9162-5470-b6c9-7f2a1990c0dd")
+			(uuid "d24a212d-96b7-5ca1-b2ad-ee41cdf402a5")
 		)
 		(instances
 			(project "cryocooler"
@@ -3138,7 +2990,7 @@
 	)
 	(symbol
 		(lib_id "cryocooler:SP3422-04UTG")
-		(at 228.6 162.56 0)
+		(at 101.6 88.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3148,7 +3000,7 @@
 		(dnp no)
 		(uuid "08cc730a-0cd6-5de2-9634-e4ede06fae87")
 		(property "Reference" "U33"
-			(at 218.44 149.84 0)
+			(at 106.34 86.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3159,7 +3011,7 @@
 			)
 		)
 		(property "Value" "SP3422-04UTG"
-			(at 218.44 151.94 0)
+			(at 106.34 88.68 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3170,7 +3022,7 @@
 			)
 		)
 		(property "Footprint" "cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm"
-			(at 228.6 162.56 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3181,7 +3033,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-array-sp3422-datasheet?assetguid=21918f04-36bb-469b-8a84-152f9e3b0285"
-			(at 228.6 162.56 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3192,7 +3044,7 @@
 			)
 		)
 		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
-			(at 228.6 162.56 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3203,7 +3055,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/detail/littelfuse-inc/SP3422-04UTG/7897437"
-			(at 228.6 162.56 0)
+			(at 101.6 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3214,19 +3066,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "ceb3cbc9-d364-5329-9714-5b6592b0d9f4")
+			(uuid "b1a5d97d-2d7c-5ee7-8d9c-3eedd74dbb25")
 		)
 		(pin "3"
-			(uuid "db97b607-02ba-5eec-8c4c-fe10a7fe9fac")
+			(uuid "1f3f3857-87f5-5bfe-ac3c-687a5010373a")
 		)
 		(pin "4"
-			(uuid "ae6980a2-203d-53bb-b85a-a975f59c9b36")
+			(uuid "400c6296-4e0b-5b58-b7bc-c3d39cca25ef")
 		)
 		(pin "5"
-			(uuid "0ecc4dd4-ab2d-5786-90e4-97329f47447d")
+			(uuid "e58537ae-1378-5ec2-be7e-6ac0e23b5237")
 		)
 		(pin "2"
-			(uuid "cba19b82-48c5-5aca-b94a-fb974d540d3e")
+			(uuid "0e8bb927-0790-507a-94b4-46152467d161")
 		)
 		(instances
 			(project "cryocooler"
@@ -3304,7 +3156,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c0e831bb-24d5-52ef-a360-75c5aec5c63c")
+			(uuid "654d86f1-03bf-5365-8564-b25ce3c3c7e1")
 		)
 		(instances
 			(project "cryocooler"
@@ -3393,10 +3245,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "76eea31f-e2f7-55b7-80dc-f779e2d5bd2b")
+			(uuid "e8cf698c-ca8d-5cb7-b672-684d21eb6ee6")
 		)
 		(pin "2"
-			(uuid "08552ac3-799e-559b-a783-91c85c35b31e")
+			(uuid "088bb061-c2aa-59c7-9a8f-9c9d05f45986")
 		)
 		(instances
 			(project "cryocooler"
@@ -3473,7 +3325,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ab65d954-a058-5ec8-ab57-018958c8ee47")
+			(uuid "563b255b-e24e-5749-84b5-be810be02700")
 		)
 		(instances
 			(project "cryocooler"
@@ -3560,10 +3412,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c0f39d5d-56ad-5b3e-9ed6-0975e48cbb29")
+			(uuid "c0e831bb-24d5-52ef-a360-75c5aec5c63c")
 		)
 		(pin "2"
-			(uuid "11d1c7d6-4190-5be4-9055-c5421d72869a")
+			(uuid "ae7eb020-ef23-57da-9ed3-f5d311a93393")
 		)
 		(instances
 			(project "cryocooler"
@@ -3650,16 +3502,117 @@
 			)
 		)
 		(pin "1"
-			(uuid "ba903a5c-b691-5042-93cb-d1f0df5bc963")
+			(uuid "c62e561f-b3c8-5222-8c83-719439b5f2fb")
 		)
 		(pin "2"
-			(uuid "8144ed93-0f91-5b42-922f-b95ed51359d1")
+			(uuid "45536b95-f42f-5ac6-9b06-0b372e494120")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
 					(reference "R43")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:SP3422-04UTG")
+		(at 101.6 195.58 0)
+		(unit 4)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "21891b5d-1b88-520c-8311-a27359c359d0")
+		(property "Reference" "U33"
+			(at 106.34 198.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SP3422-04UTG"
+			(at 106.34 200.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm"
+			(at 101.6 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-array-sp3422-datasheet?assetguid=21918f04-36bb-469b-8a84-152f9e3b0285"
+			(at 101.6 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
+			(at 101.6 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/detail/littelfuse-inc/SP3422-04UTG/7897437"
+			(at 101.6 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "16cf557a-b007-5b3d-988c-7c378a479e6e")
+		)
+		(pin "3"
+			(uuid "b5dc5f7a-edae-5deb-8f91-9006fade1f16")
+		)
+		(pin "4"
+			(uuid "a521eafa-ec23-58e2-b38d-202d6596eb84")
+		)
+		(pin "5"
+			(uuid "dd69d217-d560-53e8-b342-23969208186a")
+		)
+		(pin "2"
+			(uuid "40ea6e77-9b10-5ab9-9150-a05d5e17b903")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
+					(reference "U33")
+					(unit 4)
 				)
 			)
 		)
@@ -3731,7 +3684,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9ce0df57-6386-52a6-a1c5-b8514df62126")
+			(uuid "2ca751fb-f876-5281-a5fd-2ea60403313f")
 		)
 		(instances
 			(project "cryocooler"
@@ -3820,34 +3773,135 @@
 			)
 		)
 		(pin "1"
-			(uuid "2922ac32-5bcd-549d-85f6-fb3e23bc7345")
+			(uuid "9e38bace-bcde-5b01-9067-1a25caba0d1d")
 		)
 		(pin "8"
-			(uuid "927d4c24-755e-5704-92e4-751593f11965")
+			(uuid "73ed4951-f32c-5b68-8ac4-865bfde81c27")
 		)
 		(pin "2"
-			(uuid "e8cf698c-ca8d-5cb7-b672-684d21eb6ee6")
+			(uuid "ebe06378-9bdb-5929-86c2-d88ee2f7b48a")
 		)
 		(pin "7"
-			(uuid "088bb061-c2aa-59c7-9a8f-9c9d05f45986")
+			(uuid "0cc8c705-5481-52cf-8e21-7ed6798079bd")
 		)
 		(pin "3"
-			(uuid "604648bb-c6b9-5186-ba02-4a7f27d75c2c")
+			(uuid "f4fe6528-749c-5fc7-8277-d98ced16e6aa")
 		)
 		(pin "6"
-			(uuid "23ddbe0e-ac86-5a6b-94b1-18f7c7432cbc")
+			(uuid "d93bd73c-23fa-5b94-983b-a07274c24152")
 		)
 		(pin "4"
-			(uuid "58e0e5d4-50fa-5b62-9bb1-329ca08133c4")
+			(uuid "4f73d6a8-dc35-541e-abdc-763812aee69a")
 		)
 		(pin "5"
-			(uuid "8dc06eb5-c9fa-5748-ab45-977b4879a930")
+			(uuid "74be783d-fcab-54d4-9748-83c782a4ba0a")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
 					(reference "RN2")
 					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:SP3422-04UTG")
+		(at 101.6 121.92 0)
+		(unit 2)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3f35cd59-dd45-5e14-ae9d-1d8ff7051d04")
+		(property "Reference" "U33"
+			(at 106.34 119.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SP3422-04UTG"
+			(at 106.34 121.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm"
+			(at 101.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-array-sp3422-datasheet?assetguid=21918f04-36bb-469b-8a84-152f9e3b0285"
+			(at 101.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
+			(at 101.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/detail/littelfuse-inc/SP3422-04UTG/7897437"
+			(at 101.6 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "31f4b87d-4018-5ccc-b60c-55665760ba65")
+		)
+		(pin "3"
+			(uuid "c9c93a74-ad62-53a9-8a3d-8eb765bad0b6")
+		)
+		(pin "4"
+			(uuid "2ef3f870-fd38-53fc-9674-34ab8eacdf99")
+		)
+		(pin "5"
+			(uuid "7de479b9-db4b-5a80-9c2b-66b29c0f7209")
+		)
+		(pin "2"
+			(uuid "a60273e4-af60-51da-b404-67681ebac6a0")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
+					(reference "U33")
+					(unit 2)
 				)
 			)
 		)
@@ -3918,7 +3972,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fab15485-7760-5d0d-b666-59cf2daf4463")
+			(uuid "456792d5-55cc-59e7-b47d-57a72448d4c9")
 		)
 		(instances
 			(project "cryocooler"
@@ -3995,7 +4049,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "40562d15-f9dc-515f-ae20-a075437499af")
+			(uuid "9eecaaa0-23ea-5624-8083-c1c8da32d8c4")
 		)
 		(instances
 			(project "cryocooler"
@@ -4029,13 +4083,14 @@
 			)
 		)
 		(property "Value" "+3V3_COOL"
-			(at 127 90.424 0)
+			(at 129.4 92.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" ""
@@ -4072,7 +4127,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e7eb0cb-0d27-50c7-b99c-a56c1343f041")
+			(uuid "31662223-2b40-551a-b180-48d7083c2df2")
 		)
 		(instances
 			(project "cryocooler"
@@ -4149,7 +4204,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e10f87ca-797c-57f9-ab91-f59ba46b7b4f")
+			(uuid "604648bb-c6b9-5186-ba02-4a7f27d75c2c")
 		)
 		(instances
 			(project "cryocooler"
@@ -4162,7 +4217,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 106.68 194.31 0)
+		(at 124.46 194.31 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4172,7 +4227,7 @@
 		(dnp no)
 		(uuid "57beb888-e1ff-5122-80a7-804507b3c110")
 		(property "Reference" "C23"
-			(at 110.912 193.26 0)
+			(at 128.692 197.07 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4183,7 +4238,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 110.912 195.36 0)
+			(at 128.692 199.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4194,7 +4249,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 106.68 194.31 0)
+			(at 124.46 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4205,7 +4260,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL05B104KB54PNC"
-			(at 106.68 194.31 0)
+			(at 124.46 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4216,7 +4271,7 @@
 			)
 		)
 		(property "Description" "Filter capacitor on the coolant NTC ADC input"
-			(at 106.68 194.31 0)
+			(at 124.46 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4227,7 +4282,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL05B104KB54PNC"
-			(at 106.68 194.31 0)
+			(at 124.46 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4238,10 +4293,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e78c208-e807-5788-bfa6-5682ba7d7c85")
+			(uuid "1de3f7bc-f08a-52eb-b3eb-2e6a63fca378")
 		)
 		(pin "2"
-			(uuid "31662223-2b40-551a-b180-48d7083c2df2")
+			(uuid "00caf5bf-d458-51b6-b093-902d5f348d08")
 		)
 		(instances
 			(project "cryocooler"
@@ -4319,7 +4374,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f7e52be9-019f-53d7-8c05-c7089d3a2cd1")
+			(uuid "68333952-4db7-5767-a0c6-cc35bfc4afe3")
 		)
 		(instances
 			(project "cryocooler"
@@ -4408,28 +4463,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "eeb48976-61c9-5df8-92cb-1364271d7510")
+			(uuid "0e7eb0cb-0d27-50c7-b99c-a56c1343f041")
 		)
 		(pin "8"
-			(uuid "8300be71-88c8-5a6f-a955-fd0850403b54")
+			(uuid "459cac15-e760-5d14-812b-f6a4b3214ad2")
 		)
 		(pin "2"
-			(uuid "44ce6fa0-057e-5c1b-983e-7ec464c045d0")
+			(uuid "3ac53256-93e3-5227-84a9-f0da0f33fb05")
 		)
 		(pin "7"
-			(uuid "bb9ef8f1-46ad-5dae-8e7f-0366be1f7528")
+			(uuid "ce37bcc3-62db-500e-a3c5-b619675413bc")
 		)
 		(pin "3"
-			(uuid "53e6965f-64e8-5189-84ae-5832d1e73837")
+			(uuid "7cba7774-1c1b-5b52-acd4-915d9b231bfc")
 		)
 		(pin "6"
-			(uuid "f11eb77f-65a9-5429-be17-4e36c550d790")
+			(uuid "d11ef9b6-2fc3-5b2c-95de-e7453885d67b")
 		)
 		(pin "4"
-			(uuid "e3954a02-30f5-5b4c-9e62-00d880c2440d")
+			(uuid "52a97e78-d0b7-5717-a9d7-3ec0586fc900")
 		)
 		(pin "5"
-			(uuid "68a94801-6a92-5fc9-a4d7-76cdc4924cda")
+			(uuid "6e5fa07f-28f0-5435-91c1-0a80392779b2")
 		)
 		(instances
 			(project "cryocooler"
@@ -4516,28 +4571,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "2426eb60-3a86-55e9-9038-d60c796c3578")
+			(uuid "9c291987-96bb-5907-9cf2-abf659870741")
 		)
 		(pin "8"
-			(uuid "6bccfa2b-f897-5964-a6a5-a088cf4e23df")
+			(uuid "68d98b98-e2f3-578b-aa98-4d9d365b48e4")
 		)
 		(pin "2"
-			(uuid "7f860ce6-f375-5022-9db9-0dd602ef50aa")
+			(uuid "622db1eb-11c9-5a37-979b-be13f44c8fe2")
 		)
 		(pin "7"
-			(uuid "6c217d26-679f-5467-8a75-f1f89495d6f1")
+			(uuid "9ce0df57-6386-52a6-a1c5-b8514df62126")
 		)
 		(pin "3"
-			(uuid "36c45702-1cb6-5086-8c95-d75762948738")
+			(uuid "d43b4dbc-9162-5470-b6c9-7f2a1990c0dd")
 		)
 		(pin "6"
-			(uuid "f926b8d1-9860-5743-8d87-f2bbc90a8434")
+			(uuid "90cd5c9f-1900-5db0-be4c-2c7c2eb6ea88")
 		)
 		(pin "4"
-			(uuid "e0398c82-fc72-5617-bf4a-738be85d0391")
+			(uuid "afe6a6ac-c070-52e2-8e60-fe6f75864de5")
 		)
 		(pin "5"
-			(uuid "caf31e43-c240-53bc-81e9-8f660e8559d6")
+			(uuid "5fd2259f-99bd-5a5d-8400-fe00aff3df88")
 		)
 		(instances
 			(project "cryocooler"
@@ -4626,10 +4681,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa85bfcd-c3ad-580e-86f3-9dc6c1570555")
+			(uuid "480224f9-edda-5638-a2eb-7ea8570a5d7a")
 		)
 		(pin "2"
-			(uuid "5b1f6ece-b362-5c2d-9d76-df3f731b6819")
+			(uuid "cd6a1106-afdb-5a58-918b-462b2961768f")
 		)
 		(instances
 			(project "cryocooler"
@@ -4707,7 +4762,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3cdf9224-2960-523b-afd5-7de404493092")
+			(uuid "054dca06-d093-53dd-b44a-5c731c0480b4")
 		)
 		(instances
 			(project "cryocooler"
@@ -4720,7 +4775,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 106.68 198.12 0)
+		(at 124.46 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4730,7 +4785,7 @@
 		(dnp no)
 		(uuid "77d6130d-f854-561c-bc05-f3e6fedf05bd")
 		(property "Reference" "#PWR081"
-			(at 106.68 198.12 0)
+			(at 124.46 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,7 +4796,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 106.68 198.12 0)
+			(at 124.46 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4752,7 +4807,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 106.68 198.12 0)
+			(at 124.46 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4763,7 +4818,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 106.68 198.12 0)
+			(at 124.46 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4774,7 +4829,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 106.68 198.12 0)
+			(at 124.46 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4785,7 +4840,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "58201f3b-5f12-586a-8be6-87cbf0a3b26b")
+			(uuid "2f97f9ce-1bec-5cd5-af74-98179dcbcced")
 		)
 		(instances
 			(project "cryocooler"
@@ -4874,28 +4929,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "eed91167-cd98-5686-802a-24846b3770b2")
+			(uuid "600b75b3-df8d-5dc7-9ddb-63f9a2a0bfcf")
 		)
 		(pin "8"
-			(uuid "e8903569-9ec0-5274-ba32-d5e546c50cf5")
+			(uuid "3cdf9224-2960-523b-afd5-7de404493092")
 		)
 		(pin "2"
-			(uuid "560a3f24-8f5b-55ee-aa44-9c847a838035")
+			(uuid "fa85bfcd-c3ad-580e-86f3-9dc6c1570555")
 		)
 		(pin "7"
-			(uuid "4eea00aa-07d9-55cd-ba6f-4e56f5a31ea1")
+			(uuid "5b1f6ece-b362-5c2d-9d76-df3f731b6819")
 		)
 		(pin "3"
-			(uuid "5fe5e60a-bf6f-5f8d-8dce-cf8e200f1300")
+			(uuid "144a4fe7-909f-5db8-a5a6-d080258219a2")
 		)
 		(pin "6"
-			(uuid "ee86abc5-f2d8-5df5-ae07-3c5dec5406b7")
+			(uuid "7bceda0f-b00a-58bc-a6cf-2e8a3f682d28")
 		)
 		(pin "4"
-			(uuid "4e136fcf-c532-5229-a154-bcafae082d46")
+			(uuid "b970a273-1933-5d68-b96f-fd1ced814bec")
 		)
 		(pin "5"
-			(uuid "e90e7538-382b-59a1-89e7-e95bf240d375")
+			(uuid "7e78c208-e807-5788-bfa6-5682ba7d7c85")
 		)
 		(instances
 			(project "cryocooler"
@@ -4972,7 +5027,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b41f1fef-0754-5cd7-b646-c4cf46cc3cb8")
+			(uuid "641f1d61-1a4b-5a7c-aceb-8c798c6b2910")
 		)
 		(instances
 			(project "cryocooler"
@@ -5061,10 +5116,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "68d98b98-e2f3-578b-aa98-4d9d365b48e4")
+			(uuid "fa0fd159-7bbd-523a-96eb-9b499f2e7228")
 		)
 		(pin "2"
-			(uuid "622db1eb-11c9-5a37-979b-be13f44c8fe2")
+			(uuid "6fb493ba-2d26-5991-ab80-108f549c4500")
 		)
 		(instances
 			(project "cryocooler"
@@ -5153,28 +5208,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "22211299-4665-56ee-b4f1-b3d8c40b6e6a")
+			(uuid "fab15485-7760-5d0d-b666-59cf2daf4463")
 		)
 		(pin "8"
-			(uuid "c4106e67-a013-575b-9372-849df7a8a875")
+			(uuid "5df9abe6-be42-5efd-9a9d-1253d8bbb5bf")
 		)
 		(pin "2"
-			(uuid "7612ae35-3935-5091-8a17-dba09e847105")
+			(uuid "1e8d14c9-24c4-5a8a-ba5f-6fff567031a6")
 		)
 		(pin "7"
-			(uuid "54a10f39-4e91-58e3-8298-0757e0472429")
+			(uuid "9a502326-5564-5531-ac91-9286b0fe01a5")
 		)
 		(pin "3"
-			(uuid "46974812-f0c2-506b-ae16-f8f01709acc8")
+			(uuid "c5bf6543-9694-53f9-bb03-800ebf23aa4f")
 		)
 		(pin "6"
-			(uuid "48a2a5f0-1813-5ac1-b22d-90d69c3b339e")
+			(uuid "d1342c27-c3dd-599c-8f7a-6d6846251af3")
 		)
 		(pin "4"
-			(uuid "fbdc683a-ab42-576b-a24a-ad00fa9cd02f")
+			(uuid "0b117273-a6e3-5623-8bda-d2957e59e7ba")
 		)
 		(pin "5"
-			(uuid "abc1b9f2-bc77-5fa1-baee-19bcedb34d62")
+			(uuid "5c096671-b51f-5f5d-a436-495bcf456106")
 		)
 		(instances
 			(project "cryocooler"
@@ -5263,28 +5318,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "59db5a59-2cc6-5386-9948-e1f5c30035c0")
+			(uuid "b197f94d-4860-53c4-83cc-7a154ef4428a")
 		)
 		(pin "8"
-			(uuid "f699abda-35a4-5a13-bc3e-688941764066")
+			(uuid "8063329c-3858-5f1c-a669-c41965a933f4")
 		)
 		(pin "2"
-			(uuid "c2bfe5a9-a1b6-5051-809c-bad1cf92248e")
+			(uuid "117eac03-58b3-56a0-8ef1-4ba1082ff519")
 		)
 		(pin "7"
-			(uuid "4669b9d4-80be-5d7f-bad4-169dbc18a110")
+			(uuid "2bd2c7b5-f8eb-5ce3-955c-12f637e5babb")
 		)
 		(pin "3"
-			(uuid "654d86f1-03bf-5365-8564-b25ce3c3c7e1")
+			(uuid "5fcda06c-ba11-571e-a1a1-5d12f9d3832e")
 		)
 		(pin "6"
-			(uuid "79494dec-6d2f-591b-bc3b-8efb7c3da8ee")
+			(uuid "ed75b850-a0f1-508c-8948-8f8f63389d42")
 		)
 		(pin "4"
-			(uuid "9659b425-fc0e-5302-9553-6c5f24f82b78")
+			(uuid "bff58e3d-6ef5-5c83-aaf8-0c5db811b5ae")
 		)
 		(pin "5"
-			(uuid "e9b2d06c-2a6d-512d-ae41-c320cde95824")
+			(uuid "e339147d-f132-5c4e-93b0-e024d2c4ca6a")
 		)
 		(instances
 			(project "cryocooler"
@@ -5371,28 +5426,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "5df9abe6-be42-5efd-9a9d-1253d8bbb5bf")
+			(uuid "48fd78f2-b3f3-53d0-8195-47582ccdac30")
 		)
 		(pin "8"
-			(uuid "1e8d14c9-24c4-5a8a-ba5f-6fff567031a6")
+			(uuid "3b9b14cc-4b67-5a11-82b5-e9c98bade1ec")
 		)
 		(pin "2"
-			(uuid "9a502326-5564-5531-ac91-9286b0fe01a5")
+			(uuid "f4c85eec-faf3-57fb-b416-89e97e7401d6")
 		)
 		(pin "7"
-			(uuid "c5bf6543-9694-53f9-bb03-800ebf23aa4f")
+			(uuid "3b5df5f3-ab04-5f7f-a9ce-3bdeab6f22db")
 		)
 		(pin "3"
-			(uuid "d1342c27-c3dd-599c-8f7a-6d6846251af3")
+			(uuid "bf635b10-93ac-56da-94cc-041bc9a86a25")
 		)
 		(pin "6"
-			(uuid "0b117273-a6e3-5623-8bda-d2957e59e7ba")
+			(uuid "c25a9cc2-350d-54de-b2ce-1713a07e33b4")
 		)
 		(pin "4"
-			(uuid "5c096671-b51f-5f5d-a436-495bcf456106")
+			(uuid "b3e1f46c-f034-5ab2-8fec-fa3efda5f853")
 		)
 		(pin "5"
-			(uuid "b7047a26-d7a6-582c-b3c3-2cc403e46476")
+			(uuid "11073948-0d77-5e8a-b3ce-2388fe1dc686")
 		)
 		(instances
 			(project "cryocooler"
@@ -5479,10 +5534,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf658f01-df2f-5ceb-b03a-740f8a0acd74")
+			(uuid "23ddbe0e-ac86-5a6b-94b1-18f7c7432cbc")
 		)
 		(pin "2"
-			(uuid "08c6da63-0138-5c32-bbf6-e30efdb79e3f")
+			(uuid "58e0e5d4-50fa-5b62-9bb1-329ca08133c4")
 		)
 		(instances
 			(project "cryocooler"
@@ -5559,7 +5614,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e17a675a-7328-522c-96d5-7c63ea520d04")
+			(uuid "b7047a26-d7a6-582c-b3c3-2cc403e46476")
 		)
 		(instances
 			(project "cryocooler"
@@ -5649,16 +5704,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "90cd5c9f-1900-5db0-be4c-2c7c2eb6ea88")
+			(uuid "605be14a-7d5c-5afd-83de-df8c76d05458")
 		)
 		(pin "2"
-			(uuid "afe6a6ac-c070-52e2-8e60-fe6f75864de5")
+			(uuid "03244cc3-13a5-55f3-8329-6a5b61f57f0c")
 		)
 		(pin "3"
-			(uuid "5fd2259f-99bd-5a5d-8400-fe00aff3df88")
+			(uuid "65f4ab22-14ff-5891-9114-8a4e50c29f40")
 		)
 		(pin "4"
-			(uuid "9eecaaa0-23ea-5624-8083-c1c8da32d8c4")
+			(uuid "0d47b0bd-99b7-57bb-a63f-26602d28cbf4")
 		)
 		(instances
 			(project "cryocooler"
@@ -5736,7 +5791,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "dbf077ad-5e40-5d10-85e2-9bbdd4c44db7")
+			(uuid "4eea00aa-07d9-55cd-ba6f-4e56f5a31ea1")
 		)
 		(instances
 			(project "cryocooler"
@@ -5814,7 +5869,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eee152b0-2447-55b6-aa7e-92530603a267")
+			(uuid "2922ac32-5bcd-549d-85f6-fb3e23bc7345")
 		)
 		(instances
 			(project "cryocooler"
@@ -5848,13 +5903,14 @@
 			)
 		)
 		(property "Value" "+12V"
-			(at 119.38 160.274 0)
+			(at 116.98 162.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" ""
@@ -5891,7 +5947,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "600b75b3-df8d-5dc7-9ddb-63f9a2a0bfcf")
+			(uuid "cfaa7bb4-7141-5e65-90c0-f352a60289b2")
 		)
 		(instances
 			(project "cryocooler"
@@ -5969,13 +6025,114 @@
 			)
 		)
 		(pin "1"
-			(uuid "a813cb8d-3ac3-568d-8467-7413d71c88db")
+			(uuid "ef14e608-7a42-56da-9145-3aca44c07873")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
 					(reference "#PWR082")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:SP3422-04UTG")
+		(at 101.6 160.02 0)
+		(unit 3)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae0fd3a8-be22-5578-a834-e1a05d9d4048")
+		(property "Reference" "U33"
+			(at 106.34 157.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SP3422-04UTG"
+			(at 106.34 159.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm"
+			(at 101.6 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-array-sp3422-datasheet?assetguid=21918f04-36bb-469b-8a84-152f9e3b0285"
+			(at 101.6 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
+			(at 101.6 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/detail/littelfuse-inc/SP3422-04UTG/7897437"
+			(at 101.6 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "049eb01f-8bc2-5ef8-b7ab-9dfd65e39937")
+		)
+		(pin "3"
+			(uuid "4ec58b60-70bf-5245-b236-3e97b7f6f7d4")
+		)
+		(pin "4"
+			(uuid "ea741f19-c085-5cb8-95a7-185685530ff1")
+		)
+		(pin "5"
+			(uuid "f471248a-6724-5c57-8b6e-fa4e94ab59d8")
+		)
+		(pin "2"
+			(uuid "1e49dab5-66d9-52f3-9ee3-6c21ad456028")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
+					(reference "U33")
+					(unit 3)
 				)
 			)
 		)
@@ -6059,16 +6216,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f1d8f7e-0865-56c3-b330-2628b831d93c")
+			(uuid "5fe5e60a-bf6f-5f8d-8dce-cf8e200f1300")
 		)
 		(pin "2"
-			(uuid "dd3a5e89-1446-5690-8157-5f145945e90a")
+			(uuid "ee86abc5-f2d8-5df5-ae07-3c5dec5406b7")
 		)
 		(pin "3"
-			(uuid "fb7f8310-9055-5721-abef-3b509c175958")
+			(uuid "4e136fcf-c532-5229-a154-bcafae082d46")
 		)
 		(pin "4"
-			(uuid "fdbcd34f-789e-5a3f-8974-0e42c57f153b")
+			(uuid "e90e7538-382b-59a1-89e7-e95bf240d375")
 		)
 		(instances
 			(project "cryocooler"
@@ -6145,7 +6302,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a37dd956-72c0-5fd1-b3ae-126ff9c7ce6a")
+			(uuid "8820a537-0641-51c9-840b-893a9590a59f")
 		)
 		(instances
 			(project "cryocooler"
@@ -6234,10 +6391,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b0b7143-92eb-5fba-b886-0c2a8d274464")
+			(uuid "ba903a5c-b691-5042-93cb-d1f0df5bc963")
 		)
 		(pin "2"
-			(uuid "269c0fa3-7590-54d8-875b-afffd3f65b60")
+			(uuid "8144ed93-0f91-5b42-922f-b95ed51359d1")
 		)
 		(instances
 			(project "cryocooler"
@@ -6315,7 +6472,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5f0600d9-9aab-5e3c-b352-509173879c59")
+			(uuid "927d4c24-755e-5704-92e4-751593f11965")
 		)
 		(instances
 			(project "cryocooler"
@@ -6404,22 +6561,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "aca5fd1f-f76a-5b99-a9b2-2678851fc1e7")
+			(uuid "c811f497-8bd0-5aaf-97ec-c21bfed7b03d")
 		)
 		(pin "2"
-			(uuid "46131902-038f-5042-9c95-473233a0aab1")
+			(uuid "61501c3a-b8d3-5d08-8a8c-74d023a29169")
 		)
 		(pin "6"
-			(uuid "6c17dbde-cf74-5760-981e-7f99e0bf0e27")
+			(uuid "f5d4eeac-3ba6-57d3-aa0b-cd9b9c58410a")
 		)
 		(pin "3"
-			(uuid "ab357978-3004-507a-a109-6903c26ee24a")
+			(uuid "eed91167-cd98-5686-802a-24846b3770b2")
 		)
 		(pin "4"
-			(uuid "2b6b1efd-9cd0-544a-b410-a3db6d874357")
+			(uuid "e8903569-9ec0-5274-ba32-d5e546c50cf5")
 		)
 		(pin "5"
-			(uuid "8a3413b7-3e02-592f-b14b-a5324de6f9e6")
+			(uuid "560a3f24-8f5b-55ee-aa44-9c847a838035")
 		)
 		(instances
 			(project "cryocooler"
@@ -6508,22 +6665,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "341bf89b-7a23-50c9-98dc-40546ce7b94c")
+			(uuid "8dc06eb5-c9fa-5748-ab45-977b4879a930")
 		)
 		(pin "2"
-			(uuid "df64d022-8471-5729-9e31-48f9ab2aae91")
+			(uuid "ab65d954-a058-5ec8-ab57-018958c8ee47")
 		)
 		(pin "6"
-			(uuid "8e304853-5c1c-54a6-8858-ae92e7657e2e")
+			(uuid "59db5a59-2cc6-5386-9948-e1f5c30035c0")
 		)
 		(pin "3"
-			(uuid "39e44e31-67b7-57ce-80dc-88cba3dbc141")
+			(uuid "f699abda-35a4-5a13-bc3e-688941764066")
 		)
 		(pin "4"
-			(uuid "1a720ba5-c844-5036-9433-e924620835b8")
+			(uuid "c2bfe5a9-a1b6-5051-809c-bad1cf92248e")
 		)
 		(pin "5"
-			(uuid "641f1d61-1a4b-5a7c-aceb-8c798c6b2910")
+			(uuid "4669b9d4-80be-5d7f-bad4-169dbc18a110")
 		)
 		(instances
 			(project "cryocooler"
@@ -6612,28 +6769,28 @@
 			)
 		)
 		(pin "1"
-			(uuid "459cac15-e760-5d14-812b-f6a4b3214ad2")
+			(uuid "58201f3b-5f12-586a-8be6-87cbf0a3b26b")
 		)
 		(pin "8"
-			(uuid "3ac53256-93e3-5227-84a9-f0da0f33fb05")
+			(uuid "a813cb8d-3ac3-568d-8467-7413d71c88db")
 		)
 		(pin "2"
-			(uuid "ce37bcc3-62db-500e-a3c5-b619675413bc")
+			(uuid "ceb3cbc9-d364-5329-9714-5b6592b0d9f4")
 		)
 		(pin "7"
-			(uuid "7cba7774-1c1b-5b52-acd4-915d9b231bfc")
+			(uuid "db97b607-02ba-5eec-8c4c-fe10a7fe9fac")
 		)
 		(pin "3"
-			(uuid "d11ef9b6-2fc3-5b2c-95de-e7453885d67b")
+			(uuid "ae6980a2-203d-53bb-b85a-a975f59c9b36")
 		)
 		(pin "6"
-			(uuid "52a97e78-d0b7-5717-a9d7-3ec0586fc900")
+			(uuid "0ecc4dd4-ab2d-5786-90e4-97329f47447d")
 		)
 		(pin "4"
-			(uuid "6e5fa07f-28f0-5435-91c1-0a80392779b2")
+			(uuid "cba19b82-48c5-5aca-b94a-fb974d540d3e")
 		)
 		(pin "5"
-			(uuid "8820a537-0641-51c9-840b-893a9590a59f")
+			(uuid "9937c0ed-420d-5f56-a0ab-a99b4debc1a3")
 		)
 		(instances
 			(project "cryocooler"
@@ -6722,10 +6879,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "144a4fe7-909f-5db8-a5a6-d080258219a2")
+			(uuid "022dcd94-abb0-5eaa-aba3-054d4863a481")
 		)
 		(pin "2"
-			(uuid "7bceda0f-b00a-58bc-a6cf-2e8a3f682d28")
+			(uuid "c08f6a10-eaed-5f82-a767-1e21ae63815b")
 		)
 		(instances
 			(project "cryocooler"
@@ -6815,16 +6972,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae7eb020-ef23-57da-9ed3-f5d311a93393")
+			(uuid "79494dec-6d2f-591b-bc3b-8efb7c3da8ee")
 		)
 		(pin "2"
-			(uuid "c811f497-8bd0-5aaf-97ec-c21bfed7b03d")
+			(uuid "9659b425-fc0e-5302-9553-6c5f24f82b78")
 		)
 		(pin "3"
-			(uuid "61501c3a-b8d3-5d08-8a8c-74d023a29169")
+			(uuid "e9b2d06c-2a6d-512d-ae41-c320cde95824")
 		)
 		(pin "4"
-			(uuid "f5d4eeac-3ba6-57d3-aa0b-cd9b9c58410a")
+			(uuid "f7e52be9-019f-53d7-8c05-c7089d3a2cd1")
 		)
 		(instances
 			(project "cryocooler"
@@ -6901,13 +7058,114 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c291987-96bb-5907-9cf2-abf659870741")
+			(uuid "d46b9c6a-203d-5224-b35e-a02910ca83f1")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
 					(reference "#PWR073")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:SP3422-04UTG")
+		(at 198.12 154.94 0)
+		(unit 5)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f761cd42-9fc4-5f82-8aa6-6ed232aade8b")
+		(property "Reference" "U33"
+			(at 202.86 155.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SP3422-04UTG"
+			(at 202.86 157.26 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm"
+			(at 198.12 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/assetdocs/littelfuse-tvs-diode-array-sp3422-datasheet?assetguid=21918f04-36bb-469b-8a84-152f9e3b0285"
+			(at 198.12 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
+			(at 198.12 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/detail/littelfuse-inc/SP3422-04UTG/7897437"
+			(at 198.12 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0a650ab8-1a83-5183-b149-713572a4cd85")
+		)
+		(pin "3"
+			(uuid "1c4188f4-cfff-5607-b742-85aa33ed86a4")
+		)
+		(pin "4"
+			(uuid "9bf84c2d-f468-55fb-b21b-7ecdfefad9f8")
+		)
+		(pin "5"
+			(uuid "4e95c308-f76e-5b8e-bffa-7e293f58d6a6")
+		)
+		(pin "2"
+			(uuid "151da76b-d2a5-50ec-9fca-06bd5c3de489")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce"
+					(reference "U33")
+					(unit 5)
 				)
 			)
 		)
@@ -6978,7 +7236,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b970a273-1933-5d68-b96f-fd1ced814bec")
+			(uuid "ae7fdac4-3f91-5a59-b288-229860c68be7")
 		)
 		(instances
 			(project "cryocooler"
@@ -6991,7 +7249,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 228.6 175.26 0)
+		(at 198.12 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7001,7 +7259,7 @@
 		(dnp no)
 		(uuid "fa9cede5-005c-5312-a52c-b2310bac0a17")
 		(property "Reference" "#PWR083"
-			(at 228.6 175.26 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7012,7 +7270,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 228.6 175.26 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7023,7 +7281,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 228.6 175.26 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7034,7 +7292,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 228.6 175.26 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7045,7 +7303,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 228.6 175.26 0)
+			(at 198.12 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7056,7 +7314,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9937c0ed-420d-5f56-a0ab-a99b4debc1a3")
+			(uuid "5fc1ee69-e572-5e5d-8d8d-d9c1c07dda31")
 		)
 		(instances
 			(project "cryocooler"

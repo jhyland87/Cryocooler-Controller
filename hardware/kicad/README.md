@@ -15,7 +15,8 @@ on 2026-10-14; if the two ever disagree, the schematic and `pin_config.h` win.
 | `power_input` | 12 V DC jack (5.5 x 2.1 mm), 5 A fuse, SMBJ16A TVS, bulk caps |
 | `power_button` | LTC2954CDDB-2 (INT# to GPIO1), AONR21307 high-side P-FET with slow-start gate network and 15 V clamp, KILL# bias, red standby LED through 13 kΩ and one BSS138, TPD1E05U06 on the button line `PWR_BTN` (SW3 only; the J7 panel header went in rev 4) |
 | `rails_logic` | AP63205 buck with SRP4020TA-4R7M (12→5 V); TPS2116 selects +5V or USB VBUS into +5V_OR, priority to the 12 V side → TPS62822 buck with SRP4020TA-R47M (→3.3 V) |
-| `rails_15v` | ADP5071ACPZ dual converter at 1.2 MHz with SRP7050TA-3R3M and -6R8M (rev 1 values) → one LT3097 dual LDO (±14.7 V, 147 kΩ SET resistors); the LT3097 PGP / PGN go to the `power_good` sheet |
+| `rails_15v` | ADP5071ACPZ dual converter at 1.2 MHz with SRP7050TA-3R3M and -6R8M (rev 1 values): the `+16V5` and `-16V5` rails |
+| `ldo_15v` ("LDO +-15V") | One LT3097 dual LDO (U21) from `+16V5` / `-16V5` to ±14.7 V (147 kΩ SET resistors); its PGP / PGN go to the `power_good` sheet. Split from `rails_15v` to keep each sheet under 30 parts |
 | `power_good` | One node and green LED per LT3097 PG pin (with a 470 k / 470 k guard and BSS138W so a missing -15 V pulls `PGN_15V` low), a BAT54AW AND of the two nodes into `PG_15V`, and the 3.3 V flag `PG_15V_N` on GPIO43 (low = both ±15 V rails good); both flags are also read by the MCP23S08 |
 | `signal_gen` | ECS-2520MV 16 MHz oscillator, AD9837 (LFCSP-10), OPA2991 dual U5 (A: gain 16.3; B: AD5453 output stage, 22 pF C1), R39 + MMBZ9V1 clamp into AD5453 VREF, AD5453 (decoder Y1); all digital parts on `+3V3_SG` |
 | `amp_control` | GPIO6 → BSS138 → BSS84 high-side 12 V to amplifier REM, red/green LED; a second BSS138 (Q9) in series with the level shifter's source is gated by `PG_15V`, so REM cannot turn on unless both ±15 V rails are good |
@@ -31,7 +32,6 @@ on 2026-10-14; if the two ever disagree, the schematic and `pin_config.h` win.
 | `supply_switches` | 5 Keystone 5110 0603 zero-ohm jumpers JP1-JP5, one per section, in series with that section's supply (see "Supply jumpers" below); FB3 ahead of JP5 |
 | `display` | FH12-14S FPC (J15) to the Phoenix 2.4" ST7789V touch display in the UCS 125-87-F-GD-D2,4 lid (pinout from datasheet 109921), TSC2046 touch controller on the shared SPI bus, BSS138 backlight switch (+5 V through 39 Ω), 10 kΩ pull-downs on the GPIO45 / GPIO46 straps |
 | `aux_io` ("General Purpose IO") | Rev 4: GPIO 5, 7, 11, 12, 13 each on a 2-pin XKB X2510WRS-02 header J16-J20 (signal, GND) with an ESD clamp, 100 Ω in series and a 100 kΩ / 100 kΩ divider to GND; one OPA4990 section per pin (on `+5V_OR`, so it also runs on USB power) takes the divider tap and drives a green LED with Vpin / 6.6 kΩ |
-| `bodge` | Rev 4 rework, off the board and out of the BOM (`off_board` parts, U91 / U92, R901-R906, C901-C908): LT3045EMSE (+15 V) and LT3094EMSE (-15 V) on a hand-wired daughterboard replacing the out-of-stock LT3097 (U21 left unpopulated), same 147 kΩ SET and 432 k / 10 k PGFB values. Power symbols and the `PGP_15V` / `PGN_15V` global labels tie it to `rails_15v` and `power_good`; seven wires to the U21 footprint |
 
 ## ±15 V rails and power good
 
@@ -71,6 +71,24 @@ The shared-bus chip selects come from U32 (SN74LVC138A): Y0 AD9837, Y1 AD5453, Y
 GPIO3 is a strapping pin (JTAG source); R17 (10 kΩ) on CS_ADDR_A keeps it high at reset, which selects the default USB-JTAG. R19 (10 kΩ) on CS_ADDR_C holds strap GPIO45 low, and R18 (10 kΩ) on CS_EN_N keeps the decoder off until firmware runs. The INA239 ALERT pin drives only its LED. GPIO43 (TXD0) toggles with ROM boot messages, so it carries no chip select; it reads the active-low `PG_15V_N` power-good flag through a 1 kΩ series resistor (`PG_15V_N_PIN`). ACS37800 chip-select is on GPIO17. GPIO26–37 are reserved
 by the octal flash/PSRAM and are left unconnected.
 
+## Schematic profile
+
+How this project applies the repo-wide drawing rules (`.claude/rules/schematic-drawing.md`, the
+`kicad-schematic-design` skill). The details of each helper are in "Drawing conventions" below.
+
+| | |
+|---|---|
+| Root sheet | `cryocooler.kicad_sch` (project `cryocooler.kicad_pro`), A2: the ESP32, USB-C, the chip-select decoder and one block per sheet |
+| Made by | `tools/gen_schematic.py` (symbols: `tools/make_lib.py`); never hand-edit the `.kicad_sch` files. See "Regenerating" and the `kicad-schematic` skill |
+| Descriptions | `tools/part_descriptions.py`: `DESCRIPTIONS` by reference, `NET_DESCRIPTIONS` by label name. `gen_schematic.py` fails on a part or label without one |
+| Check config | `schematic_checks.json`: allowed global `{SPI}`, 30 parts per sheet, 85 mm, baseline `tools/sheet_structure_baseline.json` |
+| Checks | the `kicad-schematic` skill's list (generator checks, ERC, `datasheet_rules.py`, `verify_netlist.py`, `check_symbols.py`, `check_sheet_structure.py`). Expected counts are in `hardware/HANDOFF_rev4_schematic.md` |
+| Connectivity gate | `tools/compare_netlists.py --strict` against a baseline netlist: references, pins, net names, values and footprints unchanged (`--renamed` when nets were renamed on the board too) |
+| Routed board | Yes: `cryocooler.kicad_pcb` depends on net names and net classes match them by pattern (`class_patterns()` adds the sheet-path form). A rename reaches the board through `tools/rename_board_nets.py` and `tools/relink_board_sheets.py` (names and sheet links only, no copper moves) |
+| Net names | Named for their job; active-low nets barred through `ACTIVE_LOW` in `tools/active_low.py` |
+| Helpers | `SHEET_PINS`, `net_label(..., to_parent=True)` and `root_links()` (sheet pins and the root), `spi_bus()` (the `{SPI}` bus), `gnd_bus` (ground bars), `place_blocks` / `decoupling_block` (decoupling blocks), `LABEL_DIRECTION` and `PASSED_BETWEEN_SHEETS` in `tools/kicadgen.py` (label shapes), `PINNED_FIELDS` (text moved by hand in KiCad) |
+| Exceptions | None |
+
 ## Drawing conventions
 
 The drawing rules that apply to every sheet and every board revision are in the
@@ -81,14 +99,31 @@ describes how this generator carries those rules out.
 Power symbols are always upright (supplies point up, grounds hang down) and resistors use the US zig-zag symbol
 (`Device:R_US`). Every sheet is hand-laid in the same style: signal flow runs left to right, supplies are drawn as
 shared rails with decoupling caps hanging off them, switching loops are kept compact, and nets are wired with
-lines rather than net labels (labels are used only for global signals such as the GPIO nets, and for a few
+lines rather than net labels (labels are used only where a net leaves its sheet, and for a few
 local nets that would otherwise need long detours, for example the ISO7741 isolated-side SPI lines).
+
+**Hierarchy and sheet pins.** A net that leaves its sheet is a hierarchical label there and a sheet pin on the
+sheet's block on the root. `SHEET_PINS` in `tools/gen_schematic.py` lists the pins by sheet (edge and row), and
+`net_label(..., is_global=True)` on a net in that table draws the hierarchical label on a child sheet and a net
+label on the root; `net_label(..., to_parent=True)` forces a hierarchical label. `root_links()` joins the
+blocks: a net from the ESP32 or the decoder gets a net label at the block's pin (the blocks stand more than
+85 mm below them), and neighbouring blocks are wired (`PGP_15V` / `PGN_15V` along the regulator row, the sine
+path, the expander's display and alert lines). Nets that never leave their sheet (`SHEET_LOCAL`) are net labels.
+The only global label is the `{SPI}` bus. Add a sheet by listing it in `SHEETS` and `BLOCK_ORDER`, and its pins
+in `SHEET_PINS`.
+
+**ESD arrays.** The SP3422-04UTG is a multi-unit symbol, one unit per I/O and a ground unit; `esd_array()`
+stands each unit on the line it protects (Water Cooling's GPIO lines, Cold Head's four RTD lines).
+
+**Active-low nets** are drawn with an overbar and without `_N` (`~{PG_15V}`, `~{ACS_CS}`); the generator, the
+checks and the firmware keep the ASCII names (`PG_15V_N`, `ACS_CS`). `tools/active_low.py` lists them, and
+`verify_netlist.py` fails on an unbarred one.
 
 **SPI bus.** `SPI_SCK`, `SPI_MOSI` and `SPI_MISO` are drawn as a KiCad bus on the root sheet and on every
 sheet with an SPI part (`spi_bus()` in `tools/gen_schematic.py`). Each pin's wire carries a local member label
 and a 45° entry onto a short bus that ends in one global `{SPI}` label. `SPI` is a bus alias in
 `cryocooler.kicad_pro`, and the group has no name before the braces, so the nets keep their own names
-(`SPI_SCK`, not `SPI.SCK`). Chip selects stay individual global labels.
+(`SPI_SCK`, not `SPI.SCK`). Chip selects are single nets through sheet pins.
 
 **Wire colours.** Power nets are colour-coded by net class in the schematic and the PCB editor, using the
 ATX power-supply wire colours: 3.3 V orange (`Power`), 5 V and USB VBUS red (`Power5V`), 12 V input yellow
@@ -141,10 +176,13 @@ python3 hardware/kicad/tools/gen_schematic.py   # root + sheets/
 `README.md`), around the cooler and supply pictures `artwork/cryocooler.png` and `artwork/dell-psu.png`; it needs `rsvg-convert`. Re-run it when an
 off-board connector is added, removed or moved.
 
-`tools/verify_netlist.py` checks the GPIO map against `pin_config.h`, missing footprints and
-single-pin nets on a `kicad-cli sch export netlist` output; `tools/compare_netlists.py` compares the
-connectivity of two netlists (useful after changing layout, which must not change connections; two-pin
-passives may be flipped), `tools/check_symbols.py` reports overlapping symbols and turned power symbols on
+`tools/verify_netlist.py` checks the GPIO map against `pin_config.h`, missing footprints,
+single-pin nets and unbarred active-low nets on a `kicad-cli sch export netlist` output;
+`tools/compare_netlists.py` compares two netlists (`--strict` after a drawing change: references, pins,
+values, footprints and net names must match; `--renamed` allows nets renamed with their pins unchanged),
+`tools/rename_board_nets.py` and `tools/relink_board_sheets.py` carry renamed nets and moved parts' sheet
+links to the routed board without touching copper, `tools/check_sheet_structure.py` checks label scope,
+label pairs and sheet size against `schematic_checks.json`, `tools/check_symbols.py` reports overlapping symbols and turned power symbols on
 the generated sheets, and `tools/datasheet_rules.py` checks datasheet-critical connections.
 
 ## Review status

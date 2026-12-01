@@ -4,6 +4,7 @@ Run: python3 hardware/kicad/tools/gen_schematic.py
 GPIO assignments follow include/config/pin_config.h.
 """
 
+import fnmatch
 import json
 import sys
 from contextlib import contextmanager
@@ -392,6 +393,125 @@ CS_DECODER_OUTPUTS = (
 CS_DECODER_LAST = {'U': 31, 'C': 131, 'R': 180, 'TP': 44}
 
 
+ROOT_FILE = 'cryocooler.kicad_sch'
+# Sheet blocks on the root, in grid cells, six per row, far enough below the
+# ESP32 and the decoder that a net from either is a pair of net labels (85 mm
+# rule). Blocks that pass nets to each other stand side by side and are wired.
+BOX_ORIGIN, BOX_PITCH, BOX_SIZE = (36, 196), (62, 22), (40, 10)
+AUX_NETS = ('AUX_IO5', 'AUX_IO7', 'AUX_IO11', 'AUX_IO12', 'AUX_IO13')
+# Blocks with more pins than the standard height holds: stem -> cells.
+BOX_HEIGHT = {'cooling': 14, 'aux_io': 12, 'gpio_expander': 12, 'display': 12}
+# Left to right along each row: a block's inputs are on its left edge and its
+# outputs on its right, and blocks that are wired stand side by side.
+BLOCK_ORDER = (
+    'ldo_15v', 'power_good', 'amp_current', 'system_current', 'gpio_expander', 'display',
+    'signal_gen', 'debug', 'cold_head', 'compressor_relay', 'amp_control', 'indicators',
+    'aux_io', 'cooling', 'power_button', 'imu', 'rails_logic',
+    'power_input', 'rails_15v', 'supply_switches',
+)
+# Sheet pins by sheet file stem: net -> (block edge, cells down from its top).
+# Each needs a hierarchical label of the same name on the sheet.
+SHEET_PINS = {
+    'ldo_15v': {'PGP_15V': ('right', 2), 'PGN_15V': ('right', 6)},
+    'power_good': {
+        'PGP_15V': ('left', 2), 'PGN_15V': ('left', 6),
+        'PG_15V': ('right', 2), 'PG_15V_N': ('right', 4),
+    },
+    'amp_current': {'ACS_CS': ('left', 8)},
+    'system_current': {'INA239_CS': ('left', 4), 'INA239_ALERT': ('right', 2)},
+    'gpio_expander': {
+        'INA239_ALERT': ('left', 2), 'EXPANDER_CS': ('left', 4), 'PGP_15V': ('left', 6),
+        'PGN_15V': ('left', 8), 'TOUCH_IRQ': ('left', 10), 'DISP_BL_EN': ('right', 2),
+    },
+    'display': {
+        'DISP_BL_EN': ('left', 2), 'DISP_CS': ('left', 4), 'TOUCH_CS': ('left', 6),
+        'DISP_DC_1V8': ('left', 8), 'DISP_RST': ('left', 10), 'TOUCH_IRQ': ('right', 4),
+    },
+    'signal_gen': {
+        'AD9833_FSYNC': ('left', 4), 'AD5453_SYNC': ('left', 6),
+        'DDS_SINE': ('right', 4), 'SIG_SINE': ('right', 6),
+    },
+    'debug': {'DDS_SINE': ('left', 4), 'SIG_SINE': ('left', 6)},
+    'cold_head': {'ADS1220_CS': ('left', 4)},
+    'amp_control': {'AMP_REM_EN': ('left', 2), 'PG_15V': ('left', 5), 'SIG_SINE': ('left', 8)},
+    'compressor_relay': {'COMP_RELAY_EN': ('left', 4)},
+    'indicators': {'STATUS_RGB': ('left', 4)},
+    'cooling': {
+        'FAN_PWM': ('left', 2), 'PUMP_PWM': ('left', 4), 'NTC_ADC': ('right', 6),
+        'FAN_TACH': ('right', 8), 'PUMP_TACH': ('right', 10), 'FLOW_TACH': ('right', 12),
+    },
+    'aux_io': {net: ('left', 2 + 2 * index) for index, net in enumerate(AUX_NETS)},
+    'imu': {'IMU_CS': ('left', 2), 'IMU_INT1': ('right', 6), 'IMU_INT2': ('right', 8)},
+    'power_button': {'PWR_KILL': ('left', 2), 'PWR_INT': ('right', 6)},
+    'rails_logic': {'USB_VBUS': ('left', 2)},
+}
+# Sheet pins joined to the neighbouring block by a wire: net -> (from, to).
+# Every other pin gets a net label, matched by one at the ESP32, the decoder,
+# or the other blocks on the net (all further than 85 mm away).
+WIRED_ON_ROOT = {
+    'PGP_15V': ('ldo_15v', 'power_good'),
+    'PGN_15V': ('ldo_15v', 'power_good'),
+    'INA239_ALERT': ('system_current', 'gpio_expander'),
+    'DISP_BL_EN': ('gpio_expander', 'display'),
+    'DDS_SINE': ('signal_gen', 'debug'),
+    'SIG_SINE': ('signal_gen', 'debug'),
+}
+# Nets named by a net label wherever they are drawn: every net with a sheet
+# pin (a hierarchical label on its sheet), the nets that never leave the root,
+# and the nets that never leave their own sheet.
+ROOT_LOCAL = {net for pins in SHEET_PINS.values() for net in pins}
+SHEET_LOCAL = {
+    'CS_ADDR_A', 'CS_ADDR_B', 'CS_ADDR_C', 'CS_EN_N', 'ESP_BOOT', 'ESP_EN',
+    'ACS_SCK', 'ACS_MISO', 'DISP_DC',
+}
+
+
+def box_cell(stem):
+    """Top-left cell of a sheet's block on the root page."""
+    index = BLOCK_ORDER.index(stem)
+    return (
+        BOX_ORIGIN[0] + (index % 6) * BOX_PITCH[0],
+        BOX_ORIGIN[1] + (index // 6) * BOX_PITCH[1],
+    )
+
+
+def sheet_pin_cell(stem, net):
+    edge, down = SHEET_PINS[stem][net]
+    left, top = box_cell(stem)
+    return (left + (BOX_SIZE[0] if edge == 'right' else 0), top + down)
+
+
+def end_label(sh, net, end, side):
+    """Net label on a pin's wire: the wire runs on from `end` (side +1 to the
+    right, -1 to the left) for the length of the name, and the label closes
+    its far end, reading back along the wire.
+    """
+    far = (end[0] + side * (len(net) + 2), end[1])
+    wire(sh, end, far)
+    net_label(sh, net, far, 180 if side == 1 else 0)
+
+
+def pin_tag(sh, stem, net):
+    """Net label on a wire out of a sheet pin: the block end of a connection
+    too long for a wire."""
+    side = 1 if SHEET_PINS[stem][net][0] == 'right' else -1
+    end_label(sh, net, sheet_pin_cell(stem, net), side)
+
+
+def root_links(sh):
+    """Joins the sheet blocks: a straight wire, named by one net label, between
+    two neighbours; a net label at every other pin.
+    """
+    for stem, pins in SHEET_PINS.items():
+        for net in pins:
+            if stem not in WIRED_ON_ROOT.get(net, ()):
+                pin_tag(sh, stem, net)
+    for net, (source, target) in WIRED_ON_ROOT.items():
+        start, end = sheet_pin_cell(source, net), sheet_pin_cell(target, net)
+        wire(sh, start, end)
+        net_label(sh, net, (start[0] + 2, start[1]), 0)
+
+
 def cs_decoder(sh):
     """SN74LVC138A: the shared SPI bus chip selects, one low at a time. The enable
     pull-up holds every output high until firmware takes over. The address lines
@@ -420,9 +540,14 @@ def cs_decoder(sh):
             row,
             'Package_DFN_QFN:Texas_RGY_R-PVQFN-N16_EP2.05x2.55mm',
         )
-    for pin, net in (('1', 'CS_ADDR_A'), ('2', 'CS_ADDR_B'), ('3', 'CS_ADDR_C'),
-                     ('4', 'CS_EN_N')):
-        net_label(sh, net, spur(sh, decoder, pin, 8), 180, is_global=True)
+    for pin, net in (('1', 'CS_ADDR_A'), ('2', 'CS_ADDR_B'), ('3', 'CS_ADDR_C')):
+        net_label(sh, net, spur(sh, decoder, pin, 20), 180, is_global=True)
+    # the enable line steps down clear of the address lines, so its pull-up
+    # stands above it without crossing them
+    enable = pin_cell(decoder, '4')
+    wire(sh, enable, (enable[0] - 6, enable[1]), (enable[0] - 6, enable[1] + 12),
+         (enable[0] - 24, enable[1] + 12))
+    net_label(sh, 'CS_EN_N', (enable[0] - 24, enable[1] + 12), 180, is_global=True)
     # G1 and G2B sit at the ends of the side, so their rails have room
     rail_symbol(sh, '+3V3', spur(sh, decoder, '6', 3))
     ground(sh, spur(sh, decoder, '5', 3))
@@ -448,16 +573,17 @@ def cs_decoder(sh):
         if keeps_test_point('GND'):
             wire(sh, (gnd_cell[0], gnd_cell[1] + 2), (gnd_cell[0] + 4, gnd_cell[1] + 2))
             test_point(sh, 'GND', (gnd_cell[0] + 4, gnd_cell[1] + 2), rot=180)
-    sh.note('BIAS', 20 * 1.27, 118 * 1.27, 1.8)
+    # strap and reset bias, each on the line it holds
     with kicadgen.pinned_refs('R', CS_DECODER_LAST['R']):
-        for index, (net, rail) in enumerate(
-            (('CS_ADDR_A', '+3V3'), ('CS_EN_N', '+3V3'), ('CS_ADDR_C', 'GND'))
-        ):
-            bias_row = 124 + index * 8
-            rail_symbol(sh, rail, (28, bias_row))
-            hres(sh, '10k', 31, bias_row)
-            wire(sh, (34, bias_row), (36, bias_row))
-            net_label(sh, net, (36, bias_row), 0, is_global=True)
+        address_a, address_c = pin_cell(decoder, '1'), pin_cell(decoder, '3')
+        column = address_a[0] - 12
+        vres(sh, '10k', column, address_a[1] - 6)
+        rail_symbol(sh, '+3V3', (column, address_a[1] - 6))
+        vres(sh, '10k', column - 6, enable[1] + 6)
+        rail_symbol(sh, '+3V3', (column - 6, enable[1] + 6))
+        # pull-down: pin 1 stays on ground, as on the board
+        res(sh, '10k', '', '', pose=at(column, address_c[1] + 3, 180), fp=R0402)
+        drop_ground(sh, (column, address_c[1] + 6), 0)
 
 
 def build_mcu(sh):
@@ -1114,11 +1240,20 @@ def gnd_bus(sh, cells, net='GND', length=2):
     rail_symbol(sh, net, (last, bar + 2))
 
 
-def net_label(sh, net, cell, angle=0, is_global=False):
+def net_label(sh, net, cell, angle=0, is_global=False, to_parent=False):
     """Net label whose connection point is the given cell (text extends away
-    along angle).
+    along angle). to_parent makes it a hierarchical label, which needs a pin
+    on the sheet's block (SHEET_PINS).
     """
     kind = 'global_label' if is_global else 'label'
+    if is_global and net in SHEET_LOCAL:
+        kind = 'label'
+    elif is_global and net in ROOT_LOCAL:
+        # a net with a sheet pin is never global: a net label on the root,
+        # a hierarchical label on its sheet
+        kind = 'label' if sh.filename == ROOT_FILE else 'hierarchical_label'
+    if to_parent:
+        kind = 'hierarchical_label'
     sh.labels.append((kind, net, (cell[0] * 1.27, cell[1] * 1.27), angle))
 
 
@@ -1139,14 +1274,15 @@ def bus(sh, *cells):
         )
 
 
-def spi_bus(sh, taps, column, slant, tail, label_at=0):
+def spi_bus(sh, taps, column, slant, tail, label_at=0, named=True):
     """SPI taps on a short {SPI} bus at `column`.
 
     Each (start cell, net) gets a wire to two cells short of the bus, a local
     member label `label_at` cells along it (text toward the bus) and a
     45-degree entry; slant +1 runs the entries down to the bus, -1 up. The bus
     runs from the farthest entry through the `tail` cells and ends in one
-    global {SPI} label.
+    global {SPI} label; with named=False it ends bare, to join another group's
+    bus. Returns the bus's first cell, at the farthest entry.
     """
     side = 1 if column > taps[0][0][0] else -1
     rows = []
@@ -1165,7 +1301,9 @@ def spi_bus(sh, taps, column, slant, tail, label_at=0):
     angle = {(1, 0): 0, (-1, 0): 180, (0, -1): 90, (0, 1): 270}[
         ((x2 > x1) - (x2 < x1), (y2 > y1) - (y2 < y1))
     ]
-    net_label(sh, SPI_BUS, tail[-1], angle, is_global=True)
+    if named:
+        net_label(sh, SPI_BUS, tail[-1], angle, is_global=True)
+    return (column, far)
 
 
 def decoupling_block(sh, title, column, row, supply, values, ground='GND'):
@@ -1389,20 +1527,18 @@ def place_ic(
 
 def build_rails_15v(sh):
     """Hand-laid: ADP5071 with its input rail to the left, boost channel upper
-    right, inverting channel lower right, one LT3097 below.
+    right, inverting channel lower right. The LDO +-15V sheet regulates its
+    two outputs.
     """
     sh.handwired = True
     sh.note(
         'ADP5071ACPZ (5 V in): +16.4 V boost and -16.5 V inverting rails; '
-        'one LT3097 post-regulates them to +/-14.7 V.',
+        'the LDO +-15V sheet post-regulates them to +/-14.7 V.',
         20,
         15,
     )
     sh.note(
-        'ADP5071 values from datasheet Fig. 47 / Tables 9-11. LT3097: VOUT = '
-        '100 uA x RSET (147k = 14.7 V, +15 V is the top of its range); '
-        'PGFB dividers 432k/10k trip power good near 13.3 V (also enables '
-        'fast start-up).',
+        'ADP5071 values from datasheet Fig. 47 / Tables 9-11.',
         20,
         21,
     )
@@ -1523,19 +1659,34 @@ def build_rails_15v(sh):
     drop_ground(sh, (130, 130), 0)
     # the rev 2 stage used two more capacitors than this one
     kicadgen.retire_refs('C', 2)
-    # LT3097: +15 V regulator on top, -15 V regulator below, both inputs on
-    # the left, feedback and power-good parts on the right
+
+
+def build_ldo_15v(sh):
+    """Hand-laid: one LT3097, +15 V regulator on top, -15 V regulator below,
+    both inputs on the left, feedback and power-good parts on the right.
+    Comes straight after Rails +-15V in SHEETS: the two draw on one run of
+    reference numbers.
+    """
+    sh.handwired = True
+    sh.note(
+        'LT3097 post-regulates +16V5 / -16V5 to +/-14.7 V. VOUT = 100 uA x RSET '
+        '(147k = 14.7 V, +15 V is the top of its range).',
+        20,
+        15,
+    )
+    sh.note(
+        'PGFB dividers 432k/10k trip power good near 13.3 V (also enables fast start-up).',
+        20,
+        21,
+    )
     reg = place_ic(
         sh,
         'cryocooler:LT3097ADJC',
         'LT3097ADJC',
         84,
-        172,
+        80,
         'cryocooler:DFN-22-2EP_6x3mm_P0.5mm_LT3097',
     )
-    # rev 4 rework: the LT3097 is out of stock; U21 stays empty and the Bodge
-    # sheet's LT3045 / LT3094 daughterboard is wired to its pads
-    reg.dnp = True
     kicadgen.retire_refs('U', 1)  # U22 was the ADP7182
     for rail, input_pin, enable_pin in (
         ('+16V5', '1', '3'),
@@ -1557,11 +1708,11 @@ def build_rails_15v(sh):
         out, sense, feedback, good, setpoint, rail, good_net = channel
         o, s = pin_cell(reg, out), pin_cell(reg, sense)
         # output rail: Kelvin sense joins the output wire, 2 x 22 uF at the end
-        wire(sh, o, (o[0] + 46, o[1]))
-        rail_symbol(sh, rail, (o[0] + 46, o[1]))
+        wire(sh, o, (o[0] + 58, o[1]))
+        rail_symbol(sh, rail, (o[0] + 58, o[1]))
         wire(sh, s, (s[0] + 4, s[1]), (s[0] + 4, o[1]))
-        vcap(sh, RAIL_CAP, o[0] + 40, o[1], fp=C1210)
-        drop_ground(sh, (o[0] + 40, o[1] + 6), 0)
+        vcap(sh, RAIL_CAP, o[0] + 50, o[1], fp=C1210)
+        drop_ground(sh, (o[0] + 50, o[1] + 6), 0)
         with kicadgen.pinned_refs('C', 128 + index):
             vcap(sh, RAIL_CAP, o[0] + 34, o[1], fp=C1210)
         drop_ground(sh, (o[0] + 34, o[1] + 6), 0)
@@ -1606,28 +1757,34 @@ def build_power_good(sh):
         20,
         21,
     )
-    power_good_node(sh, 'PGP_15V', 30, 40)
-    power_good_node(sh, 'PGN_15V', 50, 40)
+    # each node is one line from its hierarchical label on the left: the
+    # divider stands above it and the LED driver hangs below
+    upper, lower = 60, 144
+    sh.note('+15 V POWER GOOD NODE', 20 * 1.27, (upper - 26) * 1.27, 1.8)
+    sh.note('-15 V POWER GOOD NODE AND GUARD', 20 * 1.27, (lower - 26) * 1.27, 1.8)
+    sh.note('BOTH RAILS GOOD: AND, FLAG', 92 * 1.27, (upper - 12) * 1.27, 1.8)
+    for net, line in (('PGP_15V', upper), ('PGN_15V', lower)):
+        net_label(sh, net, (24, line), 180, to_parent=True)
+        power_good_node(sh, net, 28, line - 18, line)
     NEW_REFS['R'] += 4  # the removed +-16.5 V power good dividers
-    power_good_and(sh, 90, 44)
-    power_good_flag(sh, 160, 80)
-    power_good_led(sh, 'PGP_15V', 'PG +15V G=good R=bad', 30, 110)
-    power_good_led(sh, 'PGN_15V', 'PG -15V G=good R=bad', 100, 110)
-    power_good_guard(sh, 30, 150)
+    source = power_good_and(sh, 98, upper, 24)
+    power_good_flag(sh, 138, 92, source)
+    power_good_led(sh, 'PGP_15V', 'PG +15V G=good R=bad', 66, upper + 44, upper, 24)
+    power_good_led(sh, 'PGN_15V', 'PG -15V G=good R=bad', 66, lower + 44, lower, 24)
+    power_good_guard(sh, 22, lower + 10, lower)
 
 
-def power_good_guard(sh, column, row):
+def power_good_guard(sh, column, row, line):
     """An unpowered LT3097 negative channel can't pull PGN low, so PGN_15V would
     read good with -15 V missing. The midpoint of two 470k resistors between the
     rails sits near 0 V when both are up and about +7.5 V when -15 V is gone, which
     turns a BSS138W on and pulls the node low.
     """
     sh.note(
-        '-15 V GUARD: an unpowered LT3097 cannot pull PGN low. Midpoint near 0 V with '
-        'both rails up, about +7.5 V with -15 V missing.',
-        (column - 10) * 1.27,
-        (row - 10) * 1.27,
-        1.8,
+        '-15 V GUARD (R89, R90, Q42): an unpowered LT3097 cannot pull PGN low. Midpoint '
+        'near 0 V with both rails up, about +7.5 V with -15 V missing.',
+        20,
+        27,
     )
     rail_symbol(sh, '+15V', (column, row))
     wire(sh, (column, row + 12), (column, row + 14), (column - 4, row + 14))
@@ -1639,15 +1796,20 @@ def power_good_guard(sh, column, row):
     gate, drain = pin_cell(fet, '1'), pin_cell(fet, '3')
     wire(sh, (column, row + 6), gate)
     ground(sh, spur(sh, fet, '2', 2))
-    wire(sh, drain, (drain[0], drain[1] - 4), (drain[0] + 4, drain[1] - 4))
-    net_label(sh, 'PGN_15V', (drain[0] + 4, drain[1] - 4), 0, is_global=True)
+    # drain straight up to the PGN_15V line
+    wire(sh, drain, (drain[0], line))
+    # text right of the FET, clear of the divider beside it
+    fet.pinned_fields = {
+        'Reference': (fet.x + 5.6, fet.y - 1.3),
+        'Value': (fet.x + 5.6, fet.y + 0.8),
+    }
 
 
 def power_good_node(
-    sh, label, column, row, rail='+15V', values=('220k', '62k')
+    sh, label, column, row, line, rail='+15V', values=('220k', '62k')
 ):
     """rail -> upper resistor -> node -> lower resistor -> ground; the node
-    carries the label.
+    steps right and down to the net's line on row `line`.
     """
     rail_symbol(sh, rail, (column, row))
     with high_refs('R'):
@@ -1659,15 +1821,16 @@ def power_good_node(
         'Value': (upper.x + 3.216, upper.y - 0.22),
     }
     drop_ground(sh, (column, row + 12), 0)
-    wire(sh, (column, row + 6), (column + 4, row + 6))
-    net_label(sh, label, (column + 4, row + 6), 0, is_global=True)
+    wire(sh, (column, row + 6), (column + 6, row + 6), (column + 6, line))
 
 
-def power_good_and(sh, column, row):
+def power_good_and(sh, column, row, start):
     """BAT54AW (two Schottky diodes, common anode on PG_15V, cathodes on
     PGP_15V / PGN_15V) with a 470k pull-up to +3V3: PG_15V is high only while
     both nodes are. A stiffer pull-up lifts the dead nodes through their 62k
-    dividers and turns the BSS138s on with no rail present.
+    dividers and turns the BSS138s on with no rail present. The PGP_15V line
+    runs in from column `start`; PGN_15V, on the far side of the sheet, comes
+    by net label. Returns the point PG_15V leaves for the flag below.
     """
     with high_refs('D'):
         pair = sh.add(
@@ -1680,30 +1843,30 @@ def power_good_and(sh, column, row):
             footprint=SOT323,
         )
     k1, k2, anode = (pin_cell(pair, number) for number in ('1', '2', '3'))
-    wire(sh, k1, (k1[0] - 4, k1[1]))
-    net_label(sh, 'PGP_15V', (k1[0] - 4, k1[1]), 180, is_global=True)
+    wire(sh, (start, k1[1]), k1)
     wire(sh, k2, (k2[0] + 4, k2[1]))
-    net_label(sh, 'PGN_15V', (k2[0] + 4, k2[1]), 0, is_global=True)
+    net_label(sh, 'PGN_15V', (k2[0] + 4, k2[1]), 0)
     node = (anode[0], anode[1] + 2)
     wire(sh, anode, node)
-    wire(sh, node, (node[0] + 12, node[1]))
-    net_label(sh, 'PG_15V', (node[0] + 12, node[1]), 0, is_global=True)
+    source = (node[0] + 24, node[1])
+    wire(sh, node, source, (source[0] + 6, node[1]))
+    net_label(sh, 'PG_15V', (source[0] + 6, node[1]), 0, is_global=True)
     # pull-up hangs below the output wire; +3V3 steps sideways to stay upright
     with high_refs('R'):
         vres(sh, '470k', node[0] + 5, node[1], fp=R0402)
     wire(sh, (node[0] + 5, node[1] + 6), (node[0] + 9, node[1] + 6))
     rail_symbol(sh, '+3V3', (node[0] + 9, node[1] + 6))
+    return source
 
 
-def power_good_flag(sh, column, row):
+def power_good_flag(sh, column, row, source):
     """PG_15V gates a BSS138W whose drain, pulled up to +3V3 and through 1k,
     reads as PG_15V_N (low = both rails good) on the ESP32.
     """
     with high_refs('Q'):
         fet = nfet(sh, 'BSS138', '', '', pose=at(column, row), fp=SOT323)
     gate, drain = pin_cell(fet, '1'), pin_cell(fet, '3')
-    wire(sh, gate, (gate[0] - 4, gate[1]))
-    net_label(sh, 'PG_15V', (gate[0] - 4, gate[1]), 180, is_global=True)
+    wire(sh, gate, (source[0], gate[1]), source)
     spur(sh, fet, '2', 2)
     ground(
         sh,
@@ -1725,7 +1888,7 @@ def power_good_flag(sh, column, row):
     net_label(sh, 'PG_15V_N', (node[0] + 14, node[1]), 0, is_global=True)
 
 
-def power_good_led(sh, node_net, text, column, row):
+def power_good_led(sh, node_net, text, column, row, line, start):
     """A good node turns a BSS138W on and its drain lights the green die. A second
     BSS138W, gated by that drain (100k to +3V3), lights the red die when the node
     is low. Green 2.2k from +5V, red 1.5k from +3V3, about 1 mA each.
@@ -1736,8 +1899,9 @@ def power_good_led(sh, node_net, text, column, row):
     with extra_refs('Q'):
         bad = nfet(sh, 'BSS138', '', '', pose=at(column + 40, row), fp=SOT323)
     gate = pin_cell(good, '1')
-    wire(sh, gate, (gate[0] - 4, gate[1]))
-    net_label(sh, node_net, (gate[0] - 4, gate[1]), 180, is_global=True)
+    # the gate rises to the node's line, which starts at column `start`
+    riser = gate[0] - 12
+    wire(sh, gate, (riser, gate[1]), (riser, line), (start, line))
     for fet in (good, bad):
         spur(sh, fet, '2', 2)
         ground(sh, (pin_cell(fet, '2')[0], pin_cell(fet, '2')[1] + 2))
@@ -2207,8 +2371,10 @@ def build_amp_current(sh):
     )
     # logic-side SPI: MOSI straight from the shared bus; SCK and MISO pass through
     # the gates drawn by acs_bus_gates
+    # ACS_CS enters the sheet at the gates; here it is a net label like the
+    # two gated lines beside it
     for pin, net in (('3', 'ACS_SCK'), ('4', 'ACS_CS'), ('5', 'ACS_MISO')):
-        net_label(sh, net, spur(sh, iso, pin, 3), 180, is_global=True)
+        net_label(sh, net, spur(sh, iso, pin, 3), 180)
     spi_bus(sh, [(spur(sh, iso, '2', 2), 'SPI_MOSI')], 26, 1, [(26, 66), (22, 66)])
     # logic-side enables: EN/FLT through 10k, EN_IO1 tied to +3V3
     enable = pin_cell(iso, '8')
@@ -2416,7 +2582,7 @@ def acs_bus_gates(sh):
             'cryocooler:SN74LVC1G125DRY',
             'SN74LVC1G125DRYR',
             215,
-            132,
+            138,
             buffer_fp,
             mirror=True,
         )
@@ -2432,16 +2598,20 @@ def acs_bus_gates(sh):
         net_label(sh, 'ACS_SCK', (235, clock_out[1]), 0, is_global=True)
         vres(sh, '10k', 229, clock_out[1] - 6)
         rail_symbol(sh, '+3V3', (229, clock_out[1] - 6))
-        enable = pin_cell(clock_gate, '1')
-        wire(sh, enable, (enable[0], enable[1] + 3), (enable[0] - 6, enable[1] + 3))
-        net_label(sh, 'ACS_CS', (enable[0] - 6, enable[1] + 3), 180, is_global=True)
         # isolator MISO into the second gate, drawn right to left
         data_in = spur(sh, data_gate, '2', 2)
         wire(sh, data_in, (data_in[0] + 6, data_in[1]))
         net_label(sh, 'ACS_MISO', (data_in[0] + 6, data_in[1]), 0, is_global=True)
-        enable = pin_cell(data_gate, '1')
-        wire(sh, enable, (enable[0], enable[1] + 3), (enable[0] + 6, enable[1] + 3))
-        net_label(sh, 'ACS_CS', (enable[0] + 6, enable[1] + 3), 0, is_global=True)
+        # both gate enables on one ACS_CS line, right of the gated nets'
+        # names, with its pull-up: the ACS37800 stays deselected while GPIO17
+        # floats
+        upper, lower = pin_cell(clock_gate, '1'), pin_cell(data_gate, '1')
+        trunk, line = 246, lower[1] + 3
+        wire(sh, upper, (upper[0], upper[1] + 7), (trunk, upper[1] + 7), (trunk, line))
+        wire(sh, lower, (lower[0], line), (trunk + 12, line))
+        net_label(sh, 'ACS_CS', (trunk + 12, line), 0, to_parent=True)
+        vres(sh, '10k', trunk + 5, line - 6)
+        rail_symbol(sh, '+3V3', (trunk + 5, line - 6))
         spi_bus(
             sh,
             [
@@ -2452,11 +2622,6 @@ def acs_bus_gates(sh):
             1,
             [(194, 98), (190, 98)],
         )
-        # ACS_CS pull-up: the ACS37800 stays deselected while GPIO17 floats
-        rail_symbol(sh, '+3V3', (200, 152))
-        hres(sh, '10k', 203, 152)
-        wire(sh, (206, 152), (208, 152))
-        net_label(sh, 'ACS_CS', (208, 152), 0, is_global=True)
         place_blocks(
             sh,
             [('SN74LVC1G125 DECOUPLING CAPACITORS', '+3V3', ('100nF', '100nF'))],
@@ -2677,43 +2842,45 @@ def build_debug(sh):
     """
     sh.handwired = True
     sh.note(
-        'Debug aids: test points (pad per net, loops for ground) and rail '
-        'LEDs. Each test point sits on a global label or power symbol; the '
+        'Debug aids: test points (pad per net, a loop for ground) and rail '
+        'LEDs. Each test point sits on a labelled net or power symbol; the '
         'PCB generator places it beside a pad on the same net.',
         20,
         15,
     )
-    column, row = 24, 36
-    sh.note('POWER RAILS', 20 * 1.27, (row - 8) * 1.27, 1.8)
-    for net in DEBUG_RAILS:
-        if keeps_test_point(net):
-            debug_unit(sh, 'rail', net, column, row)
-        else:
-            kicadgen.retire_refs('TP', 1)
-        column += 22
-    column = 24
-    row += 22
-    sh.note('GROUND (scope loops)', 20 * 1.27, (row - 8) * 1.27, 1.8)
-    for index, net in enumerate(DEBUG_GROUNDS):
-        # one GND loop stays for the scope ground clip
-        if keeps_test_point(net) or (index == 0 and KEPT_TEST_POINTS is not None):
-            debug_unit(sh, 'ground', net, column, row)
-        else:
-            kicadgen.retire_refs('TP', 1)
-        column += 22
-    kicadgen.retire_refs('TP', RETIRED_SPI_TEST_POINTS)
-    for title, nets in DEBUG_SIGNALS:
-        column = 36
-        row += 24
-        sh.note(title.upper(), 20 * 1.27, (row - 8) * 1.27, 1.8)
+    # A dropped test point retires its number and takes no room; a section
+    # with nothing left gets no heading.
+    row = 36
+
+    def section(title, kind, nets, pitch, first_column=24):
+        nonlocal row
+        kept = [net for net in nets if net is not None and keeps_test_point(net)]
+        if kept:
+            sh.note(title, 20 * 1.27, (row - 8) * 1.27, 1.8)
+        column = first_column
         for net in nets:
-            if net is None or not keeps_test_point(net):
+            if net not in kept:
                 kicadgen.retire_refs('TP', 1)
                 continue
-            debug_unit(sh, 'signal', net, column, row)
-            column += 28
+            debug_unit(sh, kind, net, column, row)
+            column += pitch
+        if kept:
+            row += 24
+
+    section('POWER RAILS', 'rail', DEBUG_RAILS, 22)
+    # one GND loop stays for the scope ground clip
+    sh.note('GROUND (scope loop)', 20 * 1.27, (row - 8) * 1.27, 1.8)
+    for index, net in enumerate(DEBUG_GROUNDS):
+        if keeps_test_point(net) or (index == 0 and KEPT_TEST_POINTS is not None):
+            debug_unit(sh, 'ground', net, 24 + 22 * index, row)
+        else:
+            kicadgen.retire_refs('TP', 1)
+    row += 24
+    kicadgen.retire_refs('TP', RETIRED_SPI_TEST_POINTS)
+    for title, nets in DEBUG_SIGNALS:
+        section(title.upper(), 'signal', nets, 28, first_column=36)
+    row += 6
     column = 24
-    row += 30
     sh.note('RAIL LEDS', 20 * 1.27, (row - 8) * 1.27, 1.8)
     for entry in DEBUG_RAIL_LEDS:
         if entry is None:
@@ -2825,24 +2992,47 @@ def pullup(sh, value, cell):
 LAST_RESISTOR_BEFORE_FAN_DRIVERS = 171
 
 
-# SP3422 I/O pins, in symbol order IO1-IO4 (pin 2 is GND)
-ESD_ARRAY_IO_PINS = ('1', '3', '4', '5')
+SP3422_FP = 'cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm'
 
 
-def esd_array(sh, column, row):
-    """SP3422-04UTG four-channel ESD clamp with its ground pin tied down; returns
-    the part so callers can wire ESD_ARRAY_IO_PINS.
+def esd_array(sh, taps, ground_at, text_right=False):
+    """SP3422-04UTG four-channel ESD clamp drawn one unit per line: `taps` holds
+    (column, row, above) for units A-D, each standing on its line (above it
+    when `above`, else hanging below); unit E, the ground pin, sits at
+    `ground_at`. Units B-E take named ids, so the shared id sequence moves as
+    it did for the one-unit drawing. text_right holds every unit's reference
+    and value to the right of its body, for lines stacked closely.
     """
-    clamp = place_ic(
-        sh,
-        'cryocooler:SP3422-04UTG',
-        'SP3422-04UTG',
-        column,
-        row,
-        'cryocooler:Littelfuse_DFN-5_1.0x0.6mm_P0.35mm',
-    )
-    drop_ground(sh, pin_cell(clamp, '2'), 2)
-    return clamp
+    ref = next_ref('U')
+    places = [
+        ((column, row - 4 if above else row + 4), 180 if above else 0)
+        for column, row, above in taps
+    ]
+    places.append((ground_at, 0))
+    for unit, ((column, row), rot) in enumerate(places, start=1):
+        def add():
+            return sh.add(
+                'cryocooler:SP3422-04UTG', ref, 'SP3422-04UTG',
+                column * 1.27, row * 1.27, rot=rot, unit=unit, auto=False,
+                footprint=SP3422_FP,
+            )
+        if unit == 1:
+            part = add()
+        else:
+            with kicadgen.named_part_uuids(f'{sh.filename}/{ref}/{unit}'):
+                part = add()
+        if text_right:
+            part.pinned_fields = {
+                'Reference': (part.x + 3.8, part.y - 1.3),
+                'Value': (part.x + 3.8, part.y + 0.8),
+            }
+    drop_ground(sh, pin_cell(part, '2'), 2)
+
+
+def label_cell(sh, net):
+    """Cell of the first label drawn for a net on this sheet."""
+    x, y = next(at for _kind, name, at, _angle in sh.labels if name == net)
+    return (round(x / 1.27), round(y / 1.27))
 
 
 def fan_channel(sh, title, pwm_net, tach_net, row, index, shared):
@@ -2983,16 +3173,27 @@ def build_cooling(sh):
     net_label(sh, 'NTC_ADC', (ntc[0] - 30, ntc[1]), 180, is_global=True)
     vres(sh, '10k', ntc[0] - 14, ntc[1] - 6)
     rail_symbol(sh, '+3V3_COOL', (ntc[0] - 14, ntc[1] - 6))
-    vcap(sh, '100nF', ntc[0] - 22, ntc[1])
-    drop_ground(sh, (ntc[0] - 22, ntc[1] + 6), 0)
+    vcap(sh, '100nF', ntc[0] - 8, ntc[1])
+    drop_ground(sh, (ntc[0] - 8, ntc[1] + 6), 0)
     ground(sh, spur(sh, j_ntc, '2', 2))
     # ESD clamp on the GPIO side of the tach resistors: J3-J5 carry 12 V beside the
     # tach pin, and a 5 V clamp on the connector side would not survive that short
-    sh.note('ESD CLAMP (GPIO SIDE)', 150 * 1.27, 112 * 1.27, 1.8)
+    # one unit on each line, just inside the sheet's labels
+    sh.note('ESD CLAMP GROUND (ONE UNIT ON EACH GPIO LINE)', 150 * 1.27, 112 * 1.27, 1.8)
+    fan, pump, flow, probe = (
+        label_cell(sh, net) for net in ('FAN_TACH', 'PUMP_TACH', 'FLOW_TACH', 'NTC_ADC')
+    )
     with rev3_refs('U'):
-        clamp = esd_array(sh, 180, 128)
-    for pin, net in zip(ESD_ARRAY_IO_PINS, ('FAN_TACH', 'PUMP_TACH', 'FLOW_TACH', 'NTC_ADC')):
-        net_label(sh, net, spur(sh, clamp, pin, 3), 180, is_global=True)
+        esd_array(
+            sh,
+            [
+                (fan[0] + 10, fan[1], False),
+                (pump[0] + 10, pump[1], False),
+                (flow[0] + 4, flow[1], False),
+                (probe[0] + 4, probe[1], False),
+            ],
+            (156, 122),
+        )
 
 
 def build_cold_head(sh):
@@ -3107,15 +3308,17 @@ def build_cold_head(sh):
     vcap(sh, '100nF', 108, 80)
     drop_ground(sh, (108, 86), 0)
     # ESD clamp on all four cable lines
+    # one unit on each line; the labels only name the nets
+    lines = (('RTD_1', 44, True), ('RTD_2', 50, False), ('RTD_3', 68, True), ('RTD_4', 80, False))
     with rev3_refs('U'):
-        clamp = esd_array(sh, 150, 104)
-    for pin, (net, tap_row) in zip(
-        ESD_ARRAY_IO_PINS,
-        (('RTD_1', 44), ('RTD_2', 50), ('RTD_3', 68), ('RTD_4', 80)),
-    ):
-        wire(sh, (140, tap_row), (140, tap_row - 3), (142, tap_row - 3))
-        net_label(sh, net, (142, tap_row - 3), 0)
-        net_label(sh, net, spur(sh, clamp, pin, 3), 180)
+        esd_array(
+            # unit A stands right of the RTD_1 name beside it
+            sh, [(144 if net == 'RTD_1' else 136, row, above) for net, row, above in lines],
+            (136, 100), text_right=True,
+        )
+    # each name sits on the cable side of its line's 1k resistor
+    for net, row, _above in lines:
+        net_label(sh, net, (129 if net == 'RTD_1' else 112, row), 0)
 
 
 def build_imu(sh):
@@ -3303,7 +3506,8 @@ def display_parts(sh):
         [(spur(sh, fpc, pin, 12), net) for pin, net in (('11', 'SPI_MOSI'), ('10', 'SPI_SCK'))],
         172,
         -1,
-        [(172, 62), (168, 62)],
+        [(172, 56)],
+        named=False,
     )
     # touch controller: panel lines on the left, SPI on the right
     touch = place_ic(
@@ -3329,11 +3533,17 @@ def display_parts(sh):
             for pin, net in (('4', 'SPI_SCK'), ('2', 'SPI_MOSI'), ('16', 'SPI_MISO'))
         ],
         119,
-        1,
-        [(119, 82), (123, 82)],
+        -1,
+        # straight across, above both groups, to the connector's bus
+        [(119, 56), (172, 56)],
         # member text starts past the TOUCH_CS flag between SCK and MOSI
         label_at=11,
+        named=False,
     )
+    # the one {SPI} label hangs from the controller's end of the bus
+    low = (119, pin_cell(touch, '16')[1] - 2)
+    bus(sh, low, (119, low[1] + 6))
+    net_label(sh, SPI_BUS, (119, low[1] + 6), 270, is_global=True)
     sh.nc(touch, '1')
     irq = spur(sh, touch, '15', 4)
     net_label(sh, 'TOUCH_IRQ', irq, 0, is_global=True)
@@ -3777,91 +3987,6 @@ def build_supply_switches(sh):
         supply_block(sh, spec, 36 + 90 * (index // 6), 40 + 28 * (index % 6))
 
 
-# Bodge parts take numbers far above every board reference, so nothing shifts.
-BODGE_REFS = {'U': 90, 'R': 900, 'C': 900}
-
-
-def build_bodge(sh):
-    """Hand-laid: LT3045 (+15 V) and LT3094 (-15 V) on a daughterboard that
-    replaces the LT3097 (U21), which is out of stock. Power symbols and global
-    labels tie it to the nets on Rails +-15V and Power Good. Every part here is
-    off the board and out of the BOM: it documents hand wiring only.
-    """
-    sh.handwired = True
-    sh.note(
-        'BODGE: LT3097 (U21) replacement. U21 stays unpopulated; this daughterboard '
-        'is wired to its nets. Parts on this sheet are excluded from the PCB and BOM.',
-        20,
-        15,
-    )
-    sh.note(
-        'Bodge wires to the U21 footprint (7): +16V5 pads 1-3, -16V5 pads 6-8 / EP 24, '
-        '+15V pads 20-22, -15V pads 14-16, GND pads 5/11/13/19/23, '
-        'PGP_15V pad 4, PGN_15V pad 9.',
-        20,
-        21,
-    )
-    sh.note(
-        'Values carry over from U21: VOUT = 100 uA x RSET (147k = 14.7 V); PGFB '
-        '432k/10k trips near 13.3 V (both parts use a 300 mV PGFB threshold). '
-        'LT3094 exposed pad 13 is IN (-16V5), not GND; VIOC floats when unused.',
-        20,
-        27,
-    )
-    start = len(sh.parts)
-    with ranged_refs(BODGE_REFS, ('U', 'R', 'C')):
-        specs = (
-            # lib, value, centre row, input rail, enable pin, output rail,
-            # power-good net, output, sense, PGFB, PG, SET, GND pins, ILIM
-            ('cryocooler:LT3045EMSE', 'LT3045EMSE', 80, '+16V5', '4',
-             '+15V', 'PGP_15V', '11', '10', '7', '5', '8', ('9',), '6'),
-            ('cryocooler:LT3094EMSE', 'LT3094EMSE', 160, '-16V5', '3',
-             '-15V', 'PGN_15V', '11', '10', '5', '4', '8', ('9',), '6'),
-        )
-        for spec in specs:
-            (lib, value, row, in_rail, enable_pin, rail, good_net, out,
-             sense, feedback, good, setpoint, grounds, ilim) = spec
-            reg = place_ic(
-                sh, lib, value, 90, row,
-                'Package_SO:MSOP-12-1EP_3x4mm_P0.65mm_EP1.65x2.85mm',
-            )
-            # input: rail on the left, local 22 uF (the daughterboard is fed
-            # through wires), EN/UV tied to IN
-            vin, enable = pin_cell(reg, '1'), pin_cell(reg, enable_pin)
-            wire(sh, vin, (vin[0] - 14, vin[1]))
-            rail_symbol(sh, in_rail, (vin[0] - 14, vin[1]))
-            wire(sh, enable, (enable[0] - 2, enable[1]), (enable[0] - 2, vin[1]))
-            vcap(sh, RAIL_CAP, vin[0] - 8, vin[1], fp=C1210)
-            drop_ground(sh, (vin[0] - 8, vin[1] + 6), 0)
-            # ILIM to GND: no programmable current limit, as on U21
-            gnd_bus(sh, [pin_cell(reg, n) for n in grounds + (ilim,)])
-            if value == 'LT3094EMSE':
-                sh.nc(reg, '7')  # VIOC: float when unused
-            o, s_ = pin_cell(reg, out), pin_cell(reg, sense)
-            wire(sh, o, (o[0] + 46, o[1]))
-            rail_symbol(sh, rail, (o[0] + 46, o[1]))
-            wire(sh, s_, (s_[0] + 4, s_[1]), (s_[0] + 4, o[1]))
-            for offset in (40, 34):
-                vcap(sh, RAIL_CAP, o[0] + offset, o[1], fp=C1210)
-                drop_ground(sh, (o[0] + offset, o[1] + 6), 0)
-            pgfb = pin_cell(reg, feedback)
-            divider = o[0] + 14
-            vres(sh, '432k', divider, o[1])
-            vres(sh, '10k', divider, o[1] + 6)
-            drop_ground(sh, (divider, o[1] + 12), 0)
-            wire(sh, pgfb, (divider, pgfb[1]))
-            net_label(sh, good_net, spur(sh, reg, good, 2), 0, is_global=True)
-            pin = pin_cell(reg, setpoint)
-            wire(sh, pin, (pin[0] + 14, pin[1]))
-            vres(sh, '147k', pin[0] + 8, pin[1])
-            vcap(sh, '1uF/50V', pin[0] + 14, pin[1], fp=C1206)
-            wire(sh, (pin[0] + 8, pin[1] + 6), (pin[0] + 14, pin[1] + 6))
-            drop_ground(sh, (pin[0] + 8, pin[1] + 6), 2)
-    for part in sh.parts[start:]:
-        if not part.ref.startswith('#'):
-            part.off_board = True
-
-
 SHEETS = [
     ('Power Input', 'power_input', build_power_input, 'A3'),
     ('Signal Generator', 'signal_gen', build_signal_gen, 'A3'),
@@ -3873,6 +3998,7 @@ SHEETS = [
     ('Amp Current', 'amp_current', build_amp_current, 'A3'),
     ('IMU', 'imu', build_imu, 'A3'),
     ('Rails +-15V', 'rails_15v', build_rails_15v, 'A3'),
+    ('LDO +-15V', 'ldo_15v', build_ldo_15v, 'A3'),
     ('Power Good', 'power_good', build_power_good, 'A3'),
     ('System Current', 'system_current', build_system_current, 'A3'),
     ('Indicators', 'indicators', build_indicators, 'A3'),
@@ -3887,7 +4013,6 @@ SHEETS = [
     ('Supply Switches', 'supply_switches', build_supply_switches, 'A3'),
     ('Display', 'display', build_display, 'A3'),
     ('General Purpose IO', 'aux_io', build_aux_io, 'A3'),
-    ('Bodge', 'bodge', build_bodge, 'A3'),
 ]
 
 
@@ -3991,12 +4116,24 @@ def rgba(color):
     return 'rgba({}, {}, {}, 1.000)'.format(*color) if color else NO_COLOUR
 
 
+def class_patterns(patterns):
+    """A class's patterns, plus one for each net they name that is drawn with
+    a net or hierarchical label: its netlist name carries a sheet path and,
+    when active-low, an overbar (ACS_CS is /~{ACS_CS})."""
+    local = sorted(
+        '*/' + kicadgen.label_text(net)
+        for net in ROOT_LOCAL | SHEET_LOCAL
+        if any(fnmatch.fnmatchcase(net, pattern) for pattern in patterns)
+    )
+    return list(patterns) + local
+
+
 def set_net_classes(project):
     """Create, colour and assign the classes in NET_CLASSES."""
     settings = project['net_settings']
     classes = {item['name']: item for item in settings['classes']}
     owned = {entry[0] for entry in NET_CLASSES if entry[4]}
-    claimed = {pattern for entry in NET_CLASSES for pattern in entry[4]}
+    claimed = {pattern for entry in NET_CLASSES for pattern in class_patterns(entry[4])}
     settings['netclass_patterns'] = [
         item
         for item in settings['netclass_patterns']
@@ -4010,7 +4147,7 @@ def set_net_classes(project):
         classes[name]['schematic_color'] = rgba(sch_color)
         classes[name]['pcb_color'] = rgba(pcb_color)
         settings['netclass_patterns'] += [
-            {'netclass': name, 'pattern': pattern} for pattern in patterns
+            {'netclass': name, 'pattern': pattern} for pattern in class_patterns(patterns)
         ]
 
 
@@ -4031,8 +4168,23 @@ def pin_fields(sheets):
             if pinned:
                 part.pinned_fields = dict(zip(('Reference', 'Value'), pinned))
 
-def sheet_symbol(root_uuid, child, index, x, y):
-    width, height = 50.8, 12.7
+def sheet_symbol(root_uuid, child, index):
+    """A child sheet's block on the root page, with its sheet pins."""
+    stem = child.filename.removesuffix('.kicad_sch')
+    x, y = (cell * 1.27 for cell in box_cell(stem))
+    width, height = BOX_SIZE[0] * 1.27, BOX_HEIGHT.get(stem, BOX_SIZE[1]) * 1.27
+    pins = ''
+    for net, (edge, _down) in SHEET_PINS.get(stem, {}).items():
+        pin_x, pin_y = (cell * 1.27 for cell in sheet_pin_cell(stem, net))
+        angle, justify = (0, 'right') if edge == 'right' else (180, 'left')
+        size = kicadgen.label_size(net)
+        pins += (
+            f'\t\t(pin {q(kicadgen.label_text(net))} '
+            f'{kicadgen.label_shape(net, False, child.filename)} '
+            f'(at {fmt(pin_x)} {fmt(pin_y)} {angle}) '
+            f'(uuid {q(kicadgen.stable_uuid(f"sheetpin/{stem}/{net}"))}) '
+            f'(effects (font (size {size} {size})) (justify {justify})))\n'
+        )
     return (
         f'\t(sheet (at {fmt(x)} {fmt(y)}) (size {fmt(width)} {fmt(height)}) '
         f'(exclude_from_sim no) '
@@ -4047,6 +4199,7 @@ def sheet_symbol(root_uuid, child, index, x, y):
         f'{fmt(x)} {fmt(y + height + 0.6)} 0) '
         f'(show_name no) (do_not_autoplace no) (effects (font (size 1.27 '
         f'1.27)) (justify left top)))\n'
+        f'{pins}'
         f'\t\t(instances (project {q(PROJECT)} (path {q("/" + root_uuid)} '
         f'(page {q(str(index + 2))}))))\n\t)'
     )
@@ -4164,7 +4317,7 @@ def check_sheets(sheets):
 def main():
     kicadgen.reset_uuids()
     root_uuid = ROOT_UUID
-    root = Sheet('Cryocooler Controller', 'cryocooler.kicad_sch', 'A3')
+    root = Sheet('Cryocooler Controller', 'cryocooler.kicad_sch', 'A2')
     root.uid = root_uuid
     root.path = '/' + root_uuid
     build_mcu(root)
@@ -4175,12 +4328,8 @@ def main():
         child.path = f'/{root_uuid}/{child.uid}'
         builder(child)
         children.append(child)
-        column, row = index % 6, index // 6
-        root.sheet_symbols.append(
-            sheet_symbol(
-                root_uuid, child, index, 20 + column * 62, 190 + row * 20
-            )
-        )
+        root.sheet_symbols.append(sheet_symbol(root_uuid, child, index))
+    root_links(root)
     # final references; the builders keep allocating their own numbers
     for sheet in [root] + children:
         for part in sheet.parts:

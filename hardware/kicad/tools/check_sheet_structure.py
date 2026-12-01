@@ -112,7 +112,8 @@ def bus_members(labels, aliases):
     """
     members = set()
     for _kind, name, _point in labels:
-        if not name.endswith('}') or '{' not in name:
+        # ~{NAME} is an overbar on a single net, not a bus group
+        if not name.endswith('}') or '{' not in name or name.startswith('~{'):
             continue
         for item in name[name.index('{') + 1 : -1].split():
             members.update(aliases.get(item, [item]))

@@ -12,7 +12,7 @@ board commit c41cac6, which is the hash in the board ID. Start at "Where it stan
 
 | Area | State |
 |---|---|
-| Schematic, symbols, footprints | Done. ERC 0, 396 / 396 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets |
+| Schematic, symbols, footprints | Done. 396 / 396 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets. Redrawn with sheet pins instead of global labels: see `HANDOFF_rev4_schematic.md` (counts, including the 4 known ERC items) |
 | Firmware | Done, unchanged since the WIP checkpoint, where it built and 277 native tests passed. Not run on hardware |
 | Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings |
 | Labels | Applied (`ucs125_rev4.py labels`) |

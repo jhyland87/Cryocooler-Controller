@@ -2,10 +2,10 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "e63ce16c-dd93-5de2-8440-d793ba927f97")
+	(uuid "593a54ff-ba2a-552d-822d-077b778bbb7e")
 	(paper "A3")
 	(title_block
-		(title "Bodge")
+		(title "LDO +-15V")
 		(rev "A")
 		(company "Cryocooler Controller")
 	)
@@ -354,7 +354,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "cryocooler:LT3045EMSE"
+		(symbol "cryocooler:LT3097ADJC"
 			(pin_names
 				(offset 1.016)
 			)
@@ -364,7 +364,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at 10.16 20.32 0)
+				(at 12.7 40.64 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -374,8 +374,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "LT3045EMSE"
-				(at -10.16 20.32 0)
+			(property "Value" "LT3097ADJC"
+				(at -12.7 40.64 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -385,7 +385,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:MSOP-12-1EP_3x4mm_P0.65mm_EP1.65x2.85mm"
+			(property "Footprint" "cryocooler:DFN-22-2EP_6x3mm_P0.5mm_LT3097"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -396,7 +396,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3045.pdf"
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3097.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -407,7 +407,7 @@
 					)
 				)
 			)
-			(property "Description" "Analog Devices 500 mA ultra-low noise, ultra-high PSRR positive LDO, 100 uA SET current, 12-lead MSOP. Pad 13 (exposed) is GND"
+			(property "Description" "Analog Devices dual 500 mA positive/negative ultra-low noise LDO with power good, 22-lead DFN. Pads 23 (GND) and 24 (INN) are the exposed pads"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -418,7 +418,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "ldo low noise power good"
+			(property "ki_keywords" "dual ldo low noise power good"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -429,10 +429,10 @@
 					)
 				)
 			)
-			(symbol "LT3045EMSE_0_1"
+			(symbol "LT3097ADJC_0_1"
 				(rectangle
-					(start -10.16 17.78)
-					(end 10.16 -17.78)
+					(start -12.7 38.1)
+					(end 12.7 -38.1)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -442,11 +442,11 @@
 					)
 				)
 			)
-			(symbol "LT3045EMSE_1_1"
+			(symbol "LT3097ADJC_1_1"
 				(pin power_in line
-					(at -12.7 15.24 0)
+					(at -15.24 30.48 0)
 					(length 2.54)
-					(name "IN"
+					(name "INP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -462,340 +462,10 @@
 					)
 				)
 				(pin passive line
-					(at -12.7 15.24 0)
+					(at -15.24 30.48 0)
 					(length 2.54)
 					(hide yes)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -12.7 15.24 0)
-					(length 2.54)
-					(hide yes)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 12.7 0)
-					(length 2.54)
-					(name "EN/UV"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "PG"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -2.54 -20.32 90)
-					(length 2.54)
-					(name "ILIM"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 7.62 180)
-					(length 2.54)
-					(name "PGFB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "SET"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 -20.32 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 12.7 180)
-					(length 2.54)
-					(name "OUTS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 12.7 15.24 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 15.24 180)
-					(length 2.54)
-					(hide yes)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -20.32 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "13"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "cryocooler:LT3094EMSE"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 10.16 20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "LT3094EMSE"
-				(at -10.16 20.32 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" "Package_SO:MSOP-12-1EP_3x4mm_P0.65mm_EP1.65x2.85mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3094.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Analog Devices -500 mA ultra-low noise, ultra-high PSRR negative LDO, 100 uA SET current, 12-lead MSOP. Pad 13 (exposed) is IN, not GND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "ldo negative low noise power good"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LT3094EMSE_0_1"
-				(rectangle
-					(start -10.16 17.78)
-					(end 10.16 -17.78)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LT3094EMSE_1_1"
-				(pin power_in line
-					(at -12.7 15.24 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -12.7 15.24 0)
-					(length 2.54)
-					(hide yes)
-					(name "IN"
+					(name "INP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -811,9 +481,9 @@
 					)
 				)
 				(pin input line
-					(at -12.7 12.7 0)
+					(at -15.24 27.94 0)
 					(length 2.54)
-					(name "EN/UV"
+					(name "ENP/UVP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -829,9 +499,9 @@
 					)
 				)
 				(pin open_collector line
-					(at 12.7 2.54 180)
+					(at 15.24 17.78 180)
 					(length 2.54)
-					(name "PG"
+					(name "PGP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -846,10 +516,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at 12.7 7.62 180)
+				(pin passive line
+					(at -5.08 -40.64 90)
 					(length 2.54)
-					(name "PGFB"
+					(name "ILIMP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -864,10 +534,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -2.54 -20.32 90)
+				(pin power_in line
+					(at -15.24 -12.7 0)
 					(length 2.54)
-					(name "ILIM"
+					(name "INN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -882,10 +552,11 @@
 						)
 					)
 				)
-				(pin output line
-					(at 12.7 -12.7 180)
+				(pin passive line
+					(at -15.24 -12.7 0)
 					(length 2.54)
-					(name "VIOC"
+					(hide yes)
+					(name "INN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -900,10 +571,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 12.7 -7.62 180)
+				(pin input line
+					(at -15.24 -15.24 0)
 					(length 2.54)
-					(name "SET"
+					(name "ENN/UVN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -918,10 +589,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 2.54 -20.32 90)
+				(pin open_collector line
+					(at 15.24 -25.4 180)
 					(length 2.54)
-					(name "GND"
+					(name "PGN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -937,9 +608,9 @@
 					)
 				)
 				(pin input line
-					(at 12.7 12.7 180)
+					(at 15.24 -20.32 180)
 					(length 2.54)
-					(name "OUTS"
+					(name "PGFBN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -954,10 +625,10 @@
 						)
 					)
 				)
-				(pin power_out line
-					(at 12.7 15.24 180)
+				(pin passive line
+					(at 5.08 -40.64 90)
 					(length 2.54)
-					(name "OUT"
+					(name "ILIMN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -973,10 +644,9 @@
 					)
 				)
 				(pin passive line
-					(at 12.7 15.24 180)
+					(at 15.24 -35.56 180)
 					(length 2.54)
-					(hide yes)
-					(name "OUT"
+					(name "SETN"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -991,11 +661,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at -12.7 15.24 0)
+				(pin power_in line
+					(at 0 -40.64 90)
 					(length 2.54)
-					(hide yes)
-					(name "IN"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1003,6 +672,209 @@
 						)
 					)
 					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 -15.24 180)
+					(length 2.54)
+					(name "OUTSN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 -12.7 180)
+					(length 2.54)
+					(name "OUTN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 -12.7 180)
+					(length 2.54)
+					(hide yes)
+					(name "OUTN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 22.86 180)
+					(length 2.54)
+					(name "PGFBP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 7.62 180)
+					(length 2.54)
+					(name "SETP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -40.64 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 15.24 27.94 180)
+					(length 2.54)
+					(name "OUTSP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 15.24 30.48 180)
+					(length 2.54)
+					(name "OUTP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 30.48 180)
+					(length 2.54)
+					(hide yes)
+					(name "OUTP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -40.64 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -15.24 -12.7 0)
+					(length 2.54)
+					(hide yes)
+					(name "INN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "24"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1383,18 +1255,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Values carry over from U21: VOUT = 100 uA x RSET (147k = 14.7 V); PGFB 432k/10k trips near 13.3 V (both parts use a 300 mV PGFB threshold). LT3094 exposed pad 13 is IN (-16V5), not GND; VIOC floats when unused."
-		(exclude_from_sim no)
-		(at 20 27 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "8d3d6e25-d215-5dd3-bc61-bf25f0f7cc83")
-	)
-	(text "BODGE: LT3097 (U21) replacement. U21 stays unpopulated; this daughterboard is wired to its nets. Parts on this sheet are excluded from the PCB and BOM."
+	(text "LT3097 post-regulates +16V5 / -16V5 to +/-14.7 V. VOUT = 100 uA x RSET (147k = 14.7 V, +15 V is the top of its range)."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -1403,9 +1264,9 @@
 			)
 			(justify left top)
 		)
-		(uuid "92c2a84e-ecf1-534d-a9e1-7906c5c54316")
+		(uuid "415e41e0-ace2-5e20-b7ff-ef3b802306d4")
 	)
-	(text "Bodge wires to the U21 footprint (7): +16V5 pads 1-3, -16V5 pads 6-8 / EP 24, +15V pads 20-22, -15V pads 14-16, GND pads 5/11/13/19/23, PGP_15V pad 4, PGN_15V pad 9."
+	(text "PGFB dividers 432k/10k trip power good near 13.3 V (also enables fast start-up)."
 		(exclude_from_sim no)
 		(at 20 21 0)
 		(effects
@@ -1414,593 +1275,501 @@
 			)
 			(justify left top)
 		)
-		(uuid "f830d708-bbc6-50bc-85ae-8d50f28555fb")
+		(uuid "dfc57b2e-13fc-5ef3-b977-baec966efa84")
 	)
 	(junction
-		(at 132.08 187.96)
+		(at 132.08 137.16)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "01fe40f3-8469-5411-9ffb-02b2c3a67ca4")
+		(uuid "15aabb8b-b5aa-5613-b3fc-d84bff301955")
 	)
 	(junction
-		(at 170.18 187.96)
+		(at 132.08 144.78)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "08d818f9-6cdf-5272-84fc-c5d5ea3d3deb")
+		(uuid "1aa0234e-42aa-5c94-af2e-41ed1e98c651")
 	)
 	(junction
-		(at 144.78 93.98)
+		(at 185.42 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "0eb2c928-f751-515e-b1a0-8309cf27d930")
+		(uuid "24ddb85a-253a-576c-92cd-0b1025c574b5")
 	)
 	(junction
-		(at 99.06 187.96)
+		(at 132.08 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "14a56149-50f1-55bf-93a8-08bcaefefe7e")
+		(uuid "2b1a5ce3-0b02-5dd4-8bd8-2c76eb06b9aa")
 	)
 	(junction
-		(at 116.84 226.06)
+		(at 111.76 144.78)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "2bc5ed94-3c9f-5fe3-93dc-8d7c67252885")
+		(uuid "2d23a17d-b6cf-549c-9352-1a063ddd9311")
 	)
 	(junction
-		(at 91.44 187.96)
+		(at 139.7 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "4460f7d1-7926-5e31-903f-81324e81eaca")
+		(uuid "39bf58b7-d7e4-50b5-9695-b12172ae9434")
 	)
 	(junction
-		(at 177.8 187.96)
+		(at 88.9 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "44860d80-5ad4-537d-8e71-e707118c0ea5")
+		(uuid "443de9ce-ab52-50d4-bd60-938df2732f9c")
 	)
 	(junction
-		(at 137.16 210.82)
+		(at 127 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "451a3d1e-10a1-580b-bff1-2ca79e4f22a0")
+		(uuid "5e9ff8c7-3525-5625-8c7a-487963b9db82")
 	)
 	(junction
-		(at 116.84 124.46)
+		(at 165.1 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "45f217ae-20a0-58d8-b0f7-053a4fef9597")
+		(uuid "7fc77616-0efc-5fe6-bfd7-39d72d6022fc")
 	)
 	(junction
-		(at 144.78 195.58)
+		(at 127 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "476b3a2b-eab4-5156-82b1-28547239141a")
+		(uuid "81f279e5-48be-5d18-a2dd-07558f0f168b")
 	)
 	(junction
-		(at 132.08 86.36)
+		(at 139.7 78.74)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "5603ef30-dbeb-547c-b349-80ff36c54f33")
+		(uuid "960162ea-3339-5b30-aa73-1ac03f1d0a7c")
 	)
 	(junction
-		(at 177.8 86.36)
+		(at 88.9 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "625884f8-cd54-5d17-8e4d-5969b53240c9")
+		(uuid "b8260b53-3def-53d1-a878-05a32601b9f0")
 	)
 	(junction
-		(at 137.16 218.44)
+		(at 139.7 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a21de8db-b926-59c1-b36e-1cdfaa1d05c1")
+		(uuid "c9dcd7a3-7649-54f0-9c98-b51cedff2303")
 	)
 	(junction
-		(at 99.06 86.36)
+		(at 139.7 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "a4d2fac7-bf9c-5eae-ba04-fd4ac3c60996")
+		(uuid "d1ca994e-129c-5a08-aa9d-466322f96622")
 	)
 	(junction
-		(at 91.44 86.36)
+		(at 185.42 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b5735d0c-9b21-5ef3-8834-af0caa95982a")
+		(uuid "e8202f6e-65b2-504b-b6ff-ffbf6cb316ce")
 	)
 	(junction
-		(at 170.18 86.36)
+		(at 165.1 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "b8082e50-225c-5ed4-9643-b74a41c5fa25")
+		(uuid "f4c91d01-e0a8-5c37-bb5c-0108713ca045")
 	)
 	(junction
-		(at 144.78 187.96)
+		(at 132.08 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "db5210cc-c1c2-5af5-a56a-fb3994c96038")
+		(uuid "fb23c050-5cc7-5122-8d6b-ed9b26a5b98f")
 	)
 	(junction
-		(at 144.78 86.36)
+		(at 106.68 144.78)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "df0dc917-d98f-5769-85ed-1f4ac1553d7d")
-	)
-	(junction
-		(at 137.16 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f5ef80ec-ed58-508d-aacd-9b0374e8904e")
-	)
-	(junction
-		(at 137.16 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f9821259-4965-52d7-905f-639cb0a0a239")
-	)
-	(no_connect
-		(at 127 215.9)
-		(uuid "13f24aa4-b763-5ad6-96a8-17a55334e5f8")
+		(uuid "fc263759-18c7-568a-989b-b0a587021e51")
 	)
 	(wire
 		(pts
-			(xy 170.18 86.36) (xy 177.8 86.36)
+			(xy 121.92 114.3) (xy 139.7 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1bdeabe9-c38a-56c4-9657-717c1b2adc59")
+		(uuid "02c8b11b-8fb1-550a-ab85-3b4fc421d23b")
 	)
 	(wire
 		(pts
-			(xy 99.06 86.36) (xy 99.06 88.9)
+			(xy 121.92 127) (xy 124.46 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1d2f85ac-620c-576c-81a2-7edddbc87cdd")
+		(uuid "09a2e307-660a-53e0-8315-eafc3498ebd2")
 	)
 	(wire
 		(pts
-			(xy 137.16 116.84) (xy 137.16 119.38)
+			(xy 132.08 93.98) (xy 139.7 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "30cb08c3-d4e1-5b7e-8136-05a5bd1bb0eb")
+		(uuid "153a9ced-c4f2-550f-ba5e-60322cef3fdd")
 	)
 	(wire
 		(pts
-			(xy 132.08 86.36) (xy 132.08 88.9)
+			(xy 121.92 83.82) (xy 124.46 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "40f83eee-cf35-5b3e-853b-5781e0fa6cd2")
+		(uuid "33b07769-2d45-5749-8035-3e3d241b47d8")
 	)
 	(wire
 		(pts
-			(xy 127 99.06) (xy 129.54 99.06)
+			(xy 111.76 144.78) (xy 111.76 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "474ae6e8-5051-5abe-b086-f40b7b4dbefd")
+		(uuid "3bc747c6-054b-5a7b-9a1c-48130d07cfde")
 	)
 	(wire
 		(pts
-			(xy 127 86.36) (xy 144.78 86.36)
+			(xy 139.7 71.12) (xy 165.1 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "486658af-aef9-5a6a-b65e-3b42b817d86e")
+		(uuid "4f062ab3-493a-5467-822b-172760dbbfc9")
 	)
 	(wire
 		(pts
-			(xy 99.06 190.5) (xy 101.6 190.5)
+			(xy 88.9 73.66) (xy 91.44 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "52c9a0e0-1b3e-5feb-8933-d9e2b88b939b")
+		(uuid "53f2de6c-1e87-5203-a043-7e72d03b7656")
 	)
 	(wire
 		(pts
-			(xy 99.06 88.9) (xy 101.6 88.9)
+			(xy 139.7 114.3) (xy 165.1 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "5bd4a64e-9cd4-5b55-9a03-0c785cf7ea1c")
+		(uuid "547e2cb0-7b17-5f88-9033-7c959c7e42ad")
 	)
 	(wire
 		(pts
-			(xy 127 190.5) (xy 132.08 190.5)
+			(xy 121.92 73.66) (xy 127 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6359186f-adf4-512b-9249-ca177bd8af7d")
+		(uuid "649ea1f8-f64e-52af-93bd-c10d36db7636")
 	)
 	(wire
 		(pts
-			(xy 137.16 218.44) (xy 144.78 218.44)
+			(xy 88.9 114.3) (xy 88.9 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "659d487e-389a-53be-b945-0083734c0d92")
+		(uuid "7189107e-f140-5671-bf13-c0024fbf8f8d")
 	)
 	(wire
 		(pts
-			(xy 144.78 86.36) (xy 170.18 86.36)
+			(xy 127 71.12) (xy 127 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c03f35e-4339-5791-825f-4f9ff9580dd5")
+		(uuid "73508d93-abaf-587f-9380-945920b96748")
 	)
 	(wire
 		(pts
-			(xy 116.84 223.52) (xy 116.84 226.06)
+			(xy 101.6 142.24) (xy 101.6 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "76a33755-64b7-5b96-a50c-c98f128a74e2")
+		(uuid "75acab38-b832-5d14-ae9e-bbf6890ea526")
 	)
 	(wire
 		(pts
-			(xy 111.76 121.92) (xy 111.76 124.46)
+			(xy 132.08 101.6) (xy 132.08 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8b15c9b2-7fcf-59cb-96c1-9f77905ca8d0")
+		(uuid "795a6e7c-79d0-523c-b4f1-80cd6b642520")
 	)
 	(wire
 		(pts
-			(xy 111.76 124.46) (xy 116.84 124.46)
+			(xy 121.92 137.16) (xy 132.08 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8b8ba810-aa56-5d8a-9234-1762240bdc12")
+		(uuid "7fd7d790-9648-5544-8b97-6c82d6b5c4a8")
 	)
 	(wire
 		(pts
-			(xy 99.06 187.96) (xy 99.06 190.5)
+			(xy 101.6 144.78) (xy 111.76 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "902ba90a-aeaa-52d5-864a-a59246200d9a")
+		(uuid "8d65d032-f707-595f-b31a-b66802d71f7f")
 	)
 	(wire
 		(pts
-			(xy 111.76 223.52) (xy 111.76 226.06)
+			(xy 127 114.3) (xy 127 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "90e0cef5-063d-5c3d-9bb3-cef65edfca32")
+		(uuid "8ed120ea-939c-556d-903d-a260f6076690")
 	)
 	(wire
 		(pts
-			(xy 116.84 121.92) (xy 116.84 124.46)
+			(xy 121.92 71.12) (xy 139.7 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9662877a-3093-50d4-84a9-b93c2938e909")
+		(uuid "9350ae44-1839-57de-bcf8-e499968bd4fa")
 	)
 	(wire
 		(pts
-			(xy 91.44 187.96) (xy 101.6 187.96)
+			(xy 185.42 71.12) (xy 195.58 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9ba892e1-3837-5239-a02c-a22266cad491")
+		(uuid "95e582e0-48d3-54a1-9403-75426fbca41c")
 	)
 	(wire
 		(pts
-			(xy 132.08 187.96) (xy 132.08 190.5)
+			(xy 73.66 71.12) (xy 91.44 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9db3e1da-2004-53ff-bb61-6bf02fb780c8")
+		(uuid "9e2e4aa5-1202-5410-911a-6d3188e14849")
 	)
 	(wire
 		(pts
-			(xy 127 200.66) (xy 129.54 200.66)
+			(xy 132.08 144.78) (xy 139.7 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ab911a5a-d579-5462-a17c-66291f0f77d5")
+		(uuid "a9803bb6-0624-5199-be52-4f804303fdf0")
 	)
 	(wire
 		(pts
-			(xy 116.84 226.06) (xy 116.84 228.6)
+			(xy 121.92 116.84) (xy 127 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "add4352a-fea2-552b-a83e-c1a0ad16185a")
+		(uuid "c41cad4d-820f-54f0-80f9-1d4ec8c7046d")
 	)
 	(wire
 		(pts
-			(xy 116.84 124.46) (xy 116.84 127)
+			(xy 185.42 114.3) (xy 195.58 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b4285e67-2624-51bf-84df-e29c1635fbe3")
+		(uuid "c89a4f2f-1738-5e4e-903d-f9bc485a502d")
 	)
 	(wire
 		(pts
-			(xy 83.82 86.36) (xy 91.44 86.36)
+			(xy 121.92 78.74) (xy 139.7 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b7ed8f33-d831-599f-9a02-37b80fa3daaa")
+		(uuid "c89c242b-4072-565a-b639-f897c7155812")
 	)
 	(wire
 		(pts
-			(xy 127 88.9) (xy 132.08 88.9)
+			(xy 132.08 137.16) (xy 139.7 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b8bd6469-7187-5365-8478-c20f2241275e")
+		(uuid "d0394116-7243-5f68-b71b-3fb3f6f1d349")
 	)
 	(wire
 		(pts
-			(xy 170.18 187.96) (xy 177.8 187.96)
+			(xy 73.66 114.3) (xy 91.44 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c1fac101-e5e8-5584-a333-aef7fc5f3eec")
+		(uuid "d2442ebd-50df-5408-9a2e-7ac5c897c0db")
 	)
 	(wire
 		(pts
-			(xy 127 187.96) (xy 144.78 187.96)
+			(xy 121.92 93.98) (xy 132.08 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c9c8a073-621a-5efd-b759-d2c193fb6335")
+		(uuid "d2e7d30d-8436-5ac4-8389-56d385270989")
 	)
 	(wire
 		(pts
-			(xy 177.8 187.96) (xy 185.42 187.96)
+			(xy 121.92 121.92) (xy 139.7 121.92)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cde336bb-ed18-586f-aa2a-b1ecbf6ec867")
+		(uuid "e3cfbb65-0bf6-5206-8baa-cbde2bdf751e")
 	)
 	(wire
 		(pts
-			(xy 111.76 226.06) (xy 116.84 226.06)
+			(xy 111.76 142.24) (xy 111.76 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d52cb1c7-728f-5dd0-a84e-f21cef9f5c95")
+		(uuid "e488da57-297e-55c2-8c43-a7b5d8f71c59")
 	)
 	(wire
 		(pts
-			(xy 127 210.82) (xy 137.16 210.82)
+			(xy 88.9 71.12) (xy 88.9 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "da80f665-2233-51a7-a72a-ccaace6067cf")
+		(uuid "e72a1e73-f77b-5e68-913e-42aa8153d26d")
 	)
 	(wire
 		(pts
-			(xy 83.82 187.96) (xy 91.44 187.96)
+			(xy 106.68 142.24) (xy 106.68 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "df0441ef-02be-5fe7-8097-cb6a38b21f79")
+		(uuid "eccfb4d6-aed8-57ed-abce-b95adfc11530")
 	)
 	(wire
 		(pts
-			(xy 91.44 86.36) (xy 101.6 86.36)
+			(xy 132.08 144.78) (xy 132.08 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e0f0612e-4e54-5092-812f-c65fb0ddbab2")
+		(uuid "f1ce0777-39d8-59dc-bd3d-4e35b94f3286")
 	)
 	(wire
 		(pts
-			(xy 137.16 109.22) (xy 144.78 109.22)
+			(xy 88.9 116.84) (xy 91.44 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e4ee794c-8918-5405-a1f6-7d2683e648aa")
+		(uuid "f69c819c-f48f-5f61-8d3e-8182ae9dfc64")
 	)
 	(wire
 		(pts
-			(xy 137.16 218.44) (xy 137.16 220.98)
+			(xy 165.1 71.12) (xy 185.42 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e4fc79b8-7e74-5063-bca3-4a09bf08f0d2")
+		(uuid "f733f4a1-e87e-5df5-b1ea-3aa2dcaf0c6e")
 	)
 	(wire
 		(pts
-			(xy 127 93.98) (xy 144.78 93.98)
+			(xy 132.08 101.6) (xy 139.7 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ec368084-38d5-5622-af64-a98377c2c2fd")
+		(uuid "f859778f-e234-5598-9b4e-28321221670c")
 	)
 	(wire
 		(pts
-			(xy 137.16 210.82) (xy 144.78 210.82)
+			(xy 165.1 114.3) (xy 185.42 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ed0db077-1eeb-53df-ab5d-3ba68204acd4")
+		(uuid "fd99504e-0d61-563e-b140-0f78629f37ab")
 	)
-	(wire
-		(pts
-			(xy 127 109.22) (xy 137.16 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "efa30eb3-eaae-55fd-9e4f-1c4346147809")
-	)
-	(wire
-		(pts
-			(xy 177.8 86.36) (xy 185.42 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f61beabb-6b0a-5ea3-ac75-7588de7de6f2")
-	)
-	(wire
-		(pts
-			(xy 144.78 187.96) (xy 170.18 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8a949b6-fad8-559e-84db-20a400ce545b")
-	)
-	(wire
-		(pts
-			(xy 127 195.58) (xy 144.78 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb776039-874d-56f8-a101-760aa279710f")
-	)
-	(wire
-		(pts
-			(xy 137.16 116.84) (xy 144.78 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe8dfc7a-7458-5c3d-b805-6a4e23f4f1a1")
-	)
-	(global_label "PGP_15V"
-		(shape bidirectional)
-		(at 129.54 99.06 0)
-		(fields_autoplaced yes)
+	(hierarchical_label "PGN_15V"
+		(shape output)
+		(at 124.46 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "5bf1f81b-29a4-5a5b-b822-42f80f3ea631")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "+15 V power-good node: about 3.2 V when good, low when the LT3097 PGP pin pulls it down"
-			(at 129.54 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "PGN_15V"
-		(shape bidirectional)
-		(at 129.54 200.66 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "971d9b5b-daa9-5600-9dc1-9e0bddb8e7ae")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 200.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "5ed72db3-b261-5d4e-a7e3-a3a05717619a")
 		(property "Description" "-15 V power-good node: about 3.2 V when good, low when the LT3097 PGN pin or the guard Q42 pulls it down"
-			(at 129.54 200.66 0)
+			(at 124.46 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "PGP_15V"
+		(shape output)
+		(at 124.46 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c1e6bfa0-4a09-5ede-a43b-39dde4d41352")
+		(property "Description" "+15 V power-good node: about 3.2 V when good, low when the LT3097 PGP pin pulls it down"
+			(at 124.46 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2013,18 +1782,40 @@
 		)
 	)
 	(symbol
-		(lib_id "power:-15V")
-		(at 83.82 187.96 0)
+		(lib_id "Device:R_US")
+		(at 132.08 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0a64f9ae-3aaa-52b2-b988-cd6558a42d4a")
-		(property "Reference" "#PWR346"
-			(at 83.82 187.96 0)
+		(uuid "08ed6002-48e3-5354-b584-296beaa5593c")
+		(property "Reference" "R76"
+			(at 135.296 104.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "147k"
+			(at 135.296 106.46 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 132.08 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2034,18 +1825,8 @@
 				)
 			)
 		)
-		(property "Value" "-16V5"
-			(at 83.82 184.404 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 83.82 187.96 0)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
+			(at 132.08 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2055,8 +1836,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 83.82 187.96 0)
+		(property "Description" "LT3097 SETP resistor: sets the positive output (100 uA x 147 k = 14.7 V)"
+			(at 132.08 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2066,8 +1847,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \\\"-15V\\\""
-			(at 83.82 187.96 0)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
+			(at 132.08 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2078,90 +1859,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "bfa032ff-c686-5e5f-8259-2d3483b172cb")
+			(uuid "c8c2354c-7257-58fb-9603-2d9d5c00825f")
+		)
+		(pin "2"
+			(uuid "8e78733d-1925-58ff-8099-0e0204cd4bdf")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR346")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 116.84 228.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1e641b58-6a7a-5d5f-b9bb-5f55093e5df6")
-		(property "Reference" "#PWR348"
-			(at 116.84 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 116.84 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 116.84 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 116.84 228.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3aa467e3-e031-5080-b7e0-c11e40a6565e")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR348")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R76")
 					(unit 1)
 				)
 			)
@@ -2169,28 +1875,28 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 170.18 90.17 0)
+		(at 185.42 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1ef99e40-3a25-5c2a-ae15-ecd347389b48")
-		(property "Reference" "C903"
-			(at 165.948 84.63 0)
+		(uuid "0c2a7a10-4c2b-56cd-9ddb-10b1848d81bb")
+		(property "Reference" "C58"
+			(at 189.652 117.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
 		(property "Value" "22uF/25V X7R"
-			(at 174.412 82.33 0)
+			(at 189.652 119.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2201,7 +1907,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 170.18 90.17 0)
+			(at 185.42 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2212,7 +1918,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 170.18 90.17 0)
+			(at 185.42 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2222,8 +1928,8 @@
 				)
 			)
 		)
-		(property "Description" "Bodge: output capacitor of the +15 V regulator U91"
-			(at 170.18 90.17 0)
+		(property "Description" "Output capacitor on the -15 V rail (LT3097)"
+			(at 185.42 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2234,7 +1940,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 170.18 90.17 0)
+			(at 185.42 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2245,561 +1951,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "1adc2b51-0702-59c7-81b5-7f34818635a4")
+			(uuid "8abf6df2-0418-52e1-bced-0b9912b0b3a5")
 		)
 		(pin "2"
-			(uuid "60e8afad-0cb0-58e2-9273-042b85580681")
+			(uuid "d367e6a0-06b6-5250-8203-f88dd2ae581b")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C903")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 144.78 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3d4bbc06-efea-55d4-b4ea-f4f726da4555")
-		(property "Reference" "#PWR352"
-			(at 144.78 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 144.78 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 144.78 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 144.78 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b7831a2c-9e50-5508-8b0b-d89ecfb5f6c3")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR352")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 137.16 220.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3dd6fa30-8322-523c-8fbf-112fd2663286")
-		(property "Reference" "#PWR353"
-			(at 137.16 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 137.16 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 137.16 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0234d01b-f7ff-5b34-80f2-18eb01acb0db")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR353")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 137.16 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "43ae2946-2bb5-5f41-bd01-6ca48b9dd088")
-		(property "Reference" "#PWR345"
-			(at 137.16 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 137.16 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 137.16 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 137.16 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 137.16 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "481a2d19-4038-579a-9557-9540e001f79d")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR345")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 91.44 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4892d9ea-0c8c-5f0a-9434-9926d8b65da6")
-		(property "Reference" "#PWR347"
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 91.44 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aa3ba938-c57e-5ef5-99c4-ebd15dcaeac6")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR347")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "579e4895-5477-567d-9453-3024c613dd7d")
-		(property "Reference" "#PWR342"
-			(at 177.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 177.8 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aa16e9ad-df70-5331-ac1a-d5a6d9c4964c")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR342")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 170.18 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "807669af-c038-5575-a4e2-81f1d274f49d")
-		(property "Reference" "#PWR343"
-			(at 170.18 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 170.18 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 170.18 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 170.18 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 170.18 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0aee538d-d5d3-5e81-84d9-07aa254b340f")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR343")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 91.44 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "807e5cd2-9671-5d53-bb8c-9f9549c81740")
-		(property "Reference" "#PWR339"
-			(at 91.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 91.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 91.44 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f7e95a4b-c8e7-5c9e-ae9f-614ffeca5df2")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR339")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C58")
 					(unit 1)
 				)
 			)
@@ -2807,7 +1967,7 @@
 	)
 	(symbol
 		(lib_id "power:+15V")
-		(at 83.82 86.36 0)
+		(at 73.66 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2815,9 +1975,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "81ed1c9f-dc01-548c-aef3-4442d3e0a1bd")
-		(property "Reference" "#PWR338"
-			(at 83.82 86.36 0)
+		(uuid "26d7dc2c-72f4-5c7c-9612-5131a8beb7ec")
+		(property "Reference" "#PWR201"
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2828,7 +1988,7 @@
 			)
 		)
 		(property "Value" "+16V5"
-			(at 83.82 82.804 0)
+			(at 73.66 67.564 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2838,7 +1998,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 86.36 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2849,7 +2009,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 86.36 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2860,7 +2020,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"+15V\\\""
-			(at 83.82 86.36 0)
+			(at 73.66 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2871,90 +2031,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "62f56c1b-a4a2-5c58-a29a-143d552ae5e4")
+			(uuid "71dfecd8-0083-5f74-a661-ed63bebd407c")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR338")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+15V")
-		(at 185.42 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8a951046-00cc-5ed9-9a15-101273440896")
-		(property "Reference" "#PWR341"
-			(at 185.42 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+15V"
-			(at 187.82 85.26 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 185.42 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 185.42 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+15V\\\""
-			(at 185.42 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a20c44e-d28c-5785-bfb5-1d72a30606f6")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR341")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR201")
 					(unit 1)
 				)
 			)
@@ -2962,7 +2044,7 @@
 	)
 	(symbol
 		(lib_id "power:-15V")
-		(at 185.42 187.96 0)
+		(at 195.58 114.3 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2970,9 +2052,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8ea7b94a-98bc-5687-8d46-90b5c30494fd")
-		(property "Reference" "#PWR349"
-			(at 185.42 187.96 0)
+		(uuid "285fd626-abc4-50e8-80c9-461114b23fb3")
+		(property "Reference" "#PWR209"
+			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2983,18 +2065,17 @@
 			)
 		)
 		(property "Value" "-15V"
-			(at 187.82 186.86 0)
+			(at 195.58 110.744 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 187.96 0)
+			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3005,7 +2086,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 187.96 0)
+			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3016,7 +2097,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"-15V\\\""
-			(at 185.42 187.96 0)
+			(at 195.58 114.3 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,12 +2108,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90cf8b0d-94bc-5fda-9e09-c1b253586c20")
+			(uuid "5ee9bceb-fed1-5868-9108-9acce23f4727")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR349")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR209")
 					(unit 1)
 				)
 			)
@@ -3040,7 +2121,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 116.84 127 0)
+		(at 185.42 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3048,9 +2129,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9102ea17-9b0f-5d66-b29d-0c5b9266d15f")
-		(property "Reference" "#PWR340"
-			(at 116.84 127 0)
+		(uuid "3d0aace6-ba87-56ee-8a9d-2e6253d006b2")
+		(property "Reference" "#PWR205"
+			(at 185.42 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3061,7 +2142,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 116.84 127 0)
+			(at 185.42 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3072,7 +2153,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 116.84 127 0)
+			(at 185.42 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3083,7 +2164,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 127 0)
+			(at 185.42 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3094,7 +2175,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 116.84 127 0)
+			(at 185.42 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3105,90 +2186,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "beb4943a-12da-5a66-9323-b43bb521a9e1")
+			(uuid "f505406f-69b3-5c5a-9896-1765086ac5b0")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR340")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 195.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "95f949bf-c5a3-5b1c-a868-76adf7627e93")
-		(property "Reference" "#PWR350"
-			(at 177.8 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 177.8 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 177.8 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 177.8 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 177.8 195.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f6873d0e-7930-577d-9751-fe39e7c00eb5")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR350")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR205")
 					(unit 1)
 				)
 			)
@@ -3196,201 +2199,17 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 91.44 191.77 0)
+		(at 165.1 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "98a488d0-71ad-5f2a-8c5f-cf5b8cd3fdef")
-		(property "Reference" "C905"
-			(at 87.208 190.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "22uF/25V X7R"
-			(at 87.208 192.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 91.44 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 91.44 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: input capacitor of the -15 V regulator U92 (-16V5)"
-			(at 91.44 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 91.44 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b89ec4f-c657-50af-bf53-47e1fd1b7f9f")
-		)
-		(pin "2"
-			(uuid "8a9edbb7-53c7-559e-aa5d-b84da4006b68")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C905")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 91.44 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "99994b6d-7358-5bc6-a97e-9992cb47bb9c")
-		(property "Reference" "C901"
-			(at 87.208 89.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "22uF/25V X7R"
-			(at 87.208 91.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 91.44 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 91.44 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: input capacitor of the +15 V regulator U91 (+16V5)"
-			(at 91.44 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 91.44 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a3dcf82a-fa86-5c11-bea5-653af77fe9bd")
-		)
-		(pin "2"
-			(uuid "e9f289fa-4e57-59b4-bc2d-b54c4e79e097")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C901")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 144.78 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9a5504a2-afc9-560a-a3f2-dd4344b755cc")
-		(property "Reference" "R901"
-			(at 147.996 89.12 0)
+		(uuid "3eb9ccc4-a012-5d5f-b7ee-f066f8becb49")
+		(property "Reference" "C60"
+			(at 169.332 123.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3400,100 +2219,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "432k"
-			(at 147.996 91.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 144.78 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
-			(at 144.78 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: upper resistor of the U91 PGFB divider (power-good trips near 13.3 V)"
-			(at 144.78 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
-			(at 144.78 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f25c5160-8ae5-5623-971e-613cce63b649")
-		)
-		(pin "2"
-			(uuid "f6c42464-eae4-5d12-beaf-02344a006351")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R901")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 170.18 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a344ec28-5fe0-5796-89bb-8d7140b74889")
-		(property "Reference" "C907"
-			(at 165.948 186.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
 		(property "Value" "22uF/25V X7R"
-			(at 174.412 183.93 0)
+			(at 169.332 125.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3504,7 +2231,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 170.18 191.77 0)
+			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3515,7 +2242,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 170.18 191.77 0)
+			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3525,8 +2252,8 @@
 				)
 			)
 		)
-		(property "Description" "Bodge: output capacitor of the -15 V regulator U92"
-			(at 170.18 191.77 0)
+		(property "Description" "Output capacitor on the -15 V rail (LT3097)"
+			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3537,7 +2264,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 170.18 191.77 0)
+			(at 165.1 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3548,277 +2275,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "da8094b4-226e-5189-aeec-8b3c5f26705b")
+			(uuid "2d6c053a-c8a8-5be5-a5e0-85e07d5a1e8d")
 		)
 		(pin "2"
-			(uuid "114aaad0-50ba-507a-bc31-79fe856c07e4")
+			(uuid "9018a455-6d26-5c1b-94b8-a175d258fbf8")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C907")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 144.78 191.77 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a5247a10-f499-5276-a96a-aa4ec4088e9d")
-		(property "Reference" "R904"
-			(at 147.996 190.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "432k"
-			(at 147.996 192.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 144.78 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
-			(at 144.78 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: upper resistor of the U92 PGFB divider (power-good trips near -13.3 V)"
-			(at 144.78 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
-			(at 144.78 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "104187e3-1ee9-5d98-b4c8-a72275885dbd")
-		)
-		(pin "2"
-			(uuid "66986953-7964-53ab-b3a9-a4be3e2020a3")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R904")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 144.78 97.79 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a9078e67-cf47-5b0d-b23a-e71569d85531")
-		(property "Reference" "R902"
-			(at 147.996 96.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 147.996 98.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 144.78 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
-			(at 144.78 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: lower resistor of the U91 PGFB divider"
-			(at 144.78 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
-			(at 144.78 97.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d79804f-313c-5dda-90b9-af7ad4581bd5")
-		)
-		(pin "2"
-			(uuid "3ad2fef0-c67a-5a55-837f-8d8975da57e3")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R902")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 144.78 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ac30c43a-810a-5d22-b0bc-3adc923dcafd")
-		(property "Reference" "#PWR344"
-			(at 144.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 144.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 144.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 144.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 144.78 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "be81b63e-c29f-5f42-b559-ff548936fdcd")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR344")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C60")
 					(unit 1)
 				)
 			)
@@ -3826,17 +2291,109 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 144.78 214.63 0)
+		(at 165.1 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "afdf55a6-d7a8-53c4-9c3f-ba952852e9d9")
-		(property "Reference" "C908"
-			(at 149.012 213.58 0)
+		(uuid "407a231e-48d5-5071-a198-fba312a5efb0")
+		(property "Reference" "C59"
+			(at 169.332 80.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "22uF/25V X7R"
+			(at 169.332 82.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 165.1 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
+			(at 165.1 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Output capacitor on the +15 V rail (LT3097)"
+			(at 165.1 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
+			(at 165.1 74.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "78d5d68d-03f3-5cd8-9f63-e7618d6c408c")
+		)
+		(pin "2"
+			(uuid "9f6d047a-cb1d-583c-b5c6-1a339eba514e")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C59")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 139.7 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fdbdb90-0d54-59ba-824f-b224080a0438")
+		(property "Reference" "C81"
+			(at 143.932 96.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3847,7 +2404,7 @@
 			)
 		)
 		(property "Value" "1uF/50V"
-			(at 149.012 215.68 0)
+			(at 143.932 98.84 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3858,7 +2415,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 144.78 214.63 0)
+			(at 139.7 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3869,7 +2426,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
-			(at 144.78 214.63 0)
+			(at 139.7 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3879,398 +2436,8 @@
 				)
 			)
 		)
-		(property "Description" "Bodge: U92 SET capacitor: filters reference noise and sets the soft start"
-			(at 144.78 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
-			(at 144.78 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b6452b11-ed99-5ed5-908a-ebcf0706daa6")
-		)
-		(pin "2"
-			(uuid "345efc5b-df44-52a7-83fe-4b7395e1e52c")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C908")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 137.16 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b08e9ffd-17b4-585f-9050-0d8aae561880")
-		(property "Reference" "R903"
-			(at 140.376 119.6 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "147k"
-			(at 140.376 121.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 137.16 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
-			(at 137.16 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: U91 SET resistor (147 k x 100 uA = 14.7 V output)"
-			(at 137.16 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
-			(at 137.16 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5ddd0693-16fd-5724-9b64-7cc8090f3fd8")
-		)
-		(pin "2"
-			(uuid "083d45e7-9448-5df3-ae39-a10e2684409d")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R903")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "cryocooler:LT3094EMSE")
-		(at 114.3 203.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b8d9db91-8d45-5706-8da3-843ccbaa8ba4")
-		(property "Reference" "U92"
-			(at 101.6 180.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LT3094EMSE"
-			(at 101.6 182.42 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:MSOP-12-1EP_3x4mm_P0.65mm_EP1.65x2.85mm"
-			(at 114.3 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3094.pdf"
-			(at 114.3 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: -15 V low-noise regulator (LT3094) standing in for the negative half of the unfitted LT3097 U21"
-			(at 114.3 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "44ad7b4c-e23a-5dfa-9762-ee43bf21695a")
-		)
-		(pin "2"
-			(uuid "e431b107-c44c-5bd6-9741-0b664d0852ae")
-		)
-		(pin "13"
-			(uuid "56dc7740-2107-5426-86c7-32d4986bc70c")
-		)
-		(pin "3"
-			(uuid "f2a2b893-2eda-5f37-8712-a67543ea36f2")
-		)
-		(pin "11"
-			(uuid "fa56ded3-8136-5d25-b945-7c1ec024b63c")
-		)
-		(pin "12"
-			(uuid "c677b2af-2500-5d10-a0dc-204cd7399059")
-		)
-		(pin "10"
-			(uuid "630906db-f8da-5876-8161-8f34f003f9cb")
-		)
-		(pin "5"
-			(uuid "fa8a2feb-c1d3-5659-8980-86e06990a6ef")
-		)
-		(pin "4"
-			(uuid "545cd0dc-4157-5d97-8bfb-67396aa18824")
-		)
-		(pin "8"
-			(uuid "c6229462-5a79-52e7-8db1-0399344a1938")
-		)
-		(pin "7"
-			(uuid "4184723e-b3db-5bae-a16a-524e0f5d65bd")
-		)
-		(pin "6"
-			(uuid "42784e6f-ac45-5a35-aff6-ccf9d04f7269")
-		)
-		(pin "9"
-			(uuid "70e40d72-78a8-5eb7-b717-55106938d62c")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "U92")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 137.16 214.63 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bac27c55-a58a-5caa-be8a-a1f2c4aa2ac2")
-		(property "Reference" "R906"
-			(at 140.376 221.2 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "147k"
-			(at 140.376 223.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 137.16 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
-			(at 137.16 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: U92 SET resistor (147 k x 100 uA = -14.7 V output)"
-			(at 137.16 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
-			(at 137.16 214.63 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2f73d8f6-3dc7-5921-bfa4-99fe0d3d4d2a")
-		)
-		(pin "2"
-			(uuid "e172b852-53c7-55d5-8dbd-eca3b4ff283a")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R906")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 144.78 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c1d28460-f8d2-504f-90c8-09371c5031bb")
-		(property "Reference" "C904"
-			(at 149.012 111.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1uF/50V"
-			(at 149.012 114.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 144.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
-			(at 144.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: U91 SET capacitor: filters reference noise and sets the soft start"
-			(at 144.78 113.03 0)
+		(property "Description" "Capacitor across the LT3097 SETP resistor: filters reference noise and sets the soft start"
+			(at 139.7 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4281,7 +2448,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
-			(at 144.78 113.03 0)
+			(at 139.7 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4292,15 +2459,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "512deef6-5999-59a0-8d5f-71a17212776c")
+			(uuid "fce93dd5-5d75-5a03-8e1b-881324bfaefe")
 		)
 		(pin "2"
-			(uuid "377fef44-b171-5ece-b9da-2f9a333c34aa")
+			(uuid "abdde9e8-dc99-5f0a-90e5-26a68152653f")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C904")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C81")
 					(unit 1)
 				)
 			)
@@ -4308,17 +2475,17 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 144.78 199.39 0)
+		(at 139.7 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cc3b6833-ff1b-5420-af22-35e48167b656")
-		(property "Reference" "R905"
-			(at 147.996 198.34 0)
+		(uuid "5245caa4-e36b-560f-b647-7c4fee88d1af")
+		(property "Reference" "R74"
+			(at 142.916 73.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4328,8 +2495,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 147.996 200.44 0)
+		(property "Value" "432k"
+			(at 142.916 75.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4340,7 +2507,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 144.78 199.39 0)
+			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4350,8 +2517,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
-			(at 144.78 199.39 0)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
+			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4361,8 +2528,8 @@
 				)
 			)
 		)
-		(property "Description" "Bodge: lower resistor of the U92 PGFB divider"
-			(at 144.78 199.39 0)
+		(property "Description" "Upper resistor of the LT3097 +15 V power-good threshold divider (PGFBP)"
+			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4372,8 +2539,8 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
-			(at 144.78 199.39 0)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
+			(at 139.7 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4384,15 +2551,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "bae7a35a-a8b5-5b70-8d2d-d18cef002a61")
+			(uuid "d0f53d94-f4b0-5eb1-bdd0-1fd3a905ad89")
 		)
 		(pin "2"
-			(uuid "94cfec88-7cac-5945-b130-ab56ed044d19")
+			(uuid "974bb189-4982-561a-b14d-c81dcf7ea2e4")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "R905")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R74")
 					(unit 1)
 				)
 			)
@@ -4400,17 +2567,17 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 177.8 191.77 0)
+		(at 185.42 74.93 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d2c912f9-7fd2-5e40-840c-14c0ebb3789d")
-		(property "Reference" "C906"
-			(at 182.032 190.72 0)
+		(uuid "5e0e750e-3128-589f-9a80-e636881d600a")
+		(property "Reference" "C57"
+			(at 189.652 73.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4421,7 +2588,7 @@
 			)
 		)
 		(property "Value" "22uF/25V X7R"
-			(at 182.032 192.82 0)
+			(at 189.652 75.98 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4432,7 +2599,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 177.8 191.77 0)
+			(at 185.42 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4443,7 +2610,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 177.8 191.77 0)
+			(at 185.42 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4453,100 +2620,8 @@
 				)
 			)
 		)
-		(property "Description" "Bodge: output capacitor of the -15 V regulator U92"
-			(at 177.8 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 177.8 191.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "249d2b5f-48f2-567e-a2b5-c3891b770f88")
-		)
-		(pin "2"
-			(uuid "94d75cbf-3f2a-552b-8eed-e6e4376636ef")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C906")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 177.8 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e48b53b6-3121-539a-8da4-a7d67eba27b9")
-		(property "Reference" "C902"
-			(at 182.032 89.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "22uF/25V X7R"
-			(at 182.032 91.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 177.8 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 177.8 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: output capacitor of the +15 V regulator U91"
-			(at 177.8 90.17 0)
+		(property "Description" "Output capacitor on the +15 V rail (LT3097)"
+			(at 185.42 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4557,7 +2632,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=GRM32ER71E226KE15L"
-			(at 177.8 90.17 0)
+			(at 185.42 74.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4568,129 +2643,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "8db6e431-6fa0-5913-979c-60a08aeaadaf")
+			(uuid "ba714fa7-597c-57ea-9e01-b0699ab635d9")
 		)
 		(pin "2"
-			(uuid "5d862568-975f-52de-a512-58d897b67fba")
+			(uuid "4c2dc615-8baa-5a28-9d4b-38e9b51ca18e")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "C902")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "cryocooler:LT3045EMSE")
-		(at 114.3 101.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ead697b2-6a4a-5545-9926-99a1c0f955ec")
-		(property "Reference" "U91"
-			(at 101.6 78.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LT3045EMSE"
-			(at 101.6 80.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:MSOP-12-1EP_3x4mm_P0.65mm_EP1.65x2.85mm"
-			(at 114.3 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3045.pdf"
-			(at 114.3 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Bodge: +15 V low-noise regulator (LT3045) standing in for the positive half of the unfitted LT3097 U21"
-			(at 114.3 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "52c09c15-51c0-53c6-b410-974b7918b1a1")
-		)
-		(pin "2"
-			(uuid "49ef2f4c-d486-57be-b08c-4b6018dbdcd4")
-		)
-		(pin "3"
-			(uuid "962531a5-5c2b-53ae-bdad-78d8300f8301")
-		)
-		(pin "4"
-			(uuid "a0bb6bf3-1a71-559f-86a7-434ae2e4e1e4")
-		)
-		(pin "11"
-			(uuid "2f8fd921-a9d2-5f1c-b50e-2d4f7fb0a29c")
-		)
-		(pin "12"
-			(uuid "04976b9a-1e76-5f8a-ac7f-18db9bb0d0c8")
-		)
-		(pin "10"
-			(uuid "f9ccb64f-bbf9-5574-aec9-9190cb88b64e")
-		)
-		(pin "7"
-			(uuid "c11eda8f-ccd2-5200-8540-c45c0b8f4653")
-		)
-		(pin "5"
-			(uuid "ecbcfb5f-b313-5a41-949c-296f3916bc2e")
-		)
-		(pin "8"
-			(uuid "d987a9c1-2b11-5132-ac98-04e595d66d20")
-		)
-		(pin "6"
-			(uuid "34478567-c65b-5635-9823-1123830e771c")
-		)
-		(pin "9"
-			(uuid "ba8ca831-bf40-5ac4-a805-fc4be9afd847")
-		)
-		(pin "13"
-			(uuid "f6209c0c-d97f-5ac4-b06f-4a125d41df8d")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "U91")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C57")
 					(unit 1)
 				)
 			)
@@ -4698,7 +2659,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 195.58 0)
+		(at 132.08 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4706,9 +2667,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f1aa3f33-17bc-5781-af43-168d628266e8")
-		(property "Reference" "#PWR351"
-			(at 170.18 195.58 0)
+		(uuid "5e49bede-0e72-549f-9764-98ba12f78252")
+		(property "Reference" "#PWR213"
+			(at 132.08 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4719,7 +2680,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 195.58 0)
+			(at 132.08 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4730,7 +2691,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 195.58 0)
+			(at 132.08 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4741,7 +2702,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 195.58 0)
+			(at 132.08 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4752,7 +2713,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 170.18 195.58 0)
+			(at 132.08 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4763,12 +2724,1330 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e7fdb56-c1e7-5245-836b-01e603ddc2cb")
+			(uuid "e062b6cf-7af3-50c8-b187-2350474a85b6")
 		)
 		(instances
 			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/85e79b00-c261-5cd9-b677-e89185086bd9"
-					(reference "#PWR351")
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR213")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 185.42 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7eab92b0-5f10-5c1f-8722-d151f80951f2")
+		(property "Reference" "#PWR210"
+			(at 185.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 185.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 185.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 185.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 185.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "baaad9dd-4d72-5738-9898-ed79574e17ce")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR210")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:LT3097ADJC")
+		(at 106.68 101.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d4fafbc-46ef-5856-a7f1-d1a13badab1a")
+		(property "Reference" "U21"
+			(at 91.44 58.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LT3097ADJC"
+			(at 91.44 60.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "cryocooler:DFN-22-2EP_6x3mm_P0.5mm_LT3097"
+			(at 106.68 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3097.pdf"
+			(at 106.68 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Dual low-noise linear regulator: makes the +-15 V analog rails (about +-14.7 V) and their power-good flags"
+			(at 106.68 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=LT3097ADJC%23PBF"
+			(at 106.68 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bf61ff72-fde2-5b62-8c48-93f880e57f8d")
+		)
+		(pin "2"
+			(uuid "816c25c4-0e3d-55b7-908d-21db7ba42d11")
+		)
+		(pin "3"
+			(uuid "4313c890-e2c7-5238-affe-641c08536690")
+		)
+		(pin "6"
+			(uuid "23d6e206-8cb8-5048-985b-94735749bd07")
+		)
+		(pin "7"
+			(uuid "0a6e923c-a60b-56d3-9dfa-3f6817e32e30")
+		)
+		(pin "24"
+			(uuid "d3f2edf3-3280-5b82-a75e-d7dfb46be7ec")
+		)
+		(pin "8"
+			(uuid "916b0198-3581-57ac-a9ed-7b5d8cb01c22")
+		)
+		(pin "21"
+			(uuid "5b79bf12-5478-5b4b-88c6-6644b50ef697")
+		)
+		(pin "22"
+			(uuid "587d5ae7-9260-5a8d-890a-e55e83c1dd18")
+		)
+		(pin "20"
+			(uuid "23394fb4-819e-5ae7-9926-8f2af8679df1")
+		)
+		(pin "17"
+			(uuid "58d80ae5-2e49-5c4a-8fc3-9f6fd68faee2")
+		)
+		(pin "4"
+			(uuid "daea7a90-dd20-532e-9233-8a8c207b9f99")
+		)
+		(pin "18"
+			(uuid "6d52b16e-d2e1-59d4-ac11-52ca0259044b")
+		)
+		(pin "15"
+			(uuid "e0ceedc1-df40-55d9-ac86-ae2152f4fd09")
+		)
+		(pin "16"
+			(uuid "ed803be6-be5c-5ba0-bfd9-360b021bc4bd")
+		)
+		(pin "14"
+			(uuid "8dea3d16-85bc-5885-8f79-dea8e4399e85")
+		)
+		(pin "10"
+			(uuid "bc600619-b0e3-5618-b655-f692e816e979")
+		)
+		(pin "9"
+			(uuid "999a36c6-1779-5d58-a0b7-6a990bf35c12")
+		)
+		(pin "12"
+			(uuid "0793d796-3aeb-54b4-9c8e-de26fbee89ef")
+		)
+		(pin "5"
+			(uuid "e35125a0-832f-51d2-8598-0668021b7bb3")
+		)
+		(pin "13"
+			(uuid "0e11d43b-1f87-5cfe-abf6-d3032abdf77e")
+		)
+		(pin "19"
+			(uuid "453a0932-c5d8-577c-b52c-6bea10ce9aea")
+		)
+		(pin "23"
+			(uuid "1957419a-0aa6-500a-930c-da0b216656a7")
+		)
+		(pin "11"
+			(uuid "62fa08db-3578-5c23-b146-e41898b05483")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "U21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 139.7 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a74c7fa8-1377-56f7-ac90-ece2a7119422")
+		(property "Reference" "R11"
+			(at 142.916 81.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 142.916 83.6 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 139.7 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
+			(at 139.7 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Lower resistor of the LT3097 +15 V power-good threshold divider (PGFBP)"
+			(at 139.7 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
+			(at 139.7 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b5491f53-88ee-52a5-a60c-22e17538e745")
+		)
+		(pin "2"
+			(uuid "ce72c00c-1986-5249-be45-701f1101c252")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 139.7 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b0fd5286-582a-511e-977d-522a33325517")
+		(property "Reference" "#PWR207"
+			(at 139.7 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 139.7 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 139.7 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2b38d3f8-30ee-57e6-b9bf-e4b76197ef89")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR207")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+15V")
+		(at 195.58 71.12 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "be432795-456a-5b67-86c0-7a0d3a69ddbe")
+		(property "Reference" "#PWR204"
+			(at 195.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+15V"
+			(at 195.58 67.564 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"+15V\\\""
+			(at 195.58 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ea18826-5cbe-5c56-95f4-3d1dcb92828f")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 165.1 78.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c68258fd-0a53-5259-b15c-4b41961bb149")
+		(property "Reference" "#PWR206"
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 165.1 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "88799432-af93-576f-b517-5d1aaafacd22")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR206")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 139.7 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4df9ae7-77ff-5d9d-8b57-c6f06cc3ec45")
+		(property "Reference" "C82"
+			(at 143.932 139.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1uF/50V"
+			(at 143.932 142.02 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 139.7 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
+			(at 139.7 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Capacitor across the LT3097 SETN resistor: filters reference noise and sets the soft start"
+			(at 139.7 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL31B105KBHNNNE"
+			(at 139.7 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c29f1079-5ecd-5fa8-aefb-2a457b4facfe")
+		)
+		(pin "2"
+			(uuid "40191b15-7816-5b82-b0a0-715c9f54868b")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "C82")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 139.7 129.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d4f80c1f-011d-5320-87d9-2bebe707f048")
+		(property "Reference" "#PWR212"
+			(at 139.7 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 139.7 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 139.7 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 139.7 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "039b8600-75d9-5314-9fc7-76fa1d2f9ad4")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 132.08 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d57ffb9a-37bd-5da9-add7-a91246ffc007")
+		(property "Reference" "R77"
+			(at 135.296 147.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "147k"
+			(at 135.296 149.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 132.08 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
+			(at 132.08 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "LT3097 SETN resistor: sets the negative output (100 uA x 147 k = -14.7 V)"
+			(at 132.08 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07147KL"
+			(at 132.08 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63ff050c-786b-5c41-997c-3ad845b7c53b")
+		)
+		(pin "2"
+			(uuid "c8fa2dc6-571a-5210-af5f-54125d1d6c5e")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R77")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 111.76 147.32 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d846a838-fef3-5379-834d-4993e33b0378")
+		(property "Reference" "#PWR203"
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 111.76 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4a7cab01-0040-548d-8daa-68b7b4746bee")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:-15V")
+		(at 73.66 114.3 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dbe3ff40-93c6-5a26-8420-0208a4d912b3")
+		(property "Reference" "#PWR202"
+			(at 73.66 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "-16V5"
+			(at 73.66 110.744 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"-15V\\\""
+			(at 73.66 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a7692d81-df07-5d14-9b3b-e82b69d50309")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 139.7 118.11 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dcb64452-385d-53c9-8972-1b4f9ac6132a")
+		(property "Reference" "R75"
+			(at 142.916 117.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "432k"
+			(at 142.916 119.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 139.7 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
+			(at 139.7 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Upper resistor of the LT3097 -15 V power-good threshold divider (PGFBN)"
+			(at 139.7 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07432KL"
+			(at 139.7 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a8dd63f3-4037-58fb-87a0-5ea0c4ab4242")
+		)
+		(pin "2"
+			(uuid "bbb2619e-f7e6-562f-928f-69f8810b3c5b")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R75")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 139.7 125.73 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e2022141-a7b6-5114-a434-9fc9aaa77386")
+		(property "Reference" "R12"
+			(at 142.916 124.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 142.916 126.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 139.7 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
+			(at 139.7 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Lower resistor of the LT3097 -15 V power-good threshold divider (PGFBN)"
+			(at 139.7 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-0710KL"
+			(at 139.7 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f1a4834-4f5e-5d18-aab2-ef26cd607056")
+		)
+		(pin "2"
+			(uuid "bf19cb67-0851-5db8-bdeb-79dc32017ee8")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 132.08 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e3434a1f-5ed7-57cf-bad6-137ae3435164")
+		(property "Reference" "#PWR208"
+			(at 132.08 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 132.08 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 132.08 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 132.08 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 132.08 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b871da91-1905-533f-b2d0-0efce8673388")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR208")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 165.1 121.92 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8ba3e91-10ae-5eab-8b9d-ab24ad66ba02")
+		(property "Reference" "#PWR211"
+			(at 165.1 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 165.1 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 165.1 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 165.1 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 165.1 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19778a4d-e46d-5252-bbff-fc6b8ec03787")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f"
+					(reference "#PWR211")
 					(unit 1)
 				)
 			)

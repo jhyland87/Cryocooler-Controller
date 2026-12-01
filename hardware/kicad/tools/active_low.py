@@ -14,13 +14,14 @@ ACTIVE_LOW = (
     'AD9833_FSYNC', 'AD5453_SYNC', 'INA239_CS', 'EXPANDER_CS', 'ACS_CS',
     'ADS1220_CS', 'IMU_CS', 'AMBIENT_CS', 'IO_ADC_CS', 'IO_DAC_CS', 'IO_EXP_CS',
     'RS485_CS', 'EXP_CS_A', 'EXP_CS_B', 'EXP_CSA', 'EXP_CSB', 'CS_EN_N',
+    'DISP_CS', 'TOUCH_CS',
     # interrupts, alerts and fault flags
     'AMBIENT_INT', 'AMBIENT_CT', 'INA239_ALERT', 'PWR_INT', 'RS485_IRQ_N',
     'IO_EXP_INT_N', 'EXP_INT_N', 'IO_ADC_DRDY_N', 'PREC_EXC_FLT_N',
-    'IO_OUT_FLT_A_N', 'PG_15V_N',
+    'IO_OUT_FLT_A_N', 'PG_15V_N', 'TOUCH_IRQ',
     *(f'IO{n}_SENS_FLT_N' for n in range(1, 5)),
     # buttons, resets, enables and control
-    'PWR_BTN', 'DISP_PWR_BTN', 'PWR_KILL', 'DISP_RESET', 'ESP_BOOT',
+    'PWR_BTN', 'DISP_PWR_BTN', 'PWR_KILL', 'DISP_RESET', 'DISP_RST', 'ESP_BOOT',
     'RS485_RTS_N', *(f'IO{n}_BUF_OE_N' for n in range(1, 5)),
 )
 
