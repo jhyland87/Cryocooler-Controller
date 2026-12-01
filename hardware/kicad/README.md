@@ -1,7 +1,7 @@
 # Cryocooler controller — KiCad schematic
 
 KiCad 10 hierarchical schematic for the ESP32-S3 cryocooler controller. Open
-`cryocooler.kicad_pro`. A PDF export is in `cryocooler-schematic.pdf`. The 4-layer board is `cryocooler.kicad_pcb` (see [PCB layout](#pcb-layout)).
+`cryocooler.kicad_pro`. A PDF export is in `cryocooler-schematic.pdf`, with one PNG per sheet in `schematic/` (200 dpi, numbered in page order). The 4-layer board is `cryocooler.kicad_pcb` (see [PCB layout](#pcb-layout)).
 
 GPIO assignments follow [`include/config/pin_config.h`](../../include/config/pin_config.h).
 The top-level README hardware table was brought in line with these sheets and the firmware
@@ -169,6 +169,10 @@ A Reference or Value moved by hand in KiCad is lost on the next run unless it is
 python3 hardware/kicad/tools/make_lib.py        # lib/cryocooler.kicad_sym
 python3 hardware/kicad/tools/gen_schematic.py   # root + sheets/
 ```
+
+`tools/export_schematic.py` rewrites `cryocooler-schematic.pdf` and the per-sheet PNGs in `schematic/`; run it
+after `gen_schematic.py` whenever a sheet changes, and commit the images with the change. It takes the
+resolution in dpi as an optional argument.
 
 `tools/gen_bom.py` writes the Digi-Key BOM to `bom/` (see `bom/README.md`).
 

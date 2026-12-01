@@ -70,6 +70,9 @@ was intended and update the handoff.
 - **Look at it:** `$KC sch export pdf -o $OUT/sch.pdf cryocooler.kicad_sch`, then
   `gs -sDEVICE=png16m -r150 -o $OUT/page%02d.png $OUT/sch.pdf` (there's no pdftoppm).
   Check the page you changed.
+- **Committed images:** `python3 tools/export_schematic.py` rewrites
+  `cryocooler-schematic.pdf` and the per-sheet PNGs in `schematic/`. Run it after a
+  sheet changes and commit the images with the change.
 
 ## BOM and CPL
 
