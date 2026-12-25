@@ -63,6 +63,9 @@ Baseline is commit `f857de5`.
 | `wire_near_body` | 14 | 14 |
 | `unmatched_sheet_pin`, `copied_sheet` | 0 | 0 |
 
+Since 2026-12-25 `datasheet_rules.py` is 394 / 394: the four -15 V guard rules became two
+`fetdrive` rules when Q22, Q23, Q24, Q51 and Q52 took their real value, `BSS138W`.
+
 ## Left as it was
 
 - `wire_near_body` 14: root R23, Signal Generator C86 and R36, Amp Control D2, Amp Current R22, Power

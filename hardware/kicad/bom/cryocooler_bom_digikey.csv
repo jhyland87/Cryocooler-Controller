@@ -48,7 +48,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,AONR21307,Alpha & Omega Semiconductor,MOSFET P-CH 30V DFN3X3,Q1,AONR21307,AOS_DFN3x3A_8L_EP1,design,"Q1 main power switch; check the turn-on and turn-off SOA on the bench; datasheet has no package outline, confirm the DFN3x3A land pattern"
 5,BSS138-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT23-3,Q5 Q7 Q21 Q25 Q41,BSS138,SOT-23,suggested,
 2,BSS84,onsemi,MOSFET P-CH 50V 130MA SOT23-3,Q6 Q8,BSS84,SOT-23,ordered,output stage is limited to about 130 mA; substitute for BSS84-7-F
-6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138,SOT-323_SC-70,suggested,"power-good stage: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain); -15 V power good guard"
+6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138W,SOT-323_SC-70,suggested,"power-good stage and -15 V guard: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain)"
 1,BSS138DW-7-F,Diodes Incorporated,MOSFET 2N-CH 50V 200MA SOT363,Q61,BSS138DW,SOT-363_SC-70-6,design,fan and pump PWM drivers in one package
 21,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R22 R501 R502,10k,R_0402_1005Metric,suggested,
 2,RC0402FR-075K1L,Yageo,RES 5.1K OHM 1% 1/16W 0402,R23 R24,5.1k,R_0402_1005Metric,suggested,

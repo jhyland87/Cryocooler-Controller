@@ -1864,7 +1864,7 @@ def power_good_flag(sh, column, row, source):
     reads as PG_15V_N (low = both rails good) on the ESP32.
     """
     with high_refs('Q'):
-        fet = nfet(sh, 'BSS138', '', '', pose=at(column, row), fp=SOT323)
+        fet = nfet(sh, 'BSS138W', '', '', pose=at(column, row), fp=SOT323)
     gate, drain = pin_cell(fet, '1'), pin_cell(fet, '3')
     wire(sh, gate, (source[0], gate[1]), source)
     spur(sh, fet, '2', 2)
@@ -1895,9 +1895,9 @@ def power_good_led(sh, node_net, text, column, row, line, start):
     """
     stem = node_net.split('_')[0]
     with high_refs('Q'):
-        good = nfet(sh, 'BSS138', '', '', pose=at(column, row), fp=SOT323)
+        good = nfet(sh, 'BSS138W', '', '', pose=at(column, row), fp=SOT323)
     with extra_refs('Q'):
-        bad = nfet(sh, 'BSS138', '', '', pose=at(column + 40, row), fp=SOT323)
+        bad = nfet(sh, 'BSS138W', '', '', pose=at(column + 40, row), fp=SOT323)
     gate = pin_cell(good, '1')
     # the gate rises to the node's line, which starts at column `start`
     riser = gate[0] - 12

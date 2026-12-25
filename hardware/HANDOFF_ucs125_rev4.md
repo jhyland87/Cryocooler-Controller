@@ -15,9 +15,9 @@ The trace tidy of 2026-12-25 is on branch `UCS-125-87-rev4.0.1`. It is described
 
 | Area | State |
 |---|---|
-| Schematic, symbols, footprints | Done. 396 / 396 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets. Redrawn with sheet pins instead of global labels: see `HANDOFF_rev4_schematic.md` (counts, including the 4 known ERC items) |
+| Schematic, symbols, footprints | Done. 394 / 394 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets. Redrawn with sheet pins instead of global labels: see `HANDOFF_rev4_schematic.md` (counts, including the 4 known ERC items) |
 | Firmware | Done, unchanged since the WIP checkpoint, where it built and 277 native tests passed. Not run on hardware |
-| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings. After the tidy: parity 204 (see Trace tidy) |
+| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings. After the tidy and the BSS138W value fix: parity 199 (see Trace tidy) |
 | Labels | Applied (`ucs125_rev4.py labels`) |
 | BOM, CPL, renders | Regenerated from the finished board |
 | Gerbers, JLCPCB zip, board ID | Exported. The board ID reads `BETA rev c41cac6`. Re-exported from the tidied board, no new board ID stamp |
@@ -93,11 +93,14 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 - **Checked:** no part, pad, zone or text moved, and the 742 vias left are where they
   were (by script against the checkpoint). DRC: 0 errors, 0 unconnected, the same 23
   warnings.
-- **Open:** schematic parity is 204. That is the 199 field items already known plus 5 `Value`
-  items on Q22, Q23, Q24, Q51 and Q52. The board reads `BSS138W`; the schematic netlist has
-  `BSS138` for them, with the SOT-323 footprint and a BSS138W datasheet link. The 5 were there
-  after the hand edits and before the tidy, and are not at commit bde3a56. Which side to change
-  is not decided.
+- **Schematic parity:** 199, the field items already known (198 Description, 1 Product). The tidy
+  checkpoint had 5 more, `Value` items on Q22, Q23, Q24, Q51 and Q52: the board read
+  `BSS138W` and the schematic `BSS138`. The schematic was the wrong side. Diodes' BSS138W
+  (DS30206) is the SOT323 part and plain BSS138 (DS30144) is SOT23 only, so
+  `gen_schematic.py` now writes `BSS138W` on all six SOT-323 FETs of the power-good sheet.
+  The -15 V guard rules in `datasheet_rules.py` used to find Q42 as the only `BSS138W`;
+  they now find it by its drain on `PGN_15V` (two `fetdrive` rules in place of four, so
+  394 / 394). The board was not touched.
 - **Widths:** where a signal track changed width between two runs, both got one width
   (52 places): the wider where the narrower run clears at it (41), else the narrower
   where the wider run was the shorter one (11). No net's narrowest track got narrower.

@@ -32,6 +32,7 @@ from verify_netlist import load
 # BSS138DW (Diodes ds30203): 1 S, 2 G, 6 D and 4 S, 5 G, 3 D.
 NFET_ELEMENTS = (
     ('BSS138', '1', '2', '3'),
+    ('BSS138W', '1', '2', '3'),
     ('BSS138DW', '2', '1', '6'),
     ('BSS138DW', '5', '4', '3'),
 )
@@ -326,11 +327,10 @@ RULES = [
     ('nc', 'MCP23S08-E/ML', '12'),
     ('nc', 'MCP23S08-E/ML', '14'),
     # -15 V guard: an unpowered LT3097 cannot pull PGN low, so the midpoint of two
-    # 470k between the rails turns this FET on when -15 V is missing
-    ('net', 'BSS138W', '3', 'PGN_15V'),
-    ('net', 'BSS138W', '2', 'GND'),
-    ('between', '470k', ('NET', '+15V'), ('BSS138W', '1')),
-    ('between', '470k', ('NET', '-15V'), ('BSS138W', '1')),
+    # 470k between the rails turns this FET on when -15 V is missing. Found by its
+    # drain on PGN_15V (expander pin 10): the whole stage uses BSS138W
+    ('fetdrive', 'MCP23S08-E/ML', '10', '470k', '+15V'),
+    ('fetdrive', 'MCP23S08-E/ML', '10', '470k', '-15V'),
     ('net', 'ESP32-S3-WROOM-2-N32R16V', '12', 'CS_EN_N'),
     # compressor relay driver (same stage as the amplifier REM switch)
     ('net', 'BSS138', '2', 'GND'),
