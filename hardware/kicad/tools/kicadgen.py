@@ -1163,6 +1163,7 @@ AUTO_LIBS = {
     'Reference_Voltage:LM4040DBZ-5',
     'Reference_Voltage:LM4040DBZ-2.5',
     'Transistor_FET:BSS138',
+    'cryocooler:BSS138W',
     'Transistor_FET:BSS84',
     'power:PWR_FLAG',
 }

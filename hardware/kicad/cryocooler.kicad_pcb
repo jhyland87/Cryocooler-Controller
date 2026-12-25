@@ -196,7 +196,7 @@
 				)
 			)
 		)
-		(property "Description" "2A, 1.1MHz Buck DC/DC Converter, fixed 5.0V output voltage, TSOT-23-6"
+		(property "Description" "Buck regulator: 12 V to the +5V rail"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -552,7 +552,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Input capacitor for the ADP5071 U20 (+5V_PS15)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -714,7 +714,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper feedback resistor setting +3V3 (TPS62822 FB)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -876,7 +876,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor on the WS2812B data line: damps ringing"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1038,7 +1038,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency decoupling capacitor for the ISOW7741 DC-DC supply pin VDD"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1200,7 +1200,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower feedback resistor setting +3V3 (TPS62822 FB)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -1365,7 +1365,7 @@
 				)
 			)
 		)
-		(property "Description" "Fuse"
+		(property "Description" "Backup input fuse (5 A) on the 12 V input"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1573,7 +1573,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor of the INA239 input filter (IN- / VBUS side)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -1735,7 +1735,7 @@
 				)
 			)
 		)
-		(property "Description" "TI dual 40 V rail-to-rail input/output op amp, 4.5 MHz, 10 pA bias, WSON-8 2 x 2 mm, thermal pad to V-"
+		(property "Description" "Dual op amp. A: amplifies the DDS sine by 16.3 into the AD5453 reference. B: current-to-voltage output stage of the AD5453"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1990,7 +1990,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor of the INA239 input filter (IN+ side)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2152,7 +2152,7 @@
 				)
 			)
 		)
-		(property "Description" "Allegro isolated power monitor IC, +/-15 A, 5 V supply, SPI, SOIC-16W"
+		(property "Description" "Isolated-side power monitor: measures the cryocooler drive current (+-15 A Hall) and voltage, read over SPI"
 			(at 3.74 3.74 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -2610,7 +2610,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Input capacitor for the ADP5071 U20 (+5V_PS15)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2771,7 +2771,7 @@
 				)
 			)
 		)
-		(property "Description" "USB 2.0-only 16P Type-C Receptacle connector"
+		(property "Description" "USB-C receptacle: native USB console and firmware upload, and 5 V for the logic when 12 V is absent"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -3115,7 +3115,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LT3097 SETP resistor: sets the positive output (100 uA x 147 k = 14.7 V)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3276,7 +3276,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor on the +15 V rail (LT3097)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3437,7 +3437,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor on the -15 V rail (LT3097)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -3599,7 +3599,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "IO11 activity LED (green): brightness follows the pin voltage"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3799,7 +3799,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the DISP_DC buffer U31 (+3V3)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3962,7 +3962,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Bias resistor to ground for the U5A input after the coupling capacitor C43"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4124,7 +4124,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Gate-source capacitor on Q1: keeps it off during a hot plug"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -4287,7 +4287,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for PUMP_PWM: holds the pump driver on (0 % drive) at reset"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4450,7 +4450,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "-15 V power-good LED: green = good, red = bad"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4652,7 +4652,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: -15 V rail"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4752,7 +4752,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the display supply at J15 (+3V3)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -5021,7 +5021,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the 5 V buck regulator U15 (LC filter with L1)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5183,7 +5183,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bypass capacitor on the AD9837 internal 2.5 V regulator (CAP/2.5V)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -5345,7 +5345,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LT3097 SETN resistor: sets the negative output (100 uA x 147 k = -14.7 V)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5507,7 +5507,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the AMP_REM line: defined low when off, and the return path for the red LED"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -5668,7 +5668,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Cryocooler drive out (+ / - / GND), after the ACS37800 current path"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6222,7 +6222,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "Isolated 5 V rail indicator LED (green)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6421,7 +6421,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Radiator fan header (4-pin PWM): GND, +12 V, tach, PWM"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -6707,7 +6707,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: sine drive signal at the amplifier output jack"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6807,7 +6807,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "IO13 activity LED (green): brightness follows the pin voltage"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7007,7 +7007,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the touch controller U27 (+3V3)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -7169,7 +7169,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Feed-forward capacitor across the upper +3V3 feedback resistor R94"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7331,7 +7331,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Feedback resistor from ADP5071 FB2 to VREF: with R72 it sets -16.5 V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7493,7 +7493,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk decoupling capacitor for the display supply at J15 (+3V3)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -7655,7 +7655,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for STATUS_RGB: buffer input defined while GPIO38 floats"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -7817,7 +7817,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Gain-setting resistor to ground of the U5A stage (gain 16.3)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7979,7 +7979,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the LT3097 -15 V power-good threshold divider (PGFBN)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -8144,7 +8144,7 @@
 				)
 			)
 		)
-		(property "Description" "RF Module, ESP32-S3 SoC, Wi-Fi 802.11b/g/n, Bluetooth, BLE, 32-bit, 3.3V, onboard antenna, SMD"
+		(property "Description" "ESP32-S3 module (32 MB flash, 16 MB PSRAM): runs the cooldown state machine, WiFi dashboard and every peripheral on this board"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8860,7 +8860,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LED current-set resistor for the IO7 LED driver (I = Vpin / 6.6 k)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9021,7 +9021,7 @@
 				)
 			)
 		)
-		(property "Description" "AOS P-channel MOSFET, -30 V, 11 mOhm at -10 V, 3 x 3 mm DFN"
+		(property "Description" "High-side P-FET power switch: connects the 12 V input (VIN) to the switched rail (VSW)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -9303,7 +9303,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor from the flow sensor output to GPIO18: limits the current on a 12 V short"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9466,7 +9466,7 @@
 				)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode"
+		(property "Description" "TVS diode on the 12 V input: clamps surges, and blows the fuse on reverse polarity"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9746,7 +9746,7 @@
 				)
 			)
 		)
-		(property "Description" "Analog Devices 14-bit current-output multiplying DAC, SPI, 3 x 3 mm LFCSP-8 (CP-8-3). VREF and RFB limited to +/-12 V"
+		(property "Description" "14-bit multiplying DAC: sets the sine amplitude over SPI"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -10141,7 +10141,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk decoupling capacitor for the AD5453 U6 (+3V3_SG)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10305,7 +10305,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: -16.5 V pre-regulated rail"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10405,7 +10405,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series output resistor: isolates U5B from the cable capacitance"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10567,7 +10567,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the compressor relay LED D3"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -10729,7 +10729,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for DISP_RST (GPIO46 strap: holds its default low level at reset)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -10890,7 +10890,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "General-purpose I/O header: GPIO11 and GND"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11162,7 +11162,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky diode"
+		(property "Description" "Rectifier diode of the ADP5071 boost converter (+16.5 V)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11452,7 +11452,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the Q52 gate: red die on when Q24 is off"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -11615,7 +11615,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the Q51 gate: red die on when Q23 is off"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -11777,7 +11777,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bypass capacitor on the ADP5071 internal regulator (VREG)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11939,7 +11939,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the ALERT LED D6"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12101,7 +12101,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the status LED D13 (+5V)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12262,7 +12262,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "Power button: tap for on, hold for off"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -12526,7 +12526,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Feed resistor from VIN to the 5 V shunt reference U12"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -12688,7 +12688,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the Q25 gate: backlight off until the expander drives DISP_BL_EN"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12850,7 +12850,7 @@
 				)
 			)
 		)
-		(property "Description" "Analog Devices dual boost + inverting DC/DC, 2 A / 1 A switches, 4 x 4 mm LFCSP-20. Exposed pad 21 to AGND"
+		(property "Description" "Dual switching converter: boosts 5 V to +16.5 V and inverts it to -16.5 V ahead of the linear regulator"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -13455,7 +13455,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the green die of D12"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -13616,7 +13616,7 @@
 				)
 			)
 		)
-		(property "Description" "DC Barrel Jack with an internal switch"
+		(property "Description" "12 V DC input jack (5.5 x 2.1 mm, centre positive)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13977,7 +13977,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper feedback resistor setting the +16.5 V rail (ADP5071 FB1)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14138,7 +14138,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor on the -15 V rail (LT3097)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14302,7 +14302,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Boost inductor of the ADP5071 positive converter (+16.5 V)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14452,7 +14452,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series gate resistor from GPIO9 (FAN_PWM) to the fan driver"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14615,7 +14615,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for PG_15V (the AND of both power-good nodes)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -14779,7 +14779,7 @@
 				)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"
+		(property "Description" "Addressable RGB status LED (fault / ready indication)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15063,7 +15063,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ACS37800 U18 (isolated 5 V)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15224,7 +15224,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Coolant pump header (4-pin PWM): GND, +12 V, tach, PWM"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15507,7 +15507,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Zero-ohm link from the U5B output to the AD5453 feedback resistor (RFB)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15769,7 +15769,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "+15 V power-good LED: green = good, red = bad"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15969,7 +15969,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the isolated 5 V LED D10"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16132,7 +16132,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Inductor of the ADP5071 inverting converter (-16.5 V)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16282,7 +16282,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the PGP_15V node divider (+15 V to about 3.2 V)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16443,7 +16443,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor across the LT3097 SETP resistor: filters reference noise and sets the soft start"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16482,26 +16482,6 @@
 		(sheetname "/LDO +-15V/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.711252 -0.91)
-			(end 0.711252 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a049793f-870a-40f6-9555-0ccce5e7f33e")
-		)
-		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "441b7883-aae9-4c6e-91dc-4742d2334543")
-		)
 		(fp_rect
 			(start -2.3 -1.15)
 			(end 2.3 1.15)
@@ -16604,7 +16584,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x04, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "IMU cable header: SPI, chip select, two interrupts and 3.3 V to the LSM6DSOX on the cryocooler"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -16864,7 +16844,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LED current-set resistor for the IO11 LED driver (I = Vpin / 6.6 k)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -17025,7 +17005,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Feedback trim resistor of the U5A gain stage, in series with R35"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -17287,7 +17267,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the green die of D11"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17451,7 +17431,7 @@
 				)
 			)
 		)
-		(property "Description" "HCMOS Crystal Clock Oscillator, 2.5x2.0 mm SMD"
+		(property "Description" "16 MHz oscillator: master clock for the AD9837 DDS"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17728,7 +17708,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the red die of D12"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -17892,7 +17872,7 @@
 				)
 			)
 		)
-		(property "Description" "Schottky diode"
+		(property "Description" "Rectifier diode of the ADP5071 inverting converter (-16.5 V)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18182,7 +18162,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Compensation resistor on ADP5071 COMP2 (inverting loop), in series with C55"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -18343,7 +18323,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Amplifier output in (+ / -): the cryocooler drive from the audio amplifier"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18372,7 +18352,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -3.5 2.95)
-			(end -3.5 11.75)
+			(end -3.5 8.455)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -18412,7 +18392,7 @@
 		)
 		(fp_line
 			(start 8.5 2.95)
-			(end 8.5 11.75)
+			(end 8.5 8.455)
 			(stroke
 				(width 0.12)
 				(type solid)
@@ -18618,7 +18598,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "General-purpose I/O header: GPIO5 and GND"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18888,7 +18868,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "Compressor relay state LED: green = on, red = off"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19088,7 +19068,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the Q6 gate: holds the REM switch off"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19250,7 +19230,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the LT3097 -15 V power-good threshold divider (PGFBN)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19412,7 +19392,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency decoupling capacitor for the ISOW7741 supply VISOIN"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19574,7 +19554,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bootstrap capacitor for the 5 V buck U15 high-side driver (SW to BST)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -19736,7 +19716,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the INA239 ALERT output (open drain)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19898,7 +19878,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LED current-set resistor for the IO13 LED driver (I = Vpin / 6.6 k)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20060,7 +20040,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Filter capacitor on the coolant NTC ADC input"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20224,7 +20204,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: +15 V rail"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20323,7 +20303,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the 5 V buck regulator U15 (LC filter with L1)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20486,7 +20466,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the -15 V guard divider (+15 V to the Q42 gate)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20648,7 +20628,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "BOOT button: pulls GPIO0 low to enter the USB download mode"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -20868,7 +20848,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the LTC2954 U11 (VIN)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21030,7 +21010,7 @@
 				)
 			)
 		)
-		(property "Description" "Analog Devices programmable waveform generator, 28-bit, 16 MHz MCLK (B grade), 2.3-5.5 V, AD9833 register set and pin numbers, LFCSP-WD-10 3 x 3 mm with exposed pad to ground"
+		(property "Description" "DDS waveform generator: makes the sine that drives the cryocooler, frequency set over SPI"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21469,7 +21449,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series gate resistor from LTC2954 EN# to Q1: with C80 it sets the turn-on ramp"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21630,7 +21610,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Output inductor of the 3.3 V buck regulator U16 (LC filter with C5)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21845,7 +21825,7 @@
 				)
 			)
 		)
-		(property "Description" "Push button switch, generic, two pins"
+		(property "Description" "RESET button: pulls ESP32 EN low"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22064,7 +22044,7 @@
 				)
 			)
 		)
-		(property "Description" "Same Sky 3.5 mm mono jack with tip switch, right angle, SMT"
+		(property "Description" "3.5 mm jack: sine drive signal out to the amplifier input"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22440,7 +22420,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the PGN_15V node divider (+15 V to about 3.2 V)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -22604,7 +22584,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: DDS output sine (AD9837 VOUT)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22812,7 +22792,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the Q8 gate: holds the relay switch off"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -22974,7 +22954,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the oscillator U3 (+3V3_SG)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -23135,7 +23115,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk capacitor on +12V at the fan and pump headers"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23297,7 +23277,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Compensation capacitor on ADP5071 COMP1, in series with R68"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23458,7 +23438,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the power mux U28 and input capacitor of the 3.3 V buck U16 (+5V_OR)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23620,7 +23600,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the LT3097 +15 V power-good threshold divider (PGFBP)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23782,7 +23762,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the COMP_RELAY line: defined low when off, and the return path for the red LED"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -23944,7 +23924,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ISOW7741 logic supply VIO (+3V3)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24106,7 +24086,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Feedback resistor from the -16.5 V rail to ADP5071 FB2"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -24270,7 +24250,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: +16.5 V pre-regulated rail"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24370,7 +24350,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the Q5 gate: REM off while GPIO6 floats"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -24532,7 +24512,7 @@
 				)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "Zero-ohm jumper: +5V_OR to the isolated supply (+5V_ISO)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -24696,7 +24676,7 @@
 				)
 			)
 		)
-		(property "Description" "Analog Devices dual 500 mA positive/negative ultra-low noise LDO with power good, 22-lead DFN. Pads 23 (GND) and 24 (INN) are the exposed pads"
+		(property "Description" "Dual low-noise linear regulator: makes the +-15 V analog rails (about +-14.7 V) and their power-good flags"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25033,7 +25013,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency input bypass capacitor for the 5 V buck U15 (+12V)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25194,7 +25174,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the display backlight LEDs (from +5V_OR)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -25234,26 +25214,6 @@
 		(sheetname "/Display/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.727064 0.91)
-			(end 0.727064 0.91)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "af5191b4-a531-469c-850f-2aa6aafc71fb")
-		)
-		(fp_line
-			(start -0.727064 -0.91)
-			(end 0.727064 -0.91)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "2dd7dabc-abfe-4543-9f9d-d202dc7e083d")
-		)
 		(fp_rect
 			(start -2.28 -1.13)
 			(end 2.28 1.13)
@@ -25356,7 +25316,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Input capacitor for the 5 V buck U15 (+12V)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -25395,26 +25355,6 @@
 		(sheetname "/Rails 5V 3V3/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "53c726c2-1ff4-4729-8089-e081f098038d")
-		)
-		(fp_line
-			(start -0.711252 -0.91)
-			(end 0.711252 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a900d972-b27d-47d6-a809-7df6281f62b6")
-		)
 		(fp_rect
 			(start -2.3 -1.15)
 			(end 2.3 1.15)
@@ -25520,7 +25460,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Test point: U5A output (the amplified sine into the AD5453 reference)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25620,7 +25560,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "Status LED: red = standby (12 V present, off), green = on"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -25820,7 +25760,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "IO7 activity LED (green): brightness follows the pin voltage"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26020,7 +25960,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for FAN_PWM: holds the fan driver on (0 % drive) at reset"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26183,7 +26123,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the GPIO expander U25 (+3V3)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26345,7 +26285,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the green die of D7 (from +5V)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26507,7 +26447,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "IO5 activity LED (green): brightness follows the pin voltage"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -26706,7 +26646,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor on the +15 V rail (LT3097)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26868,7 +26808,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency input bypass capacitor for the ADP5071 U20"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -27030,7 +26970,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "INA239 ALERT indicator LED (red)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27228,7 +27168,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Output inductor of the 5 V buck regulator U15 (LC filter with C2 / C4)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -27443,7 +27383,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the LT3097 +15 V power-good threshold divider (PGFBP)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -27605,7 +27545,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bypass capacitor on the ADP5071 reference (VREF)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -27767,7 +27707,7 @@
 				)
 			)
 		)
-		(property "Description" "onsemi dual common-anode 9.1 V Zener, SOT-23. Pins 1 and 2 with pin 3 open form a bidirectional clamp"
+		(property "Description" "Zener clamp: limits the AD5453 VREF input to about +-9.8 V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28148,7 +28088,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Bulk capacitor on the 12 V input rail (VIN)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28599,7 +28539,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Feedback resistor of the U5A gain stage (with R92: 50.6 k)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -28761,7 +28701,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LED current-set resistor for the IO5 LED driver (I = Vpin / 6.6 k)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -28923,7 +28863,7 @@
 				)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "Zero-ohm jumper: +5V to the +-15 V converter (+5V_PS15)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29084,7 +29024,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the -16.5 V converter and input capacitor of the LT3097 negative channel"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29245,7 +29185,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk output capacitor on the ISOW7741 isolated output VISOOUT"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29406,7 +29346,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk capacitor on +12V at the fan and pump headers"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29568,7 +29508,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower feedback resistor setting the +16.5 V rail (ADP5071 FB1)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29730,7 +29670,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the AD5453 U6 (+3V3_SG)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -29892,7 +29832,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "IO12 activity LED (green): brightness follows the pin voltage"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30091,7 +30031,7 @@
 				)
 			)
 		)
-		(property "Description" "Polarized capacitor"
+		(property "Description" "Bulk capacitor on the +12V rail after the shunt"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30542,7 +30482,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "LED current-set resistor for the IO12 LED driver (I = Vpin / 6.6 k)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30704,7 +30644,7 @@
 				)
 			)
 		)
-		(property "Description" "Kingbright green/red bi-colour LED, independent dies, 0.65 x 0.65 x 0.25 mm. Green VF 2.85 V typ / 3.3 V max, red 1.95 V / 2.3 V max at 5 mA; 10 mA max, VR 5 V"
+		(property "Description" "Amplifier REM state LED: green = on, red = off"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30904,7 +30844,7 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "Ferrite bead in the isolated DC-DC ground return (GND2 to ISO_GND)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31046,7 +30986,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ACS37800 U18 (isolated 5 V)"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -31208,7 +31148,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the Q1 gate: holds the power switch off"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -31370,7 +31310,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the amplifier REM LED D2"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -31532,7 +31472,7 @@
 				)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Drives the red die of D12 while the -15 V node is bad"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31894,7 +31834,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Bias resistor holding KILL# high from the 5 V reference until the ESP32 takes over"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32164,7 +32104,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Compensation resistor on ADP5071 COMP1 (boost loop), in series with C79"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32326,7 +32266,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connectable mounting pin connector, single row, 01x14, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Display FPC connector (14-pin, 0.5 mm): SPI, control lines, backlight and the raw resistive touch lines of the 2.4 inch ST7789V panel"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32795,7 +32735,7 @@
 				)
 			)
 		)
-		(property "Description" "test point"
+		(property "Description" "Ground loop for the scope ground clip"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -32959,7 +32899,7 @@
 				)
 			)
 		)
-		(property "Description" "TI 2 A synchronous buck, 2.4-5.5 V in, 2.2 MHz, adjustable, VSON-HR-8 1.5 x 2 mm"
+		(property "Description" "Buck regulator: +5V_OR to the +3V3 logic rail"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33290,7 +33230,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor across the LT3097 SETN resistor: filters reference noise and sets the soft start"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -33329,26 +33269,6 @@
 		(sheetname "/LDO +-15V/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.711252 0.91)
-			(end 0.711252 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "8488f80b-9be0-4f21-8f2c-c311cf912f3b")
-		)
-		(fp_line
-			(start -0.711252 -0.91)
-			(end 0.711252 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "db15a37e-b703-413b-9b94-75a5cce3a334")
-		)
 		(fp_rect
 			(start -2.3 -1.15)
 			(end 2.3 1.15)
@@ -33452,7 +33372,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency bypass capacitor on the +3V3 rail at the buck output"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33617,7 +33537,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Timing capacitor on LTC2954 PDT: sets the long-press power-down delay"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -33785,7 +33705,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the TPS2116 PR1 divider: sets the +5V to USB changeover threshold"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -33953,7 +33873,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the op amp U5 (-15 V)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -34122,7 +34042,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23"
+		(property "Description" "High-side P-FET: switches +12 V onto the compressor relay coil"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -34513,7 +34433,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Four isolated resistors in one 2.0 x 1.0 mm package (Yageo YC124), one element per unit"
+		(property "Description" "Fan and pump tach lines: a pull-up to +3V3_COOL and a series resistor to the GPIO for each (4.7 k)"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -34768,7 +34688,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Microchip 8-bit I/O expander, SPI (modes 0,0 and 1,1), 10 MHz at 2.7-5.5 V, QFN-20 4 x 4 mm with exposed pad"
+		(property "Description" "SPI GPIO expander: reads the +-15 V power-good flags, the INA239 alert and the touch interrupt, and drives the display backlight enable"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -35377,7 +35297,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for ESP32 GPIO0 (BOOT strap: normal boot)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -35545,7 +35465,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Compressor relay coil output: switched +12 V and GND"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -35822,7 +35742,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 3-line to 8-line decoder, 1.65-3.6 V, inputs tolerate 5.5 V, active-low outputs, VQFN-16 (RGY)"
+		(property "Description" "3-to-8 decoder: makes eight SPI chip selects (one low at a time) from three ESP32 address lines and an enable"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -36507,7 +36427,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "USB-C CC1 pull-down (Rd, 5.1 k): tells the host this is a device"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -36676,7 +36596,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Debounce capacitor on the BOOT button line (GPIO0)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -36845,7 +36765,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "USB VBUS filter capacitor at connector J1"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -37014,7 +36934,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "-15 V guard: pulls PGN_15V low when the -15 V rail is missing"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -37383,7 +37303,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the LED driver op amps U43 / U44 (+5V_OR)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -37551,7 +37471,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Inverter: makes the active-low PG_15V_N flag for GPIO43"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -37920,7 +37840,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor for ADS1220 AIN0 (RTD sense): input filter and protection"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -38089,7 +38009,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ADS1220 U14 (+3V3_CH)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -38258,7 +38178,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI quad 40 V rail-to-rail input/output op amp, 1.1 MHz, 10 pA bias, inputs rated for differential voltages up to the supply, X2QFN-14 2 x 2 mm"
+		(property "Description" "Quad op amp: LED drivers for IO11 and IO12 (two sections spare, wired as followers)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -38743,7 +38663,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Alphacool ES coolant NTC (10 k) header"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -39018,7 +38938,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Level shifter for the compressor relay switch: GPIO16 high pulls the Q8 gate low"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -39407,7 +39327,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Littelfuse 4-channel 5 V ESD clamp, 0.2 pF, +22/-10 kV IEC contact, 1 uA max leakage at 5 V, DFN-5 1.0 x 0.6 mm. Each I/O clamps to GND"
+		(property "Description" "ESD clamp array on the four PT1000 cable lines at J10"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -39638,7 +39558,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the IO13 sense divider (pin to the LED driver input)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -39810,7 +39730,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the IO13 header pin"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -39988,7 +39908,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for CS_ADDR_C (GPIO45 strap: holds its default low level)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -40156,7 +40076,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the -16.5 V converter and input capacitor of the LT3097 negative channel"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -40324,7 +40244,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the gated ACS_SCK line: idles high (SPI mode 3) while gate U41 is off"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -40492,7 +40412,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "Ferrite bead between the isolated DC-DC output (VISOOUT) and the isolated 5 V rail: filters converter noise"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -40641,7 +40561,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Reference resistor Rref (3.9 k): the RTD current returns through it and its voltage is the ADC reference"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -40812,7 +40732,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Four isolated resistors in one 2.0 x 1.0 mm package (Yageo YC124), one element per unit"
+		(property "Description" "Lower resistors of the IO5, IO7, IO11, IO12 sense dividers; with RN4 they also pull an open pin low"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -41066,7 +40986,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "General-purpose I/O header: GPIO13 and GND"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -41341,7 +41261,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Nexperia single-supply translating buffer: VIH 1.37 V at VCC 3.0-3.3 V, so 1.8 V logic in, VCC-level out; inputs 5 V tolerant. X2SON5 SOT1226-3 0.8 x 0.8 mm. Pin 1 is n.c.; tied to GND to escape the centre GND land"
+		(property "Description" "1.8 V to 3.3 V buffer: lifts DISP_DC from GPIO48 (a 1.8 V pin on this module) to the display"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -41657,7 +41577,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the ACS37800 voltage sense divider (4 x 1 M over 4.02 k)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -41826,7 +41746,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Gate-drain capacitor on Q1: slows the turn-on ramp to limit inrush"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -41994,7 +41914,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor on the ISOW7741 isolated output VISOOUT"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -42153,7 +42073,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "Zero-ohm jumper: +3V3 to the cold head ADC (+3V3_CH)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -42326,7 +42246,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the IO12 header pin"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -42504,7 +42424,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the TPS2116 PR1 divider: sets the +5V to USB changeover threshold"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -42671,7 +42591,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Voltage sense divider, upper string 4 of 4 (drive voltage to ACS37800 VINP)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -42713,26 +42633,6 @@
 		(sheetname "/Amp Current/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.727064 -0.91)
-			(end 0.727064 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "3d396bc5-5396-4409-81ce-6925247adc18")
-		)
-		(fp_line
-			(start -0.727064 0.91)
-			(end 0.727064 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "16d172f9-f40d-448d-b6bd-eb66ccafb2f2")
-		)
 		(fp_rect
 			(start -2.28 1.13)
 			(end 2.28 -1.13)
@@ -42840,7 +42740,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "5.000V Precision Micropower Shunt Voltage Reference, SOT-23"
+		(property "Description" "5 V shunt reference: clamps the KILL# bias taken from VIN"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -43229,7 +43129,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Differential filter capacitor across the ADS1220 RTD sense inputs"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -43398,7 +43298,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for ACS_CS: ACS37800 deselected and both bus gates closed while GPIO17 floats at reset"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -43565,7 +43465,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 85 V, 16-bit SPI power monitor with 5 uV offset, VSSOP-10"
+		(property "Description" "Power monitor: measures the 12 V rail voltage, current and power across shunt R78, on the shared SPI bus"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -43960,7 +43860,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "USB-C CC2 pull-down (Rd, 5.1 k): tells the host this is a device"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -44129,7 +44029,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the Q7 gate: relay off while GPIO16 floats"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -44298,7 +44198,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the PGN_15V node divider"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -44469,7 +44369,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Four isolated resistors in one 2.0 x 1.0 mm package (Yageo YC124), one element per unit"
+		(property "Description" "Series protection resistors (100 R) between GPIO5, 7, 11, 12 and their headers"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -44728,7 +44628,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the IO5 header pin"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -44906,7 +44806,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Dual NMOS transistor, 6 pin package"
+		(property "Description" "Dual N-FET: open-drain PWM drivers for the fan and the pump"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45267,7 +45167,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Amplifier remote (REM) output: 12 V turns the audio amplifier on"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -45536,7 +45436,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the power button line"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -45713,7 +45613,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "onsemi 6-channel C-R-C EMI filter with ESD clamps: 100 ohm, 17 pF each side, 5 V, +/-15 kV IEC contact, DFN12 3.0 x 1.35 mm. Channels 1-12, 2-11, 3-10, 4-9, 5-8, 6-7"
+		(property "Description" "Six-channel EMI filter and ESD clamp (100 R series, 17 pF) on the IMU cable signals"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -46020,7 +45920,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency decoupling capacitor on the ISOW7741 output VISOOUT"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -46179,7 +46079,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the LED driver op amps U43 / U44 (+5V_OR)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -46347,7 +46247,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Reset delay capacitor on ESP32 EN (RC with R1)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -46516,7 +46416,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 24-bit, 2-kSPS, 4-channel delta-sigma ADC with SPI, PGA and IDACs, VQFN-16 (RVA). Thermal pad to AVSS"
+		(property "Description" "24-bit ADC: ratiometric 4-wire PT1000 measurement of the cold head temperature, on the shared SPI bus"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -47095,7 +46995,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "Zero-ohm jumper: +3V3 to the signal generator (+3V3_SG)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -47264,7 +47164,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Ferrite bead"
+		(property "Description" "Ferrite bead: filters buck regulator noise from the cold head ADC supply"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -47432,7 +47332,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "-0.13A Id, -50V Vds, P-Channel MOSFET, SOT-23"
+		(property "Description" "High-side P-FET: switches +12 V onto the amplifier REM line"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -47821,7 +47721,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Level shifter for the amplifier REM switch: GPIO6 high pulls the Q6 gate low"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -48210,7 +48110,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the red die of D11"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -48378,7 +48278,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor for the ADS1220 excitation current output (AIN3) to the RTD: limits the voltage if the cable shorts"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -48546,7 +48446,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor on the AD9837 DAC bias pin (COMP to VDD)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -48715,7 +48615,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ACS bus gates U41 / U42 (+3V3)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -48883,7 +48783,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for CS_EN_N: keeps decoder U32 disabled, so every chip select is high, until firmware runs"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -49054,7 +48954,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Four isolated resistors in one 2.0 x 1.0 mm package (Yageo YC124), one element per unit"
+		(property "Description" "Pull-up resistors (10 k to +3V3_COOL) for the fan PWM, pump PWM and flow tach lines; one element spare"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -49309,7 +49209,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series gate resistor from GPIO6 (AMP_REM_EN) to Q5"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49478,7 +49378,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk decoupling capacitor for the ESP32 module U1 (+3V3)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -49648,7 +49548,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI single 3-state buffer, 1.65-5.5 V, output off while OE is high (ten 5.3 ns, tdis 5 ns max at 3.3 V), SON-6 DRY 1.45 x 1.0 mm. Pin 5 is not connected"
+		(property "Description" "Tri-state gate: passes SPI_SCK to the isolator only while ACS_CS is low"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -49919,7 +49819,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the level shifter U24 (+5V)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50087,7 +49987,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current shunt (15 mOhm) in the switched 12 V rail, sensed by the INA239"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50256,7 +50156,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the 3.3 V buck regulator U16 (LC filter with L4)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -50425,7 +50325,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk decoupling capacitor for the touch controller U27 (+3V3)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50594,7 +50494,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the -15 V guard divider (Q42 gate to -15 V)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -50763,7 +50663,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Pushbutton on/off controller with open-drain EN# output, 3 x 2 mm DFN-8 (DDB). Exposed pad 9 may float or go to GND"
+		(property "Description" "Push-button on/off controller: drives the power switch Q1, asks the ESP32 to shut down (INT#) and cuts power on KILL# or a long press"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -51164,7 +51064,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ACS bus gates U41 / U42 (+3V3)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -51332,7 +51232,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the IO13 sense divider; with R503 it also pulls an open pin low"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -51500,7 +51400,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series gate resistor from GPIO14 (PUMP_PWM) to the pump driver"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -51668,7 +51568,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Drives the red die of D11 while the +15 V node is bad"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -52036,7 +51936,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Lower resistor of the PGP_15V node divider"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -52205,7 +52105,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Differential filter capacitor across the INA239 shunt inputs"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -52374,7 +52274,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Compensation capacitor across the AD5453 output stage U5B: stability"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -52543,7 +52443,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor from GPIO10 (PWR_KILL) to the LTC2954 KILL# pin"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -52712,7 +52612,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency decoupling capacitor for the ISOW7741 logic supply VIO"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -52881,7 +52781,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Upper resistor of the coolant NTC divider (10 k to +3V3_COOL)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53054,7 +52954,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the IO11 header pin"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -53232,7 +53132,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor for ADS1220 AIN1 (RTD sense): input filter and protection"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -53401,7 +53301,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Littelfuse 4-channel 5 V ESD clamp, 0.2 pF, +22/-10 kV IEC contact, 1 uA max leakage at 5 V, DFN-5 1.0 x 0.6 mm. Each I/O clamps to GND"
+		(property "Description" "ESD clamp array on the fan tach, pump tach, flow and NTC lines (GPIO side)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -53632,7 +53532,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency bypass capacitor on the +12V rail after the shunt"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -53801,7 +53701,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk decoupling capacitor for the AD9837 U4 (+3V3_SG)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -53970,7 +53870,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Filter capacitor across the reference resistor R62"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -54139,7 +54039,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor from the PG_15V_N flag to GPIO43 (TXD0 drives during boot)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -54308,7 +54208,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the INA239 U23 (+3V3)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -54479,7 +54379,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI single 3-state buffer, 1.65-5.5 V, output off while OE is high (ten 5.3 ns, tdis 5 ns max at 3.3 V), SON-6 DRY 1.45 x 1.0 mm. Pin 5 is not connected"
+		(property "Description" "Tri-state gate: puts the ACS37800 MISO on the shared bus only while ACS_CS is low (the ACS37800 never releases MISO)"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -54749,7 +54649,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Alphacool ES flow sensor header: GND, +12 V, flow pulses"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -55040,7 +54940,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Four isolated resistors in one 2.0 x 1.0 mm package (Yageo YC124), one element per unit"
+		(property "Description" "Upper resistors of the IO5, IO7, IO11, IO12 sense dividers (pin to the LED driver input)"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -55295,7 +55195,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 4-wire resistive touch-screen controller, 12-bit SPI ADC, DOUT high-Z with CS high, VQFN-16 (RGV)"
+		(property "Description" "Resistive touch controller (SPI): reads the panel X/Y lines and raises PENIRQ on a touch"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -55874,7 +55774,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ISOW7741 isolated-side supply VISOIN"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -56043,7 +55943,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the AD9837 U4 (+3V3_SG)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -56212,7 +56112,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Drives the green die of D12 while the -15 V node is good"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -56581,7 +56481,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Jumper, 2-pole, closed/bridged"
+		(property "Description" "Zero-ohm jumper: +3V3 to the water cooling pull-ups (+3V3_COOL)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -56750,7 +56650,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for CS_ADDR_A (GPIO3 strap: keeps the default USB-JTAG)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -56920,7 +56820,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Zener diode"
+		(property "Description" "Zener clamp: limits the Q1 gate-source voltage to 15 V"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -57215,7 +57115,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Common-mode filter capacitor on ADS1220 AIN0"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57384,7 +57284,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Power-good interlock: in series with Q5, so REM can only turn on while both +-15 V rails are good (PG_15V)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -57772,7 +57672,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output capacitor of the +16.5 V converter and input capacitor of the LT3097 positive channel"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -57941,7 +57841,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+		(property "Description" "USB ESD clamp on D+, D- and VBUS at the USB-C connector J1"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58178,7 +58078,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Cold head PT1000 sensor, 4-wire"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58394,7 +58294,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-down resistor for the U31 buffer input: DISP_DC defined while GPIO48 floats"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -58562,7 +58462,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Bleed resistor to ground on the sine output after the coupling capacitor C8"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58731,7 +58631,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for ESP32 EN; with C42 it forms the power-on reset delay"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -58904,7 +58804,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 1-channel 5.5 V ESD clamp, 0.42 pF, DPY 0.6 x 1 mm"
+		(property "Description" "ESD clamp on the IO7 header pin"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -59081,7 +58981,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "General-purpose I/O header: GPIO12 and GND"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -59356,7 +59256,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series protection resistor (100 R) between GPIO13 and its header J20"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -59524,7 +59424,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Coupling capacitor: removes the DC offset of the DDS output ahead of U5A"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -59693,7 +59593,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Input capacitor on the USB VBUS side of the power mux U28"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -59861,7 +59761,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Dual schottky barrier diode, common anode, SOT-323"
+		(property "Description" "Dual Schottky (common anode): ANDs the two power-good nodes into PG_15V"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60230,7 +60130,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the LTC2954 INT# output to GPIO1"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -60399,7 +60299,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Drives the green die of D11 while the +15 V node is good"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -60767,7 +60667,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Voltage sense divider, upper string 2 of 4 (drive voltage to ACS37800 VINP)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -60809,26 +60709,6 @@
 		(sheetname "/Amp Current/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.727064 -0.91)
-			(end 0.727064 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "72b9f144-32ee-4f16-92b2-e99e27cdc3d4")
-		)
-		(fp_line
-			(start -0.727064 0.91)
-			(end 0.727064 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "44b4e82b-22f2-446c-aed3-3c001fc81253")
-		)
 		(fp_rect
 			(start -2.28 1.13)
 			(end 2.28 -1.13)
@@ -60936,7 +60816,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Output coupling capacitor: blocks DC on the sine to the amplifier"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -61104,7 +60984,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "General-purpose I/O header: GPIO7 and GND"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61378,7 +61258,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Voltage sense divider, upper string 3 of 4 (drive voltage to ACS37800 VINP)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -61420,26 +61300,6 @@
 		(sheetname "/Amp Current/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.727064 0.91)
-			(end 0.727064 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "2cbd45ee-7bb4-495f-8ae4-384a5097d6ee")
-		)
-		(fp_line
-			(start -0.727064 -0.91)
-			(end 0.727064 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "5313d11b-3db3-4bd8-a3ac-90a71915b583")
-		)
 		(fp_rect
 			(start -2.28 1.13)
 			(end 2.28 -1.13)
@@ -61547,7 +61407,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Bulk input capacitor for the ISOW7741 DC-DC supply pin VDD (+5V_ISO)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -61714,7 +61574,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI quad digital isolator with integrated DC-DC, 3 forward / 1 reverse, 5 kVrms reinforced, SOIC-20W (DFM, 8.1 mm clearance)"
+		(property "Description" "Digital isolator with integrated isolated DC-DC: carries SPI to the ACS37800 and makes its isolated 5 V supply"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -62071,7 +61931,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Compensation capacitor on ADP5071 COMP2, in series with R69"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -62096,7 +61956,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL10B683KB8WPNC"
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL10B683KB8NNNC"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
@@ -62244,7 +62104,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI 2-channel power mux, 1.6-5.5 V, 2.5 A, automatic priority or manual, SOT-583-8"
+		(property "Description" "Power mux: feeds +5V_OR from the +5V rail, or from USB VBUS when 12 V is absent"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -62538,7 +62398,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ESP32 module U1 (+3V3)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -62707,7 +62567,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Current-limit resistor for the red standby die of D7 (from VIN)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -62876,7 +62736,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "High-frequency bypass capacitor on the 12 V input rail (VIN)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -63045,7 +62905,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Nexperia single 3-state buffer, TTL inputs (VIH 2.0 V at 4.5-5.5 V), VCC 4.5-5.5 V, +/-8 mA, XSON6 SOT886 1.0 x 1.45 mm. Pin 5 is not connected"
+		(property "Description" "3.3 V to 5 V level shifter for the status LED data line"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -63283,7 +63143,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Backlight low-side switch: DISP_BL_EN high connects the backlight cathode to GND"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -63672,7 +63532,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the chip-select decoder U32 (+3V3)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -63841,7 +63701,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ADS1220 U14 (+3V3_CH)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64010,7 +63870,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series gate resistor from GPIO16 (COMP_RELAY_EN) to Q7"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64179,7 +64039,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the ISOW7741 DC-DC supply pin VDD (+5V_ISO)"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -64348,7 +64208,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the PG_15V_N flag"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64518,7 +64378,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Diode"
+		(property "Description" "Flyback diode across the compressor relay coil"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -64814,7 +64674,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Series resistor into AD5453 VREF: limits the current into the clamp D16"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -64983,7 +64843,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Capacitor across the U5A feedback resistors: limits the bandwidth"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -65152,7 +65012,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Common-mode filter capacitor on ADS1220 AIN1"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -65321,7 +65181,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the INA239 U23 (+3V3)"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -65489,7 +65349,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Voltage sense divider, upper string 1 of 4 (drive voltage to ACS37800 VINP)"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -65531,26 +65391,6 @@
 		(sheetname "/Amp Current/")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
-		(fp_line
-			(start -0.727064 0.91)
-			(end 0.727064 0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "81d424e7-7cb7-447b-8e98-0488369f69c4")
-		)
-		(fp_line
-			(start -0.727064 -0.91)
-			(end 0.727064 -0.91)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "B.SilkS")
-			(uuid "61ff15c2-8f7b-4b67-b120-f76223333851")
-		)
 		(fp_rect
 			(start -2.28 1.13)
 			(end 2.28 -1.13)
@@ -65658,7 +65498,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "50V Vds, 0.22A Id, N-Channel MOSFET, SOT-23"
+		(property "Description" "Shorts the red standby LED once +3V3 is up"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -66047,7 +65887,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "Decoupling capacitor for the op amp U5 (+15 V)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -66216,7 +66056,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, US symbol"
+		(property "Description" "Pull-up resistor for the ISOW7741 EN/FLT pin: converter enabled"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -66385,7 +66225,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "TI quad 40 V rail-to-rail input/output op amp, 1.1 MHz, 10 pA bias, inputs rated for differential voltages up to the supply, X2QFN-14 2 x 2 mm"
+		(property "Description" "Quad op amp: LED drivers for IO5, IO7 and IO13 (one section spare, wired as a follower)"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -77536,20 +77376,12 @@
 		(uuid "232a8a78-5108-40ff-8d7f-47d89d1ef70a")
 	)
 	(segment
-		(start 48.3409 30.75)
-		(end 47.714 31.3769)
+		(start 47.5137 30.75)
+		(end 47.3004 30.9633)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "Net-(U5A--)")
-		(uuid "3078b1c2-59e3-469f-83e2-e85113bf0728")
-	)
-	(segment
-		(start 47.714 31.3769)
-		(end 47.5233 31.5676)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "Net-(U5A--)")
-		(uuid "3f8179a8-4561-47f8-af1b-aec4b14cd5c2")
+		(uuid "2def20d7-94ba-4a21-8580-a1cfa41564d3")
 	)
 	(segment
 		(start 47.3004 30.9633)
@@ -77592,20 +77424,20 @@
 		(uuid "7b66d51d-7e5c-4344-87d9-5dff43a0547a")
 	)
 	(segment
-		(start 48.85 30.75)
-		(end 48.3409 30.75)
-		(width 0.25)
-		(layer "F.Cu")
-		(net "Net-(U5A--)")
-		(uuid "d4696dc4-203f-469b-afc2-fb9388f4b680")
-	)
-	(segment
 		(start 47.25 42.4749)
 		(end 47.25 40.1828)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "Net-(U5A--)")
 		(uuid "e47a426e-0a32-4eb2-8a28-65fbe0c11c16")
+	)
+	(segment
+		(start 48.85 30.75)
+		(end 47.5137 30.75)
+		(width 0.25)
+		(layer "F.Cu")
+		(net "Net-(U5A--)")
+		(uuid "e9d17a9c-356f-419b-ad0f-d13644d8629b")
 	)
 	(segment
 		(start 44.15 42.52)
@@ -97689,30 +97521,6 @@
 		(uuid "03c82074-28e6-441b-935d-b3c3a76eb7cb")
 	)
 	(segment
-		(start 26.025 14.75)
-		(end 24.225 12.95)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "+5V_OR")
-		(uuid "0490ac37-c50b-4447-b72a-8c6f8b24cb40")
-	)
-	(segment
-		(start 25.55 15.75)
-		(end 26.025 15.275)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "+5V_OR")
-		(uuid "09a49e64-3909-427c-b6d8-ed07ea9abd75")
-	)
-	(segment
-		(start 26.025 15.275)
-		(end 26.025 14.75)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "+5V_OR")
-		(uuid "0f75fa6c-10f2-49b1-b82c-28c00a0c16d6")
-	)
-	(segment
 		(start 42.4238 51.5231)
 		(end 44.0044 51.5231)
 		(width 0.3)
@@ -97727,6 +97535,14 @@
 		(layer "F.Cu")
 		(net "+5V_OR")
 		(uuid "1cf48a58-fef0-4cd1-ad26-9c06aab26739")
+	)
+	(segment
+		(start 26.025 15.75)
+		(end 26.025 14.75)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "+5V_OR")
+		(uuid "1fd2a895-d469-400b-9d53-f2259494a9f0")
 	)
 	(segment
 		(start 52.95 52.1)
@@ -97785,6 +97601,14 @@
 		(uuid "4aaa0842-7ed7-4c6d-b8b9-a681eac9e3f0")
 	)
 	(segment
+		(start 27.0821 15.1679)
+		(end 26.5 15.75)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "+5V_OR")
+		(uuid "4f624d4a-84b2-4a81-b04f-95f0f2aa90ad")
+	)
+	(segment
 		(start 77.05 50.8)
 		(end 76.9 50.65)
 		(width 0.3)
@@ -97809,20 +97633,20 @@
 		(uuid "5bcdd1bd-88c1-434e-8b5b-8eaf1afbb3ff")
 	)
 	(segment
+		(start 27.5416 15.1679)
+		(end 27.0821 15.1679)
+		(width 0.3)
+		(layer "F.Cu")
+		(net "+5V_OR")
+		(uuid "60d34833-430e-4b00-a669-2e6c3e7559de")
+	)
+	(segment
 		(start 44.0044 51.5231)
 		(end 44.7422 50.7853)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "+5V_OR")
 		(uuid "675fd81a-ea54-495d-9d0c-c2be4cb330e2")
-	)
-	(segment
-		(start 27.5416 15.1679)
-		(end 27.0821 15.1679)
-		(width 0.3)
-		(layer "F.Cu")
-		(net "+5V_OR")
-		(uuid "6f745a06-08cf-4b7d-8dae-84076367307a")
 	)
 	(segment
 		(start 77.6 54.55)
@@ -97985,12 +97809,12 @@
 		(uuid "e47f93fd-2e06-4467-b11e-0d3b3c511fac")
 	)
 	(segment
-		(start 27.0821 15.1679)
-		(end 26.5 15.75)
+		(start 26.025 14.75)
+		(end 24.225 12.95)
 		(width 0.3)
 		(layer "F.Cu")
 		(net "+5V_OR")
-		(uuid "e7b52291-9252-472b-9026-5884bf86829a")
+		(uuid "f383587c-69f3-4e6b-830d-cd7204aad27c")
 	)
 	(via
 		(at 27.5416 15.1679)
@@ -106862,7 +106686,7 @@
 				(xy 95.183823 13.895116) (xy 95.1429 14.047843) (xy 95.1429 14.205957) (xy 95.183823 14.358684)
 				(xy 95.26288 14.495616) (xy 95.374684 14.60742) (xy 95.511616 14.686477) (xy 95.664343 14.7274)
 				(xy 95.664345 14.7274) (xy 95.670777 14.728247) (xy 95.670695 14.728867) (xy 95.69202 14.732245)
-				(xy 95.699721 14.734747) (xy 95.715246 14.739791) (xy 95.754659 14.763942) (xy 96.002759 15.012042)
+				(xy 95.700737 14.735077) (xy 95.715246 14.739791) (xy 95.754659 14.763942) (xy 96.002759 15.012042)
 				(xy 96.002761 15.012045) (xy 96.076155 15.085439) (xy 96.166044 15.137336) (xy 96.176637 15.140174)
 				(xy 96.187229 15.143013) (xy 96.187231 15.143013) (xy 96.266303 15.164201) (xy 96.37616 15.164201)
 				(xy 96.377673 15.164201) (xy 96.377737 15.1642) (xy 97.095451 15.1642) (xy 97.126039 15.169043)
@@ -106953,7 +106777,7 @@
 				(xy 89.552726 31.1995) (xy 89.447274 31.1995) (xy 89.447273 31.1995) (xy 89.437927 31.202003) (xy 89.393701 31.213853)
 				(xy 89.393702 31.213854) (xy 89.345403 31.226795) (xy 89.254093 31.279514) (xy 89.179514 31.354093)
 				(xy 89.126795 31.445404) (xy 89.126791 31.445412) (xy 89.116357 31.484359) (xy 89.116357 31.48436)
-				(xy 89.108521 31.513607) (xy 89.0995 31.547273) (xy 89.0995 31.652727) (xy 89.10565 31.67568) (xy 89.11986 31.728716)
+				(xy 89.105661 31.524279) (xy 89.0995 31.547273) (xy 89.0995 31.652727) (xy 89.10565 31.67568) (xy 89.11986 31.728716)
 				(xy 89.126794 31.754592) (xy 89.179516 31.845909) (xy 89.179524 31.845917) (xy 89.453014 32.119408)
 				(xy 89.471217 32.144461) (xy 89.476183 32.154206) (xy 89.485758 32.214638) (xy 89.457983 32.269156)
 				(xy 89.411099 32.295418) (xy 89.405504 32.296762) (xy 89.382381 32.2995) (xy 88.914764 32.2995)
@@ -107231,7 +107055,7 @@
 				(xy 89.68488 15.994916) (xy 89.796684 16.10672) (xy 89.933616 16.185777) (xy 90.086343 16.2267)
 				(xy 90.086345 16.2267) (xy 90.244455 16.2267) (xy 90.244457 16.2267) (xy 90.397184 16.185777) (xy 90.534116 16.10672)
 				(xy 90.64592 15.994916) (xy 90.724977 15.857984) (xy 90.7659 15.705257) (xy 90.7659 15.684134) (xy 90.770744 15.653545)
-				(xy 90.772454 15.648281) (xy 90.778291 15.630314) (xy 90.80244 15.590906) (xy 90.882767 15.510579)
+				(xy 90.774336 15.642489) (xy 90.778291 15.630314) (xy 90.80244 15.590906) (xy 90.882767 15.510579)
 				(xy 90.907824 15.492374) (xy 90.929589 15.481286) (xy 90.974528 15.470499) (xy 92.149861 15.470499)
 				(xy 92.149864 15.470499) (xy 92.174991 15.467585) (xy 92.277765 15.422206) (xy 92.357206 15.342765)
 				(xy 92.402585 15.239991) (xy 92.4055 15.214865) (xy 92.405499 14.325136) (xy 92.402585 14.300009)
@@ -107663,79 +107487,80 @@
 				(xy 30.842217 13.507505) (xy 30.810731 13.525684) (xy 30.810728 13.525686) (xy 30.806693 13.528014)
 				(xy 30.80409 13.529517) (xy 30.179514 14.154093) (xy 30.126795 14.245404) (xy 30.126791 14.245412)
 				(xy 30.115516 14.287498) (xy 30.115516 14.287499) (xy 30.103255 14.333259) (xy 30.0995 14.347273)
-				(xy 30.0995 14.452727) (xy 30.104114 14.469947) (xy 30.11857 14.523899) (xy 30.11857 14.5239) (xy 30.126791 14.554586)
-				(xy 30.126795 14.554594) (xy 30.178057 14.643382) (xy 30.179516 14.645908) (xy 30.179518 14.64591)
-				(xy 30.17952 14.645913) (xy 30.254087 14.72048) (xy 30.254089 14.720481) (xy 30.254196 14.720588)
-				(xy 30.254447 14.720775) (xy 30.256642 14.721956) (xy 30.288638 14.740429) (xy 30.310232 14.764411)
-				(xy 30.344558 14.772993) (xy 30.346159 14.773407) (xy 30.447273 14.8005) (xy 30.447275 14.8005)
-				(xy 30.552725 14.8005) (xy 30.552727 14.8005) (xy 30.654588 14.773207) (xy 30.65459 14.773205) (xy 30.654592 14.773205)
-				(xy 30.739773 14.724025) (xy 30.742661 14.722622) (xy 30.743445 14.722106) (xy 30.748462 14.719007)
-				(xy 30.749761 14.718256) (xy 30.755122 14.711271) (xy 31.075454 14.390939) (xy 31.07546 14.390933)
-				(xy 31.175812 14.290581) (xy 31.20087 14.272377) (xy 31.222633 14.261289) (xy 31.267575 14.2505)
-				(xy 31.442125 14.2505) (xy 31.472713 14.255343) (xy 31.493341 14.262046) (xy 31.542405 14.297412)
-				(xy 31.578573 14.346418) (xy 31.578578 14.346424) (xy 31.578579 14.346425) (xy 31.678239 14.419977)
-				(xy 31.681055 14.4224) (xy 31.681065 14.422407) (xy 31.68374 14.42423) (xy 31.684963 14.424646)
-				(xy 31.808121 14.467741) (xy 31.837543 14.4705) (xy 32.212456 14.470499) (xy 32.212457 14.470499)
-				(xy 32.212459 14.470499) (xy 32.218345 14.469947) (xy 32.218349 14.469946) (xy 32.241879 14.467741)
-				(xy 32.365794 14.424381) (xy 32.432703 14.375) (xy 32.463596 14.352199) (xy 32.491078 14.337935)
-				(xy 32.503744 14.333714) (xy 32.564922 14.333257) (xy 32.568305 14.334328) (xy 32.576953 14.337067)
-				(xy 32.605849 14.351791) (xy 32.644574 14.380371) (xy 32.698239 14.419977) (xy 32.701055 14.4224)
-				(xy 32.701065 14.422407) (xy 32.70374 14.42423) (xy 32.704963 14.424646) (xy 32.828121 14.467741)
-				(xy 32.857543 14.4705) (xy 33.232456 14.470499) (xy 33.232457 14.470499) (xy 33.232459 14.470499)
-				(xy 33.238345 14.469947) (xy 33.238349 14.469946) (xy 33.261879 14.467741) (xy 33.385794 14.424381)
-				(xy 33.452703 14.375) (xy 33.484558 14.351489) (xy 33.487636 14.349603) (xy 33.489022 14.348439)
-				(xy 33.491485 14.346498) (xy 33.493444 14.344016) (xy 33.494598 14.342644) (xy 33.49648 14.339571)
-				(xy 33.540081 14.280494) (xy 33.569381 14.240794) (xy 33.612741 14.116879) (xy 33.6155 14.087457)
-				(xy 33.615499 13.612544) (xy 33.612741 13.583121) (xy 33.569381 13.459206) (xy 33.568824 13.458451)
-				(xy 33.568817 13.458441) (xy 33.568817 13.45844) (xy 33.491431 13.353586) (xy 33.491429 13.353584)
-				(xy 33.491427 13.353581) (xy 33.491418 13.353572) (xy 33.491414 13.353569) (xy 33.49141 13.353565)
-				(xy 33.385796 13.275619) (xy 33.261887 13.232261) (xy 33.261872 13.232257) (xy 33.232474 13.2295)
-				(xy 33.232467 13.2295) (xy 33.232457 13.2295) (xy 33.118291 13.2295) (xy 33.087698 13.224654) (xy 33.064471 13.217107)
-				(xy 33.02506 13.192957) (xy 32.640582 12.808479) (xy 32.622376 12.78342) (xy 32.611288 12.761658)
-				(xy 32.6005 12.716716) (xy 32.6005 12.289352) (xy 32.605344 12.258762) (xy 32.60635 12.255667) (xy 32.614448 12.230742)
-				(xy 32.628941 12.202558) (xy 32.676426 12.138219) (xy 32.683852 12.128157) (xy 32.72771 12.002819)
-				(xy 32.729176 11.987189) (xy 32.7305 11.973075) (xy 32.7305 11.69729) (xy 32.735343 11.666704) (xy 32.73727 11.660773)
-				(xy 32.739465 11.654015) (xy 32.775423 11.604516) (xy 32.784368 11.598017) (xy 32.812136 11.584773)
-				(xy 32.812089 11.58466) (xy 32.81426 11.58376) (xy 32.816935 11.582484) (xy 32.818084 11.582177)
-				(xy 32.955016 11.50312) (xy 33.06682 11.391316) (xy 33.145877 11.254384) (xy 33.1868 11.101657)
-				(xy 33.1868 10.943543) (xy 33.145877 10.790816) (xy 33.06682 10.653884) (xy 32.955016 10.54208)
-				(xy 32.818084 10.463023) (xy 32.665357 10.4221) (xy 32.665355 10.4221) (xy 32.507245 10.4221) (xy 32.507243 10.4221)
-				(xy 32.398398 10.451265) (xy 32.354516 10.463023) (xy 32.217584 10.54208) (xy 32.10578 10.653884)
-				(xy 32.026723 10.790815) (xy 32.019247 10.818716) (xy 31.98929 10.93052) (xy 31.989289 10.930523)
-				(xy 31.984259 10.949291) (xy 31.982788 10.954256) (xy 31.973407 10.983127) (xy 31.949257 11.022537)
-				(xy 31.789516 11.182279) (xy 31.789505 11.182291) (xy 31.789504 11.182292) (xy 31.788318 11.18403)
-				(xy 31.78039 11.194155) (xy 31.76666 11.209519) (xy 31.764291 11.210991) (xy 31.751628 11.223207)
-				(xy 31.720706 11.246028) (xy 31.715211 11.247858) (xy 31.687312 11.267805) (xy 31.668807 11.281034)
-				(xy 31.611231 11.2995) (xy 31.515179 11.2995) (xy 31.484586 11.294654) (xy 31.4719 11.290532) (xy 31.470083 11.289212)
-				(xy 31.46784 11.289115) (xy 31.445494 11.271347) (xy 31.4224 11.254568) (xy 31.422393 11.254558)
-				(xy 31.419399 11.250436) (xy 31.400499 11.192256) (xy 31.400499 10.505139) (xy 31.400499 10.505136)
-				(xy 31.397585 10.480009) (xy 31.352206 10.377235) (xy 31.272765 10.297794) (xy 31.272763 10.297793)
-				(xy 31.186919 10.259888) (xy 31.185211 10.258719) (xy 31.169061 10.252029) (xy 31.164308 10.251755)
-				(xy 31.158374 10.251066) (xy 31.144868 10.2495) (xy 31.144866 10.2495) (xy 29.554764 10.2495) (xy 29.552885 10.249761)
-				(xy 29.530014 10.252412) (xy 29.530006 10.252414) (xy 29.427237 10.297792) (xy 29.347794 10.377235)
-				(xy 29.302413 10.480013) (xy 29.2995 10.505123) (xy 29.2995 10.798794) (xy 29.294653 10.829392)
-				(xy 29.29085 10.841094) (xy 29.254883 10.890592) (xy 29.199294 10.909462) (xy 29.189234 10.909726)
-				(xy 29.161015 10.906387) (xy 29.137651 10.900127) (xy 29.105453 10.8915) (xy 29.019747 10.8915)
-				(xy 28.936962 10.913682) (xy 28.862738 10.956535) (xy 28.802135 11.017138) (xy 28.759282 11.091362)
-				(xy 28.7371 11.174147) (xy 27.700499 11.174147) (xy 27.700499 10.505139) (xy 27.700499 10.505136)
-				(xy 27.697585 10.480009) (xy 27.652206 10.377235) (xy 27.572765 10.297794) (xy 27.572763 10.297793)
-				(xy 27.486919 10.259888) (xy 27.485211 10.258719) (xy 27.469061 10.252029) (xy 27.464308 10.251755)
-				(xy 27.458374 10.251066) (xy 27.444868 10.2495) (xy 27.444866 10.2495) (xy 25.854764 10.2495) (xy 25.852885 10.249761)
-				(xy 25.830014 10.252412) (xy 25.830006 10.252414) (xy 25.727237 10.297792) (xy 25.647794 10.377235)
-				(xy 25.602413 10.480013) (xy 25.5995 10.505123) (xy 25.5995 12.42502) (xy 25.594652 12.45562) (xy 25.592104 12.46346)
-				(xy 25.556137 12.512957) (xy 25.497945 12.53186) (xy 25.439804 12.512984) (xy 25.439042 12.512431)
-				(xy 25.405093 12.468627) (xy 25.359361 12.352658) (xy 25.343093 12.331206) (xy 25.322912 12.304593)
-				(xy 25.283527 12.252655) (xy 25.283527 12.252654) (xy 25.267924 12.232079) (xy 25.267923 12.232078)
-				(xy 25.152734 12.144727) (xy 25.151398 12.143562) (xy 25.147341 12.140638) (xy 25.147339 12.140637)
-				(xy 25.066058 12.108584) (xy 25.006563 12.085122) (xy 24.91811 12.0745) (xy 24.918106 12.0745) (xy 24.918102 12.0745)
-				(xy 23.531898 12.0745) (xy 23.53189 12.0745) (xy 23.531882 12.0745) (xy 23.481002 12.08061) (xy 23.45005 12.079446)
-				(xy 23.434569 12.076394) (xy 23.384236 12.049785) (xy 23.377449 12.043098) (xy 23.361194 12.022077)
-				(xy 23.30612 11.926684) (xy 23.194316 11.81488) (xy 23.057384 11.735823) (xy 22.904657 11.6949)
-				(xy 22.904655 11.6949) (xy 22.746545 11.6949) (xy 22.746543 11.6949) (xy 22.619795 11.728862) (xy 22.619794 11.728861)
-				(xy 22.593819 11.735821) (xy 22.593818 11.735821) (xy 22.456884 11.81488) (xy 22.345078 11.926686)
-				(xy 22.266024 12.063611) (xy 22.26354 12.069611) (xy 22.262205 12.069058) (xy 22.253673 12.090978)
-				(xy 22.246411 12.10216) (xy 22.234222 12.112031) (xy 22.232946 12.113996) (xy 22.23043 12.115101)
-				(xy 22.198871 12.14066) (xy 22.188555 12.144621) (xy 22.153068 12.1512) (xy 22.136343 12.1512) (xy 22.101202 12.160616)
+				(xy 30.0995 14.452727) (xy 30.108492 14.486285) (xy 30.119114 14.525929) (xy 30.119114 14.52593)
+				(xy 30.126791 14.554586) (xy 30.126795 14.554594) (xy 30.178057 14.643382) (xy 30.179516 14.645908)
+				(xy 30.179518 14.64591) (xy 30.17952 14.645913) (xy 30.254087 14.72048) (xy 30.254089 14.720481)
+				(xy 30.254196 14.720588) (xy 30.254447 14.720775) (xy 30.256642 14.721956) (xy 30.288638 14.740429)
+				(xy 30.310232 14.764411) (xy 30.344558 14.772993) (xy 30.346159 14.773407) (xy 30.447273 14.8005)
+				(xy 30.447275 14.8005) (xy 30.552725 14.8005) (xy 30.552727 14.8005) (xy 30.654588 14.773207) (xy 30.65459 14.773205)
+				(xy 30.654592 14.773205) (xy 30.739773 14.724025) (xy 30.742661 14.722622) (xy 30.743445 14.722106)
+				(xy 30.748462 14.719007) (xy 30.749761 14.718256) (xy 30.755122 14.711271) (xy 31.075454 14.390939)
+				(xy 31.07546 14.390933) (xy 31.175812 14.290581) (xy 31.20087 14.272377) (xy 31.222633 14.261289)
+				(xy 31.267575 14.2505) (xy 31.442125 14.2505) (xy 31.472713 14.255343) (xy 31.493341 14.262046)
+				(xy 31.542405 14.297412) (xy 31.578573 14.346418) (xy 31.578578 14.346424) (xy 31.578579 14.346425)
+				(xy 31.678239 14.419977) (xy 31.681055 14.4224) (xy 31.681065 14.422407) (xy 31.68374 14.42423)
+				(xy 31.684963 14.424646) (xy 31.808121 14.467741) (xy 31.837543 14.4705) (xy 32.212456 14.470499)
+				(xy 32.212457 14.470499) (xy 32.212459 14.470499) (xy 32.218345 14.469947) (xy 32.218349 14.469946)
+				(xy 32.241879 14.467741) (xy 32.365794 14.424381) (xy 32.413041 14.389511) (xy 32.4636 14.352196)
+				(xy 32.491078 14.337935) (xy 32.503744 14.333714) (xy 32.564922 14.333257) (xy 32.568305 14.334328)
+				(xy 32.576953 14.337067) (xy 32.605849 14.351791) (xy 32.644574 14.380371) (xy 32.698239 14.419977)
+				(xy 32.701055 14.4224) (xy 32.701065 14.422407) (xy 32.70374 14.42423) (xy 32.704963 14.424646)
+				(xy 32.828121 14.467741) (xy 32.857543 14.4705) (xy 33.232456 14.470499) (xy 33.232457 14.470499)
+				(xy 33.232459 14.470499) (xy 33.238345 14.469947) (xy 33.238349 14.469946) (xy 33.261879 14.467741)
+				(xy 33.385794 14.424381) (xy 33.452703 14.375) (xy 33.484558 14.351489) (xy 33.487636 14.349603)
+				(xy 33.489022 14.348439) (xy 33.491485 14.346498) (xy 33.493444 14.344016) (xy 33.494598 14.342644)
+				(xy 33.49648 14.339571) (xy 33.540081 14.280494) (xy 33.569381 14.240794) (xy 33.612741 14.116879)
+				(xy 33.6155 14.087457) (xy 33.615499 13.612544) (xy 33.612741 13.583121) (xy 33.569381 13.459206)
+				(xy 33.568824 13.458451) (xy 33.568817 13.458441) (xy 33.568817 13.45844) (xy 33.491431 13.353586)
+				(xy 33.491429 13.353584) (xy 33.491427 13.353581) (xy 33.491418 13.353572) (xy 33.491414 13.353569)
+				(xy 33.49141 13.353565) (xy 33.385796 13.275619) (xy 33.261887 13.232261) (xy 33.261872 13.232257)
+				(xy 33.232474 13.2295) (xy 33.232467 13.2295) (xy 33.232457 13.2295) (xy 33.118291 13.2295) (xy 33.087698 13.224654)
+				(xy 33.064471 13.217107) (xy 33.02506 13.192957) (xy 32.640582 12.808479) (xy 32.622376 12.78342)
+				(xy 32.611288 12.761658) (xy 32.6005 12.716716) (xy 32.6005 12.289352) (xy 32.605344 12.258762)
+				(xy 32.60635 12.255667) (xy 32.614448 12.230742) (xy 32.628941 12.202558) (xy 32.676426 12.138219)
+				(xy 32.683852 12.128157) (xy 32.72771 12.002819) (xy 32.729176 11.987189) (xy 32.7305 11.973075)
+				(xy 32.7305 11.69729) (xy 32.735343 11.666704) (xy 32.73727 11.660773) (xy 32.739465 11.654015)
+				(xy 32.775423 11.604516) (xy 32.784368 11.598017) (xy 32.812136 11.584773) (xy 32.812089 11.58466)
+				(xy 32.81426 11.58376) (xy 32.816935 11.582484) (xy 32.818084 11.582177) (xy 32.955016 11.50312)
+				(xy 33.06682 11.391316) (xy 33.145877 11.254384) (xy 33.1868 11.101657) (xy 33.1868 10.943543) (xy 33.145877 10.790816)
+				(xy 33.06682 10.653884) (xy 32.955016 10.54208) (xy 32.818084 10.463023) (xy 32.665357 10.4221)
+				(xy 32.665355 10.4221) (xy 32.507245 10.4221) (xy 32.507243 10.4221) (xy 32.398398 10.451265) (xy 32.354516 10.463023)
+				(xy 32.217584 10.54208) (xy 32.10578 10.653884) (xy 32.026723 10.790815) (xy 32.019247 10.818716)
+				(xy 31.98929 10.93052) (xy 31.989289 10.930523) (xy 31.984259 10.949291) (xy 31.982788 10.954256)
+				(xy 31.973407 10.983127) (xy 31.949257 11.022537) (xy 31.789516 11.182279) (xy 31.789505 11.182291)
+				(xy 31.789504 11.182292) (xy 31.788318 11.18403) (xy 31.78039 11.194155) (xy 31.76666 11.209519)
+				(xy 31.764291 11.210991) (xy 31.751628 11.223207) (xy 31.720706 11.246028) (xy 31.715211 11.247858)
+				(xy 31.687312 11.267805) (xy 31.668807 11.281034) (xy 31.611231 11.2995) (xy 31.515179 11.2995)
+				(xy 31.484586 11.294654) (xy 31.4719 11.290532) (xy 31.470083 11.289212) (xy 31.46784 11.289115)
+				(xy 31.445494 11.271347) (xy 31.4224 11.254568) (xy 31.422393 11.254558) (xy 31.419399 11.250436)
+				(xy 31.400499 11.192256) (xy 31.400499 10.505139) (xy 31.400499 10.505136) (xy 31.397585 10.480009)
+				(xy 31.352206 10.377235) (xy 31.272765 10.297794) (xy 31.272763 10.297793) (xy 31.186919 10.259888)
+				(xy 31.185211 10.258719) (xy 31.169061 10.252029) (xy 31.164308 10.251755) (xy 31.158374 10.251066)
+				(xy 31.144868 10.2495) (xy 31.144866 10.2495) (xy 29.554764 10.2495) (xy 29.552885 10.249761) (xy 29.530014 10.252412)
+				(xy 29.530006 10.252414) (xy 29.427237 10.297792) (xy 29.347794 10.377235) (xy 29.302413 10.480013)
+				(xy 29.2995 10.505123) (xy 29.2995 10.798794) (xy 29.294653 10.829392) (xy 29.29085 10.841094) (xy 29.254883 10.890592)
+				(xy 29.199294 10.909462) (xy 29.189234 10.909726) (xy 29.161015 10.906387) (xy 29.137651 10.900127)
+				(xy 29.105453 10.8915) (xy 29.019747 10.8915) (xy 28.936962 10.913682) (xy 28.862738 10.956535)
+				(xy 28.802135 11.017138) (xy 28.759282 11.091362) (xy 28.7371 11.174147) (xy 27.700499 11.174147)
+				(xy 27.700499 10.505139) (xy 27.700499 10.505136) (xy 27.697585 10.480009) (xy 27.652206 10.377235)
+				(xy 27.572765 10.297794) (xy 27.572763 10.297793) (xy 27.486919 10.259888) (xy 27.485211 10.258719)
+				(xy 27.469061 10.252029) (xy 27.464308 10.251755) (xy 27.458374 10.251066) (xy 27.444868 10.2495)
+				(xy 27.444866 10.2495) (xy 25.854764 10.2495) (xy 25.852885 10.249761) (xy 25.830014 10.252412)
+				(xy 25.830006 10.252414) (xy 25.727237 10.297792) (xy 25.647794 10.377235) (xy 25.602413 10.480013)
+				(xy 25.5995 10.505123) (xy 25.5995 12.42502) (xy 25.594652 12.45562) (xy 25.592104 12.46346) (xy 25.556137 12.512957)
+				(xy 25.497945 12.53186) (xy 25.439804 12.512984) (xy 25.439042 12.512431) (xy 25.405093 12.468627)
+				(xy 25.359361 12.352658) (xy 25.343093 12.331206) (xy 25.322912 12.304593) (xy 25.283527 12.252655)
+				(xy 25.283527 12.252654) (xy 25.267924 12.232079) (xy 25.267923 12.232078) (xy 25.152734 12.144727)
+				(xy 25.151398 12.143562) (xy 25.147341 12.140638) (xy 25.147339 12.140637) (xy 25.066058 12.108584)
+				(xy 25.006563 12.085122) (xy 24.91811 12.0745) (xy 24.918106 12.0745) (xy 24.918102 12.0745) (xy 23.531898 12.0745)
+				(xy 23.53189 12.0745) (xy 23.531882 12.0745) (xy 23.481002 12.08061) (xy 23.45005 12.079446) (xy 23.434569 12.076394)
+				(xy 23.384236 12.049785) (xy 23.377449 12.043098) (xy 23.361194 12.022077) (xy 23.30612 11.926684)
+				(xy 23.194316 11.81488) (xy 23.057384 11.735823) (xy 22.904657 11.6949) (xy 22.904655 11.6949) (xy 22.746545 11.6949)
+				(xy 22.746543 11.6949) (xy 22.619795 11.728862) (xy 22.619794 11.728861) (xy 22.593819 11.735821)
+				(xy 22.593818 11.735821) (xy 22.456884 11.81488) (xy 22.345078 11.926686) (xy 22.266024 12.063611)
+				(xy 22.26354 12.069611) (xy 22.262205 12.069058) (xy 22.253673 12.090978) (xy 22.246411 12.10216)
+				(xy 22.234222 12.112031) (xy 22.232946 12.113996) (xy 22.23043 12.115101) (xy 22.198871 12.14066)
+				(xy 22.188555 12.144621) (xy 22.153068 12.1512) (xy 22.136343 12.1512) (xy 22.101202 12.160616)
 				(xy 22.035904 12.178112) (xy 22.022735 12.177421) (xy 22.01019 12.181485) (xy 22.005099 12.181349)
 				(xy 21.989801 12.180547) (xy 21.935524 12.160838) (xy 21.92731 12.154667) (xy 21.907898 12.135343)
 				(xy 21.907231 12.134464) (xy 21.905768 12.132407) (xy 21.905693 12.132325) (xy 21.905542 12.132169)
@@ -107820,20 +107645,20 @@
 				(xy 22.1745 15.254281) (xy 22.177352 15.284692) (xy 22.177356 15.284707) (xy 22.177356 15.284708)
 				(xy 22.222206 15.412882) (xy 22.252253 15.453594) (xy 22.266521 15.481084) (xy 22.270738 15.493739)
 				(xy 22.271196 15.554923) (xy 22.271195 15.554927) (xy 22.267386 15.566954) (xy 22.252662 15.595851)
-				(xy 22.222205 15.637118) (xy 22.222205 15.63712) (xy 22.177356 15.76529) (xy 22.177356 15.765291)
-				(xy 22.177352 15.765306) (xy 22.1745 15.795717) (xy 22.1745 16.204281) (xy 22.177352 16.234692)
-				(xy 22.177356 16.234707) (xy 22.177356 16.234708) (xy 22.222207 16.362884) (xy 22.30291 16.472233)
-				(xy 22.303011 16.472332) (xy 22.304738 16.473544) (xy 22.361903 16.515733) (xy 22.400192 16.543992)
-				(xy 22.406149 16.548388) (xy 22.408967 16.550813) (xy 22.408972 16.550816) (xy 22.41165 16.552642)
-				(xy 22.41291 16.55307) (xy 22.540301 16.597646) (xy 22.563902 16.599859) (xy 22.567805 16.6005)
-				(xy 22.570727 16.6005) (xy 22.570734 16.6005) (xy 23.39726 16.6005) (xy 23.427851 16.605345) (xy 23.440188 16.609353)
-				(xy 23.451077 16.612891) (xy 23.49049 16.637042) (xy 23.616717 16.763269) (xy 23.634922 16.788327)
-				(xy 23.638862 16.796059) (xy 23.645691 16.809463) (xy 23.646009 16.810086) (xy 23.6568 16.855032)
-				(xy 23.6568 17.046862) (xy 23.651954 17.077455) (xy 23.644407 17.100682) (xy 23.620257 17.140093)
-				(xy 20.800933 19.959417) (xy 20.775876 19.977621) (xy 20.754118 19.988708) (xy 20.709171 19.9995)
-				(xy 20.528836 19.9995) (xy 20.498243 19.994654) (xy 20.475016 19.987107) (xy 20.435605 19.962957)
-				(xy 20.341882 19.869234) (xy 20.323676 19.844175) (xy 20.312588 19.822413) (xy 20.3018 19.777471)
-				(xy 20.3018 19.751344) (xy 20.3018 19.751343) (xy 20.260877 19.598616) (xy 20.18182 19.461684) (xy 20.070016 19.34988)
+				(xy 22.222205 15.637119) (xy 22.177356 15.76529) (xy 22.177356 15.765291) (xy 22.177352 15.765306)
+				(xy 22.1745 15.795717) (xy 22.1745 16.204281) (xy 22.177352 16.234692) (xy 22.177356 16.234707)
+				(xy 22.177356 16.234708) (xy 22.222207 16.362884) (xy 22.30291 16.472233) (xy 22.303011 16.472332)
+				(xy 22.304738 16.473544) (xy 22.361903 16.515733) (xy 22.400192 16.543992) (xy 22.406149 16.548388)
+				(xy 22.408967 16.550813) (xy 22.408972 16.550816) (xy 22.41165 16.552642) (xy 22.41291 16.55307)
+				(xy 22.540301 16.597646) (xy 22.563902 16.599859) (xy 22.567805 16.6005) (xy 22.570727 16.6005)
+				(xy 22.570734 16.6005) (xy 23.39726 16.6005) (xy 23.427851 16.605345) (xy 23.440188 16.609353) (xy 23.451077 16.612891)
+				(xy 23.49049 16.637042) (xy 23.616717 16.763269) (xy 23.634922 16.788327) (xy 23.638862 16.796059)
+				(xy 23.645691 16.809463) (xy 23.646009 16.810086) (xy 23.6568 16.855032) (xy 23.6568 17.046862)
+				(xy 23.651954 17.077455) (xy 23.644407 17.100682) (xy 23.620257 17.140093) (xy 20.800933 19.959417)
+				(xy 20.775876 19.977621) (xy 20.754118 19.988708) (xy 20.709171 19.9995) (xy 20.528836 19.9995)
+				(xy 20.498243 19.994654) (xy 20.475016 19.987107) (xy 20.435605 19.962957) (xy 20.341882 19.869234)
+				(xy 20.323676 19.844175) (xy 20.312588 19.822413) (xy 20.3018 19.777471) (xy 20.3018 19.751344)
+				(xy 20.3018 19.751343) (xy 20.260877 19.598616) (xy 20.18182 19.461684) (xy 20.070016 19.34988)
 				(xy 19.933084 19.270823) (xy 19.780357 19.2299) (xy 19.780355 19.2299) (xy 19.622245 19.2299) (xy 19.622243 19.2299)
 				(xy 19.469516 19.270823) (xy 19.332584 19.34988) (xy 19.22078 19.461684) (xy 19.141723 19.598616)
 				(xy 19.1008 19.751343) (xy 19.1008 19.909457) (xy 19.104858 19.9246) (xy 19.124599 19.99828) (xy 19.140095 20.05611)
@@ -107919,13 +107744,12 @@
 				(xy 7.836962 14.043248) (xy 7.857473 14.092766) (xy 7.942573 14.298219) (xy 7.942589 14.29825) (xy 8.035235 14.458716)
 				(xy 8.073195 14.524465) (xy 8.076113 14.529518) (xy 8.076114 14.529524) (xy 8.076116 14.529524)
 				(xy 8.08058 14.537257) (xy 8.080587 14.537268) (xy 8.209863 14.705744) (xy 8.248598 14.756225) (xy 8.2486 14.756227)
-				(xy 8.248604 14.756232) (xy 8.443768 14.951396) (xy 8.516959 15.007557) (xy 8.545582 15.02952) (xy 8.622886 15.088838)
-				(xy 8.6601 15.117393) (xy 8.662737 15.119416) (xy 8.662741 15.119418) (xy 8.662742 15.119419) (xy 8.901761 15.257417)
-				(xy 8.901766 15.25742) (xy 9.045237 15.316847) (xy 9.156757 15.36304) (xy 9.423356 15.434475) (xy 9.696998 15.4705)
-				(xy 9.696999 15.4705) (xy 9.973001 15.4705) (xy 9.973002 15.4705) (xy 10.246644 15.434475) (xy 10.513243 15.36304)
-				(xy 10.768237 15.257418) (xy 11.007263 15.119416) (xy 11.226232 14.951396) (xy 11.421396 14.756232)
-				(xy 11.589416 14.537263) (xy 11.727418 14.298237) (xy 11.83304 14.043243) (xy 11.904475 13.776644)
-				(xy 11.9405 13.503002) (xy 11.9405 13.226998) (xy 11.904475 12.953356) (xy 11.83304 12.686757) (xy 11.727418 12.431763)
+				(xy 8.248604 14.756232) (xy 8.443768 14.951396) (xy 8.662737 15.119416) (xy 8.901763 15.257418)
+				(xy 9.156757 15.36304) (xy 9.423356 15.434475) (xy 9.696998 15.4705) (xy 9.696999 15.4705) (xy 9.973001 15.4705)
+				(xy 9.973002 15.4705) (xy 10.246644 15.434475) (xy 10.513243 15.36304) (xy 10.768237 15.257418)
+				(xy 11.007263 15.119416) (xy 11.226232 14.951396) (xy 11.421396 14.756232) (xy 11.589416 14.537263)
+				(xy 11.727418 14.298237) (xy 11.83304 14.043243) (xy 11.904475 13.776644) (xy 11.9405 13.503002)
+				(xy 11.9405 13.226998) (xy 11.904475 12.953356) (xy 11.83304 12.686757) (xy 11.727418 12.431763)
 				(xy 11.589416 12.192737) (xy 11.421396 11.973768) (xy 11.226232 11.778604) (xy 11.148622 11.719052)
 				(xy 11.007266 11.610586) (xy 11.007263 11.610584) (xy 10.768237 11.472582) (xy 10.768233 11.47258)
 				(xy 10.768229 11.472578) (xy 10.768223 11.472575) (xy 10.518861 11.369287) (xy 10.514982 11.367394)
@@ -109106,16 +108930,16 @@
 				(xy 46.152008 38.144489) (xy 46.198532 38.104751) (xy 46.251909 38.098432) (xy 46.25712 38.099257)
 				(xy 46.26724 38.101409) (xy 46.27436 38.103316) (xy 46.274362 38.103318) (xy 46.357147 38.1255)
 				(xy 46.357149 38.1255) (xy 46.442851 38.1255) (xy 46.442853 38.1255) (xy 46.525638 38.103318) (xy 46.599862 38.060465)
-				(xy 46.617549 38.042777) (xy 46.642605 38.024572) (xy 46.654492 38.018515) (xy 46.71492 38.008945)
-				(xy 46.719955 38.009742) (xy 46.77447 38.037519) (xy 46.811814 38.074863) (xy 46.891037 38.154085)
-				(xy 46.931264 38.17731) (xy 46.93129 38.177325) (xy 46.952883 38.201307) (xy 46.987193 38.209885)
-				(xy 46.988796 38.210299) (xy 47.096282 38.2391) (xy 48.630664 38.2391) (xy 48.661255 38.243945)
-				(xy 48.670658 38.247) (xy 48.684481 38.251491) (xy 48.723893 38.275642) (xy 48.835126 38.386874)
-				(xy 48.942837 38.494585) (xy 48.98309 38.517825) (xy 49.004684 38.541808) (xy 49.038993 38.550385)
-				(xy 49.040596 38.550799) (xy 49.148082 38.5796) (xy 49.148084 38.5796) (xy 51.171616 38.5796) (xy 51.171618 38.5796)
-				(xy 51.279837 38.550603) (xy 51.279839 38.550601) (xy 51.279841 38.550601) (xy 51.310066 38.53315)
-				(xy 51.376863 38.494585) (xy 52.014468 37.856979) (xy 52.03952 37.838778) (xy 52.061287 37.827688)
-				(xy 52.106228 37.8169) (xy 52.798065 37.8169)
+				(xy 46.617552 38.042774) (xy 46.642604 38.024571) (xy 46.654493 38.018514) (xy 46.714919 38.008944)
+				(xy 46.719954 38.009741) (xy 46.774469 38.037518) (xy 46.891037 38.154085) (xy 46.891902 38.154585)
+				(xy 46.931288 38.177324) (xy 46.952884 38.201308) (xy 46.987193 38.209885) (xy 46.988796 38.210299)
+				(xy 47.096282 38.2391) (xy 47.208319 38.2391) (xy 48.630664 38.2391) (xy 48.661255 38.243945) (xy 48.670658 38.247)
+				(xy 48.684481 38.251491) (xy 48.723894 38.275642) (xy 48.863615 38.415363) (xy 48.863614 38.415363)
+				(xy 48.942837 38.494585) (xy 48.9781 38.514944) (xy 48.98309 38.517825) (xy 49.004683 38.541807)
+				(xy 49.038993 38.550385) (xy 49.040596 38.550799) (xy 49.148082 38.5796) (xy 49.148084 38.5796)
+				(xy 51.171616 38.5796) (xy 51.171618 38.5796) (xy 51.279837 38.550603) (xy 51.279839 38.550601)
+				(xy 51.279841 38.550601) (xy 51.310066 38.53315) (xy 51.376863 38.494585) (xy 52.014468 37.856979)
+				(xy 52.03952 37.838778) (xy 52.061287 37.827688) (xy 52.106228 37.8169) (xy 52.798065 37.8169)
 			)
 		)
 		(filled_polygon
@@ -109529,32 +109353,33 @@
 				(xy 43.03091 30.567511) (xy 43.030908 30.567522) (xy 43.026533 30.608209) (xy 43.026532 30.608213)
 				(xy 43.024782 30.624503) (xy 43.024782 30.624507) (xy 43.0245 30.62713) (xy 43.0245 31.2234) (xy 43.024785 31.225512)
 				(xy 43.024875 31.226352) (xy 43.024923 31.226792) (xy 43.024924 31.226805) (xy 43.030907 31.282478)
-				(xy 43.030908 31.28248) (xy 43.030909 31.282485) (xy 43.039886 31.306553) (xy 43.0812 31.417327)
+				(xy 43.030908 31.28248) (xy 43.030909 31.282485) (xy 43.039341 31.305093) (xy 43.0812 31.417327)
 				(xy 43.140757 31.496884) (xy 43.155212 31.524279) (xy 43.162355 31.54524) (xy 43.164071 31.596587)
-				(xy 43.165523 31.596852) (xy 43.165521 31.596863) (xy 43.164266 31.60245) (xy 43.164278 31.602782)
-				(xy 43.163751 31.60475) (xy 43.163745 31.604776) (xy 43.125929 31.74591) (xy 43.1245 31.751243)
-				(xy 43.1245 31.878141) (xy 43.119654 31.908735) (xy 43.116133 31.919571) (xy 43.080169 31.969071)
-				(xy 43.021979 31.987977) (xy 43.017109 31.987977) (xy 42.96761 31.974714) (xy 42.923285 31.949123)
-				(xy 42.872375 31.935482) (xy 42.770557 31.9082) (xy 42.770555 31.9082) (xy 42.612445 31.9082) (xy 42.612443 31.9082)
-				(xy 42.459716 31.949123) (xy 42.322784 32.02818) (xy 42.21098 32.139984) (xy 42.131923 32.276916)
-				(xy 42.091 32.429643) (xy 42.091 32.587757) (xy 42.11299 32.669826) (xy 42.126933 32.721861) (xy 42.130018 32.739937)
-				(xy 42.132018 32.766095) (xy 42.119625 32.822119) (xy 42.114766 32.830771) (xy 42.098451 32.852297)
-				(xy 41.916335 33.034414) (xy 41.891274 33.052621) (xy 41.872436 33.062219) (xy 41.812004 33.07179)
-				(xy 41.796906 33.068165) (xy 41.788807 33.065534) (xy 41.739305 33.029573) (xy 41.739294 33.029558)
-				(xy 41.7363 33.025436) (xy 41.7174 32.967256) (xy 41.7174 30.88649) (xy 41.722245 30.855899) (xy 41.729792 30.83267)
-				(xy 41.753942 30.793259) (xy 41.934489 30.612714) (xy 41.934488 30.612714) (xy 41.981257 30.565945)
-				(xy 41.981256 30.565945) (xy 42.63549 29.911714) (xy 42.681473 29.832067) (xy 42.684161 29.827682)
-				(xy 42.699573 29.80394) (xy 42.699574 29.803941) (xy 42.717578 29.776207) (xy 42.741283 29.750863)
-				(xy 42.832546 29.682546) (xy 42.91102 29.577717) (xy 42.93322 29.556142) (xy 42.943646 29.548792)
-				(xy 43.002097 29.530718) (xy 43.031287 29.535557) (xy 43.035059 29.536782) (xy 43.03598 29.537082)
-				(xy 43.084626 29.571903) (xy 43.143716 29.650837) (xy 43.167522 29.682637) (xy 43.167695 29.682806)
-				(xy 43.169588 29.684144) (xy 43.23379 29.732205) (xy 43.282668 29.768796) (xy 43.282669 29.768796)
-				(xy 43.28267 29.768797) (xy 43.416544 29.818728) (xy 43.417985 29.819285) (xy 43.418604 29.819374)
-				(xy 43.418849 29.819313) (xy 43.419224 29.819463) (xy 43.419247 29.819466) (xy 43.422767 29.819655)
-				(xy 43.477127 29.8255) (xy 43.972872 29.825499) (xy 44.032483 29.819091) (xy 44.032489 29.819089)
-				(xy 44.073102 29.803941) (xy 44.135954 29.780499) (xy 44.165736 29.769391) (xy 44.169009 29.768237)
-				(xy 44.172581 29.767048) (xy 44.180164 29.759189) (xy 44.282546 29.682546) (xy 44.36102 29.577717)
-				(xy 44.383227 29.556137) (xy 44.401038 29.543582) (xy 44.458075 29.5255) (xy 44.612879 29.5255)
+				(xy 43.165523 31.596852) (xy 43.165521 31.596863) (xy 43.164266 31.602449) (xy 43.164278 31.602782)
+				(xy 43.163751 31.60475) (xy 43.163745 31.604775) (xy 43.126482 31.743843) (xy 43.126482 31.743847)
+				(xy 43.124501 31.751243) (xy 43.1245 31.751245) (xy 43.1245 31.878141) (xy 43.119654 31.908735)
+				(xy 43.116133 31.919571) (xy 43.080169 31.969071) (xy 43.021979 31.987977) (xy 43.017109 31.987977)
+				(xy 42.96761 31.974714) (xy 42.923285 31.949123) (xy 42.872375 31.935482) (xy 42.770557 31.9082)
+				(xy 42.770555 31.9082) (xy 42.612445 31.9082) (xy 42.612443 31.9082) (xy 42.459716 31.949123) (xy 42.322784 32.02818)
+				(xy 42.21098 32.139984) (xy 42.131923 32.276916) (xy 42.091 32.429643) (xy 42.091 32.587757) (xy 42.11299 32.669826)
+				(xy 42.126933 32.721861) (xy 42.130018 32.739937) (xy 42.132018 32.766095) (xy 42.119625 32.822119)
+				(xy 42.114766 32.830771) (xy 42.098451 32.852297) (xy 41.916335 33.034414) (xy 41.891274 33.052621)
+				(xy 41.872436 33.062219) (xy 41.812004 33.07179) (xy 41.796906 33.068165) (xy 41.788807 33.065534)
+				(xy 41.739305 33.029573) (xy 41.739294 33.029558) (xy 41.7363 33.025436) (xy 41.7174 32.967256)
+				(xy 41.7174 30.88649) (xy 41.722245 30.855899) (xy 41.729792 30.83267) (xy 41.753942 30.793259)
+				(xy 41.934489 30.612714) (xy 41.934488 30.612714) (xy 41.981257 30.565945) (xy 41.981256 30.565945)
+				(xy 42.63549 29.911714) (xy 42.681473 29.832067) (xy 42.684161 29.827682) (xy 42.699573 29.80394)
+				(xy 42.699574 29.803941) (xy 42.717578 29.776207) (xy 42.741283 29.750863) (xy 42.832546 29.682546)
+				(xy 42.91102 29.577717) (xy 42.93322 29.556142) (xy 42.943646 29.548792) (xy 43.002097 29.530718)
+				(xy 43.031287 29.535557) (xy 43.035059 29.536782) (xy 43.03598 29.537082) (xy 43.084626 29.571903)
+				(xy 43.143716 29.650837) (xy 43.167522 29.682637) (xy 43.167695 29.682806) (xy 43.169588 29.684144)
+				(xy 43.23379 29.732205) (xy 43.282668 29.768796) (xy 43.282669 29.768796) (xy 43.28267 29.768797)
+				(xy 43.416544 29.818728) (xy 43.417985 29.819285) (xy 43.418604 29.819374) (xy 43.418849 29.819313)
+				(xy 43.419224 29.819463) (xy 43.419247 29.819466) (xy 43.422767 29.819655) (xy 43.477127 29.8255)
+				(xy 43.972872 29.825499) (xy 44.032483 29.819091) (xy 44.032489 29.819089) (xy 44.073102 29.803941)
+				(xy 44.135954 29.780499) (xy 44.165736 29.769391) (xy 44.169009 29.768237) (xy 44.172581 29.767048)
+				(xy 44.180164 29.759189) (xy 44.282546 29.682546) (xy 44.36102 29.577717) (xy 44.383227 29.556137)
+				(xy 44.401038 29.543582) (xy 44.458075 29.5255) (xy 44.612879 29.5255)
 			)
 		)
 		(filled_polygon
@@ -109958,58 +109783,59 @@
 				(xy 40.612223 31.2364) (xy 40.581629 31.231554) (xy 40.557384 31.223676) (xy 40.527714 31.208066)
 				(xy 40.525523 31.206384) (xy 40.510958 31.197975) (xy 40.388584 31.127323) (xy 40.235857 31.0864)
 				(xy 40.235855 31.0864) (xy 40.077745 31.0864) (xy 40.077743 31.0864) (xy 39.944945 31.121983) (xy 39.925016 31.127323)
-				(xy 39.788084 31.20638) (xy 39.67628 31.318184) (xy 39.597223 31.455115) (xy 39.581987 31.511977)
+				(xy 39.788084 31.20638) (xy 39.67628 31.318184) (xy 39.597223 31.455115) (xy 39.578691 31.524279)
 				(xy 39.556587 31.606774) (xy 39.55657 31.606838) (xy 39.5563 31.607845) (xy 39.5563 31.741763) (xy 39.551454 31.772357)
 				(xy 39.548074 31.782759) (xy 39.512109 31.832259) (xy 39.453918 31.851165) (xy 39.4022 31.836581)
 				(xy 39.40088 31.835772) (xy 39.397294 31.833575) (xy 39.379013 31.819165) (xy 39.071826 31.511978)
-				(xy 39.071826 31.511977) (xy 38.756264 31.196416) (xy 38.756262 31.196414) (xy 38.748992 31.192217)
-				(xy 38.748992 31.192216) (xy 38.716528 31.173473) (xy 38.695492 31.15011) (xy 38.617251 31.129147)
-				(xy 38.61725 31.129146) (xy 38.562699 31.11453) (xy 38.551018 31.1114) (xy 38.551017 31.1114) (xy 36.710936 31.1114)
-				(xy 36.680343 31.106554) (xy 36.657116 31.099007) (xy 36.617705 31.074857) (xy 35.765582 30.222734)
-				(xy 35.747376 30.197675) (xy 35.736288 30.175913) (xy 35.7255 30.130971) (xy 35.7255 29.982935)
-				(xy 35.730344 29.952346) (xy 35.731211 29.949677) (xy 35.737891 29.929115) (xy 35.76204 29.889706)
-				(xy 36.254475 29.397273) (xy 39.9495 29.397273) (xy 39.9495 29.502727) (xy 39.956786 29.529918)
-				(xy 39.966503 29.566184) (xy 39.966503 29.566185) (xy 39.976791 29.604586) (xy 39.976795 29.604594)
-				(xy 40.021802 29.682548) (xy 40.029516 29.695908) (xy 40.029518 29.69591) (xy 40.02952 29.695913)
-				(xy 40.104087 29.77048) (xy 40.104089 29.770481) (xy 40.104196 29.770588) (xy 40.104447 29.770775)
-				(xy 40.106642 29.771956) (xy 40.138638 29.790429) (xy 40.160232 29.814411) (xy 40.194558 29.822993)
-				(xy 40.196159 29.823407) (xy 40.297273 29.8505) (xy 40.297275 29.8505) (xy 40.402725 29.8505) (xy 40.402727 29.8505)
-				(xy 40.504588 29.823207) (xy 40.50459 29.823205) (xy 40.504592 29.823205) (xy 40.589773 29.774025)
-				(xy 40.592661 29.772622) (xy 40.593445 29.772106) (xy 40.598462 29.769007) (xy 40.59976 29.768257)
-				(xy 40.605118 29.761274) (xy 40.97048 29.395913) (xy 40.974056 29.38972) (xy 40.983784 29.372872)
-				(xy 41.005981 29.334424) (xy 41.023205 29.304592) (xy 41.023205 29.30459) (xy 41.023207 29.304588)
-				(xy 41.0505 29.202727) (xy 41.0505 29.097273) (xy 41.0505 28.847273) (xy 41.023207 28.745413) (xy 41.015936 28.73282)
-				(xy 41.007098 28.717512) (xy 40.971959 28.656648) (xy 40.970879 28.654642) (xy 40.970481 28.654089)
-				(xy 40.97048 28.654087) (xy 40.895913 28.57952) (xy 40.894082 28.578463) (xy 40.815877 28.533311)
-				(xy 40.81066 28.529308) (xy 40.798515 28.524277) (xy 40.791999 28.52342) (xy 40.702727 28.4995)
-				(xy 40.702725 28.4995) (xy 40.597274 28.4995) (xy 40.597273 28.4995) (xy 40.559601 28.509594) (xy 40.496837 28.526411)
-				(xy 40.495478 28.526753) (xy 40.404093 28.579514) (xy 40.329514 28.654093) (xy 40.276753 28.745477)
-				(xy 40.276413 28.746831) (xy 40.249659 28.846682) (xy 40.249501 28.847273) (xy 40.2495 28.847277)
-				(xy 40.2495 28.927418) (xy 40.244654 28.958012) (xy 40.237107 28.981238) (xy 40.212957 29.020647)
-				(xy 40.029524 29.204081) (xy 40.029516 29.204089) (xy 39.978463 29.292516) (xy 39.976794 29.295407)
-				(xy 39.970076 29.32048) (xy 39.970075 29.320481) (xy 39.956039 29.372869) (xy 39.9495 29.397273)
-				(xy 36.254475 29.397273) (xy 36.290485 29.361263) (xy 36.346503 29.264237) (xy 36.3755 29.156018)
-				(xy 36.3755 29.043981) (xy 36.346503 28.935763) (xy 36.346501 28.93576) (xy 36.346501 28.935758)
-				(xy 36.346499 28.935755) (xy 36.346409 28.935418) (xy 36.344915 28.933011) (xy 36.304251 28.862579)
-				(xy 36.293151 28.833664) (xy 36.290782 28.82252) (xy 36.297176 28.76167) (xy 36.338114 28.716201)
-				(xy 36.342351 28.713755) (xy 36.391837 28.7005) (xy 39.102725 28.7005) (xy 39.102727 28.7005) (xy 39.204588 28.673207)
-				(xy 39.20459 28.673205) (xy 39.204592 28.673205) (xy 39.289773 28.624025) (xy 39.292661 28.622622)
-				(xy 39.293445 28.622106) (xy 39.298462 28.619007) (xy 39.299759 28.618257) (xy 39.305114 28.611278)
-				(xy 41.47048 26.445913) (xy 41.523206 26.354588) (xy 41.5505 26.252727) (xy 41.5505 26.147274) (xy 41.523206 26.045413)
-				(xy 41.47048 25.954088) (xy 41.395912 25.87952) (xy 41.304587 25.826794) (xy 41.202726 25.7995)
-				(xy 41.202724 25.7995) (xy 41.097275 25.7995) (xy 41.097273 25.7995) (xy 41.029365 25.817696) (xy 41.029364 25.817695)
-				(xy 40.995414 25.826792) (xy 40.99541 25.826794) (xy 40.933035 25.862805) (xy 40.933034 25.862807)
-				(xy 40.904668 25.879185) (xy 40.904658 25.879191) (xy 40.904082 25.879522) (xy 40.895084 25.88852)
-				(xy 40.870032 25.90672) (xy 40.860288 25.911685) (xy 40.799856 25.921257) (xy 40.745339 25.893481)
-				(xy 40.719076 25.846578) (xy 40.717731 25.840977) (xy 40.715 25.817883) (xy 40.715 25.763041) (xy 40.714615 25.761606)
-				(xy 40.714615 25.761607) (xy 40.714614 25.761603) (xy 40.674077 25.610316) (xy 40.59502 25.473384)
-				(xy 40.483216 25.36158) (xy 40.483204 25.361573) (xy 40.357622 25.289068) (xy 40.342819 25.278606)
-				(xy 40.341636 25.277595) (xy 40.326393 25.264573) (xy 40.29443 25.212404) (xy 40.29304 25.206608)
-				(xy 40.295866 25.150815) (xy 40.307739 25.116884) (xy 40.307738 25.116884) (xy 40.307741 25.116879)
-				(xy 40.309239 25.100903) (xy 40.316919 25.070901) (xy 40.322208 25.058654) (xy 40.362631 25.012733)
-				(xy 40.363242 25.012372) (xy 40.415916 24.998578) (xy 40.422381 24.998724) (xy 40.422381 24.998723)
-				(xy 40.439422 24.999107) (xy 40.448588 24.99974) (xy 40.455135 25.0005) (xy 42.044864 25.000499)
-				(xy 42.069991 24.997585) (xy 42.111173 24.9794) (xy 42.141111 24.971477) (xy 42.152452 24.970321)
+				(xy 39.071826 31.511977) (xy 38.756266 31.196418) (xy 38.756263 31.196415) (xy 38.756257 31.196411)
+				(xy 38.756255 31.19641) (xy 38.753954 31.195081) (xy 38.753954 31.19508) (xy 38.716528 31.173473)
+				(xy 38.695492 31.15011) (xy 38.617251 31.129147) (xy 38.61725 31.129146) (xy 38.562699 31.11453)
+				(xy 38.551018 31.1114) (xy 38.551017 31.1114) (xy 36.710936 31.1114) (xy 36.680343 31.106554) (xy 36.657116 31.099007)
+				(xy 36.617705 31.074857) (xy 35.765582 30.222734) (xy 35.747376 30.197675) (xy 35.736288 30.175913)
+				(xy 35.7255 30.130971) (xy 35.7255 29.982935) (xy 35.730344 29.952346) (xy 35.731211 29.949677)
+				(xy 35.737891 29.929115) (xy 35.76204 29.889706) (xy 36.254475 29.397273) (xy 39.9495 29.397273)
+				(xy 39.9495 29.502727) (xy 39.956786 29.529918) (xy 39.966503 29.566184) (xy 39.966503 29.566185)
+				(xy 39.976791 29.604586) (xy 39.976795 29.604594) (xy 40.021802 29.682548) (xy 40.029516 29.695908)
+				(xy 40.029518 29.69591) (xy 40.02952 29.695913) (xy 40.104087 29.77048) (xy 40.104089 29.770481)
+				(xy 40.104196 29.770588) (xy 40.104447 29.770775) (xy 40.106642 29.771956) (xy 40.138638 29.790429)
+				(xy 40.160232 29.814411) (xy 40.194558 29.822993) (xy 40.196159 29.823407) (xy 40.297273 29.8505)
+				(xy 40.297275 29.8505) (xy 40.402725 29.8505) (xy 40.402727 29.8505) (xy 40.504588 29.823207) (xy 40.50459 29.823205)
+				(xy 40.504592 29.823205) (xy 40.589773 29.774025) (xy 40.592661 29.772622) (xy 40.593445 29.772106)
+				(xy 40.598462 29.769007) (xy 40.59976 29.768257) (xy 40.605118 29.761274) (xy 40.97048 29.395913)
+				(xy 40.974056 29.38972) (xy 40.983784 29.372872) (xy 41.005981 29.334424) (xy 41.023205 29.304592)
+				(xy 41.023205 29.30459) (xy 41.023207 29.304588) (xy 41.0505 29.202727) (xy 41.0505 29.097273) (xy 41.0505 28.847273)
+				(xy 41.023207 28.745413) (xy 41.015936 28.73282) (xy 41.007098 28.717512) (xy 40.971959 28.656648)
+				(xy 40.970879 28.654642) (xy 40.970481 28.654089) (xy 40.97048 28.654087) (xy 40.895913 28.57952)
+				(xy 40.894082 28.578463) (xy 40.815877 28.533311) (xy 40.81066 28.529308) (xy 40.798515 28.524277)
+				(xy 40.791999 28.52342) (xy 40.702727 28.4995) (xy 40.702725 28.4995) (xy 40.597274 28.4995) (xy 40.597273 28.4995)
+				(xy 40.559601 28.509594) (xy 40.496837 28.526411) (xy 40.495478 28.526753) (xy 40.404093 28.579514)
+				(xy 40.329514 28.654093) (xy 40.276753 28.745477) (xy 40.276413 28.746831) (xy 40.249659 28.846682)
+				(xy 40.249501 28.847273) (xy 40.2495 28.847277) (xy 40.2495 28.927418) (xy 40.244654 28.958012)
+				(xy 40.237107 28.981238) (xy 40.212957 29.020647) (xy 40.029524 29.204081) (xy 40.029516 29.204089)
+				(xy 39.978463 29.292516) (xy 39.976794 29.295407) (xy 39.970076 29.32048) (xy 39.970075 29.320481)
+				(xy 39.956039 29.372869) (xy 39.9495 29.397273) (xy 36.254475 29.397273) (xy 36.290485 29.361263)
+				(xy 36.346503 29.264237) (xy 36.3755 29.156018) (xy 36.3755 29.043981) (xy 36.346503 28.935763)
+				(xy 36.346501 28.93576) (xy 36.346501 28.935758) (xy 36.346499 28.935755) (xy 36.346409 28.935418)
+				(xy 36.344915 28.933011) (xy 36.304251 28.862579) (xy 36.293151 28.833664) (xy 36.290782 28.82252)
+				(xy 36.297176 28.76167) (xy 36.338114 28.716201) (xy 36.342351 28.713755) (xy 36.391837 28.7005)
+				(xy 39.102725 28.7005) (xy 39.102727 28.7005) (xy 39.204588 28.673207) (xy 39.20459 28.673205) (xy 39.204592 28.673205)
+				(xy 39.289773 28.624025) (xy 39.292661 28.622622) (xy 39.293445 28.622106) (xy 39.298462 28.619007)
+				(xy 39.299759 28.618257) (xy 39.305114 28.611278) (xy 41.47048 26.445913) (xy 41.523206 26.354588)
+				(xy 41.5505 26.252727) (xy 41.5505 26.147274) (xy 41.523206 26.045413) (xy 41.47048 25.954088) (xy 41.395912 25.87952)
+				(xy 41.304587 25.826794) (xy 41.202726 25.7995) (xy 41.202724 25.7995) (xy 41.097275 25.7995) (xy 41.097273 25.7995)
+				(xy 41.029365 25.817696) (xy 41.029364 25.817695) (xy 40.995414 25.826792) (xy 40.99541 25.826794)
+				(xy 40.933035 25.862805) (xy 40.933034 25.862807) (xy 40.904668 25.879185) (xy 40.904658 25.879191)
+				(xy 40.904082 25.879522) (xy 40.895084 25.88852) (xy 40.870032 25.90672) (xy 40.860288 25.911685)
+				(xy 40.799856 25.921257) (xy 40.745339 25.893481) (xy 40.719076 25.846578) (xy 40.717731 25.840977)
+				(xy 40.715 25.817883) (xy 40.715 25.763041) (xy 40.714615 25.761606) (xy 40.714615 25.761607) (xy 40.714614 25.761603)
+				(xy 40.674077 25.610316) (xy 40.59502 25.473384) (xy 40.483216 25.36158) (xy 40.483204 25.361573)
+				(xy 40.357622 25.289068) (xy 40.342819 25.278606) (xy 40.341636 25.277595) (xy 40.326393 25.264573)
+				(xy 40.29443 25.212404) (xy 40.29304 25.206608) (xy 40.295866 25.150815) (xy 40.307739 25.116884)
+				(xy 40.307738 25.116884) (xy 40.307741 25.116879) (xy 40.309239 25.100903) (xy 40.316919 25.070901)
+				(xy 40.322208 25.058654) (xy 40.362631 25.012733) (xy 40.363242 25.012372) (xy 40.415916 24.998578)
+				(xy 40.422381 24.998724) (xy 40.422381 24.998723) (xy 40.439422 24.999107) (xy 40.448588 24.99974)
+				(xy 40.455135 25.0005) (xy 42.044864 25.000499) (xy 42.069991 24.997585) (xy 42.111173 24.9794)
+				(xy 42.141111 24.971477) (xy 42.152452 24.970321)
 			)
 		)
 		(filled_polygon
@@ -110958,9 +110784,8 @@
 			(pts
 				(xy 24.4373 13.830345) (xy 24.443733 13.832435) (xy 24.460526 13.837891) (xy 24.499939 13.862042)
 				(xy 25.534417 14.89652) (xy 25.552622 14.921578) (xy 25.563709 14.943337) (xy 25.5745 14.988283)
-				(xy 25.5745 15.031708) (xy 25.569654 15.062301) (xy 25.562107 15.085528) (xy 25.537957 15.124939)
-				(xy 25.403479 15.259417) (xy 25.378422 15.277621) (xy 25.356664 15.288708) (xy 25.317149 15.299351)
-				(xy 25.314437 15.2995) (xy 25.166291 15.2995) (xy 25.137998 15.307081) (xy 25.128071 15.30974) (xy 25.128067 15.309741)
+				(xy 25.5745 15.184819) (xy 25.569654 15.215412) (xy 25.565532 15.228098) (xy 25.52958 15.277589)
+				(xy 25.525459 15.280584) (xy 25.467271 15.2995) (xy 25.16629 15.2995) (xy 25.137997 15.307081) (xy 25.137996 15.307081)
 				(xy 25.101546 15.316847) (xy 25.101537 15.316847) (xy 25.075924 15.323712) (xy 25.051712 15.330201)
 				(xy 25.051709 15.330202) (xy 24.948988 15.389508) (xy 24.521907 15.816589) (xy 24.521904 15.816593)
 				(xy 24.464199 15.916542) (xy 24.462925 15.918592) (xy 24.462599 15.919313) (xy 24.461209 15.924508)
@@ -110981,7 +110806,7 @@
 				(xy 24.052325 14.686471) (xy 24.05232 14.686476) (xy 23.977324 14.58486) (xy 23.973549 14.579745)
 				(xy 23.972332 14.578011) (xy 23.972239 14.577916) (xy 23.972146 14.577847) (xy 23.972144 14.577845)
 				(xy 23.862884 14.497207) (xy 23.862882 14.497206) (xy 23.847366 14.491776) (xy 23.820096 14.477102)
-				(xy 23.815217 14.473387) (xy 23.809485 14.469022) (xy 23.77464 14.418731) (xy 23.774537 14.418385)
+				(xy 23.81717 14.474874) (xy 23.809485 14.469022) (xy 23.77464 14.418731) (xy 23.774537 14.418385)
 				(xy 23.774038 14.363276) (xy 23.77617 14.355662) (xy 23.785761 14.332868) (xy 23.818777 14.275684)
 				(xy 23.8597 14.122957) (xy 23.8597 13.964843) (xy 23.859699 13.964841) (xy 23.858853 13.958412)
 				(xy 23.859089 13.95838) (xy 23.856575 13.934476) (xy 23.857219 13.922178) (xy 23.879141 13.865061)
@@ -111062,21 +110887,21 @@
 				(xy 74.653907 13.68623) (xy 74.604396 13.6995) (xy 73.547273 13.6995) (xy 73.509506 13.709619) (xy 73.446837 13.726411)
 				(xy 73.445478 13.726753) (xy 73.354093 13.779514) (xy 73.279514 13.854093) (xy 73.226753 13.945478)
 				(xy 73.226411 13.946837) (xy 73.214849 13.989989) (xy 73.1995 14.047273) (xy 73.1995 14.152727)
-				(xy 73.203464 14.16752) (xy 73.226793 14.254589) (xy 73.267523 14.325136) (xy 73.267524 14.325136)
-				(xy 73.27952 14.345914) (xy 73.354087 14.42048) (xy 73.421198 14.459227) (xy 73.445269 14.478718)
-				(xy 73.452892 14.487184) (xy 73.477779 14.54308) (xy 73.465064 14.602918) (xy 73.462628 14.607137)
-				(xy 73.426388 14.643382) (xy 73.350182 14.68738) (xy 73.350176 14.687387) (xy 73.238382 14.799181)
-				(xy 73.23838 14.799183) (xy 73.23838 14.799184) (xy 73.226418 14.819903) (xy 73.159323 14.936115)
-				(xy 73.148205 14.977611) (xy 73.125513 15.062301) (xy 73.119316 15.085428) (xy 73.119312 15.08544)
-				(xy 73.118401 15.088838) (xy 73.1184 15.088845) (xy 73.1184 15.157189) (xy 73.115027 15.182812)
-				(xy 73.107986 15.209089) (xy 73.104524 15.218211) (xy 73.103837 15.221123) (xy 73.103113 15.223995)
-				(xy 73.075376 15.327511) (xy 73.075372 15.327528) (xy 73.074656 15.330202) (xy 73.0745 15.330783)
-				(xy 73.0745 15.33172) (xy 73.0745 15.464703) (xy 73.069652 15.495303) (xy 73.067104 15.503143) (xy 73.031137 15.55264)
-				(xy 72.972945 15.571543) (xy 72.914761 15.552636) (xy 72.912768 15.551188) (xy 72.882019 15.514576)
-				(xy 72.863354 15.476397) (xy 72.862202 15.473844) (xy 72.862012 15.473654) (xy 72.862012 15.473653)
-				(xy 72.776347 15.387988) (xy 72.720102 15.360491) (xy 72.694744 15.342699) (xy 72.686559 15.33478)
-				(xy 72.682424 15.330779) (xy 72.655196 15.283539) (xy 72.654208 15.279568) (xy 72.653429 15.27644)
-				(xy 72.6505 15.252536) (xy 72.6505 13.165179) (xy 72.655343 13.134593) (xy 72.657196 13.12889) (xy 72.659465 13.121904)
+				(xy 73.203464 14.16752) (xy 73.226793 14.254589) (xy 73.270449 14.330203) (xy 73.279519 14.345913)
+				(xy 73.354087 14.42048) (xy 73.421198 14.459227) (xy 73.445269 14.478718) (xy 73.452892 14.487184)
+				(xy 73.477779 14.54308) (xy 73.465064 14.602918) (xy 73.462628 14.607137) (xy 73.426388 14.643382)
+				(xy 73.350182 14.68738) (xy 73.350176 14.687387) (xy 73.238382 14.799181) (xy 73.23838 14.799183)
+				(xy 73.23838 14.799184) (xy 73.226418 14.819903) (xy 73.159323 14.936115) (xy 73.148205 14.977611)
+				(xy 73.127588 15.054557) (xy 73.119316 15.085428) (xy 73.119312 15.08544) (xy 73.118401 15.088838)
+				(xy 73.1184 15.088845) (xy 73.1184 15.157189) (xy 73.115027 15.182812) (xy 73.107986 15.209089)
+				(xy 73.104524 15.218211) (xy 73.103837 15.221123) (xy 73.103113 15.223995) (xy 73.075376 15.327511)
+				(xy 73.075372 15.327528) (xy 73.074656 15.330202) (xy 73.0745 15.330783) (xy 73.0745 15.33172) (xy 73.0745 15.464703)
+				(xy 73.069652 15.495303) (xy 73.067104 15.503143) (xy 73.031137 15.55264) (xy 72.972945 15.571543)
+				(xy 72.914761 15.552636) (xy 72.912768 15.551188) (xy 72.882019 15.514576) (xy 72.863354 15.476397)
+				(xy 72.862202 15.473844) (xy 72.862012 15.473654) (xy 72.862012 15.473653) (xy 72.776347 15.387988)
+				(xy 72.720102 15.360491) (xy 72.694744 15.342699) (xy 72.686559 15.33478) (xy 72.682424 15.330779)
+				(xy 72.655196 15.283539) (xy 72.654208 15.279568) (xy 72.653429 15.27644) (xy 72.6505 15.252536)
+				(xy 72.6505 13.165179) (xy 72.655343 13.134593) (xy 72.657196 13.12889) (xy 72.659465 13.121904)
 				(xy 72.695423 13.072405) (xy 72.696022 13.07197) (xy 72.699563 13.069399) (xy 72.757743 13.050499)
 				(xy 73.744861 13.050499) (xy 73.744864 13.050499) (xy 73.769991 13.047585) (xy 73.872765 13.002206)
 				(xy 73.952206 12.922765) (xy 73.997585 12.819991) (xy 74.0005 12.794865) (xy 74.000499 9.464879)
@@ -111095,20 +110920,18 @@
 				(xy 27.770926 13.486365) (xy 27.774321 13.493028) (xy 27.774909 13.494181) (xy 27.7857 13.539127)
 				(xy 27.7857 14.466923) (xy 27.780855 14.497514) (xy 27.777053 14.509216) (xy 27.74109 14.558717)
 				(xy 27.685485 14.577591) (xy 27.675422 14.577854) (xy 27.647217 14.574516) (xy 27.620657 14.5674)
-				(xy 27.620654 14.5674) (xy 27.462545 14.5674) (xy 27.462543 14.5674) (xy 27.309816 14.608323) (xy 27.172884 14.68738)
-				(xy 27.172882 14.687381) (xy 27.167732 14.690355) (xy 27.163177 14.692828) (xy 27.136128 14.70661)
-				(xy 27.091183 14.7174) (xy 27.022787 14.7174) (xy 26.977605 14.729505) (xy 26.977606 14.729506)
-				(xy 26.958045 14.734747) (xy 26.958037 14.734747) (xy 26.932424 14.741612) (xy 26.920807 14.744725)
-				(xy 26.907539 14.746472) (xy 26.896922 14.754619) (xy 26.823044 14.797273) (xy 26.823041 14.797275)
-				(xy 26.805485 14.80741) (xy 26.805483 14.807411) (xy 26.655589 14.957304) (xy 26.630536 14.975507)
-				(xy 26.620793 14.980472) (xy 26.560362 14.990047) (xy 26.505843 14.962273) (xy 26.479577 14.915372)
-				(xy 26.478234 14.909777) (xy 26.4755 14.88667) (xy 26.4755 14.690694) (xy 26.4755 14.690692) (xy 26.474613 14.68738)
-				(xy 26.444799 14.576114) (xy 26.414653 14.5239) (xy 26.411409 14.518282) (xy 26.393061 14.486502)
-				(xy 26.385489 14.473386) (xy 25.444668 13.532565) (xy 25.426462 13.507505) (xy 25.421529 13.497824)
-				(xy 25.419228 13.493308) (xy 25.40903 13.437568) (xy 25.410037 13.428392) (xy 25.413606 13.410796)
-				(xy 25.413662 13.410609) (xy 25.414936 13.406929) (xy 25.415379 13.404068) (xy 25.415581 13.400701)
-				(xy 25.418133 13.379454) (xy 25.4255 13.318102) (xy 25.4255 13.104307) (xy 25.430344 13.073718)
-				(xy 25.430771 13.072404) (xy 25.432891 13.065876) (xy 25.468853 13.016377) (xy 25.527043 12.997467)
+				(xy 27.620654 14.5674) (xy 27.462545 14.5674) (xy 27.462543 14.5674) (xy 27.329335 14.603093) (xy 27.329334 14.603092)
+				(xy 27.309812 14.608324) (xy 27.309807 14.608326) (xy 27.293959 14.617475) (xy 27.265043 14.628573)
+				(xy 27.251999 14.631345) (xy 27.191153 14.624949) (xy 27.181057 14.620454) (xy 27.151321 14.600017)
+				(xy 26.940818 14.389515) (xy 26.940809 14.389507) (xy 26.940805 14.389504) (xy 26.838092 14.330203)
+				(xy 26.83809 14.330202) (xy 26.838086 14.3302) (xy 26.838084 14.330199) (xy 26.838081 14.330198)
+				(xy 26.766752 14.311085) (xy 26.766718 14.311077) (xy 26.723509 14.2995) (xy 26.723507 14.2995)
+				(xy 26.268291 14.2995) (xy 26.237698 14.294654) (xy 26.214471 14.287107) (xy 26.17506 14.262957)
+				(xy 25.444668 13.532565) (xy 25.426462 13.507505) (xy 25.421529 13.497824) (xy 25.419228 13.493308)
+				(xy 25.40903 13.437568) (xy 25.410037 13.428392) (xy 25.413606 13.410796) (xy 25.413662 13.410609)
+				(xy 25.414936 13.406929) (xy 25.415379 13.404068) (xy 25.415581 13.400701) (xy 25.418133 13.379454)
+				(xy 25.4255 13.318102) (xy 25.4255 13.104307) (xy 25.430344 13.073718) (xy 25.430771 13.072404)
+				(xy 25.432891 13.065876) (xy 25.468853 13.016377) (xy 25.527043 12.997467)
 			)
 		)
 	)
@@ -123183,7 +123006,7 @@
 				(xy 43.412557 52.8757) (xy 43.412555 52.8757) (xy 43.35548 52.8757) (xy 43.324887 52.870854) (xy 43.312201 52.866732)
 				(xy 43.262701 52.830768) (xy 43.262694 52.830758) (xy 43.2597 52.826636) (xy 43.2408 52.768456)
 				(xy 43.2408 47.475786) (xy 43.240799 47.475782) (xy 43.240798 47.475774) (xy 43.240438 47.474428)
-				(xy 43.240438 47.474427) (xy 43.216372 47.384615) (xy 43.211803 47.367563) (xy 43.211802 47.367562)
+				(xy 43.240438 47.474427) (xy 43.218219 47.391508) (xy 43.211803 47.367563) (xy 43.211802 47.367562)
 				(xy 43.211802 47.36756) (xy 43.20579 47.357147) (xy 45.5745 47.357147) (xy 45.5745 47.442853) (xy 45.596682 47.525638)
 				(xy 45.639535 47.599862) (xy 45.700138 47.660465) (xy 45.774362 47.703318) (xy 45.857147 47.7255)
 				(xy 45.857149 47.7255) (xy 45.942851 47.7255) (xy 45.942853 47.7255) (xy 46.025638 47.703318) (xy 46.099862 47.660465)

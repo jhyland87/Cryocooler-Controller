@@ -262,7 +262,7 @@ def rg_led(sh, value, column, row, nets):
 def nfet(sh, value, gate, drain, source='GND', near=None, fp=SOT23, pose=None):
     px, py, prot = pose or (0, 0, 0)
     part = sh.add(
-        'Transistor_FET:BSS138',
+        'cryocooler:BSS138W' if fp == SOT323 else 'Transistor_FET:BSS138',
         next_ref('Q'),
         value,
         px,
@@ -601,7 +601,7 @@ def build_mcu(sh):
     colour_legend(sh, 30, 28)
     esp = place_ic(
         sh,
-        'RF_Module:ESP32-S3-WROOM-2',
+        'cryocooler:ESP32-S3-WROOM-2',
         'ESP32-S3-WROOM-2-N32R16V',
         150,
         100,
@@ -811,7 +811,7 @@ def build_power_input(sh):
     # Tensility 54-00164: centre pin positive; the switch contact is tied to the
     # sleeve so a plug can never open the ground return
     j_in = sh.add(
-        'Connector:Barrel_Jack_Switch',
+        'cryocooler:Barrel_Jack_Switch',
         next_ref('J'),
         '12V IN',
         28 * 1.27,
@@ -2246,7 +2246,7 @@ def rem_switch(
     net_label(sh, f'{bus_net}_LED', (green_k[0] + 3, green_k[1]), 0)
     j_rem = conn(
         sh,
-        'Connector:Screw_Terminal_01x02',
+        'cryocooler:Screw_Terminal_01x02',
         terminal,
         166 * 1.27,
         58 * 1.27,
@@ -2494,7 +2494,7 @@ def build_amp_current(sh):
     # (protective ground) tied to board GND
     j_out = conn(
         sh,
-        'Connector:Screw_Terminal_01x02',
+        'cryocooler:Screw_Terminal_01x02',
         'AMP OUT (+ / -)',
         170 * 1.27,
         72 * 1.27,
@@ -2503,7 +2503,7 @@ def build_amp_current(sh):
     )
     j_load = conn(
         sh,
-        'Connector:Screw_Terminal_01x03',
+        'cryocooler:Screw_Terminal_01x03',
         'CRYOCOOLER (+ / - / GND)',
         178 * 1.27,
         60 * 1.27,
@@ -3056,7 +3056,7 @@ def fan_channel(sh, title, pwm_net, tach_net, row, index, shared):
     _gate_pin, source_pin, drain_pin = DUAL_NFET_PINS[index + 1]
     ground(sh, spur(sh, driver, source_pin, 2))
     connector = sh.add(
-        'Connector_Generic:Conn_01x04',
+        'cryocooler:Conn_01x04',
         next_ref('J'),
         title,
         150 * 1.27,
@@ -3129,7 +3129,7 @@ def build_cooling(sh):
     # pin 1 at the bottom, like the fan and pump headers, so GND has room; the
     # header family has no 3-pin part, so pin 4 is unused
     j_flow = sh.add(
-        'Connector_Generic:Conn_01x04',
+        'cryocooler:Conn_01x04',
         next_ref('J'),
         'ALPHACOOL ES FLOW (pin 4 NC)',
         110 * 1.27,
@@ -3161,7 +3161,7 @@ def build_cooling(sh):
     ground(sh, spur(sh, j_flow, '1', 2))
     j_ntc = conn(
         sh,
-        'Connector_Generic:Conn_01x02',
+        'cryocooler:Conn_01x02',
         'ALPHACOOL ES NTC 10k',
         110 * 1.27,
         150 * 1.27,
@@ -3261,7 +3261,7 @@ def build_cold_head(sh):
     sh.nc(adc, '5')
     j_rtd = conn(
         sh,
-        'Connector_Generic:Conn_01x04',
+        'cryocooler:Conn_01x04',
         'RTD PT1000 4-wire',
         170 * 1.27,
         60 * 1.27,
@@ -3764,7 +3764,7 @@ def aux_io_channel(sh, gpio, column, row, shared, element):
     drop_ground(sh, (node[0], row + 12), 0)
     header = conn(
         sh,
-        'Connector_Generic:Conn_01x02',
+        'cryocooler:Conn_01x02',
         f'IO{gpio} / GND',
         (column + 76) * 1.27,
         row * 1.27,
@@ -3941,7 +3941,7 @@ def supply_block(sh, spec, column, row):
     key, main, switched, title = spec
     sh.note(title, column * 1.27, (row - 6) * 1.27, 1.6)
     jumper = sh.add(
-        'Jumper:Jumper_2_Bridged',
+        'cryocooler:Jumper_2_Bridged',
         next_ref('JP'),
         f'EN {key}',
         (column + 10) * 1.27,

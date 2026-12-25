@@ -17,7 +17,7 @@ The trace tidy of 2026-12-25 is on branch `UCS-125-87-rev4.0.1`. It is described
 |---|---|
 | Schematic, symbols, footprints | Done. 394 / 394 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets. Redrawn with sheet pins instead of global labels: see `HANDOFF_rev4_schematic.md` (counts, including the 4 known ERC items) |
 | Firmware | Done, unchanged since the WIP checkpoint, where it built and 277 native tests passed. Not run on hardware |
-| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings. After the tidy and the BSS138W value fix: parity 199 (see Trace tidy) |
+| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings. After the description sync and silk fixes of 2026-12-25: 0 warnings, 1 exclusion, parity 0 (see Trace tidy) |
 | Labels | Applied (`ucs125_rev4.py labels`) |
 | BOM, CPL, renders | Regenerated from the finished board |
 | Gerbers, JLCPCB zip, board ID | Exported. The board ID reads `BETA rev c41cac6`. Re-exported from the tidied board, no new board ID stamp |
@@ -101,6 +101,31 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
   The -15 V guard rules in `datasheet_rules.py` used to find Q42 as the only `BSS138W`;
   they now find it by its drain on `PGN_15V` (two `fetdrive` rules in place of four, so
   394 / 394). The board was not touched.
+- **Descriptions synced (2026-12-25):** every footprint's `Description` field now holds its
+  schematic symbol's text (309 footprints, by a one-off pcbnew script; nothing else on the
+  board changed, checked against commit 82adc0f). Parity is 29: 28
+  `footprint_filters_mismatch`, a check the user switched from ignore to warning in the
+  project file, and the C55 `Product` link (board `CL10B683KB8WPNC`, schematic
+  `CL10B683KB8NNNC`), settled below. The user also set `lib_footprint_mismatch` to ignore,
+  which left 19 warnings: 17 `silk_overlap` and 2 `silk_edge_clearance`, all in the
+  baseline above.
+- **Silk warnings cleared (2026-12-25):** DRC now reads 0 warnings and 1 exclusion, so 0 is
+  the baseline. C78, C81, C82, R91 and R64 to R67 (1206, reference inside the body) lost
+  their two side outline lines, which the reference text touched. J11's two body lines now
+  end at y 61.7, inside the edge. The U45 / U47 pin-1 dot overlap is a DRC exclusion in
+  `cryocooler.kicad_pro`, with a comment. These ten footprints now differ from their
+  library copies (`lib_footprint_mismatch` is set to ignore). Renders regenerated; Gerbers
+  and zip not re-exported.
+- **Footprint filters (2026-12-25):** the 28 `footprint_filters_mismatch` items are gone, so
+  parity is 1 (the C55 `Product` link). Eight stock symbols are now copies in the project
+  library with filters that match the fitted footprints (`make_lib.py`, end of `SYMBOLS`):
+  `ESP32-S3-WROOM-2`, `Barrel_Jack_Switch`, `Conn_01x02`, `Conn_01x04`,
+  `Screw_Terminal_01x02`, `Screw_Terminal_01x03`, `Jumper_2_Bridged` and `BSS138W` (the
+  BSS138 symbol, used by `nfet()` for SOT-323). `AD9837BCPZ` got an LFCSP filter. Same
+  drawing and netlist (`compare_netlists.py --strict`: 0 differences; sheet PNGs unchanged);
+  the board was not touched.
+- **C55 link (2026-12-25):** the board's C55 `Product` link now reads `CL10B683KB8NNNC`,
+  the schematic and BOM part (the user's call). Parity is 0.
 - **Widths:** where a signal track changed width between two runs, both got one width
   (52 places): the wider where the narrower run clears at it (41), else the narrower
   where the wider run was the shorter one (11). No net's narrowest track got narrower.

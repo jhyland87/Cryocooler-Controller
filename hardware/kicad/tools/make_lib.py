@@ -978,6 +978,7 @@ SYMBOLS = [
         {
             'Value': 'AD9837BCPZ',
             'Footprint': 'Package_CSP:LFCSP-WD-10-1EP_3x3mm_P0.5mm_EP1.64x2.38mm',
+            'ki_fp_filters': 'LFCSP*3x3mm*P0.5mm*',
             'Datasheet': 'https://www.analog.com/media/en/technical-documentation/data-sheets/AD9837.pdf',
             'Description': 'Analog Devices programmable waveform generator, 28-bit, 16 MHz MCLK (B grade), '
             '2.3-5.5 V, AD9833 register set and pin numbers, LFCSP-WD-10 3 x 3 mm with exposed pad to ground',
@@ -1004,6 +1005,31 @@ SYMBOLS = [
         top=['1', '4'],
         bottom=['2'],
         keywords='oscillator',
+    ),
+    # stock symbols whose footprint filters don't match the footprint fitted here,
+    # copied with filters that do (DRC's footprint-filter parity check)
+    stock_copy('RF_Module', 'ESP32-S3-WROOM-2', 'ESP32-S3-WROOM-2',
+               {'ki_fp_filters': 'ESP32?S3?WROOM?2*'}),
+    stock_copy('Connector', 'Barrel_Jack_Switch', 'Barrel_Jack_Switch',
+               {'ki_fp_filters': 'Tensility_54-00164*'}),
+    stock_copy('Connector_Generic', 'Conn_01x02', 'Conn_01x02', {'ki_fp_filters': '*_1x02_*'}),
+    stock_copy('Connector_Generic', 'Conn_01x04', 'Conn_01x04', {'ki_fp_filters': '*_1x04_*'}),
+    stock_copy('Connector', 'Screw_Terminal_01x02', 'Screw_Terminal_01x02',
+               {'ki_fp_filters': '*_1x02_*'}),
+    stock_copy('Connector', 'Screw_Terminal_01x03', 'Screw_Terminal_01x03',
+               {'ki_fp_filters': '*_1x03_*'}),
+    stock_copy('Jumper', 'Jumper_2_Bridged', 'Jumper_2_Bridged', {'ki_fp_filters': 'R_0603*'}),
+    # BSS138W: the BSS138 symbol and pinout in SOT-323 (Diodes DS30206)
+    stock_copy(
+        'Transistor_FET',
+        'BSS138',
+        'BSS138W',
+        {
+            'Value': 'BSS138W',
+            'Footprint': 'Package_TO_SOT_SMD:SOT-323_SC-70',
+            'Datasheet': 'https://www.digikey.com/en/products/result?keywords=BSS138W-7-F',
+            'ki_fp_filters': 'SOT?323*',
+        },
     ),
 ]
 

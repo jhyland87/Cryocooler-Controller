@@ -63,14 +63,19 @@
           "min_clearance": 0.3,
           "min_island_area": 10.0,
           "min_thickness": 0.2,
-          "pad_connection": 1,
+          "pad_connection": 2,
           "remove_islands": 0,
           "thermal_relief_gap": 0.3,
           "thermal_relief_spoke_width": 0.4
         }
       },
       "diff_pair_dimensions": [],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "silk_overlap|88300000|26465000|1534e496-f85b-4c6b-908f-b6a697eafd20|9affb3aa-8fc3-435d-a8b4-7d95f3f0d177",
+          "U45 and U47 pin-1 dots share one spot between the two pin 1 pads; accepted 2026-11-12"
+        ]
+      ],
       "meta": {
         "version": 2
       },
