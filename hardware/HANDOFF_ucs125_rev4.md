@@ -49,7 +49,7 @@ was closed with rip-up routing on top of rev 3 copper, and it shows:
 | What | Rev 4 | Rev 3 | Rev 4.0.1 |
 |---|---|---|---|
 | Vias | 761 | 586 | 751 |
-| Segments off 0 / 45 / 90 that `octilinear.py` could not straighten | 21 | 10 | 6 |
+| Segments off 0 / 45 / 90 that `octilinear.py` could not straighten | 21 | 10 | 5 |
 | `NTC_ADC` | 163 mm, 23 vias | 92 mm, 7 vias | 105 mm, 14 vias |
 | `INA239_ALERT` | 222 mm, 11 vias | 114 mm, 3 vias | 198 mm, 11 vias |
 | `DISP_CS` | 202 mm, 19 vias | 74 mm, 8 vias | 201 mm, 19 vias |
@@ -70,13 +70,13 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 
 | What | Before the tidy | After |
 |---|---|---|
-| Track pieces | 6,094 | 4,086 |
-| F.Cu | 1,796 | 1,494 |
-| In2.Cu | 1,537 | 876 |
-| B.Cu | 2,761 | 1,716 |
-| Pieces shorter than 0.3 mm | 2,528 | 998 |
-| Runs of more than 2 pieces | 610 | 403 |
-| Off-angle pieces | 50 | 6 |
+| Track pieces | 6,094 | 4,026 |
+| F.Cu | 1,796 | 1,491 |
+| In2.Cu | 1,537 | 860 |
+| B.Cu | 2,761 | 1,675 |
+| Pieces shorter than 0.3 mm | 2,528 | 972 |
+| Runs of more than 2 pieces | 610 | 407 |
+| Off-angle pieces | 50 | 5 |
 | Vias | 761 | 751 |
 
 - **Vias removed:** nine on `NTC_ADC` and one on `Net-(U11-~{KILL})`, each left joining
@@ -89,10 +89,19 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
   `BSS138` for them, with the SOT-323 footprint and a BSS138W datasheet link. The 5 were there
   after the hand edits and before the tidy, and are not at commit bde3a56. Which side to change
   is not decided.
+- **Widths:** where a signal track changed width between two runs, both got one width
+  (52 places): the wider where the narrower run clears at it (41), else the narrower
+  where the wider run was the shorter one (11). No net's narrowest track got narrower.
+- **Sharp bends:** none left in a signal trace except two on `RTD_2`, at B.Cu
+  (88.4, 36.95) and In2.Cu (83.7, 54.95). Both go round a via, and the tool can only
+  reuse a run's own corners. Twenty more are two tracks leaving one via or pad.
+- **VIN at Q1:** a 0.2 mm track from the via at (32.8, 41.7) to Q1 pad 3 runs beside
+  the 0.8 mm track from C84 pad 1 to Q1 pads 1 and 2 and overlaps its start, so VIN
+  forms a loop there. Q1 pad 3 joins pad 2 by a 0.2 mm track. Left as it was.
 - **Kept as it was** (`kicad/tools/tidy_keep.json`): `RTD_2` on B.Cu from (83.85, 53.4)
   to (89.0, 54.5). Its refit cut the B.Cu ground pour off around x 88.2 to 90.7,
   y 50.9 to 54.8.
-- **Still not straight:** 403 runs of more than 2 pieces where no shorter clear path
+- **Still not straight:** 407 runs of more than 2 pieces where no shorter clear path
   exists, the USB pair, the locked J11 / J12 pin 1 and ±15 V / ±16.5 V tracks, and the
   stacked wide tracks of the power nets (VIN, +12V, +3V3), left as they were.
 - **Long nets:** they keep their paths (figures under "Weak spots of the routing").

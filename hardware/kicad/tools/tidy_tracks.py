@@ -1,11 +1,13 @@
 """Tidies routed copper without changing what it connects.
 
 Splits tracks at T-joints, drops pieces hidden under other same-net copper, turns
-a track end that only overlaps another track into a T-joint, removes dead ends,
-loops and vias that join nothing on signal nets, then refits each run between two
-anchors (pad, via, junction, width change) with the fewest 0 / 45 / 90 degree pieces
-that clear other copper. Pads, parts, layers, widths and kept vias stay put. Every
-change goes into a journal so it can be put back. Run the DRC afterwards.
+a track end that only overlaps another track into a T-joint, gives a signal track
+that changes width mid-run one width, removes dead ends, loops and vias that join
+nothing on signal nets, then refits each run between two anchors (pad, via,
+junction, width change) with no bend over 90 degrees and the fewest 0 / 45 / 90
+degree pieces that clear other copper. Pads, parts, layers and kept vias stay put,
+and no power track gets narrower. Every change goes into a journal so it can be
+put back. Run the DRC afterwards.
 
 Usage: tidy_tracks.py board.kicad_pcb --report | --check   (read only)
        tidy_tracks.py board.kicad_pcb --plot DIR [--journal J]   (SVG per layer)
@@ -110,19 +112,19 @@ def turn_angle(first, second):
 
 
 def step_cost(previous, leg, both_original):
-    """(off-angle, pieces, sharp turns, length) a leg adds after `previous`, or
-    None for a bend sharper than 90 degrees that the board doesn't already have."""
+    """(off-angle, bends over 90 degrees, pieces, 90 degree bends, length) a leg adds
+    after `previous`, or None for a bend over 90 degrees the board doesn't already
+    have. Compared in that order: a kept sharp bend costs more than an extra piece."""
     length = math.dist(*leg)
-    off = 1 if direction(*leg) == 8 else 0
+    off = int(direction(*leg) == 8)
     if previous is None:
-        return (off, 1, 0, length)
+        return (off, 0, 1, 0, length)
     angle = turn_angle(previous, leg)
     if angle < 0.01:
-        return (0, 0, 0, length)
+        return (0, 0, 0, 0, length)
     if angle > 91 and not both_original:
         return None
-    sharp = 0 if angle <= 46 else 1 if angle <= 91 else 4 if angle <= 136 else 8
-    return (off, 1, sharp, length)
+    return (off, int(angle > 91), 1, int(46 < angle <= 91), length)
 
 
 def via_width(via):
@@ -693,9 +695,58 @@ class Tidy:
                         done.add(node)
         return len(done)
 
+    def unify_widths(self):
+        """Where a signal track changes width between two runs, gives both one width:
+        the wider if the narrower run clears at it, else the narrower if the wider
+        run is the shorter of the two. Otherwise the neck stays."""
+        at = collections.defaultdict(list)
+        for run in self.analyse():
+            for point in (run.points[0], run.points[-1]):
+                at[(run.net, run.layer, point)].append(run)
+        count, done = 0, set()
+        for node, joined in at.items():
+            if (len(joined) != 2 or joined[0] is joined[1] or len(self.ends[node]) != 2
+                    or joined[0].width == joined[1].width or self.holder_ids(*node)
+                    or not in_class(joined[0].pieces[0].track, LOOP_CLASSES)
+                    or any(piece.pinned for run in joined for piece in run.pieces)
+                    or any(id(run) in done or not self.selected(run.net, run.layer, run.points)
+                           for run in joined)):
+                continue
+            thin, wide = sorted(joined, key=lambda run: run.width)
+            own = [self.index.item_of(piece.track) for piece in thin.pieces]
+            if not self.new_touch(thin, wide.width) and all(
+                    self.index.clear(thin.layer, thin.net, piece.a, piece.b, wide.width // 2, own)
+                    for piece in thin.pieces):
+                run, width = thin, wide.width
+            elif wide.length < thin.length:
+                run, width = wide, thin.width
+            else:
+                continue
+            count += self.change('width', run.net, run.layer, run.pieces,
+                                 [(piece.a, piece.b) for piece in run.pieces], width)
+            done.update((id(thin), id(wide)))
+        return count
+
+    def new_touch(self, run, width):
+        """True if a run made this wide would start to overlap copper of its own net
+        that it only passes today: that would be a joint nobody drew."""
+        grow, mine = (width - run.width) // 2, {id(piece) for piece in run.pieces}
+        for piece in run.pieces:
+            half = piece.width // 2
+            for other in self.groups[(run.net, run.layer)]:
+                if id(other) in mine or piece.a in (other.a, other.b) or piece.b in (other.a, other.b):
+                    continue
+                gap = segment_segment(piece.a, piece.b, other.a, other.b) - half - other.width // 2
+                if 0 < gap <= grow:
+                    return True
+            for position, radius, _ in self.vias.get(run.net, ()):
+                if 0 < point_segment(position, piece.a, piece.b) - half - radius <= grow:
+                    return True
+        return False
+
     def drop_hidden(self):
-        """Removes pieces that lie wholly under one other same-net piece (whatever
-        touched them still touches the cover), and nubs inside a via or pad."""
+        """Removes pieces that lie wholly under one other same-net piece and join
+        nothing the cover doesn't, and nubs inside a via or pad."""
         self.model()
         self.touches()
         gone = set()
@@ -707,19 +758,16 @@ class Tidy:
                 cover = any(other is not piece and id(other) not in gone and other.width >= piece.width
                             and point_segment(piece.a, other.a, other.b) + room <= other.width // 2
                             and point_segment(piece.b, other.a, other.b) + room <= other.width // 2
-                            and not self.tee_stub(piece, other) for other in group)
+                            and not self.joins_others(piece, other) for other in group)
                 if (cover or self.nub(piece)) and self.change('hidden', net, layer, [piece], []):
                     gone.add(id(piece))
         return len(gone)
 
-    def tee_stub(self, piece, cover):
-        """True if a piece under its cover is what joins other pieces to a corner of
-        the cover: taking it out would leave them only overlapping."""
-        for corner, far in ((piece.a, piece.b), (piece.b, piece.a)):
-            if (corner in (cover.a, cover.b) and far not in (cover.a, cover.b)
-                    and len(self.ends[(piece.net, piece.layer, far)]) > 1):
-                return True
-        return False
+    def joins_others(self, piece, cover):
+        """True if a piece under its cover has other pieces joined at an end that is
+        not a corner of the cover: without it they would only overlap the cover."""
+        return any(end not in (cover.a, cover.b) and len(self.ends[(piece.net, piece.layer, end)]) > 1
+                   for end in (piece.a, piece.b))
 
     def nub(self, piece):
         """True for an unpinned piece whose free end and joined end sit in the same
@@ -881,7 +929,9 @@ class Tidy:
                 if a == b:
                     yield other, [], False
                 elif direction(a, b) < 8:
-                    if other > index + 1 and (on_path(index, other) or clear(a, b)):
+                    if other > index + 1 and on_path(index, other):
+                        yield other, [(a, b)], True  # the same copper, merged
+                    elif other > index + 1 and clear(a, b):
                         yield other, [(a, b)], False
                 else:
                     dx, dy = b[0] - a[0], b[1] - a[1]
@@ -896,11 +946,10 @@ class Tidy:
                 extra = step_cost(previous, leg, original)
                 if extra is None:
                     return None, None
-                if previous is lead or leg is tail:
-                    # the piece beyond the run only decides how sharp the bend to it is
-                    outside = leg is tail
-                    extra = (0 if outside else extra[0] or direction(*leg) == 8, 0 if outside else 1,
-                             extra[2], 0.0 if outside else extra[3])
+                if leg is tail:
+                    extra = (0, extra[1], 0, extra[3], 0.0)  # only the bend to it counts
+                elif previous is lead:
+                    extra = (int(direction(*leg) == 8), extra[1], 1, extra[3], extra[4])
                 cost = tuple(one + two for one, two in zip(cost, extra))
                 previous = leg
             return cost, previous
@@ -908,13 +957,13 @@ class Tidy:
         before, after = beyond(points[0], run.pieces[0]), beyond(points[-1], run.pieces[-1])
         lead = (before, points[0]) if before else None
         tail = (points[-1], after) if after else None
-        old_cost, previous = (0, 0, 0, 0.0), lead
+        old_cost, previous = (0, 0, 0, 0, 0.0), lead
         for a, b in zip(points, points[1:]):
             old_cost, previous = add(old_cost, previous, [(a, b)], True)
         old_cost = add(old_cost, previous, [tail] if tail else [], True)[0]
         # best[i][key] = (cost, last leg, where it came from, legs of that step)
         best = [dict() for _ in points]
-        best[0][None] = ((0, 0, 0, 0.0), lead, None, [])
+        best[0][None] = ((0, 0, 0, 0, 0.0), lead, None, [])
         for index in range(last):
             steps = list(options(index))
             for key, (cost, previous, _, _) in list(best[index].items()):
@@ -931,7 +980,7 @@ class Tidy:
                 for key, (cost, previous, _, _) in best[last].items()}
         key, cost = min(((key, cost) for key, cost in ends.items() if cost is not None),
                         key=lambda entry: entry[1])
-        if not (cost[:3] < old_cost[:3] or (cost[:3] == old_cost[:3] and cost[3] < old_cost[3] - 100_000)):
+        if not (cost[:4] < old_cost[:4] or (cost[:4] == old_cost[:4] and cost[4] < old_cost[4] - 100_000)):
             return None
         legs, index = [], last
         while index:
@@ -952,7 +1001,7 @@ class Tidy:
         for number in range(PASSES):
             before = len(self.journal.changes)
             for _ in range(ROUNDS):
-                if not self.weld() + self.split_tees() + self.drop_hidden():
+                if not self.weld() + self.split_tees() + self.drop_hidden() + self.unify_widths():
                     break
             for _ in range(ROUNDS):
                 if not self.drop_spurs() + self.drop_loops():
