@@ -1,6 +1,6 @@
 ---
 name: kicad-pcb-edit
-description: Change the routed KiCad PCB (hardware/kicad/cryocooler.kicad_pcb), such as moving or swapping a part, fixing copper or syncing it to a schematic change, and run DRC with schematic parity. Use for any board edit, after a schematic change that has to reach the PCB, or to check the board before fab export. Covers gen_pcb.py modes, the post-edit repair tools (gridroute, plane_ties, prune_flagged, board_edit, octilinear) and the accepted DRC baseline.
+description: Change the routed KiCad PCB (hardware/kicad/cryocooler.kicad_pcb), such as moving or swapping a part, fixing copper or syncing it to a schematic change, and run DRC with schematic parity. Use for any board edit, after a schematic change that has to reach the PCB, or to check the board before fab export. Covers gen_pcb.py modes, the post-edit repair tools (gridroute, plane_ties, prune_flagged, board_edit, octilinear, tidy_tracks) and the accepted DRC baseline.
 ---
 
 # PCB: edit the routed board and check it
@@ -70,6 +70,13 @@ iterating, then export once at the end (`kicad-fab-export` skill).
      dangling tracks and vias. Re-run DRC and this until nothing is pruned.
    - `$KPY tools/octilinear.py cryocooler.kicad_pcb` straightens off-angle
      segments to 0/45/90.
+   - `$KPY tools/tidy_tracks.py cryocooler.kicad_pcb --journal $OUT/tidy.json` removes
+     stubs and loops and refits runs with the fewest 0/45/90 pieces. Run it last of the
+     copper tools, then run DRC. A refit can cut a GND or +3V3 pour in two (an
+     unconnected `Zone [GND]` pair with no position): `--revert ID` the refit nearest
+     the cut-off pour and run the tidy again. Before calling the routing done,
+     `--check` must exit 0 and you must look at the `--plot DIR` SVG of each copper
+     layer.
    - A long net: `$KPY tools/route_legs.py cryocooler.kicad_pcb NET x,y x,y ...`.
      Way-point vias have to be added and routed in one process, or KiCad gives
      them the pour's net on reload.
@@ -100,6 +107,8 @@ DRC gaps you have to check yourself:
   stroke outlines (there's no committed checker).
 - `copper_sliver` has no location. Search the filled copper for sharp corners.
 - Courtyard overlap is an error here, which limits how far parts can be nudged.
+- DRC does not judge track shape (staircases, stubs under 0.3 mm, loops).
+  `tidy_tracks.py --report` counts them.
 
 ## pcbnew scripting gotchas
 
@@ -108,6 +117,9 @@ DRC gaps you have to check yourself:
 - SWIG frees removed or added items when their Python wrapper dies. Keep
   references in a list until `board.Save()`.
 - Board `PCB_TEXT` can't be hidden. Delete it instead.
+- KiCad counts any overlapping copper of one net as connected, even when no track end
+  sits on the other item. The "dangling track" warning uses a different, stricter
+  test. `tidy_tracks.py` keeps every such overlap joint and `--report` lists them.
 - `gen_pcb.py` pins `PYTHONHASHSEED=0` so placement is repeatable.
 - Renders exaggerate tall bodies over nearby silk (perspective). Check against the
   body coordinates, not the picture.

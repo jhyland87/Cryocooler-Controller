@@ -8,16 +8,19 @@ checks for the new parts are in `kicad/DESIGN_REVIEW.md` under "Rev 4".
 **Finished, checked and approved by the user (2026-11-12).** The fab files come from
 board commit c41cac6, which is the hash in the board ID. Start at "Where it stands".
 
+The trace tidy of 2026-12-25 is on branch `UCS-125-87-rev4.0.1`. It is described under
+"Trace tidy (rev 4.0.1)".
+
 ## Where it stands
 
 | Area | State |
 |---|---|
 | Schematic, symbols, footprints | Done. 396 / 396 datasheet rules, `verify_netlist.py` and `check_symbols.py` pass; 309 parts, 246 nets. Redrawn with sheet pins instead of global labels: see `HANDOFF_rev4_schematic.md` (counts, including the 4 known ERC items) |
 | Firmware | Done, unchanged since the WIP checkpoint, where it built and 277 native tests passed. Not run on hardware |
-| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings |
+| Board | Done. 313 footprints, none off the board. DRC: 0 errors, 0 unconnected, 0 parity, 23 warnings. After the tidy: parity 204 (see Trace tidy) |
 | Labels | Applied (`ucs125_rev4.py labels`) |
 | BOM, CPL, renders | Regenerated from the finished board |
-| Gerbers, JLCPCB zip, board ID | Exported. The board ID reads `BETA rev c41cac6` |
+| Gerbers, JLCPCB zip, board ID | Exported. The board ID reads `BETA rev c41cac6`. Re-exported from the tidied board, no new board ID stamp |
 
 **DRC warnings:** the 22 of rev 3 (16 `silk_overlap`, 4 `lib_footprint_mismatch`, 2
 `silk_edge_clearance`) plus one new `silk_overlap`: the pin-1 dots of U45 and U47
@@ -29,7 +32,8 @@ for this board.
 
 1. Delete what rev 4 left unused, once confirmed (list under "Unused after rev 4").
 2. Housing: every wall cut-out moved (open item, as on rev 3).
-3. Before ordering: decide on a clean-up pass for the long nets below.
+3. The shape clean-up is done (see "Trace tidy"). Optional before ordering: re-route
+   the four long nets below and the stacked power tracks.
 
 **Not verified:** the ACS37800 with SCLK running while CS is high (hence the SCK
 gate), the keying of fan plugs in X2510H housings, the USB current budget. The
@@ -42,14 +46,14 @@ clear both. Nothing is bench tested.
 **Weak spots of the routing.** Everything is connected and DRC clean, but the board
 was closed with rip-up routing on top of rev 3 copper, and it shows:
 
-| What | Rev 4 | Rev 3 |
-|---|---|---|
-| Vias | 761 | 586 |
-| Segments off 0 / 45 / 90 that `octilinear.py` could not straighten | 21 | 10 |
-| `NTC_ADC` | 163 mm, 23 vias | 92 mm, 7 vias |
-| `INA239_ALERT` | 222 mm, 11 vias | 114 mm, 3 vias |
-| `DISP_CS` | 202 mm, 19 vias | 74 mm, 8 vias |
-| `SPI_SCK` | 201 mm, 21 vias | 164 mm, 15 vias |
+| What | Rev 4 | Rev 3 | Rev 4.0.1 |
+|---|---|---|---|
+| Vias | 761 | 586 | 751 |
+| Segments off 0 / 45 / 90 that `octilinear.py` could not straighten | 21 | 10 | 6 |
+| `NTC_ADC` | 163 mm, 23 vias | 92 mm, 7 vias | 105 mm, 14 vias |
+| `INA239_ALERT` | 222 mm, 11 vias | 114 mm, 3 vias | 198 mm, 11 vias |
+| `DISP_CS` | 202 mm, 19 vias | 74 mm, 8 vias | 201 mm, 19 vias |
+| `SPI_SCK` | 201 mm, 21 vias | 164 mm, 15 vias | 200 mm, 21 vias |
 
 - `NTC_ADC`: J6 reaches the clamp (U33) by way of the old header spot on the left of
   the board. A direct route from the new corner position was tried and has no path.
@@ -57,6 +61,46 @@ was closed with rip-up routing on top of rev 3 copper, and it shows:
   left of the board.
 - These are DC or slow signals apart from `SPI_SCK`. A clean-up pass on them is
   worth doing before ordering if there is time.
+
+## Trace tidy (rev 4.0.1)
+
+Branch `UCS-125-87-rev4.0.1`, cut from `ucs-125-87-rev4`, 2026-12-25. The user first
+straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
+`kicad/tools/tidy_tracks.py` ran on top.
+
+| What | Before the tidy | After |
+|---|---|---|
+| Track pieces | 6,094 | 4,086 |
+| F.Cu | 1,796 | 1,494 |
+| In2.Cu | 1,537 | 876 |
+| B.Cu | 2,761 | 1,716 |
+| Pieces shorter than 0.3 mm | 2,528 | 998 |
+| Runs of more than 2 pieces | 610 | 403 |
+| Off-angle pieces | 50 | 6 |
+| Vias | 761 | 751 |
+
+- **Vias removed:** nine on `NTC_ADC` and one on `Net-(U11-~{KILL})`, each left joining
+  nothing after a loop or stub went.
+- **Checked:** no part, pad, zone or text moved, and the other 751 vias are where they
+  were (by script against the checkpoint). DRC: 0 errors, 0 unconnected, the same 23
+  warnings.
+- **Open:** schematic parity is 204. That is the 199 field items already known plus 5 `Value`
+  items on Q22, Q23, Q24, Q51 and Q52. The board reads `BSS138W`; the schematic netlist has
+  `BSS138` for them, with the SOT-323 footprint and a BSS138W datasheet link. The 5 were there
+  after the hand edits and before the tidy, and are not at commit bde3a56. Which side to change
+  is not decided.
+- **Kept as it was** (`kicad/tools/tidy_keep.json`): `RTD_2` on B.Cu from (83.85, 53.4)
+  to (89.0, 54.5). Its refit cut the B.Cu ground pour off around x 88.2 to 90.7,
+  y 50.9 to 54.8.
+- **Still not straight:** 403 runs of more than 2 pieces where no shorter clear path
+  exists, the USB pair, the locked J11 / J12 pin 1 and ±15 V / ±16.5 V tracks, and the
+  stacked wide tracks of the power nets (VIN, +12V, +3V3), left as they were.
+- **Long nets:** they keep their paths (figures under "Weak spots of the routing").
+  Re-routing them was not part of this pass.
+- **`VSW`:** the track from the via at (33.02, 35.80) to R80 pad 1 is the INA239 sense
+  tap. It is 0.8 mm wide only because of its net class.
+- **Fab files:** Gerbers, JLCPCB zip and renders were re-exported from the tidied
+  board. The board ID still reads `BETA rev c41cac6`. Not ordered, not built.
 
 ## What changed from rev 3
 

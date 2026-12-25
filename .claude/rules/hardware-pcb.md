@@ -41,7 +41,10 @@ verification and selection rules are in `hardware-schematic.md`.
 - **ESP32 antenna.** Don't just void copper. Cut the board out beneath the antenna
   (routed notch, keep-out on all layers), or let the antenna overhang the edge if the
   footprint allows. **Confirm with the user before choosing the overhang.**
-- **Traces** at 0°, 45°, and 90° unless absolutely necessary.
+- **Traces** at 0°, 45°, and 90° unless absolutely necessary. A run between two pads,
+  vias or junctions uses the fewest pieces that clear: no stubs, no loops, no track
+  stacked on another of its net. Run `tools/tidy_tracks.py` after any routing and look
+  at a plot of each copper layer before calling it done.
 - **STEP 3D models only.** Every footprint's 3D model is a `.step` / `.stp` file.
   Never use VRML (`.wrl`) on the PCB.
 
