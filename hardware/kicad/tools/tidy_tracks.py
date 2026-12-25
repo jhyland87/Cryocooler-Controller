@@ -1119,9 +1119,38 @@ def changes_near(journal, report, baseline):
 
 
 # ── pictures ───────────────────────────────────────────────────────────────
+def net_changes(changes):
+    """(removed, added) specs per layer name after all changes: copper the board
+    started with and lost, and copper it ends with and didn't have. A piece that was
+    added and replaced again shows in neither, nor does one taken away and put back
+    the same; a split keeps what it split."""
+    new, removed, added = set(), collections.defaultdict(dict), collections.defaultdict(dict)
+
+    def key(change, spec):
+        return (change['layer'], change['net'], *sorted((tuple(spec[:2]), tuple(spec[2:4]))))
+
+    for change in changes:
+        was_new = [key(change, spec) in new for spec in change['removed']]
+        for spec, fresh in zip(change['removed'], was_new):
+            if fresh:
+                new.discard(key(change, spec))
+                added[change['layer']].pop(key(change, spec), None)
+            elif change['kind'] != 'split':
+                removed[change['layer']][key(change, spec)] = spec
+        if change['kind'] != 'split' or any(was_new):
+            for spec in change['added']:
+                new.add(key(change, spec))
+                added[change['layer']][key(change, spec)] = spec
+    for layer in set(removed) & set(added):
+        for same in set(removed[layer]) & set(added[layer]):
+            del removed[layer][same], added[layer][same]
+    return ({layer: list(specs.values()) for layer, specs in removed.items()},
+            {layer: list(specs.values()) for layer, specs in added.items()})
+
+
 def plot(board, tidy, folder, journal):
     """One SVG per copper layer: tracks coloured by net, pads grey. With a journal,
-    a second SVG per layer: removed copper red, added copper green."""
+    a second SVG per layer: copper the run took away red, copper it left green."""
     os.makedirs(folder, exist_ok=True)
     tidy.model()
     box = board.GetBoardEdgesBoundingBox()
@@ -1145,6 +1174,7 @@ def plot(board, tidy, folder, journal):
         return f'#{int(red * 255):02x}{int(green * 255):02x}{int(blue * 255):02x}'
 
     live = [c for c in journal.changes if not c.get('reverted')] if journal else []
+    removed, added = net_changes(live)
     for layer in tidy.cu:
         name = board.GetLayerName(layer)
         base = [f'<svg xmlns="http://www.w3.org/2000/svg" {view}>',
@@ -1165,10 +1195,11 @@ def plot(board, tidy, folder, journal):
         if not journal:
             continue
         changed = base + [line(p.a, p.b, p.width, '#c8c8c8') for p in pieces] + vias
-        for key, colour in (('removed', '#e02020'), ('added', '#109020')):
-            changed += [line(spec[:2], spec[2:4], spec[4], colour, 0.75) for change in live
-                        if change['layer'] == name and change['kind'] != 'split'
-                        for spec in change[key]]
+        here = {tuple(sorted((p.a, p.b))) for p in pieces}  # a dropped duplicate is still there
+        gone = [spec for spec in removed.get(name, ())
+                if tuple(sorted((tuple(spec[:2]), tuple(spec[2:4])))) not in here]
+        for specs, colour in ((gone, '#e02020'), (added.get(name, ()), '#109020')):
+            changed += [line(spec[:2], spec[2:4], spec[4], colour, 0.75) for spec in specs]
         changed += [f'<circle cx="{via[0] / MM:.3f}" cy="{via[1] / MM:.3f}" r="{via[2] / MM / 2:.3f}" '
                     'fill="none" stroke="#e02020" stroke-width="0.08"/>'
                     for change in live for via in change['vias']]
