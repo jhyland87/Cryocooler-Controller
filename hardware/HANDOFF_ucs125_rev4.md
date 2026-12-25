@@ -70,11 +70,11 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 
 | What | Before the tidy | After |
 |---|---|---|
-| Track pieces | 6,094 | 4,026 |
-| F.Cu | 1,796 | 1,491 |
+| Track pieces | 6,094 | 4,024 |
+| F.Cu | 1,796 | 1,489 |
 | In2.Cu | 1,537 | 860 |
 | B.Cu | 2,761 | 1,675 |
-| Pieces shorter than 0.3 mm | 2,528 | 972 |
+| Pieces shorter than 0.3 mm | 2,528 | 971 |
 | Runs of more than 2 pieces | 610 | 407 |
 | Off-angle pieces | 50 | 5 |
 | Vias | 761 | 751 |
@@ -95,9 +95,10 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 - **Sharp bends:** none left in a signal trace except two on `RTD_2`, at B.Cu
   (88.4, 36.95) and In2.Cu (83.7, 54.95). Both go round a via, and the tool can only
   reuse a run's own corners. Twenty more are two tracks leaving one via or pad.
-- **VIN at Q1:** a 0.2 mm track from the via at (32.8, 41.7) to Q1 pad 3 runs beside
-  the 0.8 mm track from C84 pad 1 to Q1 pads 1 and 2 and overlaps its start, so VIN
-  forms a loop there. Q1 pad 3 joins pad 2 by a 0.2 mm track. Left as it was.
+- **VIN at Q1 (hand edit, asked for by the user):** the 0.2 mm track from the via at
+  (32.8, 41.7) to Q1 pad 3 ran beside the 0.8 mm track from C84 pad 1 and closed a loop.
+  Its diagonal to pad 3 is removed; the via now joins the wide track at its corner
+  (32.6, 40.675). Q1 pad 3 joins pad 2 by a 0.2 mm track only, as before.
 - **Kept as it was** (`kicad/tools/tidy_keep.json`): `RTD_2` on B.Cu from (83.85, 53.4)
   to (89.0, 54.5). Its refit cut the B.Cu ground pour off around x 88.2 to 90.7,
   y 50.9 to 54.8.
