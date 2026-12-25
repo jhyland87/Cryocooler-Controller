@@ -48,12 +48,12 @@ was closed with rip-up routing on top of rev 3 copper, and it shows:
 
 | What | Rev 4 | Rev 3 | Rev 4.0.1 |
 |---|---|---|---|
-| Vias | 761 | 586 | 751 |
+| Vias | 761 | 586 | 742 |
 | Segments off 0 / 45 / 90 that `octilinear.py` could not straighten | 21 | 10 | 5 |
-| `NTC_ADC` | 163 mm, 23 vias | 92 mm, 7 vias | 105 mm, 14 vias |
-| `INA239_ALERT` | 222 mm, 11 vias | 114 mm, 3 vias | 198 mm, 11 vias |
-| `DISP_CS` | 202 mm, 19 vias | 74 mm, 8 vias | 201 mm, 19 vias |
-| `SPI_SCK` | 201 mm, 21 vias | 164 mm, 15 vias | 200 mm, 21 vias |
+| `NTC_ADC` | 163 mm, 23 vias | 92 mm, 7 vias | 104 mm, 14 vias |
+| `INA239_ALERT` | 222 mm, 11 vias | 114 mm, 3 vias | 197 mm, 11 vias |
+| `DISP_CS` | 202 mm, 19 vias | 74 mm, 8 vias | 178 mm, 16 vias |
+| `SPI_SCK` | 201 mm, 21 vias | 164 mm, 15 vias | 197 mm, 19 vias |
 
 - `NTC_ADC`: J6 reaches the clamp (U33) by way of the old header spot on the left of
   the board. A direct route from the new corner position was tried and has no path.
@@ -70,18 +70,27 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 
 | What | Before the tidy | After |
 |---|---|---|
-| Track pieces | 6,094 | 4,024 |
-| F.Cu | 1,796 | 1,489 |
-| In2.Cu | 1,537 | 860 |
-| B.Cu | 2,761 | 1,675 |
-| Pieces shorter than 0.3 mm | 2,528 | 971 |
-| Runs of more than 2 pieces | 610 | 407 |
+| Track pieces | 6,094 | 3,940 |
+| F.Cu | 1,796 | 1,465 |
+| In2.Cu | 1,537 | 849 |
+| B.Cu | 2,761 | 1,626 |
+| Pieces shorter than 0.3 mm | 2,528 | 934 |
+| Runs of more than 2 pieces | 610 | 403 |
 | Off-angle pieces | 50 | 5 |
-| Vias | 761 | 751 |
+| Vias | 761 | 742 |
 
-- **Vias removed:** nine on `NTC_ADC` and one on `Net-(U11-~{KILL})`, each left joining
-  nothing after a loop or stub went.
-- **Checked:** no part, pad, zone or text moved, and the other 751 vias are where they
+- **Vias removed:** 19, each left joining nothing after a loop or stub went: nine on
+  `NTC_ADC`, three on `DISP_CS`, two each on `SPI_SCK` and `Net-(D83-GA)`, one each on
+  `FAN_TACH`, `Net-(U5B--)` and `Net-(U11-~{KILL})`.
+- **Hand fixes by the user** (commit 71dc654): the `RTD_2` detour on In2.Cu, `SPI_MOSI`
+  at the INA239 and `Net-(Q7-G)` at Q7 on B.Cu, redrawn in KiCad.
+- **Loops through vias:** a later pass removed loops that close through other layers
+  (the `DISP_CS` loop at (72.4, 44.9) and its hairpin), a dead `FAN_TACH` branch at
+  U33 pin 1 and the `NTC_ADC` track that ran past its via and back.
+- **Paths not changed:** nets still wander through layers. `PUMP_TACH` changes layer
+  five times between U33 pin 3 and RN1 pin 5, about 6 mm apart. The 148 signal nets
+  carry 469 vias. Fixing that means re-routing net by net; not done.
+- **Checked:** no part, pad, zone or text moved, and the 742 vias left are where they
   were (by script against the checkpoint). DRC: 0 errors, 0 unconnected, the same 23
   warnings.
 - **Open:** schematic parity is 204. That is the 199 field items already known plus 5 `Value`
@@ -102,7 +111,7 @@ straightened tracks by hand in KiCad (commit e44c544, a checkpoint). Then
 - **Kept as it was** (`kicad/tools/tidy_keep.json`): `RTD_2` on B.Cu from (83.85, 53.4)
   to (89.0, 54.5). Its refit cut the B.Cu ground pour off around x 88.2 to 90.7,
   y 50.9 to 54.8.
-- **Still not straight:** 407 runs of more than 2 pieces where no shorter clear path
+- **Still not straight:** 403 runs of more than 2 pieces where no shorter clear path
   exists, the USB pair, the locked J11 / J12 pin 1 and ±15 V / ±16.5 V tracks, and the
   stacked wide tracks of the power nets (VIN, +12V, +3V3), left as they were.
 - **Long nets:** they keep their paths (figures under "Weak spots of the routing").

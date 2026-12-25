@@ -38,6 +38,7 @@ MASK_TEXT_CLEAR = 100_000
 MAX_CLEAR = 510_000
 BUCKET = MM
 TOL = 2
+OVERLAP = 5000  # copper has to overlap by this much to count as a joint by itself
 PLANE_NETS = ('GND', '+3V3')  # pours that reshape around tracks
 POUR_NETS = PLANE_NETS + ('ISO_GND',)  # their track ends and vias tie pours
 FROZEN_CLASSES = ('Usb',)
@@ -173,17 +174,18 @@ class Index:
             for cy in range(y0 // BUCKET, y1 // BUCKET + 1):
                 self.cells[(layer, cx, cy)].append(item)
         if track is not None:
-            self.by_track[track.m_Uuid.AsString()] = item
+            self.by_track.setdefault(track.m_Uuid.AsString(), []).append(item)
 
     def add_outline(self, layer, net, polygon, clear):
         for a, b in zip(polygon, polygon[1:] + polygon[:1]):
             self.add(layer, net, a, b, 0, clear)
 
     def remove(self, track):
-        self.by_track.pop(track.m_Uuid.AsString())[6] = False
+        for item in self.by_track.pop(track.m_Uuid.AsString()):
+            item[6] = False
 
     def item_of(self, track):
-        return self.by_track[track.m_Uuid.AsString()]
+        return self.by_track[track.m_Uuid.AsString()][0]
 
     def clear(self, layer, net, a, b, half, own=()):
         """True if a leg of `net` keeps its distance from everything else, and its
@@ -312,7 +314,7 @@ class Tidy:
                 fine = track.GetDrillValue() <= 200_000
                 for layer in self.cu:
                     index.add(layer, net, xy(track.GetPosition()), xy(track.GetPosition()),
-                              via_width(track) // 2, FINE_VIA_CLEAR if fine else CLEAR, track=None)
+                              via_width(track) // 2, FINE_VIA_CLEAR if fine else CLEAR, track=track)
             elif track.Type() == pcbnew.PCB_ARC_T:
                 index.add(track.GetLayer(), net, None, None, 0, CLEAR,
                           box_polygon(track.GetBoundingBox()))
@@ -395,6 +397,7 @@ class Tidy:
         for a, b in legs:
             self.add_track(net, layer, a, b, width)
         for via in vias:
+            self.index.remove(via)
             KEEP.append(via)
             self.board.Remove(via)
         self.journal.record(kind, *names, [piece.spec() for piece in removed],
@@ -476,20 +479,22 @@ class Tidy:
         for net, vias in self.vias.items():
             for index, (position, radius, via) in enumerate(vias):
                 for other_position, other_radius, other in vias[:index]:
-                    if math.dist(position, other_position) <= radius + other_radius:
+                    if math.dist(position, other_position) <= radius + other_radius - OVERLAP:
                         links[net].append({id(via), id(other)})
                 for pad, where in self.pads.get(net, ()):
                     reach = radius + max(pad.GetSizeX(), pad.GetSizeY())
                     if abs(where[0] - position[0]) > reach or abs(where[1] - position[1]) > reach:
                         continue
-                    if any(pad.IsOnLayer(layer) and self.pad_gap(pad, layer, position, position) <= radius
+                    if any(pad.IsOnLayer(layer)
+                           and self.pad_gap(pad, layer, position, position) <= radius - OVERLAP
                            for layer in self.cu):
                         links[net].append({id(via), id(pad)})
         return links
 
-    def islands(self, holders=True):
+    def islands(self, holders=True, skip=None):
         """Item -> island of copper joined end to end and, with `holders`, by an end
-        inside a via or pad or by a via lying on a pad or another via."""
+        inside a via or pad or by a via lying on a pad or another via. `skip` is the
+        id of a via to leave out, to see what its removal would part."""
         parent = {}
 
         def find(item):
@@ -504,10 +509,12 @@ class Tidy:
         if holders:
             for node in self.ends:
                 for holder in self.holder_ids(*node):
-                    parent[find(node)] = find(holder)
+                    if holder != skip:
+                        parent[find(node)] = find(holder)
             for pairs in self.links.values():
                 for one, two in pairs:
-                    parent[find(one)] = find(two)
+                    if skip not in (one, two):
+                        parent[find(one)] = find(two)
         return find
 
     def touches(self):
@@ -698,7 +705,8 @@ class Tidy:
     def unify_widths(self):
         """Where a signal track changes width between two runs, gives both one width:
         the wider if the narrower run clears at it, else the narrower if the wider
-        run is the shorter of the two. Otherwise the neck stays."""
+        run is the shorter of the two or the track turns back on itself there.
+        Otherwise the neck stays."""
         at = collections.defaultdict(list)
         for run in self.analyse():
             for point in (run.points[0], run.points[-1]):
@@ -713,12 +721,14 @@ class Tidy:
                            for run in joined)):
                 continue
             thin, wide = sorted(joined, key=lambda run: run.width)
+            far = [run.points[-1] if run.points[0] == node[2] else run.points[0] for run in (wide, thin)]
+            back = turn_angle((far[0], node[2]), (node[2], far[1])) > 91  # heads back where it came from
             own = [self.index.item_of(piece.track) for piece in thin.pieces]
             if not self.new_touch(thin, wide.width) and all(
                     self.index.clear(thin.layer, thin.net, piece.a, piece.b, wide.width // 2, own)
                     for piece in thin.pieces):
                 run, width = thin, wide.width
-            elif wide.length < thin.length:
+            elif wide.length < thin.length or back:
                 run, width = wide, thin.width
             else:
                 continue
@@ -775,8 +785,10 @@ class Tidy:
         track in to the centre stays."""
         net, layer = piece.net, piece.layer
         free = [end for end in (piece.a, piece.b) if len(self.ends[(net, layer, end)]) == 1]
-        if piece.pinned or len(free) != 1:
+        if piece.pinned or not free:
             return False
+        if len(free) == 2:  # joins nothing but the via or pad it lies in
+            return any(inside(piece.b) for _, inside in self.holders(net, layer, piece.a))
         end, kept = free[0], piece.other(free[0])
         holders = self.holders(net, layer, end)
         return bool(holders) and all(inside(kept) and math.dist(end, centre) > math.dist(kept, centre)
@@ -804,16 +816,24 @@ class Tidy:
         for net, vias in self.vias.items():
             if not self.loose_net(net):
                 continue
-            linked = set().union(*self.links[net]) if self.links.get(net) else set()
+            via_ids = {id(other) for _, _, other in vias}
             for position, radius, via in vias:
-                if (id(via) in linked or via.IsLocked() or not in_class(via, LOOP_CLASSES)
+                if (via.IsLocked() or not in_class(via, LOOP_CLASSES)
                         or not self.selected(net, self.cu[0], [position])):
                     continue
+                mates = [next(iter(pair - {id(via)})) for pair in self.links.get(net, ())
+                         if id(via) in pair]
+                if any(mate not in via_ids for mate in mates):
+                    continue  # it lies on a pad
                 joined = [piece for (pnet, _), group in self.groups.items() if pnet == net
                           for piece in group
                           if point_segment(position, piece.a, piece.b) <= radius + piece.width // 2]
-                if (len({piece.layer for piece in joined}) > 1
-                        or len({plain((net, piece.layer, piece.a)) for piece in joined}) > 1):
+                if not mates and len({piece.layer for piece in joined}) > 1:
+                    continue
+                # gone if its tracks, and any via it lies on, stay joined without it
+                apart = self.islands(skip=id(via)) if mates else plain
+                if len({apart((net, piece.layer, piece.a)) for piece in joined}
+                       | {apart(mate) for mate in mates}) > 1:
                     continue
                 count += self.change('via', net, self.cu[0], [], [], vias=[via])
         return count
@@ -842,11 +862,16 @@ class Tidy:
         return targets <= reached
 
     def only_way_in(self, run, point, rest):
-        """True if the run is the only one that reaches the centre of a via or pad."""
-        at_centre = any(math.dist(point, centre) <= TOL
-                        for centre, _ in self.holders(run.net, run.layer, point))
-        return at_centre and not any(point in (other.points[0], other.points[-1])
-                                     and other.layer == run.layer for other in rest)
+        """True if the run brings a track to the centre of a via or pad where the
+        other runs on its layer only end off-centre: they lean on it to be joined."""
+        for centre, inside in self.holders(run.net, run.layer, point):
+            if math.dist(point, centre) > TOL:
+                continue
+            ends = [end for other in rest if other.layer == run.layer
+                    for end in (other.points[0], other.points[-1]) if inside(end)]
+            if ends and point not in ends:
+                return True
+        return False
 
     def drop_loops(self):
         """On signal nets, removes the longest run whose ends stay joined without it."""
