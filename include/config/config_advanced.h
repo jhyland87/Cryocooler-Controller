@@ -46,8 +46,8 @@
 #define ACS37800_RSENSE_OHMS      static_cast<uint32_t>(4020)
 
 // Longest wait for the amplitude to reach zero after the power button asks for
-// power-off.  Stays under the LTC2954 forced-off time (6.4 s with C41 = 1 uF).
-#define POWER_OFF_TIMEOUT_MS      static_cast<uint32_t>(5000)
+// power-off.  Stays under the LTC2954 forced-off time (about 3 s with C41 = 470 nF).
+#define POWER_OFF_TIMEOUT_MS      static_cast<uint32_t>(2500)
 
 // =============================================================================
 // Amplifier ramp rates (DAC counts per LOOP_INTERVAL_MS tick)

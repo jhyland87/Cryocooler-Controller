@@ -77,7 +77,7 @@
   press. Maybe enabled by a jumper, or in software if that is possible.
   - Idea: a 2.2 µF capacitor from the LTC2954 PB pin to GND, with a jumper in series. PB's
     internal 100 k pull-up (to 1.9 V) charges it, so PB is low for roughly 80-500 ms after 12 V
-    arrives and high from then on. Holding the button still forces power off (6.4 s on PDT).
+    arrives and high from then on. Holding the button still forces power off (about 3 s on PDT).
   - Assumed, not bench tested: PB held low for 32 ms from power-up counts as a turn-on, even
     though PB never starts high (the datasheet also describes turn-on as a high-to-low
     transition). Test on rev 4 with a capacitor across SW3.

@@ -47,7 +47,7 @@ inline RailFlags decodeRailFlags(uint8_t ioState, uint8_t bitPosLdo, uint8_t bit
  * at zero, or when the timeout expires so a stuck ramp cannot block power-off.
  * @param dacCounts Current DAC code.
  * @param elapsedMs Time since the button asked for power-off.
- * @param timeoutMs Longest wait.  Keep it under the LTC2954 6.4 s forced-off time.
+ * @param timeoutMs Longest wait.  Keep it under the LTC2954 forced-off time (about 3 s).
  * @return true when KILL# should be driven low.
  * @code
  * powerOffReady(0, 100, 5000);    // true: amplitude is at zero

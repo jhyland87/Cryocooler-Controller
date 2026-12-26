@@ -871,7 +871,7 @@ def build_power_button(sh):
     sh.note(
         'LTC2954-2: tap PB = on, hold = off. EN# drives the P-FET gate; KILL# from '
         'GPIO10 (active low, 100 ms pulse). INT# tells GPIO1 to shut down cleanly; '
-        'holding PB cuts power about 6.4 s later (1 uF on PDT).',
+        'holding PB cuts power about 3 s later (470 nF on PDT).',
         20,
         15,
     )
@@ -959,7 +959,7 @@ def build_power_button(sh):
     # PDT cap, EN# to the P-FET gate, INT# with pull-up and its own GPIO
     pdt = pin_cell(u, '6')
     wire(sh, pdt, (74, pdt[1]))
-    vcap(sh, '1uF', 74, pdt[1])
+    vcap(sh, '470nF', 74, pdt[1], fp=C0603)
     drop_ground(sh, (74, pdt[1] + 6), 0)
     en, intr = pin_cell(u, '7'), pin_cell(u, '8')
     wire(sh, en, (72, en[1]), (72, 70), (100, 70))
@@ -1864,7 +1864,7 @@ def power_good_flag(sh, column, row, source):
     reads as PG_15V_N (low = both rails good) on the ESP32.
     """
     with high_refs('Q'):
-        fet = nfet(sh, 'BSS138', '', '', pose=at(column, row), fp=SOT323)
+        fet = nfet(sh, 'BSS138W', '', '', pose=at(column, row), fp=SOT323)
     gate, drain = pin_cell(fet, '1'), pin_cell(fet, '3')
     wire(sh, gate, (source[0], gate[1]), source)
     spur(sh, fet, '2', 2)
@@ -1895,9 +1895,9 @@ def power_good_led(sh, node_net, text, column, row, line, start):
     """
     stem = node_net.split('_')[0]
     with high_refs('Q'):
-        good = nfet(sh, 'BSS138', '', '', pose=at(column, row), fp=SOT323)
+        good = nfet(sh, 'BSS138W', '', '', pose=at(column, row), fp=SOT323)
     with extra_refs('Q'):
-        bad = nfet(sh, 'BSS138', '', '', pose=at(column + 40, row), fp=SOT323)
+        bad = nfet(sh, 'BSS138W', '', '', pose=at(column + 40, row), fp=SOT323)
     gate = pin_cell(good, '1')
     # the gate rises to the node's line, which starts at column `start`
     riser = gate[0] - 12

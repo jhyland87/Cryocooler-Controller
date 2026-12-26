@@ -83,6 +83,9 @@ CAPS = {
         'CL10B683KB8NNNC', 'CAP CER 0.068UF 50V X7R 0603', 'ADP5071 COMP2'),
     ('1uF', 'C_0603_1608Metric'): (
         'CL10A105KB8NNNC', 'CAP CER 1UF 50V X5R 0603', ''),
+    ('470nF', 'C_0603_1608Metric'): (
+        'CL10B474KA8NNNC', 'CAP CER 0.47UF 25V X7R 0603',
+        'LTC2954 PDT timing: about 3 s hold to force power off'),
     ('100nF', 'C_0805_2012Metric'): (
         'CL21B104KBCNNNC', 'CAP CER 0.1UF 50V X7R 0805', ''),
     ('10nF', 'C_0603_1608Metric'): (
@@ -227,11 +230,8 @@ PARTS = {
         'C grade, -2 version (EN# output)'),
     ('BSS138W', 'SOT-323_SC-70'): (
         'Diodes Incorporated', 'BSS138W-7-F', 'MOSFET N-CH 50V 200MA SOT323',
-        'suggested', '-15 V power good guard'),
-    ('BSS138', 'SOT-323_SC-70'): (
-        'Diodes Incorporated', 'BSS138W-7-F', 'MOSFET N-CH 50V 200MA SOT323',
-        'suggested', 'power-good stage: same pinout as the SOT-23 BSS138 '
-        '(1 gate, 2 source, 3 drain)'),
+        'suggested', 'power-good stage and -15 V guard: same pinout as the '
+        'SOT-23 BSS138 (1 gate, 2 source, 3 drain)'),
     ('BAT54AW', 'SOT-323_SC-70'): (
         'Diodes Incorporated', 'BAT54AW-7-F',
         'DIODE ARR SCHOTTKY 30V 200MA SOT323', 'design',

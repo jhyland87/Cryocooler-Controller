@@ -53,7 +53,7 @@ Baseline is commit `f857de5`.
 | `gen_schematic.py` | exit 0 | exit 0: 0 overlaps, 0 junctions, 0 duplicates |
 | `compare_netlists.py --strict --renamed` | | 309 parts, 246 nets, 0 differences, 49 nets renamed |
 | ERC | 4 (all from the bodge sheet) | 0 |
-| `datasheet_rules.py` | 396 / 396 | 396 / 396 |
+| `datasheet_rules.py` | 396 / 396 | 396 / 396 (394 / 394 since 2026-12-25: the four -15 V guard rules became two when Q22-Q24, Q51, Q52 took the value BSS138W) |
 | `verify_netlist.py` | 309 parts, 246 nets | the same, 0 unbarred active-low nets |
 | `check_symbols.py` | 0 / 0 / 0 | 0 / 0 / 0 |
 | DRC with parity | 23 warnings, 0 unconnected, 201 parity | same 23 warnings, 0 unconnected, 199 parity: U21's two do-not-populate items are gone; the rest are Description fields, none about nets |

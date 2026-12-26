@@ -65,7 +65,7 @@
 
 // LTC2954 power button handshake. INT# pulses low (32 ms minimum, 10 kOhm
 // pull-up R8) when the button asks for power-off; driving KILL# low releases
-// the supply. The LTC2954 cuts power by itself if the button is held 6.4 s.
+// the supply. The LTC2954 cuts power by itself if the button is held about 3 s.
 #define PWR_INT_PIN       1
 #define PWR_KILL_PIN      10
 

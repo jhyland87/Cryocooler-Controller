@@ -32,6 +32,7 @@ from verify_netlist import load
 # BSS138DW (Diodes ds30203): 1 S, 2 G, 6 D and 4 S, 5 G, 3 D.
 NFET_ELEMENTS = (
     ('BSS138', '1', '2', '3'),
+    ('BSS138W', '1', '2', '3'),
     ('BSS138DW', '2', '1', '6'),
     ('BSS138DW', '5', '4', '3'),
 )
@@ -327,10 +328,9 @@ RULES = [
     ('nc', 'MCP23S08-E/ML', '14'),
     # -15 V guard: an unpowered LT3097 cannot pull PGN low, so the midpoint of two
     # 470k between the rails turns this FET on when -15 V is missing
-    ('net', 'BSS138W', '3', 'PGN_15V'),
-    ('net', 'BSS138W', '2', 'GND'),
-    ('between', '470k', ('NET', '+15V'), ('BSS138W', '1')),
-    ('between', '470k', ('NET', '-15V'), ('BSS138W', '1')),
+    # (MCP23S08 pin 10 is on PGN_15V, the guard FET's drain)
+    ('fetdrive', 'MCP23S08-E/ML', '10', '470k', '+15V'),
+    ('fetdrive', 'MCP23S08-E/ML', '10', '470k', '-15V'),
     ('net', 'ESP32-S3-WROOM-2-N32R16V', '12', 'CS_EN_N'),
     # compressor relay driver (same stage as the amplifier REM switch)
     ('net', 'BSS138', '2', 'GND'),
@@ -383,14 +383,14 @@ RULES = [
     ('between', '47nF', ('AONR21307', '4'), ('NET', 'VSW')),
     ('res', 'AONR21307', '4', '100k', 'VIN'),
     # LTC2954-2 (DDB): 1 GND, 2 ONT, 3 PB, 4 VIN, 5 KILL, 6 PDT, 7 EN, 8 INT, 9 pad.
-    # 1 uF on PDT gives about 6.4 s for firmware to shut down
+    # 470 nF on PDT gives about 3 s for firmware to shut down (datasheet: 1 uF = 6.4 s)
     ('net', 'LTC2954CDDB-2', '4', 'VIN'),
     ('net', 'LTC2954CDDB-2', '1', 'GND'),
     ('net', 'LTC2954CDDB-2', '9', 'GND'),
     ('nc', 'LTC2954CDDB-2', '2'),
     ('net', 'LTC2954CDDB-2', '8', 'PWR_INT'),
     ('res', 'LTC2954CDDB-2', '8', '10k', '+3V3'),
-    ('between', '1uF', ('LTC2954CDDB-2', '6'), ('NET', 'GND')),
+    ('between', '470nF', ('LTC2954CDDB-2', '6'), ('NET', 'GND')),
     ('resjoin', 'LTC2954CDDB-2', '5', '220k', 'LM4040DBZ-5', '1'),
     ('net', 'LM4040DBZ-5', '2', 'GND'),
     ('resjoin', 'LM4040DBZ-5', '1', '82k', 'LTC2954CDDB-2', '4'),

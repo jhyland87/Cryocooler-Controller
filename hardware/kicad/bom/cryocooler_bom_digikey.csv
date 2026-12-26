@@ -2,7 +2,8 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 7,CL31A226KPHNNNE,Samsung Electro-Mechanics,CAP CER 22UF 10V X5R 1206,C1-C7,22uF/10V,C_1206_3216Metric,suggested,"5 V and 3.3 V buck outputs, ISOW7741 VDD and VISOOUT, ESP32"
 5,CL21A106KACLRNC,Samsung Electro-Mechanics,CAP CER 10UF 25V X5R 0805,C8-C12,10uF,C_0805_2012Metric,ordered,substitute for CL21A106KAYNNNE
 30,CL05B104KB54PNC,Samsung Electro-Mechanics,CAP CER 0.1UF 50V X7R 0402,C13-C20 C23-C40 C301-C304,100nF,C_0402_1005Metric,suggested,
-14,CL10A105KB8NNNC,Samsung Electro-Mechanics,CAP CER 1UF 50V X5R 0603,C41-C54,1uF,C_0603_1608Metric,suggested,
+1,CL10B474KA8NNNC,Samsung Electro-Mechanics,CAP CER 0.47UF 25V X7R 0603,C41,470nF,C_0603_1608Metric,suggested,LTC2954 PDT timing: about 3 s hold to force power off
+13,CL10A105KB8NNNC,Samsung Electro-Mechanics,CAP CER 1UF 50V X5R 0603,C42-C54,1uF,C_0603_1608Metric,suggested,
 1,CL10B683KB8NNNC,Samsung Electro-Mechanics,CAP CER 0.068UF 50V X7R 0603,C55,68nF,C_0603_1608Metric,suggested,ADP5071 COMP2
 7,GRM32ER71E226KE15L,Murata,CAP CER 22UF 25V X7R 1210,C56-C62,22uF/25V X7R,C_1210_3225Metric,suggested,"ADP5071 outputs / LT3097 inputs and LT3097 outputs; the LT3097 needs >= 10 uF effective at 15 V DC bias (INN and both outputs have two in parallel; INP needs 4.7 uF), so check the DC-bias curve"
 2,C2012X5R1E475K085AC,TDK,CAP CER 4.7UF 25V X5R 0805,C63 C64,4.7uF,C_0805_2012Metric,ordered,USB VBUS filter; substitute for CL21A475KAQNNNE
@@ -48,7 +49,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,AONR21307,Alpha & Omega Semiconductor,MOSFET P-CH 30V DFN3X3,Q1,AONR21307,AOS_DFN3x3A_8L_EP1,design,"Q1 main power switch; check the turn-on and turn-off SOA on the bench; datasheet has no package outline, confirm the DFN3x3A land pattern"
 5,BSS138-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT23-3,Q5 Q7 Q21 Q25 Q41,BSS138,SOT-23,suggested,
 2,BSS84,onsemi,MOSFET P-CH 50V 130MA SOT23-3,Q6 Q8,BSS84,SOT-23,ordered,output stage is limited to about 130 mA; substitute for BSS84-7-F
-6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138,SOT-323_SC-70,suggested,"power-good stage: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain); -15 V power good guard"
+6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138W,SOT-323_SC-70,suggested,"power-good stage and -15 V guard: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain)"
 1,BSS138DW-7-F,Diodes Incorporated,MOSFET 2N-CH 50V 200MA SOT363,Q61,BSS138DW,SOT-363_SC-70-6,design,fan and pump PWM drivers in one package
 21,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R22 R501 R502,10k,R_0402_1005Metric,suggested,
 2,RC0402FR-075K1L,Yageo,RES 5.1K OHM 1% 1/16W 0402,R23 R24,5.1k,R_0402_1005Metric,suggested,

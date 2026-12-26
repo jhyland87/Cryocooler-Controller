@@ -2629,7 +2629,7 @@
 		)
 		(uuid "1d7ae945-33c5-54b9-bbd1-fd7f9d4ec49e")
 	)
-	(text "LTC2954-2: tap PB = on, hold = off. EN# drives the P-FET gate; KILL# from GPIO10 (active low, 100 ms pulse). INT# tells GPIO1 to shut down cleanly; holding PB cuts power about 6.4 s later (1 uF on PDT)."
+	(text "LTC2954-2: tap PB = on, hold = off. EN# drives the P-FET gate; KILL# from GPIO10 (active low, 100 ms pulse). INT# tells GPIO1 to shut down cleanly; holding PB cuts power about 3 s later (470 nF on PDT)."
 		(exclude_from_sim no)
 		(at 20 15 0)
 		(effects
@@ -5100,7 +5100,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "470nF"
 			(at 98.212 83.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5122,7 +5122,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL10A105KB8NNNC"
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL10B474KA8NNNC"
 			(at 93.98 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5144,7 +5144,7 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL10A105KB8NNNC"
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL10B474KA8NNNC"
 			(at 93.98 77.47 0)
 			(hide yes)
 			(show_name no)
