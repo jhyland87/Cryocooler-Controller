@@ -1,0 +1,202 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-22T16:31:03-07:00",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462",
+            "violations": []
+        },
+        {
+            "path": "/Power Input/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/5d7aba76-1cb9-5da9-879a-5996948947cc",
+            "violations": []
+        },
+        {
+            "path": "/Signal Generator/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/1d509c82-6983-5009-b8c9-69673cce6557",
+            "violations": []
+        },
+        {
+            "path": "/Water Cooling/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/d435fe59-a9b1-598f-9a22-f3a71c9e80ce",
+            "violations": []
+        },
+        {
+            "path": "/Power Button/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/8ded814a-06f7-55b6-9f07-c9c105f9ce1a",
+            "violations": []
+        },
+        {
+            "path": "/Amp Control/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/331e144b-d0e1-5683-9ecb-fb49fe934a4f",
+            "violations": []
+        },
+        {
+            "path": "/Cold Head Temp/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/3de89fe9-3b86-5825-900a-b21f817f60bb",
+            "violations": []
+        },
+        {
+            "path": "/Rails 5V 3V3/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/3de0855a-529b-5612-9ee5-5d39f8d72cc4",
+            "violations": []
+        },
+        {
+            "path": "/Amp Current/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/83291c28-d27b-59d1-86ef-681fa5dd5a6b",
+            "violations": []
+        },
+        {
+            "path": "/IMU/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/7d11f024-8900-51b3-95f7-00062a4ac386",
+            "violations": []
+        },
+        {
+            "path": "/Rails +-15V/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/721fca9b-85fc-59f1-b64a-1b2662f7dcab",
+            "violations": []
+        },
+        {
+            "path": "/Regulators +-15V/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/f71e1acf-9cc9-5435-aed0-b009922acd8f",
+            "violations": []
+        },
+        {
+            "path": "/Power Good/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/76f0855a-f763-53c4-bae1-f4998ef2ad89",
+            "violations": []
+        },
+        {
+            "path": "/System Current/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/9703c636-c4a3-539b-91d5-5b30ebe0d7e3",
+            "violations": []
+        },
+        {
+            "path": "/Indicators/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/69960528-6120-5b43-95bc-2fb0d3581b22",
+            "violations": []
+        },
+        {
+            "path": "/Compressor Relay/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/9fc73fbd-1c8a-5195-a45d-15bb8d7269a7",
+            "violations": []
+        },
+        {
+            "path": "/GPIO Expander/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/90809e00-9b2b-5b93-91de-7474e3800248",
+            "violations": []
+        },
+        {
+            "path": "/Debug/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/bae7ed1d-7fb1-5e24-871c-ffd4d5f87902",
+            "violations": []
+        },
+        {
+            "path": "/Supply Switches/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/05b02b0f-81d0-5930-85a4-60b8b56f4edd",
+            "violations": []
+        },
+        {
+            "path": "/Display/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/4ac13f79-f2cc-51b8-8c31-ef563eebddd0",
+            "violations": []
+        },
+        {
+            "path": "/Ambient Temp/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/c237b8ba-e38e-5701-8fce-ddc9374652fa",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO DAC and ADC/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/67590499-4c02-53dd-8c5e-7d88e2574bfb",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Output Drivers/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/890faa73-8f74-570d-94d9-86edb43427b9",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Range and Pull-up/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/3e02e222-3460-5308-abf4-d618802948a4",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Expanders/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/63c46ec4-8250-5e97-a431-93814bfd8717",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Precision Ports/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/dc0bab4d-f89e-5d62-afa9-390a2b1e075d",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Pressure Ports/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52",
+            "violations": []
+        },
+        {
+            "path": "/Expansion/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/7692ca94-5ccb-5be3-8150-2a9580c279b9",
+            "violations": []
+        },
+        {
+            "path": "/AUX Header/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/b6518b37-788b-5ca5-a5fd-d51a66219fbc",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Channel 1/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/deeca7ce-2e6e-5cad-ba1f-75962668eea1",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Channel 2/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/3fb11d3c-ed3d-534e-8d3a-c31f45fc7635",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Channel 3/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/8f0703f0-e9be-5509-94b3-eeb2d4eb32e4",
+            "violations": []
+        },
+        {
+            "path": "/Universal IO/IO Channel 4/",
+            "uuid_path": "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9a4af401-1ac8-5095-b0fb-8aaad49c74d4",
+            "violations": []
+        }
+    ],
+    "source": "cryocooler.kicad_sch"
+}
