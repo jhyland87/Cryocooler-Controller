@@ -35,6 +35,24 @@ function stripNaN(obj: any): void {
 }
 
 /**
+ * The firmware sends 0 for some integer fields while their module is down;
+ * drop them when the module's float readings are missing too.
+ */
+function dropOfflineZeros(out: TelemetryData): void {
+  if (out.cooling && out.cooling.fan_speed === undefined) {
+    out.cooling.status = undefined;
+    out.cooling.pump_on = undefined;
+    out.cooling.fan_rpm = undefined;
+    out.cooling.pump_rpm = undefined;
+  }
+  if (out.imu) {
+    if (out.imu.accel_mag === undefined) out.imu.motion = undefined;
+    // proto: 0 Hz means no signal.
+    if (out.imu.freq_hz === 0) out.imu.freq_hz = undefined;
+  }
+}
+
+/**
  * Decode a Protobuf binary WebSocket frame into a nested TelemetryData object.
  */
 export function decodeTelemetryFrame(buffer: Uint8Array): TelemetryData {
@@ -223,6 +241,7 @@ export function decodeTelemetryFrame(buffer: Uint8Array): TelemetryData {
   // Convert any NaN values (from offline I2C modules) to undefined so the
   // history buffer records a gap instead of a bogus data point.
   stripNaN(out);
+  dropOfflineZeros(out);
 
   if (window.LOG_TELEMETRY === true) {
     console.log('decodeTelemetryFrame', out);

@@ -1,19 +1,20 @@
 import { Component } from 'preact';
 import type { ErrorBoundaryProps, ErrorBoundaryState } from '../types/components';
+import { errorColors, type ErrorColors } from '../theme/errorColors';
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 
 // Inline styles keep this component self-contained so it renders correctly even
 // when MUI / ThemeProvider are unavailable (e.g. if App itself throws on mount).
 
-const S = {
+const styles = (c: ErrorColors) => ({
   root: {
     minHeight: '100vh',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0d1117',
-    color: '#e6edf3',
+    backgroundColor: c.bg,
+    color: c.text,
     fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
     padding: '2rem',
     boxSizing: 'border-box' as const,
@@ -32,17 +33,17 @@ const S = {
     margin: 0,
     fontSize: '1.25rem',
     fontWeight: 600 as const,
-    color: '#f85149',
+    color: c.error,
   },
   subtitle: {
     margin: '0 0 1.25rem',
-    color: '#8b949e',
+    color: c.muted,
     fontSize: '0.875rem',
     lineHeight: 1.6,
   },
   pre: {
-    backgroundColor: '#161b22',
-    border: '1px solid #30363d',
+    backgroundColor: c.panel,
+    border: `1px solid ${c.border}`,
     borderRadius: 6,
     padding: '1rem',
     fontSize: '0.75rem',
@@ -52,15 +53,15 @@ const S = {
     margin: '0 0 1rem',
   },
   errorPre: {
-    color: '#f85149',
+    color: c.error,
   },
   stackPre: {
-    color: '#8b949e',
+    color: c.muted,
     fontSize: '0.7rem',
   },
   summary: {
     cursor: 'pointer',
-    color: '#8b949e',
+    color: c.muted,
     fontSize: '0.75rem',
     marginBottom: '0.5rem',
     userSelect: 'none' as const,
@@ -68,8 +69,8 @@ const S = {
   button: {
     marginTop: '1.5rem',
     padding: '0.5rem 1.25rem',
-    backgroundColor: '#1f6feb',
-    color: '#ffffff',
+    backgroundColor: c.button,
+    color: c.buttonText,
     border: 'none',
     borderRadius: 6,
     fontSize: '0.875rem',
@@ -77,7 +78,7 @@ const S = {
     cursor: 'pointer',
     fontFamily: 'inherit',
   },
-} as const;
+} as const);
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -110,6 +111,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     const { error, componentStack } = this.state;
+    const c = errorColors();
+    const S = styles(c);
 
     return (
       <div style={S.root}>
@@ -121,13 +124,13 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
-                stroke="#f85149"
+                stroke={c.error}
                 stroke-width="2"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
-              <line x1="12" y1="9" x2="12" y2="13" stroke="#f85149" stroke-width="2" stroke-linecap="round" />
-              <line x1="12" y1="17" x2="12.01" y2="17" stroke="#f85149" stroke-width="2" stroke-linecap="round" />
+              <line x1="12" y1="9" x2="12" y2="13" stroke={c.error} stroke-width="2" stroke-linecap="round" />
+              <line x1="12" y1="17" x2="12.01" y2="17" stroke={c.error} stroke-width="2" stroke-linecap="round" />
             </svg>
             <h1 style={S.title}>Dashboard Error</h1>
           </div>

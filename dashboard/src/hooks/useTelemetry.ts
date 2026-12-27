@@ -4,7 +4,7 @@ import type { ConnectionStatus, TelemetryState } from '../types/hooks';
 import { decodeTelemetryFrame } from '../utils/decodeTelemetry';
 import type { FaultHistoryMessage } from '../types/faultHistory';
 import { isFaultHistoryMessage } from '../types/faultHistory';
-import { deviceFetch, deviceWsUrl } from '../utils/esp32Host';
+import { deviceFetch, deviceWsUrl, isMock } from '../utils/esp32Host';
 
 // Re-export types so existing consumers don't break
 export type { ConnectionStatus, TelemetryState } from '../types/hooks';
@@ -34,11 +34,6 @@ declare const __DEV_SERVER__: boolean;
 
 function wsUrl(): string {
   return deviceWsUrl('/ws');
-}
-
-/** True when the page URL asks for generated telemetry (`?mock`). */
-function mockRequested(): boolean {
-  return new URLSearchParams(window.location.search).has('mock');
 }
 
 // A refused socket closes without saying why. Asking for the session tells a
@@ -103,8 +98,8 @@ export function useTelemetry(): TelemetryState & {
   /** Apply a decoded TelemetryData frame to React state. */
   const applyFrame = useCallback((frame: TelemetryData) => {
     if (!mountedRef.current) return;
-    const epochSec = frame.timestamp?.epoch;
-    const now = typeof epochSec === 'number' ? epochSec * 1000 : Date.now();
+    // Browser time, so charts stay on the viewer's clock even before the device syncs NTP.
+    const now = Date.now();
     setData(frame);
     setLastUpdate(now);
     setFrameCount((c) => c + 1);
@@ -205,14 +200,15 @@ export function useTelemetry(): TelemetryState & {
 
     // Dev server with ?mock: generated frames stand in for the WebSocket.
     let mockTimer: ReturnType<typeof setInterval> | undefined;
-    if (__DEV_SERVER__ && mockRequested()) {
+    if (__DEV_SERVER__ && isMock()) {
       const startMock = async () => {
-        const { mockFrame } = await import('../utils/mockTelemetry');
+        const { mockFrame, MOCK_START_MS } = await import('../utils/mockTelemetry');
         if (!mountedRef.current) return;
         const startedAt = Date.now();
-        const emit = () => applyFrame(mockFrame(Date.now() - startedAt));
+        const emit = () => applyFrame(mockFrame(MOCK_START_MS + Date.now() - startedAt));
         updateStatus('connected');
         emit();
+        setConnectionCount(1); // loads the mock history backfill
         mockTimer = setInterval(emit, MOCK_FRAME_MS);
       };
       void startMock();

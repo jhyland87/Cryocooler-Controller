@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { DataPoint, TelemetryData } from './telemetry';
 import type { FaultRecord } from './faultHistory';
-import type { ConnectionStatus } from './hooks';
+import type { ConnectionStatus, LogEntry } from './hooks';
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 
@@ -34,6 +34,30 @@ export interface TileGroup {
   tiles: TileConfig[];
 }
 
+// ─── Charts and events ──────────────────────────────────────────────────────
+
+/** A chart line fed from one history key. */
+export interface SeriesSource {
+  label: string;
+  key:   string;
+  color: string;
+}
+
+/** Lines sharing one unit, drawn on one chart. */
+export interface ChartGroup {
+  title:   string;
+  unit:    string;
+  sources: SeriesSource[];
+}
+
+/** An entry of the events list. */
+export interface DashboardEvent {
+  /** Epoch ms; null when the device clock and boot time are both unknown. */
+  t:    number | null;
+  kind: 'state' | 'fault' | 'cleared';
+  text: string;
+}
+
 // ─── QuickRead ───────────────────────────────────────────────────────────────
 
 export interface QuickReadProps {
@@ -43,6 +67,8 @@ export interface QuickReadProps {
   trend:    (key: string) => DataPoint[];
   /** Trailing window the trend covers (ms); undefined = all the points given. */
   windowMs?: number;
+  /** Current time (ms), the right edge of the trends. */
+  nowMs:    number;
   loading?: boolean;
 }
 
@@ -61,20 +87,6 @@ export interface HeaderProps {
   loading?:          boolean;
   /** Ends the dashboard session; the button shows only when this is set. */
   onLogout?:         () => void;
-}
-
-// ─── StatusPanel ─────────────────────────────────────────────────────────────
-
-export interface LedProps {
-  label:   string;
-  active:  boolean;
-  color:   string;
-  tooltip?: string;
-}
-
-export interface StatusPanelProps {
-  data: TelemetryData;
-  loading?: boolean;
 }
 
 // ─── HeaderNetwork ───────────────────────────────────────────────────────────
@@ -152,6 +164,8 @@ export interface ChartOverlay {
   label:  string;
   /** Optional band tint. Defaults to a neutral gray. */
   color?: string;
+  /** Draw a single line at `start` instead of a band. */
+  marker?: boolean;
 }
 
 export interface TelemetryLineChartProps {
@@ -164,6 +178,12 @@ export interface TelemetryLineChartProps {
   overlays?: ChartOverlay[];
   /** Trailing window shown on the x-axis (ms); undefined = all the data given. */
   windowMs?: number;
+  /** Current time (ms), the right edge of the x-axis. */
+  nowMs: number;
+  /** Unit of every series, shown on the y-axis. */
+  unit: string;
+  /** Plot height in px. */
+  height?: number;
 }
 
 // ─── HistoryRangeToggle ──────────────────────────────────────────────────────
@@ -193,6 +213,8 @@ export interface TemperatureChartProps {
   targetC:   DataPoint[];
   overlays?: ChartOverlay[];
   windowMs?: number;
+  nowMs:     number;
+  height?:   number;
 }
 
 export interface CoolingChartProps {
@@ -201,6 +223,9 @@ export interface CoolingChartProps {
   flowRate:    DataPoint[];
   overlays?:   ChartOverlay[];
   windowMs?:   number;
+  nowMs:       number;
+  /** Height of each of the three plots. */
+  height?:     number;
 }
 
 // ─── Sparkline panels ────────────────────────────────────────────────────────
@@ -223,7 +248,10 @@ export interface SystemSparklinesProps {
 // ─── ConsoleLog ──────────────────────────────────────────────────────────────
 
 export interface ConsoleLogProps {
-  logEpoch?: number;
+  entries:  LogEntry[];
+  onClear:  () => void;
+  /** Stretch the terminal to the parent's height. */
+  fill?:    boolean;
   loading?: boolean;
 }
 
@@ -232,4 +260,37 @@ export interface ConsoleLogProps {
 export interface FaultHistoryPanelProps {
   faults:  FaultRecord[];
   loading: boolean;
+}
+
+// ─── Navigation and views ────────────────────────────────────────────────────
+
+/** Page of the dashboard, named as in the URL hash. */
+export type ViewId = 'overview' | 'thermal' | 'power' | 'cooling' | 'vibration' | 'system' | 'console';
+
+export interface NavProps {
+  view: ViewId;
+}
+
+/** What App hands to every view. */
+export interface ViewProps {
+  data:          TelemetryData;
+  loading:       boolean;
+  /** Line-chart points for a history key over the selected range. */
+  series:        (key: string) => DataPoint[];
+  /** Latest points for a sparkline. */
+  recent:        (key: string) => DataPoint[];
+  /** Range points at tile resolution. */
+  tileTrend:     (key: string) => DataPoint[];
+  windowMs:      number | undefined;
+  /** Current time (ms); ticks every second, with or without data. */
+  nowMs:         number;
+  faultOverlays: ChartOverlay[];
+  /** Fault bands plus state-change markers. */
+  temperatureOverlays: ChartOverlay[];
+  /** State changes and faults, newest first. */
+  events:        DashboardEvent[];
+  faults:        FaultRecord[];
+  faultsLoading: boolean;
+  logs:          LogEntry[];
+  clearLogs:     () => void;
 }

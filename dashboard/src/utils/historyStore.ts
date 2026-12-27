@@ -37,6 +37,16 @@ const SLACK = 4_096;
 /** A live frame's boot-epoch estimate must move this far to count as a clock step (NTP sync). */
 const CLOCK_STEP_MS = 2_000;
 
+/** Samples further apart than this (ms) have no data between them; frames come at 1 Hz. */
+const GAP_MS = 2_500;
+
+/** One state-machine transition seen in the history. */
+export interface StateChange {
+  t:    number;
+  from: number;
+  to:   number;
+}
+
 // ─── Store ────────────────────────────────────────────────────────────────────
 
 /**
@@ -45,7 +55,7 @@ const CLOCK_STEP_MS = 2_000;
  * @example
  * const store = new HistoryStore(['cold_head.temp_c']);
  * store.push(frame, Date.now());
- * store.getSeries('cold_head.temp_c', 120_000, 600);  // last 2 min, ≤ 1200 points
+ * store.getSeries('cold_head.temp_c', 120_000, 600, Date.now());  // last 2 min
  */
 export class HistoryStore {
   /** Wall-clock ms of device boot (wall time = uptime + offset); undefined until the first frame. */
@@ -166,75 +176,94 @@ export class HistoryStore {
   }
 
   /**
-   * Points for one channel over the trailing window, decimated to at most
+   * Points for one channel over the window ending now, decimated to about
    * `2 * maxBuckets` points by keeping each bucket's min and max. Every key
    * gets the same timestamps for the same arguments, so series line up.
+   * Stretches with no samples or no reading come back as null points.
    *
    * @param key         Channel key, e.g. 'cold_head.temp_c'.
    * @param windowMs    Trailing window in ms; undefined = everything held.
    * @param maxBuckets  Bucket limit (about the chart's width in pixels / 2).
+   * @param nowMs       Wall-clock end of the window.
    * @returns Points with wall-clock `t` (ms since epoch); `v` null for gaps.
    */
-  getSeries(key: string, windowMs: number | undefined, maxBuckets: number): DataPoint[] {
+  getSeries(key: string, windowMs: number | undefined, maxBuckets: number, nowMs: number): DataPoint[] {
     const column = this.columns.get(key);
     if (column === undefined || this.length === 0) return [];
     const offset = this.clockOffsetMs ?? 0;
-    const start = windowMs === undefined
-      ? 0
-      : this.lowerBound(this.times[this.length - 1] - windowMs);
+    const start = windowMs === undefined ? 0 : this.lowerBound(nowMs - offset - windowMs);
     const count = this.length - start;
+    // Bucket on absolute sample numbers so boundaries don't shift as the window slides.
+    const bucketSize = count <= 2 * maxBuckets ? 1 : Math.ceil(count / maxBuckets);
 
     const points: DataPoint[] = [];
-    if (count <= 2 * maxBuckets) {
-      for (let index = start; index < this.length; index += 1) {
-        points.push({ t: this.times[index] + offset, v: toNullable(column[index]) });
-      }
-      return points;
-    }
-
-    // Bucket on absolute sample numbers so boundaries don't shift as the window slides.
-    const bucketSize = Math.ceil(count / maxBuckets);
     let index = start;
     while (index < this.length) {
-      const absolute = index + this.dropped;
-      const bucketEnd = Math.min(this.length, index + bucketSize - (absolute % bucketSize));
-      let minIndex = -1;
-      let maxIndex = -1;
-      for (let inner = index; inner < bucketEnd; inner += 1) {
-        const value = column[inner];
-        if (Number.isNaN(value)) continue;
-        if (minIndex < 0 || value < column[minIndex]) minIndex = inner;
-        if (maxIndex < 0 || value > column[maxIndex]) maxIndex = inner;
-      }
+      const limit = bucketSize === 1
+        ? index + 1
+        : Math.min(this.length, index + bucketSize - ((index + this.dropped) % bucketSize));
+      let end = index + 1;
+      while (end < limit && !this.gapBefore(end)) end += 1;
+
       const firstT = this.times[index] + offset;
-      const lastT  = this.times[bucketEnd - 1] + offset;
-      if (minIndex < 0) {
-        points.push({ t: firstT, v: null }, { t: lastT, v: null });
-      } else {
-        const [earlier, later] = minIndex <= maxIndex ? [minIndex, maxIndex] : [maxIndex, minIndex];
-        points.push({ t: firstT, v: column[earlier] }, { t: lastT, v: column[later] });
-      }
-      index = bucketEnd;
+      const lastT  = this.times[end - 1] + offset;
+      if (bucketSize === 1) points.push({ t: firstT, v: toNullable(column[index]) });
+      else points.push(...bucketPoints(column, index, end, firstT, lastT));
+      if (end < this.length && this.gapBefore(end)) points.push({ t: lastT + 1, v: null });
+      index = end;
     }
     return points;
   }
 
   /**
-   * The newest `count` raw points for one channel (for sparklines).
+   * Raw points for a sparkline covering the window ending now. Missing seconds
+   * are filled with nulls so that position along the line follows time.
    *
-   * @param key    Channel key.
-   * @param count  Number of points.
-   * @returns Points with wall-clock `t`; `v` null for gaps.
+   * @param key       Channel key.
+   * @param windowMs  Trailing window in ms.
+   * @param nowMs     Wall-clock end of the window.
+   * @returns Points with wall-clock `t`; empty when nothing was ever recorded.
    */
-  getRecent(key: string, count: number): DataPoint[] {
+  getRecent(key: string, windowMs: number, nowMs: number): DataPoint[] {
     const column = this.columns.get(key);
-    if (column === undefined) return [];
+    if (column === undefined || this.length === 0) return [];
     const offset = this.clockOffsetMs ?? 0;
     const points: DataPoint[] = [];
-    for (let index = Math.max(0, this.length - count); index < this.length; index += 1) {
-      points.push({ t: this.times[index] + offset, v: toNullable(column[index]) });
+    let previousT = nowMs - windowMs;
+
+    const fillTo = (t: number) => {
+      if (t - previousT <= GAP_MS) return;
+      for (let slot = previousT + 1_000; slot < t; slot += 1_000) points.push({ t: slot, v: null });
+    };
+    for (let index = this.lowerBound(previousT - offset); index < this.length; index += 1) {
+      const t = this.times[index] + offset;
+      fillTo(t);
+      points.push({ t, v: toNullable(column[index]) });
+      previousT = t;
     }
+    fillTo(nowMs);
     return points;
+  }
+
+  /** State transitions in the history, oldest first. Needs the 'state.id' key. */
+  getStateChanges(): StateChange[] {
+    const column = this.columns.get('state.id');
+    if (column === undefined) return [];
+    const offset = this.clockOffsetMs ?? 0;
+    const changes: StateChange[] = [];
+    let previous = NaN;
+    for (let index = 0; index < this.length; index += 1) {
+      const state = column[index];
+      if (Number.isNaN(state) || state === previous) continue;
+      if (!Number.isNaN(previous)) changes.push({ t: this.times[index] + offset, from: previous, to: state });
+      previous = state;
+    }
+    return changes;
+  }
+
+  /** True when the sample at `index` follows a stretch with no samples. */
+  private gapBefore(index: number): boolean {
+    return index > 0 && this.times[index] - this.times[index - 1] > GAP_MS;
   }
 
   /** Keep the newest `capacity` samples, moving them to the front. */
@@ -276,4 +305,32 @@ export class HistoryStore {
 
 function toNullable(value: number): number | null {
   return Number.isNaN(value) ? null : value;
+}
+
+/**
+ * Two points for samples [start, end): their min and max in time order. A bucket
+ * with a missing reading shows one value and a null, so the gap stays visible.
+ */
+function bucketPoints(column: Float32Array, start: number, end: number,
+                      firstT: number, lastT: number): [DataPoint, DataPoint] {
+  let minIndex = -1;
+  let maxIndex = -1;
+  let missing = false;
+  for (let index = start; index < end; index += 1) {
+    const value = column[index];
+    if (Number.isNaN(value)) {
+      missing = true;
+      continue;
+    }
+    if (minIndex < 0 || value < column[minIndex]) minIndex = index;
+    if (maxIndex < 0 || value > column[maxIndex]) maxIndex = index;
+  }
+  if (minIndex < 0) return [{ t: firstT, v: null }, { t: lastT, v: null }];
+  if (missing) {
+    return Number.isNaN(column[start])
+      ? [{ t: firstT, v: null }, { t: lastT, v: column[maxIndex] }]
+      : [{ t: firstT, v: column[minIndex] }, { t: lastT, v: null }];
+  }
+  const [earlier, later] = minIndex <= maxIndex ? [minIndex, maxIndex] : [maxIndex, minIndex];
+  return [{ t: firstT, v: column[earlier] }, { t: lastT, v: column[later] }];
 }

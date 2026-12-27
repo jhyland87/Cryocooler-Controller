@@ -1,20 +1,24 @@
 import type { TemperatureChartProps } from '../types/components';
 import { TelemetryLineChart } from './TelemetryLineChart';
+import { colors } from '../theme/theme';
 
-export function TemperatureChart({ actualC, ambientC, targetC, overlays, windowMs }: TemperatureChartProps) {
+export function TemperatureChart({ actualC, ambientC, targetC, overlays, windowMs, nowMs, height }: TemperatureChartProps) {
   const series = [
-    { label: 'Actual (°C)',  data: actualC,  color: '#1565c0' },
-    { label: 'Ambient (°C)', data: ambientC, color: '#ffa726' },
-    { label: 'Target (°C)',  data: targetC,  color: '#81d4fa', dashed: true },
+    { label: 'Actual (°C)',  data: actualC,  color: colors.chart.blue },
+    { label: 'Ambient (°C)', data: ambientC, color: colors.chart.orange },
+    { label: 'Target (°C)',  data: targetC,  color: colors.chart.aqua, dashed: true },
   ];
 
   return (
     <TelemetryLineChart
       title=""
+      unit="°C"
+      nowMs={nowMs}
       series={series}
       yAxis={{}}
       overlays={overlays}
       windowMs={windowMs}
+      height={height}
     />
   );
 }

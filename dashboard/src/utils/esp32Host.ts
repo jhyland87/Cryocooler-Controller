@@ -21,6 +21,11 @@ const SERVED_BY_DEVICE = !__DEV_SERVER__ && window.location.host !== '';
 /** Host (and port) the ESP32 is reached at. */
 const ESP32_HOST = SERVED_BY_DEVICE ? window.location.host : `${__ESP32_HOSTNAME__}.local`;
 
+/** True when the dev server page asks for generated data (`?mock`). */
+export function isMock(): boolean {
+  return __DEV_SERVER__ && new URLSearchParams(window.location.search).has('mock');
+}
+
 /**
  * HTTP(S) URL for a device endpoint, matching the page's scheme.
  *
@@ -53,6 +58,11 @@ export function deviceWsUrl(path: string): string {
  * @returns The response, including a 401 one.
  */
 export async function deviceFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  // Mock mode never reaches for the board.
+  if (__DEV_SERVER__ && isMock()) {
+    const { mockResponse } = await import('./mockTelemetry');
+    return mockResponse(path);
+  }
   if (!SERVED_BY_DEVICE) {
     // A custom header would force a cross-origin preflight the board doesn't answer.
     return fetch(deviceHttpUrl(path), init);

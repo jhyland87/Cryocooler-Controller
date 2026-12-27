@@ -1,10 +1,10 @@
 import { useMemo } from 'preact/hooks';
 import Box from '@mui/material/Box';
-import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import type { DataPoint } from '../types/telemetry';
 import type { VibrationWaveProps } from '../types/components';
 import * as sx from '../theme/styles';
+import { colors } from '../theme/theme';
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
@@ -22,26 +22,23 @@ const AVG_WINDOW = 10;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
-function trailingMax(pts: DataPoint[], n: number, fallback: number): number {
-  const valid = pts.filter((p) => p.v !== null);
-  if (valid.length === 0) return fallback;
-  const slice = valid.slice(-n);
-  return slice.reduce((mx, p) => ((p.v as number) > mx ? (p.v as number) : mx), slice[0].v as number);
+/** Largest reading in the last `n` points; null when the latest one is missing. */
+function trailingMax(pts: DataPoint[], n: number): number | null {
+  if (pts.length === 0 || pts[pts.length - 1].v === null) return null;
+  return Math.max(...pts.slice(-n).flatMap((p) => (p.v === null ? [] : [p.v])));
 }
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export function VibrationWave({ accelMag, freqHz }: VibrationWaveProps) {
-  const validAccel = accelMag.filter((p) => p.v !== null);
-  const validFreq  = freqHz.filter((p) => p.v !== null);
-  const loading = validAccel.length === 0 && validFreq.length === 0;
-  const peakMag = trailingMax(accelMag, AVG_WINDOW, GRAVITY);
-  const lastFreq = validFreq.length > 0 ? (validFreq[validFreq.length - 1].v as number) : 0;
+  const peakMag = trailingMax(accelMag, AVG_WINDOW);
+  const lastFreq = freqHz.length > 0 ? freqHz[freqHz.length - 1].v : null;
 
   const pathD = useMemo(() => {
+    if (peakMag === null) return '';
     const amp = Math.min(Math.max((peakMag - GRAVITY) / MAX_AMP, 0), 1) * (MID_Y - 4);
 
-    const cycles = lastFreq > 0
+    const cycles = lastFreq !== null && lastFreq > 0
       ? Math.min(MAX_CYCLES, Math.max(MIN_CYCLES, (lastFreq / REF_HZ) * REF_CYCLES))
       : 0;
 
@@ -60,18 +57,6 @@ export function VibrationWave({ accelMag, freqHz }: VibrationWaveProps) {
     return parts.join(' ');
   }, [peakMag, lastFreq]);
 
-  if (loading) {
-    return (
-      <Box sx={sx.vibrationCardRoot}>
-        <Box sx={sx.cardHeader}>
-          <Skeleton variant="text" width={100} height={12} />
-          <Skeleton variant="text" width={50} height={12} />
-        </Box>
-        <Skeleton variant="rounded" height={HEIGHT} />
-      </Box>
-    );
-  }
-
   return (
     <Box sx={sx.vibrationCardRoot}>
       {/* Header */}
@@ -83,7 +68,7 @@ export function VibrationWave({ accelMag, freqHz }: VibrationWaveProps) {
           variant="caption"
           sx={sx.vibrationFreqValue}
         >
-          {lastFreq > 0 ? `${lastFreq.toFixed(1)} Hz` : '—'}
+          {lastFreq !== null ? `${lastFreq.toFixed(1)} Hz` : 'N/A'}
         </Typography>
       </Box>
 
@@ -97,14 +82,14 @@ export function VibrationWave({ accelMag, freqHz }: VibrationWaveProps) {
       >
         <line
           x1={0} y1={MID_Y} x2={WIDTH} y2={MID_Y}
-          stroke="rgba(0,0,0,0.08)"
+          stroke={colors.divider}
           strokeWidth={1}
           strokeDasharray="4 3"
         />
         <path
           d={pathD}
           fill="none"
-          stroke="#ab47bc"
+          stroke={colors.chart.violet}
           strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"

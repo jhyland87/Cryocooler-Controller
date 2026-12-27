@@ -10,6 +10,7 @@ import type { ConnectionStatus } from '../types/hooks';
 import type { HeaderProps } from '../types/components';
 import * as sx from '../theme/styles';
 import { HeaderNetwork } from './HeaderNetwork';
+import { ThemeModeToggle } from './ThemeModeToggle';
 
 // ─── Connection badge ─────────────────────────────────────────────────────────
 
@@ -42,9 +43,6 @@ function LiveClock() {
   );
 }
 
-const skeletonSx = { bgcolor: 'rgba(255,255,255,0.08)' };
-const skeletonDimSx = { bgcolor: 'rgba(255,255,255,0.05)' };
-
 export function Header({
   connectionStatus,
   stateName,
@@ -60,16 +58,17 @@ export function Header({
   if (loading) {
     return (
       <AppBar position="static" sx={sx.headerAppBar} elevation={0}>
-        <Toolbar sx={sx.headerToolbar}>
-          <Skeleton variant="text" width={120} height={24} sx={skeletonSx} />
-          <Skeleton variant="rounded" width={60} height={24} sx={skeletonSx} />
-          <Skeleton variant="text" width={180} height={16} sx={skeletonDimSx} />
+        <Toolbar variant="dense" sx={sx.headerToolbar}>
+          <Skeleton variant="text" width={120} height={24} />
+          <Skeleton variant="rounded" width={60} height={24} />
+          <Skeleton variant="text" width={180} height={16} />
           <Box sx={sx.headerSpacer} />
-          <Skeleton variant="text" width={70} height={16} sx={skeletonDimSx} />
-          <Skeleton variant="text" width={70} height={16} sx={skeletonDimSx} />
-          <Skeleton variant="rounded" width={90} height={20} sx={skeletonDimSx} />
-          <Skeleton variant="rounded" width={80} height={20} sx={skeletonSx} />
-          <Skeleton variant="text" width={80} height={16} sx={skeletonDimSx} />
+          <Skeleton variant="text" width={70} height={16} />
+          <Skeleton variant="text" width={70} height={16} />
+          <Skeleton variant="rounded" width={90} height={20} />
+          <Skeleton variant="rounded" width={80} height={20} />
+          <Skeleton variant="text" width={80} height={16} />
+          <ThemeModeToggle />
         </Toolbar>
       </AppBar>
     );
@@ -77,7 +76,7 @@ export function Header({
 
   return (
     <AppBar position="static" sx={sx.headerAppBar} elevation={0}>
-      <Toolbar sx={sx.headerToolbar}>
+      <Toolbar variant="dense" sx={sx.headerToolbar}>
         {/* Title */}
         <Typography variant="h6" sx={sx.headerTitle}>
           ❄ Cryocooler
@@ -98,11 +97,11 @@ export function Header({
         )}
 
         {/* Cooldown bar */}
-        {cooldownPct !== undefined && cooldownPct > 0 && (
+        {cooldownPct !== undefined && (
           <Box sx={sx.headerCooldownGroup}>
             <Typography variant="caption" sx={sx.headerCooldownLabel}>Cooldown</Typography>
             <Box sx={sx.headerCooldownTrack}>
-              <Box sx={sx.headerCooldownBarFill(cooldownPct)} />
+              <Box sx={sx.headerCooldownBarFill(Math.min(100, Math.max(0, cooldownPct)))} />
             </Box>
             <Typography variant="caption" sx={sx.headerCooldownPct}>{cooldownPct.toFixed(0)}%</Typography>
           </Box>
@@ -141,6 +140,8 @@ export function Header({
           variant="outlined"
           sx={sx.headerConnectionChip}
         />
+
+        <ThemeModeToggle />
 
         <LiveClock />
 

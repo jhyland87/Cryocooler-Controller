@@ -59,7 +59,7 @@ export function useContainerWidth<T extends HTMLElement = HTMLDivElement>(): [
 export function calcTickStep(
   containerWidth: number,
   windowMs  = 60_000,
-  margins   = 62,
+  margins   = 76,
   labelWidth = 72,
 ): number {
   const plotWidth  = Math.max(1, containerWidth - margins);

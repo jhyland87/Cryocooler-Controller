@@ -23,11 +23,11 @@ const TREND_MARGIN = 0.12;
  * SVG path for a trend line, scaled to the viewBox. Null points break the line,
  * so missing readings show as gaps like in the main charts.
  */
-function trendPath(points: DataPoint[], windowMs?: number): string {
+function trendPath(points: DataPoint[], nowMs: number, windowMs?: number): string {
   const values = points.flatMap((point) => (point.v === null ? [] : [point.v]));
   if (values.length < 2) return '';
 
-  const endMs = points[points.length - 1].t;
+  const endMs = nowMs;
   const startMs = windowMs === undefined ? points[0].t : endMs - windowMs;
   const spanMs = Math.max(1, endMs - startMs);
   const min = Math.min(...values);
@@ -52,8 +52,10 @@ function trendPath(points: DataPoint[], windowMs?: number): string {
 }
 
 /** Faint history line behind a tile's value. */
-function TileTrend({ points, color, windowMs }: { points: DataPoint[]; color: string; windowMs?: number }) {
-  const path = trendPath(points, windowMs);
+function TileTrend({ points, color, nowMs, windowMs }: {
+  points: DataPoint[]; color: string; nowMs: number; windowMs?: number;
+}) {
+  const path = trendPath(points, nowMs, windowMs);
   if (path === '') return null;
   return (
     <Box
@@ -75,6 +77,7 @@ interface TileProps {
   data: TelemetryData;
   points: DataPoint[];
   windowMs?: number;
+  nowMs: number;
   loading?: boolean;
 }
 
@@ -125,7 +128,7 @@ function TileTargetView({ target, data, color }: TileTargetProps) {
 }
 
 /** One value tile; a dash when the field has no reading. */
-function Tile({ tile, data, points, windowMs, loading }: TileProps) {
+function Tile({ tile, data, points, windowMs, nowMs, loading }: TileProps) {
   if (loading) {
     return (
       <Box sx={sx.quickReadTile}>
@@ -138,10 +141,10 @@ function Tile({ tile, data, points, windowMs, loading }: TileProps) {
 
   const value = getField(data, tile.key);
   return (
-    <Box sx={sx.quickReadTile}>
-      <TileTrend points={points} color={tile.color} windowMs={windowMs} />
+    <Box sx={sx.quickReadTileTinted(tile.color)}>
+      <TileTrend points={points} color={tile.color} nowMs={nowMs} windowMs={windowMs} />
       <Typography sx={sx.tileValueColored(tile.color)}>
-        {typeof value === 'number' ? value.toFixed(tile.dp) : '—'}
+        {typeof value === 'number' ? value.toFixed(tile.dp) : 'N/A'}
       </Typography>
       <Typography variant="caption" sx={sx.tileUnit}>{tile.unit}</Typography>
       {tile.target && <TileTargetView target={tile.target} data={data} color={tile.color} />}
@@ -151,7 +154,7 @@ function Tile({ tile, data, points, windowMs, loading }: TileProps) {
 }
 
 /** Tile groups, each under its own heading. */
-export function QuickRead({ groups, data, trend, windowMs, loading }: QuickReadProps) {
+export function QuickRead({ groups, data, trend, windowMs, nowMs, loading }: QuickReadProps) {
   return (
     <Box sx={sx.quickReadGroups}>
       {groups.map((group) => (
@@ -165,6 +168,7 @@ export function QuickRead({ groups, data, trend, windowMs, loading }: QuickReadP
                 data={data}
                 points={trend(tile.key)}
                 windowMs={windowMs}
+                nowMs={nowMs}
                 loading={loading}
               />
             ))}

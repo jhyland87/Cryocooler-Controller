@@ -37,7 +37,7 @@ your area. New rules go in the file for their area.
 | [`firmware-modules.md`](.claude/rules/firmware-modules.md) | `src/modules/`, `include/modules/`, `main.cpp` | ModuleBase CRTP pattern, registration, SPI device helpers |
 | [`telemetry.md`](.claude/rules/telemetry.md) | `proto/`, telemetry encoders, TS decoder | Two output paths, never renumber proto fields |
 | [`safety-limits.md`](.claude/rules/safety-limits.md) | state machine, cold head / compressor / amplifier / cooling, `include/config/` | Never loosen a limit or interlock silently; fail safe |
-| [`dashboard.md`](.claude/rules/dashboard.md) | `dashboard/` | Preact/TS conventions, preview server, type-check and build |
+| [`dashboard.md`](.claude/rules/dashboard.md) | `dashboard/` | Live data display (scrolling charts, gaps, no default values), Preact/TS conventions, preview server, type-check and build |
 | [`hardware-overview.md`](.claude/rules/hardware-overview.md) | `hardware/` | Where things are, how to read the long handoffs, read-blocked board |
 | [`schematic-drawing.md`](.claude/rules/schematic-drawing.md) | every KiCad schematic (`*.kicad_sch`, `*.kicad_pro`, `**/kicad/**`) | Each project's schematic profile; hierarchy and label scope; descriptions; rules never bent; no shortcuts |
 | [`hardware-schematic.md`](.claude/rules/hardware-schematic.md) | `hardware/`, `pin_config.h` | Generated schematic, datasheet verification, part selection, drawing conventions |

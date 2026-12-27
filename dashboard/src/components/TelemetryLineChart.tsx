@@ -1,7 +1,6 @@
 import { LineChart } from '@mui/x-charts/LineChart';
 import { useDrawingArea, useXScale } from '@mui/x-charts/hooks';
 import Box from '@mui/material/Box';
-import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import { useMemo, useState, useCallback } from 'preact/hooks';
 import type { DataPoint } from '../types/telemetry';
@@ -9,6 +8,10 @@ import type { ChartOverlay, ChartSeries, TelemetryLineChartProps } from '../type
 import { useContainerWidth, calcTickStep } from '../hooks/useContainerWidth';
 import { createTimeFormatter } from '../utils/formatters';
 import * as sx from '../theme/styles';
+import { colors } from '../theme/theme';
+
+/** Plot height (px) unless a view asks for another. */
+const DEFAULT_HEIGHT = 220;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -52,6 +55,18 @@ function RangeOverlay({ overlays, xMin, xMax }: RangeOverlayProps) {
     <g pointerEvents="none">
       {overlays.map((o, i) => {
         const startMs = o.start;
+        if (o.marker) {
+          if (startMs < xMin || startMs > xMax) return null;
+          const x = xScale(startMs);
+          return (
+            <g key={`${o.label}-${i}`}>
+              <line x1={x} x2={x} y1={top} y2={top + height} stroke={colors.chart.bandEdge} strokeDasharray="3 3" />
+              <text x={x + 3} y={top + height - 4} fill="currentColor" opacity={0.55} fontSize={10} fontFamily="inherit">
+                {o.label}
+              </text>
+            </g>
+          );
+        }
         const endMs   = o.end ?? xMax;
         if (endMs <= xMin || startMs >= xMax) return null;
 
@@ -60,8 +75,8 @@ function RangeOverlay({ overlays, xMin, xMax }: RangeOverlayProps) {
         const w  = x2 - x1;
         if (w <= 0) return null;
 
-        const fill   = o.color ?? 'rgba(128,128,128,0.12)';
-        const stroke = o.color ?? 'rgba(128,128,128,0.35)';
+        const fill   = o.color ?? colors.chart.band;
+        const stroke = o.color ?? colors.chart.bandEdge;
 
         return (
           <g key={`${o.label}-${i}`}>
@@ -88,8 +103,7 @@ function RangeOverlay({ overlays, xMin, xMax }: RangeOverlayProps) {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }: TelemetryLineChartProps) {
-  const loading = series.every((s) => s.data.length === 0);
+export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, nowMs, unit, height = DEFAULT_HEIGHT }: TelemetryLineChartProps) {
   const [containerRef, containerWidth] = useContainerWidth<HTMLDivElement>();
   const [hidden, setHidden] = useState<Set<string>>(() => new Set());
 
@@ -111,8 +125,9 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }:
 
   // Every series comes from the same history store window, so they share timestamps.
   const xData = longest.map((p) => p.t);
-  const xMax  = longest.length > 0 ? longest[longest.length - 1].t : Date.now();
-  const xMin  = windowMs !== undefined ? xMax - windowMs : (longest.length > 0 ? longest[0].t : xMax);
+  // The axis ends at the clock, not the last sample, so it keeps moving when data stops.
+  const xMax  = nowMs;
+  const xMin  = xMax - (windowMs ?? (longest.length > 0 ? xMax - longest[0].t : 120_000));
   const tickStep    = calcTickStep(containerWidth, Math.max(xMax - xMin, 1_000));
   const showSeconds = tickStep < 60_000;
   const timeFormatter = useMemo(
@@ -120,16 +135,20 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }:
     [xData.length > 0 ? xData[0] : 0, showSeconds],
   );
 
-  const PADDING = 10;
+  // Padding follows the data's own range, so small-range series are not flattened.
   const range = valueRange(visibleSeries);
-  const yMin  = range ? Math.floor(range.min - PADDING) : (yAxis?.min ?? 0);
-  const yMax  = range ? Math.ceil(range.max + PADDING) : (yAxis?.max ?? 1);
+  const padding = range
+    ? (range.max - range.min) * 0.1 || Math.max(Math.abs(range.max) * 0.01, 0.1)
+    : 0;
+  const yMin  = range ? range.min - padding : (yAxis?.min ?? 0);
+  const yMax  = range ? range.max + padding : (yAxis?.max ?? 1);
 
   const chartSeries = visibleSeries.map((s) => ({
     label:    s.label,
     data:     s.data.map((p) => p.v),
     color:    s.color,
     showMark: false,
+    curve:    'linear' as const,
     id:       s.label.replace(/[^a-zA-Z0-9]/g, '_'),
   }));
 
@@ -146,22 +165,8 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }:
       )
     : {};
 
-  if (loading) {
-    return (
-      <Box ref={containerRef} sx={sx.chartContainer}>
-        <Box sx={sx.chartLegendRow}>
-          {title && <Skeleton variant="text" width={title.length * 7} height={16} sx={sx.skeletonChartTitle} />}
-          {series.map((s) => (
-            <Skeleton key={s.label} variant="rounded" width={70} height={22} sx={sx.skeletonLegendChip} />
-          ))}
-        </Box>
-        <Skeleton variant="rounded" height={220} />
-      </Box>
-    );
-  }
-
   return (
-    <Box ref={containerRef} sx={sx.chartContainer}>
+    <Box ref={containerRef} sx={sx.chartContainer(height)}>
       <Box sx={sx.chartLegendRow}>
         {title && (
           <Typography variant="subtitle2" sx={sx.chartTitle}>
@@ -195,6 +200,7 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }:
           tickMinStep:    tickStep,
         }]}
         yAxis={[{
+          label:          unit,
           min:            yMin,
           max:            yMax,
           valueFormatter: (v: number) => {
@@ -204,12 +210,12 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs }:
           },
         }]}
         series={chartSeries}
-        height={220}
+        height={height}
         skipAnimation
         slotProps={{ legend: { hidden: true } }}
-        margin={{ top: 10, right: 10, bottom: 36, left: 52 }}
+        margin={{ top: 10, right: 10, bottom: 36, left: 66 }}
         grid={{ horizontal: true }}
-        sx={dashedSx}
+        sx={{ ...dashedSx, ...sx.chartAxisLabel }}
       >
         {overlays && overlays.length > 0 && (
           <RangeOverlay overlays={overlays} xMin={xMin} xMax={xMax} />

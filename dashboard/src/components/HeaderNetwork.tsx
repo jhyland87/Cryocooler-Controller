@@ -11,6 +11,7 @@ import Popover from '@mui/material/Popover';
 import Typography from '@mui/material/Typography';
 import type { HeaderNetworkProps } from '../types/components';
 import * as sx from '../theme/styles';
+import { colors } from '../theme/theme';
 
 // ─── Signal strength ──────────────────────────────────────────────────────────
 
@@ -27,10 +28,10 @@ interface SignalLevel {
 
 /** Strongest first; the last entry catches everything weaker. */
 const SIGNAL_LEVELS: SignalLevel[] = [
-  { minDbm: -55,       label: 'Excellent', bars: 4, color: '#66bb6a' },
-  { minDbm: -67,       label: 'Good',      bars: 3, color: '#66bb6a' },
-  { minDbm: -75,       label: 'Fair',      bars: 2, color: '#ffa726' },
-  { minDbm: -Infinity, label: 'Weak',      bars: 1, color: '#ef5350' },
+  { minDbm: -55,       label: 'Excellent', bars: 4, color: colors.success.main },
+  { minDbm: -67,       label: 'Good',      bars: 3, color: colors.success.main },
+  { minDbm: -75,       label: 'Fair',      bars: 2, color: colors.warning.main },
+  { minDbm: -Infinity, label: 'Weak',      bars: 1, color: colors.error.main },
 ];
 
 /** Signal level for an RSSI reading in dBm. */

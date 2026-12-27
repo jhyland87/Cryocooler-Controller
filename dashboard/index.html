@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cryocooler Control Panel</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>" />
+    <script>
+      // Apply the stored theme mode before first paint ('mui-mode' is MUI's storage key).
+      (function () {
+        var mode;
+        try { mode = localStorage.getItem('mui-mode'); } catch (e) {}
+        var dark = mode === 'dark' || (mode !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.add(dark ? 'dark' : 'light');
+      })();
+    </script>
     <style>
-      body{margin:0;background:#eef2f7;font-family:"Inter","Roboto","Helvetica","Arial",sans-serif}
+      html.dark{color-scheme:dark}
+      html.dark body{background:#121212}
+      html.dark .sk-spin{border-color:#333;border-top-color:#4aa8e8}
+      html.dark .sk h2{color:#9aa4ae}
+      html.dark .sk p{color:#6b7380}
+      body{margin:0;background:#e3eaf2;font-family:"Inter","Roboto","Helvetica","Arial",sans-serif}
       .sk{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
       .sk-spin{width:52px;height:52px;border:3.5px solid #e0e0e0;border-top-color:#0277bd;border-radius:50%;animation:r 1s linear infinite}
       @keyframes r{to{transform:rotate(360deg)}}

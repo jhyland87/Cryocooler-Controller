@@ -1,48 +1,95 @@
 import type { SxProps, Theme } from '@mui/material/styles';
+import { colors } from './theme';
 
 // ─── Layout ─────────────────────────────────────────────────────────────────
 
 /** Full-height column layout for the app shell. */
 export const appShell: SxProps<Theme> = {
-  minHeight: '100vh',
+  height: '100dvh',
+  overflow: 'hidden',
   bgcolor: 'background.default',
   display: 'flex',
   flexDirection: 'column',
-};
-
-/** Centred loading screen. */
-export const loadingScreen: SxProps<Theme> = {
-  minHeight: '100vh',
-  bgcolor: 'background.default',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: 2.5,
-};
-
-/** Connection-lost overlay covering the viewport. */
-export const disconnectedOverlay: SxProps<Theme> = {
-  position: 'absolute',
-  inset: 0,
-  height: '100vh',
-  width: '100vw',
-  zIndex: 50,
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  justifyContent: 'center',
-  bgcolor: 'rgba(238, 242, 247, 0.85)',
-  backdropFilter: 'blur(2px)',
-  gap: 1.5,
-  borderRadius: 1,
 };
 
 /** Main content area with responsive padding. */
 export const mainContent: SxProps<Theme> = {
   flex: 1,
+  minHeight: 0,
+  overflowY: 'auto',
   p: { xs: 1.5, sm: 2 },
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+};
+
+/** Row below the top bar: navigation rail and content. */
+export const shellBody: SxProps<Theme> = {
+  flex: 1,
+  minHeight: 0,
+  display: 'flex',
+};
+
+/** Positioning context for the content, so the overlay covers only the visible area. */
+export const contentColumn: SxProps<Theme> = {
+  flex: 1,
+  minWidth: 0,
+  minHeight: 0,
+  display: 'flex',
+  flexDirection: 'column',
   position: 'relative',
+};
+
+/** Side navigation, shown from the md breakpoint up. */
+export const navRail = (collapsed: boolean): SxProps<Theme> => ({
+  display: { xs: 'none', md: 'flex' },
+  flexDirection: 'column',
+  flexShrink: 0,
+  width: collapsed ? 60 : 168,
+  overflowY: 'auto',
+  bgcolor: `color-mix(in srgb, ${colors.primary.main} 5%, ${colors.background.paper})`,
+  borderRight: '1px solid',
+  borderColor: 'divider',
+  py: 1,
+  px: 0.75,
+});
+
+export const navItem = (collapsed: boolean): SxProps<Theme> => ({
+  flexGrow: 0,
+  gap: 1.5,
+  px: 1.25,
+  py: 1,
+  mb: 0.5,
+  borderRadius: 1,
+  justifyContent: collapsed ? 'center' : 'flex-start',
+  color: 'text.secondary',
+  fontSize: '0.8rem',
+  fontWeight: 600,
+  '&.Mui-selected': {
+    color: 'primary.main',
+    bgcolor: `color-mix(in srgb, ${colors.primary.main} 14%, transparent)`,
+  },
+});
+
+export const navCollapseButton: SxProps<Theme> = {
+  mt: 'auto',
+  alignSelf: 'flex-end',
+  color: 'text.secondary',
+};
+
+/** Bottom navigation on narrow screens. */
+export const bottomNav: SxProps<Theme> = {
+  display: { xs: 'flex', md: 'none' },
+  flexShrink: 0,
+  borderTop: '1px solid',
+  borderColor: 'divider',
+};
+
+export const bottomNavItem: SxProps<Theme> = {
+  minWidth: 0,
+  px: 0.25,
+  '& .MuiBottomNavigationAction-label': { fontSize: '0.6rem' },
+  '& .MuiBottomNavigationAction-label.Mui-selected': { fontSize: '0.62rem' },
 };
 
 // ─── Card / Container ───────────────────────────────────────────────────────
@@ -92,6 +139,13 @@ export const quickReadTile: SxProps<Theme> = {
   // Text sits above the trend background.
   '& > :not(svg)': { position: 'relative' },
 };
+
+/** Quick-read tile faintly tinted with its series colour. */
+export const quickReadTileTinted = (color: string): SxProps<Theme> => ({
+  ...quickReadTile as object,
+  bgcolor: `color-mix(in srgb, ${color} 7%, ${colors.background.paper})`,
+  borderColor: `color-mix(in srgb, ${color} 35%, ${colors.background.paper})`,
+});
 
 /** Faint history line filling a quick-read tile, behind its value. */
 export const quickReadTrend: SxProps<Theme> = {
@@ -215,35 +269,64 @@ export const tileLabel: SxProps<Theme> = {
 
 // ─── Header bar (AppBar) ────────────────────────────────────────────────────
 
+/** White at the given opacity, for text and fills on the navy top bar. */
+const onNavy = (percent: number): string =>
+  `color-mix(in srgb, ${colors.common.white} ${percent}%, transparent)`;
+
+// Navy bar matching the panel headers. The palette variables are re-pointed
+// locally so everything inside reads as light-on-dark in both schemes.
 export const headerAppBar: SxProps<Theme> = {
-  bgcolor: '#0d1117',
-  borderBottom: '1px solid rgba(255,255,255,0.08)',
+  bgcolor: 'primary.dark',
+  color: 'common.white',
+  border: 0,
+  borderRadius: 0,
+  // AppBar picks its own dark-scheme background unless these are set.
+  '--mui-palette-AppBar-darkBg': colors.primary.dark,
+  '--mui-palette-AppBar-darkColor': colors.common.white,
+  '--mui-palette-success-main': colors.success.light,
+  '--mui-palette-success-mainChannel': colors.success.lightChannel,
+  '--mui-palette-warning-main': colors.warning.light,
+  '--mui-palette-warning-mainChannel': colors.warning.lightChannel,
+  '--mui-palette-error-main': colors.error.light,
+  '--mui-palette-error-mainChannel': colors.error.lightChannel,
+  '--mui-palette-text-primary': colors.common.white,
+  '--mui-palette-text-primaryChannel': '255 255 255',
+  '--mui-palette-text-secondary': onNavy(76),
+  '--mui-palette-text-disabled': onNavy(58),
+  '--mui-palette-divider': onNavy(26),
+  '--mui-palette-action-active': onNavy(72),
+  '--mui-palette-action-activeChannel': '255 255 255',
+  '--mui-palette-action-hover': onNavy(12),
+  '--mui-palette-action-disabledBackground': onNavy(20),
+  '--mui-palette-chart-blue': `color-mix(in srgb, ${colors.primary.light} 50%, ${colors.common.white})`,
 };
 
 export const headerToolbar: SxProps<Theme> = {
-  gap: 2,
+  columnGap: 2,
+  rowGap: 0.5,
   flexWrap: 'wrap',
-  minHeight: { xs: 56 },
+  py: 0.5,
+  minHeight: { xs: 52 },
 };
 
 export const headerTitle: SxProps<Theme> = {
   fontWeight: 700,
   letterSpacing: 1,
   fontSize: '1rem',
-  color: '#90caf9',
+  color: 'common.white',
   flexShrink: 0,
 };
 
 export const headerStateChip: SxProps<Theme> = {
-  bgcolor: '#1565c0',
-  color: '#fff',
+  bgcolor: 'primary.main',
+  color: 'primary.contrastText',
   fontWeight: 700,
   fontSize: '0.72rem',
   letterSpacing: 0.5,
 };
 
 export const headerStatusText: SxProps<Theme> = {
-  color: 'rgba(255,255,255,0.55)',
+  color: 'text.secondary',
   flexShrink: 0,
   maxWidth: 240,
   overflow: 'hidden',
@@ -252,46 +335,46 @@ export const headerStatusText: SxProps<Theme> = {
 };
 
 export const headerCooldownLabel: SxProps<Theme> = {
-  color: 'rgba(255,255,255,0.5)',
+  color: 'text.secondary',
   fontSize: '0.65rem',
 };
 
 export const headerCooldownTrack: SxProps<Theme> = {
   width: 80,
   height: 6,
-  bgcolor: 'rgba(255,255,255,0.1)',
+  bgcolor: 'divider',
   borderRadius: 3,
   overflow: 'hidden',
 };
 
 export const headerCooldownBar: SxProps<Theme> = {
   height: '100%',
-  bgcolor: '#29b6f6',
+  bgcolor: colors.chart.blue,
   borderRadius: 3,
   transition: 'width 0.5s ease',
 };
 
 export const headerCooldownPct: SxProps<Theme> = {
-  color: '#29b6f6',
+  color: colors.chart.blue,
   fontSize: '0.65rem',
   fontWeight: 700,
 };
 
 export const headerDurationLabel: SxProps<Theme> = {
   display: 'block',
-  color: 'rgba(255,255,255,0.35)',
+  color: 'text.disabled',
   fontSize: '0.6rem',
   lineHeight: 1,
 };
 
 export const headerDurationValue: SxProps<Theme> = {
   fontFamily: 'monospace',
-  color: 'rgba(255,255,255,0.7)',
+  color: 'text.primary',
   fontSize: '0.78rem',
 };
 
 export const headerFrameCounter: SxProps<Theme> = {
-  color: 'rgba(255,255,255,0.25)',
+  color: 'text.disabled',
   fontSize: '0.6rem',
   fontFamily: 'monospace',
 };
@@ -311,11 +394,9 @@ export const headerNetworkButton: SxProps<Theme> = {
   py: 0.5,
   borderRadius: 1,
   flexShrink: 0,
-  color: 'rgba(255,255,255,0.7)',
+  color: 'text.secondary',
   fontSize: '0.75rem',
-  // Unlit signal bars need a light tint on the dark header.
-  '& [aria-hidden] > *': { bgcolor: 'rgba(255,255,255,0.18)' },
-  '&:hover, &:focus-visible': { bgcolor: 'rgba(255,255,255,0.08)' },
+  '&:hover, &:focus-visible': { bgcolor: 'action.hover' },
 };
 
 export const headerNetworkName: SxProps<Theme> = {
@@ -331,7 +412,7 @@ export const headerNetworkPopover: SxProps<Theme> = {
 };
 
 export const headerClock: SxProps<Theme> = {
-  color: 'rgba(255,255,255,0.6)',
+  color: 'text.secondary',
   fontFamily: 'monospace',
   fontSize: '0.85rem',
 };
@@ -341,57 +422,6 @@ export const headerLogout: SxProps<Theme> = {
   fontSize: '0.7rem',
   color: 'text.secondary',
 };
-
-// ─── Status panel ───────────────────────────────────────────────────────────
-
-export const ledContainer: SxProps<Theme> = {
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 0.5,
-};
-
-export const ledDot = (active: boolean, color: string): SxProps<Theme> => ({
-  width: 18,
-  height: 18,
-  borderRadius: '50%',
-  bgcolor: active ? color : 'action.disabled',
-  boxShadow: active ? `0 0 8px 2px ${color}` : 'none',
-  transition: 'all 0.3s ease',
-  border: '2px solid',
-  borderColor: active ? color : 'divider',
-});
-
-export const ledLabel = (active: boolean, color: string): SxProps<Theme> => ({
-  fontSize: '0.6rem',
-  fontWeight: active ? 700 : 400,
-  color: active ? color : 'text.disabled',
-  textTransform: 'uppercase',
-  letterSpacing: 0.5,
-  lineHeight: 1,
-});
-
-export const faultCounterBox = (hasValue: boolean): SxProps<Theme> => ({
-  flex: '1 1 80px',
-  textAlign: 'center',
-  bgcolor: hasValue ? 'error.dark' : 'action.selected',
-  borderRadius: 1,
-  py: 0.75,
-  px: 1,
-  transition: 'background-color 0.3s',
-});
-
-export const faultCounterValue = (hasValue: boolean): SxProps<Theme> => ({
-  lineHeight: 1,
-  fontWeight: 700,
-  color: hasValue ? '#fff' : 'text.secondary',
-});
-
-export const faultCounterLabel = (hasValue: boolean): SxProps<Theme> => ({
-  fontSize: '0.6rem',
-  color: hasValue ? 'rgba(255,255,255,0.7)' : 'text.disabled',
-  letterSpacing: 0.5,
-});
 
 // ─── Spark card ─────────────────────────────────────────────────────────────
 
@@ -464,7 +494,9 @@ export const collapsibleHeader: SxProps<Theme> = {
   py: 0.75,
   cursor: 'pointer',
   userSelect: 'none',
-  '&:hover': { bgcolor: 'action.hover' },
+  bgcolor: 'primary.dark',
+  '& .MuiTypography-root, & .MuiIconButton-root': { color: 'common.white' },
+  '&:hover': { bgcolor: `color-mix(in srgb, ${colors.primary.dark} 85%, ${colors.primary.main})` },
 };
 
 export const collapsibleToggle: SxProps<Theme> = {
@@ -475,6 +507,7 @@ export const collapsibleToggle: SxProps<Theme> = {
 
 export const collapsibleBody: SxProps<Theme> = {
   px: 1.5,
+  pt: 1.25,
   pb: 1.5,
 };
 
@@ -491,10 +524,11 @@ export const consoleLiveChip: SxProps<Theme> = {
   height: 18,
   fontSize: '0.6rem',
   cursor: 'pointer',
-  bgcolor: 'rgba(79,195,247,0.12)',
-  color: '#4fc3f7',
-  border: '1px solid rgba(79,195,247,0.3)',
-  '&:hover': { bgcolor: 'rgba(79,195,247,0.2)' },
+  bgcolor: `color-mix(in srgb, ${colors.primary.main} 12%, transparent)`,
+  color: 'primary.main',
+  border: '1px solid',
+  borderColor: 'primary.main',
+  '&:hover': { bgcolor: `color-mix(in srgb, ${colors.primary.main} 20%, transparent)` },
 };
 
 export const consoleClearBtn: SxProps<Theme> = {
@@ -503,28 +537,33 @@ export const consoleClearBtn: SxProps<Theme> = {
   '&:hover': { color: 'text.secondary' },
 };
 
-export const consoleTerminal: SxProps<Theme> = {
-  height: 240,
+export const consoleTerminal = (fill: boolean): SxProps<Theme> => ({
+  ...(fill ? { flex: 1, minHeight: 0 } : { height: 240 }),
   overflowY: 'auto',
-  bgcolor: '#0d1117',
+  bgcolor: colors.terminal.bg,
   borderRadius: 1,
   p: '10px 14px',
   fontFamily: '"Fira Code", "Cascadia Code", "JetBrains Mono", "Consolas", monospace',
   fontSize: '0.72rem',
   lineHeight: 1.65,
   '&::-webkit-scrollbar':       { width: 5 },
-  '&::-webkit-scrollbar-thumb': { backgroundColor: '#30363d', borderRadius: 3 },
+  '&::-webkit-scrollbar-thumb': { backgroundColor: colors.terminal.thumb, borderRadius: 3 },
   '&::-webkit-scrollbar-track': { backgroundColor: 'transparent' },
-};
+});
+
+/** Console panel body; stretches to its parent when `fill` is set. */
+export const consoleRoot = (fill: boolean): SxProps<Theme> => (
+  fill ? { flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' } : {}
+);
 
 export const consoleEmpty: SxProps<Theme> = {
-  color: '#484f58',
+  color: colors.terminal.muted,
   fontFamily: 'inherit',
   fontSize: 'inherit',
 };
 
 export const consoleTimestamp: SxProps<Theme> = {
-  color: '#484f58',
+  color: colors.terminal.muted,
   fontFamily: 'inherit',
   fontSize: 'inherit',
   flexShrink: 0,
@@ -558,7 +597,7 @@ export const faultRow = (active: boolean): SxProps<Theme> => ({
   borderRadius: 0.75,
   borderLeft: '3px solid',
   borderLeftColor: active ? 'error.main' : 'success.light',
-  bgcolor: active ? 'rgba(239,83,80,0.06)' : 'action.hover',
+  bgcolor: active ? `color-mix(in srgb, ${colors.error.main} 8%, transparent)` : 'action.hover',
   fontSize: '0.75rem',
   overflow: 'hidden',
 });
@@ -577,7 +616,7 @@ export const faultReason = (active: boolean): SxProps<Theme> => ({
 
 export const faultActiveBadge: SxProps<Theme> = {
   fontWeight: 700,
-  color: '#fff',
+  color: 'error.contrastText',
   bgcolor: 'error.main',
   px: 0.75,
   py: 0.15,
@@ -599,8 +638,8 @@ export const faultPaginationBtn: SxProps<Theme> = {
 export const motionChip = (motion: boolean): SxProps<Theme> => ({
   fontSize: '0.6rem',
   height: 18,
-  bgcolor: motion ? 'warning.dark' : 'success.dark',
-  color: '#fff',
+  bgcolor: motion ? 'warning.main' : 'success.main',
+  color: motion ? 'warning.contrastText' : 'success.contrastText',
   fontWeight: 700,
   letterSpacing: 0.8,
 });
@@ -617,14 +656,6 @@ export const accelGrid: SxProps<Theme> = {
 };
 
 // ─── App layout ─────────────────────────────────────────────────────────────
-
-export const loadingTitle: SxProps<Theme> = {
-  fontWeight: 500,
-};
-
-export const disconnectedTitle: SxProps<Theme> = {
-  fontWeight: 600,
-};
 
 export const faultHistorySpacer: SxProps<Theme> = {
   mt: 2,
@@ -687,21 +718,6 @@ export const headerDurationBlock: SxProps<Theme> = {
   textAlign: 'right',
 };
 
-// ─── Status panel (additional) ──────────────────────────────────────────────
-
-export const ledRow: SxProps<Theme> = {
-  display: 'flex',
-  gap: 2.5,
-  flexWrap: 'wrap',
-  mb: 2,
-};
-
-export const faultCounterRow: SxProps<Theme> = {
-  display: 'flex',
-  gap: 1.5,
-  flexWrap: 'wrap',
-};
-
 // ─── Spark card (additional) ────────────────────────────────────────────────
 
 export const sparkCardWarn = (warn: boolean): SxProps<Theme> => ({
@@ -755,7 +771,7 @@ export const overlayContainer: SxProps<Theme> = {
 // ─── Vibration wave (additional) ────────────────────────────────────────────
 
 export const vibrationFreqValue: SxProps<Theme> = {
-  color: '#ab47bc',
+  color: colors.chart.violet,
   fontWeight: 700,
   fontSize: '0.75rem',
 };
@@ -778,10 +794,11 @@ export const rangeToggleButton: SxProps<Theme> = {
 
 // ─── Telemetry line chart (additional) ──────────────────────────────────────
 
-export const chartContainer: SxProps<Theme> = {
+/** Room for the legend row above a plot of the given height. */
+export const chartContainer = (plotHeight: number): SxProps<Theme> => ({
   width: '100%',
-  height: 280,
-};
+  minHeight: plotHeight + 60,
+});
 
 export const chartLegendRow: SxProps<Theme> = {
   display: 'flex',
@@ -876,25 +893,8 @@ export const skeletonCentered: SxProps<Theme> = {
   mx: 'auto',
 };
 
-export const skeletonGaugeBar: SxProps<Theme> = {
-  mb: 0.75,
-  borderRadius: 2,
-};
-
-export const skeletonChartTitle: SxProps<Theme> = {
-  mr: 1,
-};
-
-export const skeletonLegendChip: SxProps<Theme> = {
-  borderRadius: 1,
-};
-
 export const skeletonFaultRow: SxProps<Theme> = {
   borderRadius: 0.75,
-};
-
-export const skeletonFaultCounter: SxProps<Theme> = {
-  flex: '1 1 80px',
 };
 
 export const skeletonConsoleFlex: SxProps<Theme> = {
@@ -902,12 +902,12 @@ export const skeletonConsoleFlex: SxProps<Theme> = {
 };
 
 export const skeletonConsoleDarkTimestamp: SxProps<Theme> = {
-  bgcolor: '#161b22',
+  bgcolor: colors.terminal.skeleton,
   flexShrink: 0,
 };
 
 export const skeletonConsoleDarkLine: SxProps<Theme> = {
-  bgcolor: '#161b22',
+  bgcolor: colors.terminal.skeleton,
   flex: 1,
 };
 
@@ -950,3 +950,167 @@ export const signalBar = (barIndex: number, lit: boolean, color: string): SxProp
   borderRadius: '1px',
   bgcolor: lit ? color : 'action.disabledBackground',
 });
+
+// ─── Console view ───────────────────────────────────────────────────────────
+
+/** Fills the content area (console view). */
+export const fillView: SxProps<Theme> = {
+  ...card as object,
+  p: 1.5,
+  flex: 1,
+  minHeight: 260,
+  display: 'flex',
+  flexDirection: 'column',
+};
+
+// ─── Theme toggle ───────────────────────────────────────────────────────────
+
+export const themeModeButton: SxProps<Theme> = {
+  px: 0.75,
+  py: 0.4,
+  fontSize: '1rem',
+};
+
+// ─── Stacked charts ─────────────────────────────────────────────────────────
+
+export const stackedCharts: SxProps<Theme> = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+};
+
+// ─── State pipeline ─────────────────────────────────────────────────────────
+
+export const pipelineSummary: SxProps<Theme> = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  columnGap: 4,
+  rowGap: 1.5,
+  mb: 1.5,
+};
+
+export const pipelineFigure: SxProps<Theme> = {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+  gap: 0.25,
+};
+
+export const pipelineFigureValue: SxProps<Theme> = {
+  fontSize: '1.25rem',
+  fontWeight: 700,
+  fontVariantNumeric: 'tabular-nums',
+};
+
+export const pipelineStatusText = (fault: boolean): SxProps<Theme> => ({
+  mb: 1.5,
+  color: fault ? 'error.main' : 'text.secondary',
+});
+
+export const pipelineStepper: SxProps<Theme> = {
+  display: { xs: 'none', md: 'flex' },
+};
+
+export const pipelineCompact: SxProps<Theme> = {
+  display: { xs: 'flex', md: 'none' },
+  flexDirection: 'column',
+  gap: 0.5,
+};
+
+// ─── Health panel ───────────────────────────────────────────────────────────
+
+export const healthSections: SxProps<Theme> = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+};
+
+export const healthGrid: SxProps<Theme> = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+  gap: 1,
+};
+
+export const healthItem: SxProps<Theme> = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 1,
+  p: 0.75,
+  border: '1px solid',
+  borderColor: 'divider',
+  borderRadius: 1,
+};
+
+export const healthIcon = (tone: 'ok' | 'off' | 'warn' | 'error' | 'unknown'): SxProps<Theme> => ({
+  color: {
+    ok: 'success.main', off: 'text.secondary', warn: 'warning.main', error: 'error.main', unknown: 'text.disabled',
+  }[tone],
+});
+
+export const healthLabel: SxProps<Theme> = {
+  display: 'block',
+  color: 'text.secondary',
+  lineHeight: 1.3,
+};
+
+export const healthValue: SxProps<Theme> = {
+  fontSize: '0.8rem',
+  fontWeight: 600,
+};
+
+export const healthFacts: SxProps<Theme> = {
+  display: 'flex',
+  flexWrap: 'wrap',
+  columnGap: 3,
+  rowGap: 1,
+};
+
+export const healthFact: SxProps<Theme> = {
+  minWidth: 110,
+};
+
+// ─── Events list ────────────────────────────────────────────────────────────
+
+export const eventList: SxProps<Theme> = {
+  listStyle: 'none',
+  m: 0,
+  p: 0,
+  maxHeight: 260,
+  overflowY: 'auto',
+};
+
+export const eventRow = (fault: boolean): SxProps<Theme> => ({
+  display: 'flex',
+  gap: 1.5,
+  py: 0.5,
+  borderBottom: '1px solid',
+  borderColor: 'divider',
+  fontSize: '0.75rem',
+  color: fault ? 'error.main' : 'text.primary',
+  fontWeight: fault ? 600 : 400,
+});
+
+export const eventTime: SxProps<Theme> = {
+  color: 'text.secondary',
+  fontVariantNumeric: 'tabular-nums',
+  flexShrink: 0,
+};
+
+export const connectionAlert: SxProps<Theme> = {
+  borderRadius: 0,
+  flexShrink: 0,
+};
+
+export const sparkEmpty = (height: number): SxProps<Theme> => ({
+  height,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  color: 'text.disabled',
+  fontSize: '0.75rem',
+});
+
+/** Keeps the rotated unit label clear of the tick labels. */
+export const chartAxisLabel = {
+  '& .MuiChartsAxis-left .MuiChartsAxis-label': { transform: 'translateX(-14px)' },
+};

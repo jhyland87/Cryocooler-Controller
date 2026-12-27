@@ -8,7 +8,7 @@ import * as sx from '../theme/styles';
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function CollapsiblePanel({ title, defaultExpanded = true, expanded: controlledExpanded, children }: CollapsiblePanelProps) {
-  const [open, setOpen] = useState(defaultExpanded);
+  const [open, setOpen] = useState(controlledExpanded ?? defaultExpanded);
   const prevControlled = useRef(controlledExpanded);
 
   useEffect(() => {

@@ -11,7 +11,7 @@ export const createTimeFormatter = (showSeconds = true) => {
 
   return (ms: number, context: AxisValueFormatterContext) => {
     const date = new Date(ms);
-    const currentHour = date.getUTCHours();
+    const currentHour = date.getHours();
 
     // Always show full time for tooltips/legends
     if (context.location !== 'tick') {
@@ -19,8 +19,7 @@ export const createTimeFormatter = (showSeconds = true) => {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: false,
-        timeZone: 'UTC'
+        hour12: false
       });
     }
 
@@ -29,8 +28,7 @@ export const createTimeFormatter = (showSeconds = true) => {
       return date.toLocaleTimeString([], {
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false,
-        timeZone: 'UTC'
+        hour12: false
       });
     }
     if (lastHourShown === null || currentHour !== lastHourShown) {
@@ -39,16 +37,14 @@ export const createTimeFormatter = (showSeconds = true) => {
         hour: '2-digit',
         minute: '2-digit',
         second: '2-digit',
-        hour12: false,
-        timeZone: 'UTC'
+        hour12: false
       });
     }
 
     return date.toLocaleTimeString([], {
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
-      timeZone: 'UTC'
+      hour12: false
     });
   };
 };

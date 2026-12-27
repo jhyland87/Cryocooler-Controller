@@ -5,10 +5,10 @@ import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
-import { useConsoleLogs } from '../hooks/useConsoleLogs';
 import type { LogEntry } from '../types/hooks';
 import type { ConsoleLogProps } from '../types/components';
 import * as sx from '../theme/styles';
+import { colors } from '../theme/theme';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -30,10 +30,10 @@ function formatTime(entry: LogEntry): string {
 function lineColor(text: string): string {
   const t = text.toLowerCase();
   if (t.includes('failed') || t.includes(' error') || t.includes('fault') || t.includes('halting') || t.includes('power lost')) {
-    return '#f47067';
+    return colors.terminal.error;
   }
   if (t.includes('warn') || t.includes('timeout') || t.includes('retry') || t.includes('power good: no')) {
-    return '#e2b714';
+    return colors.terminal.warn;
   }
   if (
     t.includes('complete') || t.includes('success') ||
@@ -41,15 +41,14 @@ function lineColor(text: string): string {
     t.includes('connected') || t.includes('started') ||
     t.includes('setup complete') || t.includes('power restored') || t.includes('power good: yes')
   ) {
-    return '#57c7a9';
+    return colors.terminal.ok;
   }
-  return '#a9b1d6';
+  return colors.terminal.text;
 }
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function ConsoleLog({ logEpoch, loading }: ConsoleLogProps) {
-  const { entries, clear } = useConsoleLogs(logEpoch);
+export function ConsoleLog({ entries, onClear, fill = false, loading }: ConsoleLogProps) {
   const scrollRef          = useRef<HTMLDivElement>(null);
   const [autoScroll, setAutoScroll] = useState(true);
 
@@ -72,12 +71,12 @@ export function ConsoleLog({ logEpoch, loading }: ConsoleLogProps) {
 
   if (loading) {
     return (
-      <Box>
+      <Box sx={sx.consoleRoot(fill)}>
         <Box sx={sx.consoleHeaderRow}>
           <Skeleton variant="text" width={120} height={16} sx={sx.skeletonConsoleFlex} />
           <Skeleton variant="rounded" width={30} height={18} />
         </Box>
-        <Box sx={sx.consoleTerminal}>
+        <Box sx={sx.consoleTerminal(fill)}>
           {Array.from({ length: 8 }).map((_, i) => (
             <Box key={i} sx={sx.consoleEntryRow}>
               <Skeleton variant="text" width={60} height={14} sx={sx.skeletonConsoleDarkTimestamp} />
@@ -90,7 +89,7 @@ export function ConsoleLog({ logEpoch, loading }: ConsoleLogProps) {
   }
 
   return (
-    <Box>
+    <Box sx={sx.consoleRoot(fill)}>
 
       {/* ── Header row ───────────────────────────────────────────────────── */}
       <Box sx={sx.consoleHeaderRow}>
@@ -110,14 +109,14 @@ export function ConsoleLog({ logEpoch, loading }: ConsoleLogProps) {
 
         {/* Clear button */}
         <Tooltip title="Clear log">
-          <IconButton size="small" onClick={clear} sx={sx.consoleClearBtn}>
+          <IconButton size="small" onClick={onClear} sx={sx.consoleClearBtn}>
             <Typography sx={sx.consoleClearIcon}>✕</Typography>
           </IconButton>
         </Tooltip>
       </Box>
 
       {/* ── Terminal body ────────────────────────────────────────────────── */}
-      <Box ref={scrollRef} onScroll={handleScroll} sx={sx.consoleTerminal}>
+      <Box ref={scrollRef} onScroll={handleScroll} sx={sx.consoleTerminal(fill)}>
         {entries.length === 0 ? (
           <Typography sx={sx.consoleEmpty}>
             Waiting for log entries…

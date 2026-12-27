@@ -52,6 +52,14 @@ export function decodeRunHistory(body: Uint8Array, keys: readonly string[]): Run
       const value = index === undefined ? undefined : sample.values[index];
       if (value !== undefined) columns[key][row] = value;
     }
+    // The state is a field of the sample, not one of its channels.
+    if (columns['state.id']) columns['state.id'][row] = sample.stateId;
+    // Same "module down" and "no signal" zeros as decodeTelemetryFrame.
+    if (columns['cooling.fan_speed'] && Number.isNaN(columns['cooling.fan_speed'][row])) {
+      if (columns['cooling.fan_rpm']) columns['cooling.fan_rpm'][row] = NaN;
+      if (columns['cooling.pump_rpm']) columns['cooling.pump_rpm'][row] = NaN;
+    }
+    if (columns['imu.freq_hz']?.[row] === 0) columns['imu.freq_hz'][row] = NaN;
   });
 
   return { bootId: header.bootId, endSeq: header.endSeq, batch: { uptimeMs, columns } };
