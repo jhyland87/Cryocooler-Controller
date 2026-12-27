@@ -39,6 +39,7 @@ WEB_FILES = [
     ("index_html", "index.html", False),
     ("style_css", "style.css", False),
     ("app_js", "app.js", True),
+    ("favicon_ico", "favicon.ico", True),
     ("ota_html", "ota.html", False),
     ("ota_css", "ota.css", False),
     ("ota_js", "ota.js", False),

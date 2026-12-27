@@ -260,7 +260,7 @@ Drives the on-board WS2812 RGB LED (GPIO 38) according to the state machine's re
 
 Connects to WiFi and serves a Preact single-page application with real-time telemetry:
 
-- **HTTP** (port 80): serves the embedded SPA (`index.html`, `app.js`, `style.css`), a JSON telemetry endpoint at `GET /api/telemetry`, and the run history at `GET /api/history` (see run_recorder)
+- **HTTP** (port 80): serves the embedded SPA (`index.html`, `app.js`, `style.css`, `favicon.ico`), a JSON telemetry endpoint at `GET /api/telemetry`, and the run history at `GET /api/history` (see run_recorder)
 - **WebSocket** (`ws://<hostname>/ws` on port 80): streams Protobuf-encoded telemetry frames at 1 Hz
 - **Network menu** (header): shows the joined WiFi network and signal bars; click it for hostname, IP address and signal strength, from the `network.*` telemetry group
 - **mDNS**: `cryocooler.local` by default. Change `HOSTNAME` in `include/config/config.h`; the firmware and the dashboard build both read it, so rebuild both (a full `pio run`).

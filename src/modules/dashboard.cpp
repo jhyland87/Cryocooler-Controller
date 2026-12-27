@@ -690,6 +690,14 @@ bool setupServer() {
         resp->addHeader("Cache-Control", "no-cache");
         request->send(resp);
     });
+    // No login needed: the login and OTA pages show the icon too.
+    httpServer.on("/favicon.ico", HTTP_GET, [](AsyncWebServerRequest* request) {
+        AsyncWebServerResponse* resp = request->beginResponse(
+            200, "image/x-icon", favicon_ico_gz, favicon_ico_gz_len);
+        resp->addHeader("Content-Encoding", "gzip");
+        resp->addHeader("Cache-Control", "max-age=86400");
+        request->send(resp);
+    });
 
     // GET /api/telemetry — latest telemetry snapshot as flat JSON.
     // The buffer is static: ESPAsyncWebServer callbacks run serialised in the
