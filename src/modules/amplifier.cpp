@@ -31,6 +31,7 @@
 #include "tick.h"
 #include "logger.h"
 #include "power_good.h"
+#include "state_change_monitor.h"
 #include "back_emf.h"
 #include "gpio_expander.h"
 #include "spi_device.h"
@@ -368,15 +369,31 @@ module::InitStatus initAcs() {
     acs_.writeReg(0x1F, eepromConfig);
     const bool connected = (probeReadBack & SHADOW_BITS) == probeWritten;
 
-    _Log.printf("ACS37800 probe: 0x0F = 0x%08X, 0x1F wrote 0x%08X, read 0x%08X (%s)\n",
-                static_cast<unsigned>(eepromConfig), static_cast<unsigned>(probeWritten),
-                static_cast<unsigned>(probeReadBack), connected ? "connected" : "hardware error");
+    // The re-probe repeats every AMPLIFIER_ACS_REPROBE_INTERVAL_MS, so log the
+    // result only the first time and when the state or the failing words change.
+    static StateChangeMonitor sProbeState;
+    static bool     sProbeLogged        = false;
+    static uint32_t sLoggedEepromConfig = 0;
+    static uint32_t sLoggedReadBack     = 0;
+    const bool stateChanged = sProbeState.update(connected, tick::nowMs()) != StateChangeMonitor::Event::None;
+    const bool wordsChanged = eepromConfig != sLoggedEepromConfig || probeReadBack != sLoggedReadBack;
+    const bool logProbe     = !sProbeLogged || stateChanged || (!connected && wordsChanged);
+    if (logProbe) {
+        sProbeLogged        = true;
+        sLoggedEepromConfig = eepromConfig;
+        sLoggedReadBack     = probeReadBack;
+        _Log.printf("ACS37800 probe: 0x0F = 0x%08X, 0x1F wrote 0x%08X, read 0x%08X (%s)\n",
+                    static_cast<unsigned>(eepromConfig), static_cast<unsigned>(probeWritten),
+                    static_cast<unsigned>(probeReadBack), connected ? "connected" : "hardware error");
+    }
 
     if (!connected) {
-        const char* hint = probeReadBack == 0xFFFFFFFFu
-                               ? "isolated side unpowered? check U17 EN and ISO_5V"
-                               : "no write-back, check U18 / U17";
-        ESP_LOGE(TAG, "ACS37800 hardware error (%s): power monitor disabled", hint);
+        if (logProbe) {
+            const char* hint = probeReadBack == 0xFFFFFFFFu
+                                   ? "isolated side unpowered? check U17 EN and ISO_5V"
+                                   : "no write-back, check U18 / U17";
+            ESP_LOGE(TAG, "ACS37800 hardware error (%s): power monitor disabled", hint);
+        }
         sAcsAvailable = false;
         return module::MODULE_INIT_SUCCESS;  // non-fatal: DAC and DDS still run
     }
