@@ -123,14 +123,14 @@ public:
         if (state_ != prev) {
             if (state_ == State::FAULT) {
                 ESP_LOGE(cfg_.tag,
-                         "[track] %s FAULT — out of band for %" PRIu32 " ms "
+                         "[track] %s FAULT - out of band for %" PRIu32 " ms "
                          "(error=%.3f, setpoint=%.3f, measured=%.3f)",
                          cfg_.label, elapsed, error,
                          static_cast<float>(setpoint),
                          static_cast<float>(measured));
             } else if (state_ == State::WARNING) {
                 ESP_LOGW(cfg_.tag,
-                         "[track] %s WARNING — deviating for %" PRIu32 " ms "
+                         "[track] %s WARNING - deviating for %" PRIu32 " ms "
                          "(error=%.3f, setpoint=%.3f, measured=%.3f)",
                          cfg_.label, elapsed, error,
                          static_cast<float>(setpoint),

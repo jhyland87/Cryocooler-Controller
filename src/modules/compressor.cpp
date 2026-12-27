@@ -60,7 +60,7 @@ module::InitStatus init() {
     sRunStartMs    = 0;
     sRunDurationMs = 0;
 
-    ESP_LOGI(TAG, "Compressor initialised — relay OFF");
+    ESP_LOGI(TAG, "Compressor initialised - relay OFF");
     return module::MODULE_INIT_SUCCESS;
 }
 
@@ -69,7 +69,7 @@ void startRun(uint32_t durationMs) {
     // Clamp to the configured safety limit (0 = no limit).
     const uint32_t limit = static_cast<uint32_t>(COMPRESSOR_MAX_RUN_MS);
     if (limit > 0u && durationMs > limit) {
-        ESP_LOGW(TAG, "Requested duration %lu ms exceeds limit %lu ms — clamping",
+        ESP_LOGW(TAG, "Requested duration %lu ms exceeds limit %lu ms - clamping",
                  static_cast<unsigned long>(durationMs),
                  static_cast<unsigned long>(limit));
         durationMs = limit;
@@ -94,7 +94,7 @@ void service() {
     if (sRunStartMs == 0u || sRunDurationMs == 0u) return;
     const uint32_t nowMs = tick::nowMs();
     if ((nowMs - sRunStartMs) >= sRunDurationMs) {
-        ESP_LOGI(TAG, "Compressor run duration elapsed — stopping");
+        ESP_LOGI(TAG, "Compressor run duration elapsed - stopping");
         stopRun();
     }
 }

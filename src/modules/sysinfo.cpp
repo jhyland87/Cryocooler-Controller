@@ -167,7 +167,7 @@ module::ServiceStatus service() {
         sIna239Errors   = 0;
         sIna239Disabled = false;
         Module::overrideInitStatus(module::MODULE_INIT_SUCCESS);
-        ESP_LOGI("sysinfo", "INA239 found — readings resumed");
+        ESP_LOGI("sysinfo", "INA239 found - readings resumed");
     }
 
     // ID check: when 12 V drops, the INA239 loses its supply and MISO floats.
@@ -177,7 +177,7 @@ module::ServiceStatus service() {
         ++sIna239Errors;
         if (sIna239Errors >= MAX_SPI_ERRORS) {
             sIna239Disabled = true;
-            ESP_LOGW("sysinfo", "INA239 offline after %u consecutive errors — disabled until it answers again",
+            ESP_LOGW("sysinfo", "INA239 offline after %u consecutive errors - disabled until it answers again",
                      sIna239Errors);
             voltage = NAN;
             current = NAN;

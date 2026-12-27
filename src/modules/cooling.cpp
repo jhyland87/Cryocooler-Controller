@@ -333,7 +333,7 @@ static void updateStallFault(uint32_t nowMs) {
         return;
     }
     fanFaultActive_ = true;
-    _Log.printf("No tach pulses — fan %s, pump %s\n",
+    _Log.printf("No tach pulses - fan %s, pump %s\n",
                 fanStalled ? "stalled" : "ok", pumpStalled ? "stalled" : "ok");
 }
 
@@ -512,7 +512,7 @@ static module::InitStatus channelsInit() {
     }
 
     channelsReady_ = true;
-    _Log.printf("Fan and pump PWM ready — fan duty=%u  pump duty=%u\n",
+    _Log.printf("Fan and pump PWM ready - fan duty=%u  pump duty=%u\n",
                 commandedDuty_[FAN_CHANNEL], commandedDuty_[PUMP_CHANNEL]);
     return module::MODULE_INIT_SUCCESS;
 }
@@ -717,7 +717,7 @@ uint16_t getPumpRPM() {
 // ---------------------------------------------------------------------------
 void setFanSpeed(uint8_t percentage, bool force) {
     if (!force) {
-        ESP_LOGD(TAG, "setFanSpeed(%u): ignored — LUT is active (use force=true to override)", percentage);
+        ESP_LOGD(TAG, "setFanSpeed(%u): ignored - LUT is active (use force=true to override)", percentage);
         return;
     }
 

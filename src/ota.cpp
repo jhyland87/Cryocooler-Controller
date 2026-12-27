@@ -113,7 +113,7 @@ static void handleUploadChunk(
         // Reject if the cryocooler is actively running.
         if (state_machine::isRunning()) {
             snprintf(s_lastError, sizeof(s_lastError),
-                     "System is running (%s) — stop before updating firmware",
+                     "System is running (%s) - stop before updating firmware",
                      state_machine::stateName(state_machine::getState()));
             s_status = Status::FAILED;
             Serial.printf("[ota] Upload rejected: %s\n", s_lastError);
@@ -178,7 +178,7 @@ static void handleUploadChunk(
             }
             s_lastFlashTime = ts;
 
-            Serial.println(F("[ota] Update complete — rebooting in 500 ms"));
+            Serial.println(F("[ota] Update complete - rebooting in 500 ms"));
         } else {
             snprintf(s_lastError, sizeof(s_lastError),
                      "Update.end failed: %s", Update.errorString());
@@ -233,7 +233,7 @@ module::InitStatus init() {
     // Verify the running partition table has an OTA update target.
     const esp_partition_t* next = esp_ota_get_next_update_partition(nullptr);
     if (next == nullptr) {
-        Serial.println(F("[ota] ERROR: no OTA partition found — "
+        Serial.println(F("[ota] ERROR: no OTA partition found - "
                          "check board_build.partitions in platformio.ini"));
         return module::MODULE_INIT_CONFIG_ERROR;
     }

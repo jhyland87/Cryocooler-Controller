@@ -64,12 +64,12 @@ static const char* skipWs(const char* text) {
 
 static void handleEnable(const char* /*args*/, Print& out) {
     sensor_mock::enable();
-    out.println(F("[OK] Mock mode enabled — hardware reads bypassed"));
+    out.println(F("[OK] Mock mode enabled - hardware reads bypassed"));
 }
 
 static void handleDisable(const char* /*args*/, Print& out) {
     sensor_mock::disable();
-    out.println(F("[OK] Mock mode disabled — using real hardware"));
+    out.println(F("[OK] Mock mode disabled - using real hardware"));
 }
 
 static void handleTemp(const char* args, Print& out) {

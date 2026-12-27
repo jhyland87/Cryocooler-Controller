@@ -413,7 +413,7 @@ module::InitStatus initRelay() {
     digitalWrite(AMPLIFIER_RELAY_PIN, LOW);
     sRelayOn = false;
 
-    ESP_LOGI(TAG, "Amplifier relay initialised — relay OFF");
+    ESP_LOGI(TAG, "Amplifier relay initialised - relay OFF");
     return module::MODULE_INIT_SUCCESS;
 }
 

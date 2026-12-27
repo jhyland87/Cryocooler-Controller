@@ -194,7 +194,7 @@ inline uint32_t parseDurationMs(const char* str, char* errOut, size_t errLen) {
             totalMs += val * 1000u;
         } else {
             snprintf(errOut, errLen,
-                     "unknown unit '%c' — use h, m, or s", unit ? unit : '?');
+                     "unknown unit '%c' - use h, m, or s", unit ? unit : '?');
             return 0u;
         }
         found = true;

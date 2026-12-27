@@ -202,10 +202,10 @@ static void disableI2cInterface() {
 
     const uint8_t readBack = lsmReadReg(REG_CTRL4_C);
     if ((readBack & CTRL4_C_I2C_DISABLE) == 0u) {
-        _Log.printf("I2C_disable did not stick — CTRL4_C=0x%02X\n", readBack);
+        _Log.printf("I2C_disable did not stick - CTRL4_C=0x%02X\n", readBack);
         return;
     }
-    _Log.printf("I2C interface disabled — CTRL4_C=0x%02X\n", readBack);
+    _Log.printf("I2C interface disabled - CTRL4_C=0x%02X\n", readBack);
 }
 
 // ---------------------------------------------------------------------------
@@ -329,7 +329,7 @@ static void configureWakeupDetection() {
  * and gyro bias.  The sensor must be stationary during this process.
  */
 static void performCalibration() {
-    _Log.println(F("Calibrating — keep sensor still..."));
+    _Log.println(F("Calibrating - keep sensor still..."));
 
     // Flush any stale FIFO data
     sensor.resetFIFO();
@@ -382,7 +382,7 @@ static void performCalibration() {
     filtAccelY_ = 0.0f;
     filtAccelZ_ = 9.81f;
 
-    _Log.println("Calibration done — accel offsets: " +
+    _Log.println("Calibration done - accel offsets: " +
                  String(accelOffsetX_, 3) + ", " +
                  String(accelOffsetY_, 3) + ", " +
                  String(accelOffsetZ_, 3));
@@ -579,11 +579,11 @@ module::InitStatus init() {
     SPI.begin(SPI_CLK, SPI_MISO, SPI_MOSI, -1);
 
     if (!configureSensor()) {
-        _Log.println("LSM6DSOX not found on SPI — check the J14 cable (CS decoder Y" + String(sImuDevice.chipSelectId() - CS_ID_BASE) + ")");
+        _Log.println("LSM6DSOX not found on SPI - check the J14 cable (CS decoder Y" + String(sImuDevice.chipSelectId() - CS_ID_BASE) + ")");
         sImuAvailable = false;
         return module::InitStatus::MODULE_INIT_SUCCESS;   // non-fatal
     }
-    _Log.println(F("LSM6DSOX found on SPI — continuing"));
+    _Log.println(F("LSM6DSOX found on SPI - continuing"));
     sImuAvailable = true;
 
     performCalibration();
@@ -634,7 +634,7 @@ static bool checkPresence() {
             sImuAvailable = false;
             missedChecks  = 0u;
             clearReadings();
-            _Log.println(F("LSM6DSOX stopped responding — check the J14 cable"));
+            _Log.println(F("LSM6DSOX stopped responding - check the J14 cable"));
         }
         return sImuAvailable;
     }
@@ -645,7 +645,7 @@ static bool checkPresence() {
     configureTapDetection();
     configureWakeupDetection();
     sImuAvailable = true;
-    _Log.println(F("LSM6DSOX found on SPI — readings resumed (calibration not re-run)"));
+    _Log.println(F("LSM6DSOX found on SPI - readings resumed (calibration not re-run)"));
     return true;
 }
 

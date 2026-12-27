@@ -213,7 +213,7 @@ static bool hasWifiCredentials() {
 
 static void loadWifiCredentials() {
     if (!wifi_credentials::load(wifiSsid_, sizeof(wifiSsid_), wifiPassphrase_, sizeof(wifiPassphrase_))) {
-        _Log.println(F("No WiFi credentials — run 'wifi set <ssid>'"));
+        _Log.println(F("No WiFi credentials - run 'wifi set <ssid>'"));
     }
 }
 
@@ -381,7 +381,7 @@ void serviceWifiLink() {
         }
         wifiLinkUp_       = true;
         wifiRetryDelayMs_ = wifiRetryMinDelayMs;
-        _Log.printf("Connected — IP: %s  RSSI %d dBm  channel %d\n",
+        _Log.printf("Connected - IP: %s  RSSI %d dBm  channel %d\n",
                     WiFi.localIP().toString().c_str(), WiFi.RSSI(), WiFi.channel());
         startNetworkServices();
         Module::overrideInitStatus(module::MODULE_INIT_SUCCESS);
@@ -645,7 +645,7 @@ bool setupWifi() {
         // driver. Bring it up once, then switch the radio straight back off.
         WiFi.mode(WIFI_STA);
         WiFi.mode(WIFI_OFF);
-        _Log.println(F("WiFi is off at boot ('wifi onboot') — run 'wifi on' to enable"));
+        _Log.println(F("WiFi is off at boot ('wifi onboot') - run 'wifi on' to enable"));
         return false;
     }
     startWifiRadio();

@@ -95,7 +95,7 @@
     X(DEPENDENCY_ERROR, "dependency error", "a required dependency (bus, other module) is unavailable") \
     X(CONFIG_ERROR,     "config error",     "invalid or missing configuration")                        \
     X(TIMEOUT,          "timeout",          "init() exceeded its allowed time budget")                 \
-    X(UNDERVOLTAGE,     "undervoltage",     "system voltage below module minimum — re-initialised when it recovers")   \
+    X(UNDERVOLTAGE,     "undervoltage",     "system voltage below module minimum - re-initialised when it recovers")   \
     X(UNKNOWN_ERROR,    "unknown error",    "catch-all for unexpected failures")
 
 /** ServiceStatus values.  Shared by the enum definition and serviceStatusName(). */
@@ -479,7 +479,7 @@ inline bool checkVoltage(const ModuleEntry* entries, size_t count,
         if (entry.getInitStatus() != MODULE_INIT_SUCCESS)        continue;
 
         if (voltage < entry.minSystemVoltage) {
-            logFn("[voltage] %s: %.2fV below minimum %.1fV — disabling until the supply recovers\n",
+            logFn("[voltage] %s: %.2fV below minimum %.1fV - disabling until the supply recovers\n",
                   entry.name, static_cast<double>(voltage),
                   static_cast<double>(entry.minSystemVoltage));
             entry.disableFn();
@@ -511,7 +511,7 @@ inline bool recoverFromUndervoltage(const ModuleEntry* entries, size_t count, Lo
         if (entry.getInitStatus() != MODULE_INIT_UNDERVOLTAGE) continue;
 
         const InitStatus status = entry.initFn();
-        logFn("[voltage] %s: supply recovered — re-initialised (%s)\n",
+        logFn("[voltage] %s: supply recovered - re-initialised (%s)\n",
               entry.name, initStatusName(status));
         anyRecovered = true;
     }

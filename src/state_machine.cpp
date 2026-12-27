@@ -152,8 +152,8 @@ static void checkRunningModules() {
     else if (cold_head::Module::getInitStatus() != module::MODULE_INIT_SUCCESS) missing = "cold_head";
 
     if (missing) {
-        ESP_LOGE(TAG, "Module '%s' not ready — deferring fault", missing);
-        _Log.printf("Module '%s' not ready — fault will fire next tick\n", missing);
+        ESP_LOGE(TAG, "Module '%s' not ready - deferring fault", missing);
+        _Log.printf("Module '%s' not ready - fault will fire next tick\n", missing);
         dependencyFaultPending = true;
     }
 }
@@ -230,7 +230,7 @@ static const char* statusTextForState(State state) {
         if (mask == 0u) return "Fault: Unknown reason";
         // More than one bit set — composite fault; direct operator to the log.
         if ((mask & (mask - 1u)) != 0u) {
-            return "Fault: Multiple conditions active — use 'fault history' for details";
+            return "Fault: Multiple conditions active - use 'fault history' for details";
         }
         // Exactly one bit set — return the specific description.
         switch (faultReason) {
@@ -238,10 +238,10 @@ static const char* statusTextForState(State state) {
             case FaultReason::TemperatureStall: return "Fault: Temperature stalled during cooldown";
             case FaultReason::TooManyBackoffs:  return "Fault: Too many back-EMF stroke events; output backed off";
             case FaultReason::LowSystemVoltage: return "Fault: DC system voltage below minimum threshold";
-            case FaultReason::StateOscillation: return "Fault: FSM oscillating between states — manual clearFault() required";
+            case FaultReason::StateOscillation: return "Fault: FSM oscillating between states - manual clearFault() required";
             case FaultReason::SensorFault:      return "Fault: Sensor hardware fault or reading missing / out of range";
             case FaultReason::RmsOvercurrent:   return "Fault: RMS output current exceeded safe limit";
-            case FaultReason::ModuleNotReady:   return "Fault: A required control module was not initialised — reinit and try again";
+            case FaultReason::ModuleNotReady:   return "Fault: A required control module was not initialised - reinit and try again";
             default:                            return "Fault: Unknown reason";
         }
     }

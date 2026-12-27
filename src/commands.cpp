@@ -180,7 +180,7 @@ static void handleReinit(const char* args, Print& out) {
         currentState != state_machine::State::Fault) {
         char buf[80];
         snprintf(buf, sizeof(buf),
-                 "[ERR] Cannot reinit while in %s — stop the system first",
+                 "[ERR] Cannot reinit while in %s - stop the system first",
                  state_machine::stateName(currentState));
         out.println(buf);
         return;
@@ -190,7 +190,7 @@ static void handleReinit(const char* args, Print& out) {
     if (*args == '\0') {
         state_machine::reinit();
         char buf[72];
-        snprintf(buf, sizeof(buf), "[OK] Reinitializing all — state: %s | mock: %s",
+        snprintf(buf, sizeof(buf), "[OK] Reinitializing all - state: %s | mock: %s",
                  state_machine::stateName(state_machine::getState()),
                  sensor_mock::isActive() ? "ACTIVE" : "inactive");
         out.println(buf);
@@ -254,7 +254,7 @@ static void handleStop(const char* /*args*/, Print& out) {
     if (state_machine::getState() == state_machine::State::Fault) {
         // Defer the stop — will suppress auto-start on next fault clear.
         state_machine::stop();
-        out.println(F("[OK] Stop deferred — will take effect on fault clear"));
+        out.println(F("[OK] Stop deferred - will take effect on fault clear"));
         return;
     }
     if (!state_machine::isRunning()) {
@@ -368,7 +368,7 @@ static void handleWifiStatus(const char* /*args*/, Print& out) {
 
 static void handleWifiScan(const char* /*args*/, Print& out) {
     if (!dashboard::isWifiEnabled()) {
-        out.println(F("[ERR] WiFi is off — run 'wifi on' first"));
+        out.println(F("[ERR] WiFi is off - run 'wifi on' first"));
         return;
     }
     dashboard::requestWifiScan();
@@ -405,7 +405,7 @@ static void handleWifiPassphrase(const char* line, Print& out) {
     dashboard::reloadWifiCredentials();
     out.println(dashboard::isWifiEnabled()
                     ? F("[OK] WiFi credentials saved; connecting")
-                    : F("[OK] WiFi credentials saved; WiFi is off — run 'wifi on' to connect"));
+                    : F("[OK] WiFi credentials saved; WiFi is off - run 'wifi on' to connect"));
 }
 
 // ─── Dashboard and OTA passwords ──────────────────────────────────────────────
@@ -458,7 +458,7 @@ static void handleDashboardLogout(const char* /*args*/, Print& out) {
 static void handlePasswordStatus(const char* /*args*/, Print& out) {
     out.println(web_auth::hasDashboardPassword() ? F("[OK] Dashboard password: set")
                                                  : F("[OK] Dashboard password: none (open)"));
-    out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default — change it with 'ota password'")
+    out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default - change it with 'ota password'")
                                                  : F("     OTA password: set"));
     out.println(F("     User name for both: " WEB_AUTH_USERNAME));
 }
@@ -525,7 +525,7 @@ static void handleWifiOnBoot(const char* args, Print& out) {
 #ifdef ARDUINO
 static void handleWifiRetry(const char* /*args*/, Print& out) {
     if (!dashboard::isWifiEnabled()) {
-        out.println(F("[ERR] WiFi is off — run 'wifi on' first"));
+        out.println(F("[ERR] WiFi is off - run 'wifi on' first"));
         return;
     }
     if (WiFi.status() == WL_CONNECTED) {
@@ -635,7 +635,7 @@ static void handleVoutSet(const char* args, Print& out) {
     if (strncmp(args, "auto", 4) == 0 &&
         (args[4] == '\0' || args[4] == ' ' || args[4] == '\t')) {
         amplifier::clearVoutOverride();
-        out.println(F("[OK] Vout override cleared — resumed FSM control"));
+        out.println(F("[OK] Vout override cleared - resumed FSM control"));
         return;
     }
 
@@ -877,7 +877,7 @@ static void handleFaultPush(const char* args, Print& out) {
         return;
     }
     if (state_machine::getState() == state_machine::State::Fault) {
-        out.println(F("[ERR] Already in fault state — 'fault clear' first"));
+        out.println(F("[ERR] Already in fault state - 'fault clear' first"));
         return;
     }
     state_machine::FaultReason reason;
@@ -917,7 +917,7 @@ static void handleFaultClear(const char* /*args*/, Print& out) {
     if (stopped) {
         char msg[128];
         snprintf(msg, sizeof(msg),
-                 "[OK] Fault cleared (%s) — stopped (deferred stop active)",
+                 "[OK] Fault cleared (%s) - stopped (deferred stop active)",
                  reasonBuf);
         out.println(msg);
     } else {
@@ -931,7 +931,7 @@ static void handleFaultClear(const char* /*args*/, Print& out) {
 #endif
         char msg[160];
         snprintf(msg, sizeof(msg),
-                 "[OK] Fault cleared (%s) — resumed as %s (%.2f C)",
+                 "[OK] Fault cleared (%s) - resumed as %s (%.2f C)",
                  reasonBuf,
                  state_machine::stateName(state_machine::getState()),
 #ifdef ARDUINO
@@ -1037,7 +1037,7 @@ static void handleBoard(const char* /*args*/, Print& out) {
 #endif
 #if !defined(ARDUINO_VARIANT) && !defined(CONFIG_IDF_TARGET) && \
     !defined(ARDUINO_BOARD)   && !defined(ESP32)
-    out.println(F("  (native / host build — no board macros defined)"));
+    out.println(F("  (native / host build - no board macros defined)"));
 #endif
 }
 
@@ -1180,7 +1180,7 @@ static void handleOtaStatus(const char* /*args*/, Print& out) {
     out.println(buf);
 
     snprintf(buf, sizeof(buf), "  Next update target : %s",
-             next ? next->label : "(none — OTA partition missing!)");
+             next ? next->label : "(none - OTA partition missing!)");
     out.println(buf);
 
     snprintf(buf, sizeof(buf), "  Firmware version   : %s", desc->version);
@@ -1238,7 +1238,7 @@ static void handleUpdateImage(const char* /*args*/, Print& out) {
     out.println(F("  WARNING: Uploading new firmware will REBOOT the device."));
     out.println(F("           The cryocooler will stop immediately on reboot."));
     if (!wifiUp) {
-        out.println(F("  WARNING: WiFi is not connected — the /ota endpoint will"));
+        out.println(F("  WARNING: WiFi is not connected - the /ota endpoint will"));
         out.println(F("           be unreachable until WiFi reconnects."));
     }
     out.println(F("  Type 'yes' to confirm, or anything else to cancel."));
@@ -1312,7 +1312,7 @@ static void handleCompressorStart(const char* args, Print& out) {
     char hmsBuf[24];
     conversions::formatDurationMs(compressor::getRemainingMs(), hmsBuf, sizeof(hmsBuf));
     char buf[72];
-    snprintf(buf, sizeof(buf), "[OK] Compressor started — run time: %s", hmsBuf);
+    snprintf(buf, sizeof(buf), "[OK] Compressor started - run time: %s", hmsBuf);
     out.println(buf);
 }
 
@@ -1454,7 +1454,7 @@ static const Command commandMap[] = {
     // "mock" is a catch-all; subcommands are parsed inside mock_commands::handleMock().
     // Must follow any more-specific "mock ..." entries if those are ever added.
     {"mock",                mock_commands::handleMock, "Sensor mock: enable|disable|status|temp|rate|rms|current|voltage|stall"},
-    {"dac raw",             handleDacRaw,          "Raw SPI write to AD5453 (0-16383) — bypasses firmware DAC management"},
+    {"dac raw",             handleDacRaw,          "Raw SPI write to AD5453 (0-16383) - bypasses firmware DAC management"},
     {"set vout",            handleVoutSet,         "Set dac output voltage (0-120V, 0-100%, or 'auto' to resume FSM)"},
     {"get vout",            handleVoutGet,         "Get dac output voltage"},
     {"set bemf limit",      handleBackEmfLimitSet, "Temporary back-EMF overstroke limit in V RMS (can only tighten; 0 removes)"},
@@ -1551,7 +1551,7 @@ void processLine(const char* line, Print& out) {
                          WiFi.localIP().toString().c_str());
                 out.println(buf);
             } else {
-                out.println(F("     (WiFi not connected — connect first, then run 'ota status' for the URL)"));
+                out.println(F("     (WiFi not connected - connect first, then run 'ota status' for the URL)"));
             }
             out.println("");
         } else {

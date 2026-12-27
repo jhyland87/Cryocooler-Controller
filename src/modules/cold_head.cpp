@@ -214,7 +214,7 @@ module::InitStatus initACS() {
 module::InitStatus initRTD() {
     // Local mock: skip all hardware access entirely.
     if (sLocalMockEnabled) {
-        _Log.printf("Local RTD mock active (%.2f C) — skipping ADS1220 hardware init\n",
+        _Log.printf("Local RTD mock active (%.2f C) - skipping ADS1220 hardware init\n",
                  sLocalMockTempC);
         return module::MODULE_INIT_SUCCESS;
     }
@@ -242,7 +242,7 @@ static void retryAdcInit() {
     }
     configureAdc();
     Module::overrideInitStatus(module::MODULE_INIT_SUCCESS);
-    _Log.println(F("ADS1220 found — temperature readings resumed"));
+    _Log.println(F("ADS1220 found - temperature readings resumed"));
 }
 
 module::ServiceStatus service() {
@@ -544,7 +544,7 @@ void enableMock(float tempC) {
 
 void disableMock() {
     sLocalMockEnabled = false;
-    _Log.println(F("Local RTD mock disabled — will use real ADS1220 after next reinit"));
+    _Log.println(F("Local RTD mock disabled - will use real ADS1220 after next reinit"));
 }
 
 bool isMockEnabled() {

@@ -338,7 +338,7 @@ static void espnowTask(void* /*arg*/) {
         // ── Backoff: skip silently until the cooldown expires ──────────────
         if (backoffRemaining > 0) {
             if (--backoffRemaining == 0) {
-                ESP_LOGI(TAG, "Backoff expired — retrying peer");
+                ESP_LOGI(TAG, "Backoff expired - retrying peer");
                 consecutiveFails = 0;
             }
             continue;
@@ -360,7 +360,7 @@ static void espnowTask(void* /*arg*/) {
             } else if (consecutiveFails == FAIL_THRESHOLD) {
                 // One final warning, then go silent for BACKOFF_TICKS ticks.
                 ESP_LOGW(TAG, "Peer unreachable after %u consecutive fails "
-                              "(err 0x%x) — suppressing logs for %lu s",
+                              "(err 0x%x) - suppressing logs for %lu s",
                          static_cast<unsigned>(consecutiveFails),
                          static_cast<unsigned>(err),
                          static_cast<unsigned long>(
@@ -383,7 +383,7 @@ static void espnowTask(void* /*arg*/) {
 module::InitStatus init() {
     // ESP-NOW channel follows the STA association — WiFi must be up first.
     if (WiFi.status() != WL_CONNECTED) {
-        ESP_LOGE(TAG, "WiFi not connected — skipping ESP-NOW init");
+        ESP_LOGE(TAG, "WiFi not connected - skipping ESP-NOW init");
         return module::MODULE_INIT_DEPENDENCY_ERROR;
     }
 
