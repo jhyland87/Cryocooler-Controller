@@ -113,7 +113,7 @@ static float roll_     = 0.0f;
 static float pitch_    = 0.0f;
 static float yaw_      = 0.0f;
 static float accelMag_ = 0.0f;
-static float imuTemp_         = 0.0f;
+static float imuTemp_         = NAN;   // no reading until the sensor reports one
 static bool  imuTempPlausible_ = false;
 static float frequency_ = 0.0f;
 // Software motion detection (accel-magnitude based)

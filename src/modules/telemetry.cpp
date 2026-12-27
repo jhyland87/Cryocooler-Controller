@@ -371,14 +371,15 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("imu.roll_deg",  "%.2f", imu::getRoll())
             .field("imu.pitch_deg", "%.2f", imu::getPitch())
             .field("imu.yaw_deg",   "%.2f", imu::getYaw())
-            .field("imu.accel_mag", "%.2f", imu::getAccelMag())
-            .field("cold_head.ambient_temp_c",  "%.2f", imu::getTemperature());
+            .field("imu.accel_mag", "%.2f", imu::getAccelMag());
             // .field("imu.gyro_mag", "%.2f", imu::getGyroMag())  // disabled
-        // Emit temp only when within the plausible ambient range
+        // Emit temp (and the ambient reading derived from it) only when plausible
         if (imu::isTemperaturePlausible()) {
-            frame.field("imu.temp_c", "%.1f", imu::getTemperature());
+            frame.field("cold_head.ambient_temp_c", "%.2f", imu::getTemperature())
+                 .field("imu.temp_c", "%.1f", imu::getTemperature());
         } else {
-            frame.field("imu.temp_c", "%s", "");
+            frame.field("cold_head.ambient_temp_c", "%s", "")
+                 .field("imu.temp_c", "%s", "");
         }
         frame
             .field("imu.motion",    "%u",   static_cast<uint8_t>(imu::isMotionDetected()))

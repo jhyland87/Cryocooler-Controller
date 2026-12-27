@@ -109,19 +109,22 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
     if (coldHeadOk && cold_head::hasValidTemp()) {
         frame.cold_head.temp_c   = cold_head::getLastTempC();
         frame.cold_head.has_temp = true;
+        frame.cold_head.cooling_rate          = cold_head::getCoolingRateCPerMin();
         frame.cold_head.cooldown_pct          = cold_head::getTemperatureToPercent();
         frame.cold_head.delta_below_ambient_c = cold_head::getLastTempCBelowAmbient();
     } else {
         frame.cold_head.temp_c   = NAN;
         frame.cold_head.has_temp = false;
+        frame.cold_head.cooling_rate          = NAN;
         frame.cold_head.cooldown_pct          = NAN;
         frame.cold_head.delta_below_ambient_c = NAN;
     }
     // voltage_v / current_a come from the amplifier module, gate on its status
     frame.cold_head.voltage_v  = amplifierOk ? cold_head::getLastRmsVoltage()  : NAN;
     frame.cold_head.current_a  = amplifierOk ? cold_head::getLastRmsCurrent()  : NAN;
-    // ambient_temp_c comes from the IMU module, gate on its status
-    frame.cold_head.ambient_temp_c = imuOk ? cold_head::getLastAmbientTempC() : NAN;
+    // ambient_temp_c is the IMU die temperature: send it only for a real reading
+    const bool imuTempOk = imuOk && imu::isTemperaturePlausible();
+    frame.cold_head.ambient_temp_c = imuTempOk ? cold_head::getLastAmbientTempC() : NAN;
     frame.cold_head.target_temp_c  = cold_head::getTargetTempC();
 
     // ── Amplifier ────────────────────────────────────────────────────────────
@@ -172,7 +175,7 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
         frame.imu.pitch_deg = imu::getPitch();
         frame.imu.yaw_deg   = imu::getYaw();
         frame.imu.accel_mag = imu::getAccelMag();
-        frame.imu.temp_c    = imu::getTemperature();
+        frame.imu.temp_c    = imuTempOk ? imu::getTemperature() : NAN;
         frame.imu.motion    = imu::isMotionDetected() ? 1u : 0u;
         frame.imu.x         = imu::getAccelX();
         frame.imu.y         = imu::getAccelY();
