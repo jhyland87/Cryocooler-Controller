@@ -49,6 +49,10 @@
 // power-off.  Stays under the LTC2954 forced-off time (about 3 s with C41 = 470 nF).
 #define POWER_OFF_TIMEOUT_MS      static_cast<uint32_t>(2500)
 
+// How long KILL# is held low before it is released.  On USB power the ESP32
+// outlives the 12 V side, and a KILL# left low would cut the next power-on.
+#define POWER_KILL_PULSE_MS       static_cast<uint32_t>(100)
+
 // =============================================================================
 // Amplifier ramp rates (DAC counts per LOOP_INTERVAL_MS tick)
 // =============================================================================

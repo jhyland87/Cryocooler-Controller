@@ -4,7 +4,9 @@
  *
  * A button press pulses INT# (PWR_INT_PIN) low.  This module stops the state
  * machine, waits for the amplitude to ramp to zero, then drives KILL#
- * (PWR_KILL_PIN) low to release the supply.  Holding the button about 3 s cuts power
+ * (PWR_KILL_PIN) low to release the supply.  If the ESP32 is still running
+ * POWER_KILL_PULSE_MS later (USB power), KILL# is floated and the module re-arms, so
+ * the next press can power the board on.  Holding the button about 3 s cuts power
  * in hardware whatever the firmware is doing.
  */
 
