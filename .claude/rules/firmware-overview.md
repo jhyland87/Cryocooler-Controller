@@ -57,6 +57,9 @@ Prefer `SKIP_DASHBOARD_BUILD=1 SKIP_PROTO_BUILD=1 pio run` when a change touches
 neither the dashboard nor `proto/telemetry.proto`. Environments: `esp32s3` (default),
 `native` (host unit tests), `esp32s3_test` (on-device tests).
 
+Every branch push runs `.github/workflows/test.yml`, which runs `pio test -e native`.
+It doesn't build the firmware or run the on-device tests.
+
 ## API documentation (Doxygen)
 
 `doxygen Doxyfile` writes HTML to `docs/doxygen/html` (needs

@@ -1,0 +1,30 @@
+name: Tests
+
+# Run the host-side Unity tests (`pio test -e native`) on every branch push, so
+# the result is known before a merge to main. No hardware, dashboard build or
+# generated code is needed. The on-device tests (test_embedded) do not run here.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO
+        run: pip install platformio==6.2.0
+
+      - name: Run native tests
+        run: pio test -e native

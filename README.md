@@ -642,6 +642,8 @@ Unit tests run on the host PC via PlatformIO's native environment:
 pio test -e native
 ```
 
+GitHub Actions runs the same command on every branch push (`.github/workflows/test.yml`).
+
 Tests use a minimal Arduino stub (`test/test_native/stubs/`) that provides `millis()`, a `Print` class, and other shims. The state machine, serial command handler, and telemetry modules are compiled and exercised without hardware.
 
 Embedded integration tests (requiring hardware) live in `test/test_embedded/` and run via:
