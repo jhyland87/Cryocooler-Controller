@@ -741,6 +741,23 @@ static void handleDacRaw(const char* args, Print& out) {
     out.println(buf);
 }
 
+// Temporary bring-up aid: holds the IMU chip select (decoder Y7) low so it can be
+// metered at U32 pin 7 and J14 pin 5. Blocks the loop, which keeps other devices
+// off the bus, so it refuses while the process runs.
+static void handleImuCsHold(const char* /*args*/, Print& out) {
+    static constexpr uint32_t IMU_CS_HOLD_MS = 1e4;
+
+    if (state_machine::isRunning()) {
+        out.println(F("[ERR] Stop the process first: this blocks the loop for 10 s"));
+        return;
+    }
+    out.println(F("[..] IMU CS (decoder Y7) low for 10 s: expect about 0 V at J14 pin 5"));
+    digitalWrite(LSM6DSOX_CS, LOW);
+    delay(IMU_CS_HOLD_MS);
+    digitalWrite(LSM6DSOX_CS, HIGH);
+    out.println(F("[OK] IMU CS released: expect 3.3 V"));
+}
+
 static void handleCoolingFan(const char* args, Print& out) {
     if (*args == '\0') {
         out.println(F("[ERR] Usage: cooling fan <0-255> | <0-100%>"));
@@ -1455,6 +1472,7 @@ static const Command commandMap[] = {
     // Must follow any more-specific "mock ..." entries if those are ever added.
     {"mock",                mock_commands::handleMock, "Sensor mock: enable|disable|status|temp|rate|rms|current|voltage|stall"},
     {"dac raw",             handleDacRaw,          "Raw SPI write to AD5453 (0-16383) - bypasses firmware DAC management"},
+    {"imu cs hold",         handleImuCsHold,       "Temporary: hold the IMU chip select low for 10 s, to meter it"},
     {"set vout",            handleVoutSet,         "Set dac output voltage (0-120V, 0-100%, or 'auto' to resume FSM)"},
     {"get vout",            handleVoutGet,         "Get dac output voltage"},
     {"set bemf limit",      handleBackEmfLimitSet, "Temporary back-EMF overstroke limit in V RMS (can only tighten; 0 removes)"},

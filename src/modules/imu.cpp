@@ -27,6 +27,7 @@
 
 #include <Adafruit_LSM6DSOX.h>
 #include <arduinoFFT.h>
+#include <driver/gpio.h>
 #include <math.h>
 #include <SPI.h>
 #include "imu.h"
@@ -177,6 +178,18 @@ static uint8_t lsmReadReg(uint8_t reg) {
     SpiTransaction transaction(sImuDevice);
     transaction.transfer(reg | 0x80);     // R/W bit = 1 (read)
     return transaction.transfer(0x00);
+}
+
+/**
+ * Temporary bring-up aid: reads WHO_AM_I with a weak pull on MISO. A result
+ * that follows the pull means nothing is driving the line.
+ */
+static uint8_t readWhoAmIWithPull(gpio_pull_mode_t pull) {
+    const gpio_num_t misoPin = static_cast<gpio_num_t>(SPI_MISO);
+    gpio_set_pull_mode(misoPin, pull);
+    const uint8_t whoAmI = lsmReadReg(LSM6DS_WHOAMI);
+    gpio_set_pull_mode(misoPin, GPIO_FLOATING);
+    return whoAmI;
 }
 
 /**
@@ -579,7 +592,11 @@ module::InitStatus init() {
     SPI.begin(SPI_CLK, SPI_MISO, SPI_MOSI, -1);
 
     if (!configureSensor()) {
-        _Log.println("LSM6DSOX not found on SPI - check the J14 cable (CS decoder Y" + String(sImuDevice.chipSelectId() - CS_ID_BASE) + ")");
+        // 0x00 or 0xFF: nothing answers. Any other value: a different chip.
+        _Log.printf("LSM6DSOX not found on SPI - WHO_AM_I read 0x%02X, expected 0x%02X; check the J14 cable (CS decoder Y%d)\n",
+                    lsmReadReg(LSM6DS_WHOAMI), LSM6DSOX_CHIP_ID, sImuDevice.chipSelectId() - CS_ID_BASE);
+        _Log.printf("MISO check: WHO_AM_I 0x%02X with pull-up, 0x%02X with pull-down\n",
+                    readWhoAmIWithPull(GPIO_PULLUP_ONLY), readWhoAmIWithPull(GPIO_PULLDOWN_ONLY));
         sImuAvailable = false;
         return module::InitStatus::MODULE_INIT_SUCCESS;   // non-fatal
     }
