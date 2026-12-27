@@ -1161,7 +1161,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-ohm jumper: +5V to the +-15 V converter (+5V_PS15)"
+		(property "Description" "Zero-ohm jumper: +5V to the ADP5071 +-15 V converter (+5V_PS15), the only source of both +-15 V rails. Pull it to switch +15 V and -15 V off"
 			(at 58.42 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -1330,7 +1330,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-ohm jumper: +3V3 to the signal generator (+3V3_SG)"
+		(property "Description" "Zero-ohm jumper: +3V3 to the signal generator (+3V3_SG): oscillator U3, AD9837 U4 and AD5453 U6. Pull it to power the section off"
 			(at 58.42 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -1822,7 +1822,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-ohm jumper: +5V_OR to the isolated supply (+5V_ISO)"
+		(property "Description" "Zero-ohm jumper: +5V_OR to the ISOW7741 isolated supply (+5V_ISO), which powers the isolated current-sense side (ACS37800). Pull it to power that side off"
 			(at 58.42 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -1914,7 +1914,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-ohm jumper: +3V3 to the cold head ADC (+3V3_CH)"
+		(property "Description" "Zero-ohm jumper: +3V3 to the cold head ADC (+3V3_CH): the ADS1220 PT1000 ADC. Leave it fitted in normal use: an unpowered ADS1220 can clamp the shared SPI MISO line"
 			(at 58.42 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -2470,7 +2470,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-ohm jumper: +3V3 to the water cooling pull-ups (+3V3_COOL)"
+		(property "Description" "Zero-ohm jumper: +3V3 to the water cooling pull-ups (+3V3_COOL): fan and pump PWM and tach, flow tach, NTC divider. Pulled: the 12 V fans and pump still run, readings stop"
 			(at 58.42 157.48 0)
 			(hide yes)
 			(show_name no)

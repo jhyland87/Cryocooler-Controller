@@ -350,11 +350,16 @@ DESCRIPTIONS = {
     'C86': 'Compensation capacitor across the AD5453 output stage U5B: stability',
     'TP47': 'Test point: U5A output (the amplified sine into the AD5453 reference)',
     # ── supply jumpers ───────────────────────────────────────────────────
-    'JP1': 'Zero-ohm jumper: +3V3 to the signal generator (+3V3_SG)',
-    'JP2': 'Zero-ohm jumper: +5V to the +-15 V converter (+5V_PS15)',
-    'JP3': 'Zero-ohm jumper: +5V_OR to the isolated supply (+5V_ISO)',
-    'JP4': 'Zero-ohm jumper: +3V3 to the water cooling pull-ups (+3V3_COOL)',
-    'JP5': 'Zero-ohm jumper: +3V3 to the cold head ADC (+3V3_CH)',
+    'JP1': 'Zero-ohm jumper: +3V3 to the signal generator (+3V3_SG): oscillator U3, '
+    'AD9837 U4 and AD5453 U6. Pull it to power the section off',
+    'JP2': 'Zero-ohm jumper: +5V to the ADP5071 +-15 V converter (+5V_PS15), the only '
+    'source of both +-15 V rails. Pull it to switch +15 V and -15 V off',
+    'JP3': 'Zero-ohm jumper: +5V_OR to the ISOW7741 isolated supply (+5V_ISO), which '
+    'powers the isolated current-sense side (ACS37800). Pull it to power that side off',
+    'JP4': 'Zero-ohm jumper: +3V3 to the water cooling pull-ups (+3V3_COOL): fan and pump '
+    'PWM and tach, flow tach, NTC divider. Pulled: the 12 V fans and pump still run, readings stop',
+    'JP5': 'Zero-ohm jumper: +3V3 to the cold head ADC (+3V3_CH): the ADS1220 PT1000 ADC. '
+    'Leave it fitted in normal use: an unpowered ADS1220 can clamp the shared SPI MISO line',
     'FB3': 'Ferrite bead: filters buck regulator noise from the cold head ADC supply',
     # ── system current ───────────────────────────────────────────────────
     'U23': 'Power monitor: measures the 12 V rail voltage, current and power '
