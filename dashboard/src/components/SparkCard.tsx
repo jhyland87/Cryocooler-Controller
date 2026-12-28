@@ -4,11 +4,12 @@ import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
 import type { SparkCardProps } from '../types/components';
 import * as sx from '../theme/styles';
+import { scaledPointRange } from '../utils/axisScale';
 import { colors } from '../theme/theme';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function SparkCard({ label, data, color, unit, dp = 1, gauge }: SparkCardProps) {
+export function SparkCard({ label, data, color, unit, dp = 1, scale, gauge }: SparkCardProps) {
   // Nulls stay in the list so gaps show; MUI types the data as numbers only.
   const values = data.map((p) => p.v) as number[];
   const hasData = data.some((p) => p.v !== null);
@@ -47,6 +48,7 @@ export function SparkCard({ label, data, color, unit, dp = 1, gauge }: SparkCard
       {hasData ? (
         <SparkLineChart
           data={values}
+          yAxis={scaledPointRange(data, scale)}
           height={chartHeight}
           colors={[activeColor]}
           showHighlight

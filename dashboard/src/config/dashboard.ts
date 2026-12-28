@@ -5,6 +5,9 @@
 
 import { colors } from '../theme/theme';
 import type { ChartGroup, TileGroup } from '../types/components';
+import {
+  AMPS_SCALE, COOL_RATE_SCALE, POWER_FACTOR_SCALE, RPM_SCALE, TEMPERATURE_SCALE, VOLTS_SCALE, WATTS_SCALE,
+} from '../utils/axisScale';
 
 // ─── History buffer keys ──────────────────────────────────────────────────────
 
@@ -90,23 +93,23 @@ const POWER_COLORS = {
 
 /** One chart per unit. */
 export const CRYO_POWER_CHARTS: ChartGroup[] = [
-  { title: 'Voltage', unit: 'V', sources: [
+  { title: 'Voltage', unit: 'V', scale: VOLTS_SCALE, sources: [
     { label: 'Volts',    key: 'cold_head.voltage_v',  color: POWER_COLORS.cryoVolts },
     { label: 'Back-EMF', key: 'amplifier.back_emf_v', color: POWER_COLORS.cryoBackEmf },
   ] },
-  { title: 'Current', unit: 'A', sources: [
+  { title: 'Current', unit: 'A', scale: AMPS_SCALE, sources: [
     { label: 'Amps', key: 'cold_head.current_a', color: POWER_COLORS.cryoAmps },
   ] },
-  { title: 'Power', unit: 'W / VA', sources: [
+  { title: 'Power', unit: 'W / VA', scale: WATTS_SCALE, sources: [
     { label: 'Watts', key: 'amplifier.active_power_w', color: POWER_COLORS.cryoWatts },
     { label: 'VA',    key: 'amplifier.power_w',        color: POWER_COLORS.cryoVoltAmps },
   ] },
 ];
 
 export const SYSTEM_POWER_CHARTS: ChartGroup[] = [
-  { title: 'Voltage', unit: 'V', sources: [{ label: 'Volts', key: 'system.voltage_v', color: POWER_COLORS.systemVolts }] },
-  { title: 'Current', unit: 'A', sources: [{ label: 'Amps',  key: 'system.current_a', color: POWER_COLORS.systemAmps }] },
-  { title: 'Power',   unit: 'W', sources: [{ label: 'Watts', key: 'system.power_w',   color: POWER_COLORS.systemWatts }] },
+  { title: 'Voltage', unit: 'V', scale: VOLTS_SCALE, sources: [{ label: 'Volts', key: 'system.voltage_v', color: POWER_COLORS.systemVolts }] },
+  { title: 'Current', unit: 'A', scale: AMPS_SCALE, sources: [{ label: 'Amps',  key: 'system.current_a', color: POWER_COLORS.systemAmps }] },
+  { title: 'Power',   unit: 'W', scale: WATTS_SCALE, sources: [{ label: 'Watts', key: 'system.power_w',   color: POWER_COLORS.systemWatts }] },
 ];
 
 export const TILE_GROUPS: TileGroup[] = [
@@ -114,39 +117,39 @@ export const TILE_GROUPS: TileGroup[] = [
     title: 'Temperature',
     tiles: [
       {
-        label: 'Cold Head', key: 'cold_head.temp_c', unit: '°C', dp: 2, color: colors.chart.blue,
+        label: 'Cold Head', key: 'cold_head.temp_c', unit: '°C', dp: 2, color: colors.chart.blue, scale: TEMPERATURE_SCALE,
         target: { key: 'cold_head.target_temp_c', unit: '°C', dp: 1, progressKey: 'cold_head.cooldown_pct' },
       },
-      { label: 'Ambient',   key: 'cold_head.ambient_temp_c', unit: '°C',     dp: 2, color: colors.chart.orange },
-      { label: 'Cool Rate', key: 'cold_head.cooling_rate',   unit: '°C/min', dp: 3, color: colors.chart.violet },
+      { label: 'Ambient',   key: 'cold_head.ambient_temp_c', unit: '°C',     dp: 2, color: colors.chart.orange, scale: TEMPERATURE_SCALE },
+      { label: 'Cool Rate', key: 'cold_head.cooling_rate',   unit: '°C/min', dp: 3, color: colors.chart.violet, scale: COOL_RATE_SCALE },
     ],
   },
   {
     title: 'Cryocooler',
     tiles: [
       {
-        label: 'Volts', key: 'cold_head.voltage_v', unit: 'V', dp: 2, color: POWER_COLORS.cryoVolts,
+        label: 'Volts', key: 'cold_head.voltage_v', unit: 'V', dp: 2, color: POWER_COLORS.cryoVolts, scale: VOLTS_SCALE,
         target: { key: 'amplifier.commanded_voltage_v', unit: 'V', dp: 1, zeroMeansNone: true },
       },
-      { label: 'Amps',  key: 'cold_head.current_a', unit: 'A', dp: 3, color: POWER_COLORS.cryoAmps },
-      { label: 'Watts', key: 'amplifier.active_power_w', unit: 'W',  dp: 2, color: POWER_COLORS.cryoWatts },
-      { label: 'VA',    key: 'amplifier.power_w',        unit: 'VA', dp: 2, color: POWER_COLORS.cryoVoltAmps },
-      { label: 'PF',    key: 'amplifier.power_factor',   unit: '',   dp: 3, color: POWER_COLORS.cryoPowerFactor },
-      { label: 'Back-EMF', key: 'amplifier.back_emf_v',  unit: 'V',  dp: 2, color: POWER_COLORS.cryoBackEmf },
+      { label: 'Amps',  key: 'cold_head.current_a', unit: 'A', dp: 3, color: POWER_COLORS.cryoAmps, scale: AMPS_SCALE },
+      { label: 'Watts', key: 'amplifier.active_power_w', unit: 'W',  dp: 2, color: POWER_COLORS.cryoWatts, scale: WATTS_SCALE },
+      { label: 'VA',    key: 'amplifier.power_w',        unit: 'VA', dp: 2, color: POWER_COLORS.cryoVoltAmps, scale: WATTS_SCALE },
+      { label: 'PF',    key: 'amplifier.power_factor',   unit: '',   dp: 3, color: POWER_COLORS.cryoPowerFactor, scale: POWER_FACTOR_SCALE },
+      { label: 'Back-EMF', key: 'amplifier.back_emf_v',  unit: 'V',  dp: 2, color: POWER_COLORS.cryoBackEmf, scale: VOLTS_SCALE },
     ],
   },
   {
     title: 'System',
     tiles: [
-      { label: 'Volts',     key: 'system.voltage_v',  unit: 'V', dp: 2, color: POWER_COLORS.systemVolts },
-      { label: 'Amps',      key: 'system.current_a',  unit: 'A', dp: 3, color: POWER_COLORS.systemAmps },
-      { label: 'Watts',     key: 'system.power_w',    unit: 'W', dp: 3, color: POWER_COLORS.systemWatts },
+      { label: 'Volts',     key: 'system.voltage_v',  unit: 'V', dp: 2, color: POWER_COLORS.systemVolts, scale: VOLTS_SCALE },
+      { label: 'Amps',      key: 'system.current_a',  unit: 'A', dp: 3, color: POWER_COLORS.systemAmps, scale: AMPS_SCALE },
+      { label: 'Watts',     key: 'system.power_w',    unit: 'W', dp: 3, color: POWER_COLORS.systemWatts, scale: WATTS_SCALE },
       {
-        label: 'Fan', key: 'cooling.fan_rpm', unit: 'RPM', dp: 0, color: colors.chart.aqua,
+        label: 'Fan', key: 'cooling.fan_rpm', unit: 'RPM', dp: 0, color: colors.chart.aqua, scale: RPM_SCALE,
         target: { key: 'cooling.fan_speed', unit: '%', dp: 0, scale: FAN_DUTY_TO_PERCENT },
       },
       {
-        label: 'Pump', key: 'cooling.pump_rpm', unit: 'RPM', dp: 0, color: colors.chart.green,
+        label: 'Pump', key: 'cooling.pump_rpm', unit: 'RPM', dp: 0, color: colors.chart.green, scale: RPM_SCALE,
         target: { key: 'cooling.pump_speed', unit: '%', dp: 0 },
       },
     ],

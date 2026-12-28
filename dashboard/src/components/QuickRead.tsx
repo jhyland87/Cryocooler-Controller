@@ -9,6 +9,8 @@ import Typography from '@mui/material/Typography';
 import type { QuickReadProps, TileConfig, TileTarget } from '../types/components';
 import type { DataPoint, TelemetryData } from '../types/telemetry';
 import { getField } from '../types/telemetry';
+import { scaledRange } from '../utils/axisScale';
+import type { AxisScale } from '../utils/axisScale';
 import * as sx from '../theme/styles';
 
 // ─── Trend background ─────────────────────────────────────────────────────────
@@ -23,15 +25,15 @@ const TREND_MARGIN = 0.12;
  * SVG path for a trend line, scaled to the viewBox. Null points break the line,
  * so missing readings show as gaps like in the main charts.
  */
-function trendPath(points: DataPoint[], nowMs: number, windowMs?: number): string {
+function trendPath(points: DataPoint[], nowMs: number, windowMs?: number, scale?: AxisScale): string {
   const values = points.flatMap((point) => (point.v === null ? [] : [point.v]));
   if (values.length < 2) return '';
 
   const endMs = nowMs;
   const startMs = windowMs === undefined ? points[0].t : endMs - windowMs;
   const spanMs = Math.max(1, endMs - startMs);
-  const min = Math.min(...values);
-  const range = Math.max(...values) - min;
+  const { min, max } = scaledRange(Math.min(...values), Math.max(...values), scale);
+  const range = max - min;
   const usable = TREND_SIZE * (1 - 2 * TREND_MARGIN);
 
   let path = '';
@@ -52,10 +54,10 @@ function trendPath(points: DataPoint[], nowMs: number, windowMs?: number): strin
 }
 
 /** Faint history line behind a tile's value. */
-function TileTrend({ points, color, nowMs, windowMs }: {
-  points: DataPoint[]; color: string; nowMs: number; windowMs?: number;
+function TileTrend({ points, color, nowMs, windowMs, scale }: {
+  points: DataPoint[]; color: string; nowMs: number; windowMs?: number; scale?: AxisScale;
 }) {
-  const path = trendPath(points, nowMs, windowMs);
+  const path = trendPath(points, nowMs, windowMs, scale);
   if (path === '') return null;
   return (
     <Box
@@ -142,7 +144,7 @@ function Tile({ tile, data, points, windowMs, nowMs, loading }: TileProps) {
   const value = getField(data, tile.key);
   return (
     <Box sx={sx.quickReadTileTinted(tile.color)}>
-      <TileTrend points={points} color={tile.color} nowMs={nowMs} windowMs={windowMs} />
+      <TileTrend points={points} color={tile.color} nowMs={nowMs} windowMs={windowMs} scale={tile.scale} />
       <Typography sx={sx.tileValueColored(tile.color)}>
         {typeof value === 'number' ? value.toFixed(tile.dp) : 'N/A'}
       </Typography>

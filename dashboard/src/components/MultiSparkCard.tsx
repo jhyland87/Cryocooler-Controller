@@ -3,10 +3,11 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import type { MultiSparkCardProps } from '../types/components';
 import * as sx from '../theme/styles';
+import { scaledPointRange } from '../utils/axisScale';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function MultiSparkCard({ label, series, unit, dp = 1 }: MultiSparkCardProps) {
+export function MultiSparkCard({ label, series, unit, dp = 1, scale }: MultiSparkCardProps) {
   return (
     <Box sx={sx.sparkCardRoot}>
       {/* ── Header ────────────────────────────────────────────────────────── */}
@@ -43,6 +44,7 @@ export function MultiSparkCard({ label, series, unit, dp = 1 }: MultiSparkCardPr
             <Box key={s.label} sx={sx.overlayLayer(i === 0)}>
               <SparkLineChart
                 data={values}
+                yAxis={scaledPointRange(s.data, scale)}
                 height={60}
                 colors={[s.color]}
                 sx={sx.sparklineOverlayStyles}

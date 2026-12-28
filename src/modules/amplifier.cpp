@@ -15,6 +15,7 @@
  */
 
 #include <Arduino.h>
+#include <driver/gpio.h>
 #include <SPI.h>
 #include <ACS37800.h>
 #include <MD_AD9833.h>
@@ -625,18 +626,29 @@ module::ServiceStatus service() {
         const uint32_t now = tick::nowMs();
         if (static_cast<uint32_t>(now - lastAcsRawLogMs) >= ACS_RAW_LOG_INTERVAL_MS) {
             lastAcsRawLogMs = now;
-            uint32_t reg1F = acs_.readReg(0x1F);  // shadow config (probed at init)
-            uint32_t reg20 = acs_.readReg(0x20);  // RMS V/I codes
-            uint32_t reg2A = acs_.readReg(0x2A);  // instantaneous V/I codes
-            ESP_LOGI(TAG,
-                     "ACS raw: 0x1F=0x%08X 0x20=0x%08X (vrms=%u irms=%u) 0x2A=0x%08X (v=%d i=%d) [avail=%d]",
-                     reg1F, reg20,
-                     (unsigned)(uint16_t)reg20,
-                     (unsigned)(uint16_t)(reg20 >> 16),
-                     reg2A,
-                     (int)(int16_t)reg2A,
-                     (int)(int16_t)(reg2A >> 16),
-                     sAcsAvailable ? 1 : 0);
+            const uint32_t reg0F = acs_.readReg(0x0F);  // EEPROM config
+            const uint32_t reg1F = acs_.readReg(0x1F);  // shadow config (probed at init)
+            const uint32_t reg20 = acs_.readReg(0x20);  // RMS V/I codes
+            const uint32_t reg2A = acs_.readReg(0x2A);  // instantaneous V/I codes
+            _Log.printf("ACS raw: 0x0F=0x%08X 0x1F=0x%08X 0x20=0x%08X (vrms=%u irms=%u) 0x2A=0x%08X (v=%d i=%d) [avail=%d]\n",
+                        static_cast<unsigned>(reg0F), static_cast<unsigned>(reg1F),
+                        static_cast<unsigned>(reg20),
+                        static_cast<unsigned>(static_cast<uint16_t>(reg20)),
+                        static_cast<unsigned>(static_cast<uint16_t>(reg20 >> 16)),
+                        static_cast<unsigned>(reg2A),
+                        static_cast<int>(static_cast<int16_t>(reg2A)),
+                        static_cast<int>(static_cast<int16_t>(reg2A >> 16)),
+                        sAcsAvailable ? 1 : 0);
+            // Same read with a weak pull on MISO: a result that follows the pull
+            // means nothing drives SPI_MISO during an ACS frame (U42 closed).
+            const gpio_num_t misoPin = static_cast<gpio_num_t>(SPI_MISO);
+            gpio_set_pull_mode(misoPin, GPIO_PULLUP_ONLY);
+            const uint32_t pulledUp = acs_.readReg(0x0F);
+            gpio_set_pull_mode(misoPin, GPIO_PULLDOWN_ONLY);
+            const uint32_t pulledDown = acs_.readReg(0x0F);
+            gpio_set_pull_mode(misoPin, GPIO_FLOATING);
+            _Log.printf("ACS MISO check: 0x0F=0x%08X with pull-up, 0x%08X with pull-down\n",
+                        static_cast<unsigned>(pulledUp), static_cast<unsigned>(pulledDown));
         }
     }
 

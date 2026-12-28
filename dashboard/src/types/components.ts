@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { DataPoint, TelemetryData } from './telemetry';
 import type { FaultRecord } from './faultHistory';
 import type { ConnectionStatus, LogEntry } from './hooks';
+import type { AxisScale } from '../utils/axisScale';
 
 // ─── App ─────────────────────────────────────────────────────────────────────
 
@@ -24,6 +25,8 @@ export interface TileConfig {
   unit:  string;
   dp:    number;
   color: string;
+  /** Y-axis rule for the tile's trend line. */
+  scale?: AxisScale;
   /** Commanded value ("Set …") shown with the reading, when the tile has one. */
   target?: TileTarget;
 }
@@ -48,6 +51,8 @@ export interface ChartGroup {
   title:   string;
   unit:    string;
   sources: SeriesSource[];
+  /** Y-axis rule for the chart. */
+  scale?:  AxisScale;
 }
 
 /** An entry of the events list. */
@@ -124,6 +129,8 @@ export interface SparkCardProps {
   color: string;
   unit:  string;
   dp?:   number;
+  /** Y-axis rule for the sparkline; none = fit the data. */
+  scale?: AxisScale;
   gauge?: {
     max?:       number;
     warnAbove?: number;
@@ -143,6 +150,8 @@ export interface MultiSparkCardProps {
   series: SeriesConfig[];
   unit:   string;
   dp?:    number;
+  /** Y-axis rule applied to each sparkline; none = fit the data. */
+  scale?: AxisScale;
 }
 
 // ─── TelemetryLineChart ──────────────────────────────────────────────────────
@@ -182,6 +191,8 @@ export interface TelemetryLineChartProps {
   nowMs: number;
   /** Unit of every series, shown on the y-axis. */
   unit: string;
+  /** Zero and minimum-span rule for the y-axis; none = fit the data. */
+  scale?: AxisScale;
   /** Plot height in px. */
   height?: number;
 }

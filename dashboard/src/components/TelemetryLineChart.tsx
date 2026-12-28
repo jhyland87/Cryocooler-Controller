@@ -12,6 +12,7 @@ import { colors } from '../theme/theme';
 
 /** Plot height (px) unless a view asks for another. */
 const DEFAULT_HEIGHT = 220;
+import { scaledRange } from '../utils/axisScale';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -103,7 +104,7 @@ function RangeOverlay({ overlays, xMin, xMax }: RangeOverlayProps) {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, nowMs, unit, height = DEFAULT_HEIGHT }: TelemetryLineChartProps) {
+export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, nowMs, unit, scale, height = DEFAULT_HEIGHT }: TelemetryLineChartProps) {
   const [containerRef, containerWidth] = useContainerWidth<HTMLDivElement>();
   const [hidden, setHidden] = useState<Set<string>>(() => new Set());
 
@@ -136,12 +137,15 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, n
   );
 
   // Padding follows the data's own range, so small-range series are not flattened.
-  const range = valueRange(visibleSeries);
+  const dataRange = valueRange(visibleSeries);
+  const range = dataRange ? scaledRange(dataRange.min, dataRange.max, scale) : undefined;
   const padding = range
     ? (range.max - range.min) * 0.1 || Math.max(Math.abs(range.max) * 0.01, 0.1)
     : 0;
-  const yMin  = range ? range.min - padding : (yAxis?.min ?? 0);
-  const yMax  = range ? range.max + padding : (yAxis?.max ?? 1);
+  // An edge that sits on zero stays there, so the chart has no strip below zero.
+  const zeroEdge = scale?.includeZero === true;
+  const yMin  = range ? (zeroEdge && range.min === 0 ? 0 : range.min - padding) : (yAxis?.min ?? 0);
+  const yMax  = range ? (zeroEdge && range.max === 0 ? 0 : range.max + padding) : (yAxis?.max ?? 1);
 
   const chartSeries = visibleSeries.map((s) => ({
     label:    s.label,

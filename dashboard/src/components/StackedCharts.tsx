@@ -24,6 +24,7 @@ export function StackedCharts({ groups, series, windowMs, nowMs, faultOverlays }
           key={group.title}
           title={`${group.title} (${group.unit})`}
           unit={group.unit}
+          scale={group.scale}
           series={group.sources.map(({ label, key, color }) => ({ label, color, data: series(key) }))}
           overlays={faultOverlays}
           windowMs={windowMs}

@@ -1,6 +1,7 @@
 import type { TemperatureChartProps } from '../types/components';
 import { TelemetryLineChart } from './TelemetryLineChart';
 import { colors } from '../theme/theme';
+import { TEMPERATURE_SCALE } from '../utils/axisScale';
 
 export function TemperatureChart({ actualC, ambientC, targetC, overlays, windowMs, nowMs, height }: TemperatureChartProps) {
   const series = [
@@ -13,6 +14,7 @@ export function TemperatureChart({ actualC, ambientC, targetC, overlays, windowM
     <TelemetryLineChart
       title=""
       unit="°C"
+      scale={TEMPERATURE_SCALE}
       nowMs={nowMs}
       series={series}
       yAxis={{}}
