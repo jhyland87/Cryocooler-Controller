@@ -256,8 +256,8 @@ DESCRIPTIONS = {
     # ── +-15 V rails ─────────────────────────────────────────────────────
     'U20': 'Dual switching converter: boosts 5 V to +16.5 V and inverts it to '
            '-16.5 V ahead of the linear regulator',
-    'U21': 'Dual low-noise linear regulator: makes the +-15 V analog rails (about '
-           '+-14.7 V) and their power-good flags',
+    'U21': 'Dual low-noise linear regulator: makes the +-15 V analog rails '
+           'and their power-good flags',
     'L2': 'Boost inductor of the ADP5071 positive converter (+16.5 V)',
     'L3': 'Inductor of the ADP5071 inverting converter (-16.5 V)',
     'D4': 'Rectifier diode of the ADP5071 boost converter (+16.5 V)',
@@ -272,8 +272,8 @@ DESCRIPTIONS = {
     'R73': 'Feedback resistor from ADP5071 FB2 to VREF: with R72 it sets -16.5 V',
     'R74': 'Upper resistor of the LT3097 +15 V power-good threshold divider (PGFBP)',
     'R75': 'Upper resistor of the LT3097 -15 V power-good threshold divider (PGFBN)',
-    'R76': 'LT3097 SETP resistor: sets the positive output (100 uA x 147 k = 14.7 V)',
-    'R77': 'LT3097 SETN resistor: sets the negative output (100 uA x 147 k = -14.7 V)',
+    'R76': 'LT3097 SETP resistor: sets the positive output (100 uA x 150 k = 15 V)',
+    'R77': 'LT3097 SETN resistor: sets the negative output (100 uA x 150 k = -15 V)',
     'C11': 'Input capacitor for the ADP5071 U20 (+5V_PS15)',
     'C12': 'Input capacitor for the ADP5071 U20 (+5V_PS15)',
     'C40': 'High-frequency input bypass capacitor for the ADP5071 U20',

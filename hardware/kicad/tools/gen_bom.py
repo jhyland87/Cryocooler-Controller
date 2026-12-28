@@ -112,7 +112,7 @@ CAPS = {
         'parallel; INP needs 4.7 uF), so check the DC-bias curve'),
     ('1uF/50V', 'C_1206_3216Metric'): (
         'CL31B105KBHNNNE', 'CAP CER 1UF 50V X7R 1206',
-        'LT3097 SETP / SETN bypass (the pins sit at 14.7 V DC)'),
+        'LT3097 SETP / SETN bypass (the pins sit at 15 V DC)'),
     ('22uF/10V', 'C_1206_3216Metric'): (
         'CL31A226KPHNNNE', 'CAP CER 22UF 10V X5R 1206',
         '5 V and 3.3 V buck outputs, ISOW7741 VDD and VISOOUT, ESP32'),

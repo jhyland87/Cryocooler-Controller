@@ -84,8 +84,8 @@ RULES = [
     # AD9837 (ADI rev A): 16 MHz MCLK max (B grade), so the 16 MHz oscillator
     ('join', 'ECS-2520MV-160-BN-TR', '3', 'AD9837BCPZ', '5'),
     # LT3097: both regulators from the ADP5071 rails, enables tied to their
-    # inputs, VOUT = 100 uA x RSET (147k = 14.7 V, the +15 V side is limited
-    # to 15 V), pad 23 = GND and pad 24 = INN, ILIM pins grounded
+    # inputs, VOUT = 100 uA x RSET (150k = 15 V, datasheet
+    # Table 4), pad 23 = GND and pad 24 = INN, ILIM pins grounded
     ('net', 'LT3097ADJC', '1', '+16V5'),
     ('net', 'LT3097ADJC', '2', '+16V5'),
     ('same', 'LT3097ADJC', '3', '1'),
@@ -104,8 +104,8 @@ RULES = [
     ('net', 'LT3097ADJC', '23', 'GND'),
     ('net', 'LT3097ADJC', '5', 'GND'),
     ('net', 'LT3097ADJC', '11', 'GND'),
-    ('res', 'LT3097ADJC', '18', '147k', 'GND'),
-    ('res', 'LT3097ADJC', '12', '147k', 'GND'),
+    ('res', 'LT3097ADJC', '18', '150k', 'GND'),
+    ('res', 'LT3097ADJC', '12', '150k', 'GND'),
     # power-good thresholds: 0.3 V x (1 + 432k / 10k) = 13.3 V
     ('res', 'LT3097ADJC', '17', '432k', '+15V'),
     ('res', 'LT3097ADJC', '17', '10k', 'GND'),

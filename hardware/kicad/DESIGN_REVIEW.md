@@ -279,7 +279,7 @@ The PCB is rev 3 as well. Status, PCB notes and bench list are in `../HANDOFF_re
 * TPS62822 footprint: KiCad's stock pads are 0.8 x 0.25 mm, the datasheet shows 0.6 x 0.25 mm. Check this at layout.
 
 **Findings that changed the design:**
-* **AD5453 VREF and RFB are limited to ±12 V**, and U5 and U9 run from ±14.7 V. D16 (MMBZ9V1ALT1G, back to back) clamps VREF: 9.66 V peak in simulation with the input well above normal. RFB only exceeds ±12 V if the feedback loop is broken.
+* **AD5453 VREF and RFB are limited to ±12 V**, and U5 and U9 run from ±15 V. D16 (MMBZ9V1ALT1G, back to back) clamps VREF: 9.66 V peak in simulation with the input well above normal. RFB only exceeds ±12 V if the feedback loop is broken.
 * **AD5453 gain:** U5 is 1 + 50.6k/3.3k = 16.33, and R39 (220 Ω) against the 7-11 kΩ VREF input loses about 2.4 %. Simulated 9.96 Vpp at full code, 0 V at code 0, and linear between them. The VREF tolerance means this needs a bench calibration.
 * **AD5453 interface:** C1,C0 = 11 changes the data clock edge, so firmware never sends it. It powers up at zero scale.
 * **Q1 gate:** a gate-drain capacitor alone (C80) would couple hot-plug edges into the gate and turn Q1 on. C84 (470 nF gate-source) was added beyond the plan to hold it off. R20 and D17 (15 V) keep the gate inside the ±25 V limit.
@@ -386,7 +386,7 @@ The PCB is rev 3 as well. Status, PCB notes and bench list are in `../HANDOFF_re
 **U5:** TI OPA1655DBVR (U5) and OPA188AIDBVR (U9), both SOT-23-5 → one TI OPA2991IDSGR (WSON-8 DSG, 2 x 2 mm), your call to save board space. U9 is retired; its two 100 nF decoupling caps went with it. This replaces your 2026-11-05 OPA1655 choice for the gain stage.
 * **Pinout** (TI SBOS969, DSG): A 1 OUT, 2 -IN, 3 +IN; B 5 +IN, 6 -IN, 7 OUT; 4 V-, 8 V+, thermal pad 9 to V- (datasheet note). The symbol is a copy of KiCad's TLV9062xDSG, which has the same pinout.
 * **U5A** is the DDS gain stage (gain 16.3, as before); **U5B** is the AD5453 output stage.
-* **Ratings:** 2.7-40 V supply (here ±14.7 V), 4.5 MHz GBW, 21 V/us, 10 pA bias, 750 uV max offset, rail-to-rail in and out. Offset and bias are DC, and the output is AC-coupled (100 ohm + 10 uF), so they don't reach SIG_SINE. It is noisier than the audio-grade OPA1655; at about 10 Vpp that isn't expected to matter, but it wasn't quantified.
+* **Ratings:** 2.7-40 V supply (here ±15 V), 4.5 MHz GBW, 21 V/us, 10 pA bias, 750 uV max offset, rail-to-rail in and out. Offset and bias are DC, and the output is AC-coupled (100 ohm + 10 uF), so they don't reach SIG_SINE. It is noisier than the audio-grade OPA1655; at about 10 Vpp that isn't expected to matter, but it wasn't quantified.
 * **C86 (datasheet C1): 2 pF → 22 pF C0G.** With the 9k RFB and 13-28 pF on IOUT1 (plus about 10 pF op-amp input), a two-pole op-amp model in ngspice peaks 5.7-7.6 dB at 2 pF and is flat at 22 pF; 22 pF puts the feedback pole at about 800 kHz, far above 60 Hz. (The OPA188 also peaked 3.8-5.6 dB with 2 pF in the same model.) Not yet checked with TI's OPA2991 SPICE model; `sim/` still models the OPA1656 / OPA188.
 * **Footprint:** generated from the datasheet's DSG land pattern (0.5 x 0.25 mm pads on 1.9 mm row centres, 0.9 x 1.6 mm pad); KiCad's stock DSG0008A footprint has 0.6 mm pads. 3D model: KiCad's WSON-8 2 x 2 mm STEP.
 * **Sourcing:** stock and price not checked.
@@ -462,3 +462,11 @@ Branch `ucs-125-87-rev4`. Not built or bench tested.
 * **3D model:** a 3.71 x 14.0 x 12.5 mm envelope. The STEP in `dev/USB4205_GF_A` is not placed.
 
 **J7 removed.** SW3 is the only power button. U34 stays on the button line, which is now named `PWR_BTN`.
+
+## LT3097 SET resistors 147 kΩ → 150 kΩ (2026-12-28)
+
+* **Why:** the rails measured ±14.75 V with 147 kΩ; the user wanted them closer to ±15 V. This reverses the 14.7 V choice in the LT3097 section above.
+* **Values:** R76 and R77 are 150 kΩ 1 % (Yageo RC0402FR-07150KL). The datasheet (`dev/lt3097.pdf` Rev. 0) lists exactly this in Table 4, "1% Resistor for Common Output Voltages": 150 kΩ for +15 V / −15 V. The earlier worry that tolerance would push the positive rail past its 0-15 V range was more conservative than the datasheet.
+* **Tolerance (Table 1):** SET current 99 / 100 / 101 µA at 25 °C and 98 / 102 µA over the full range, so 14.70 V to 15.30 V at 25 °C and 14.55 V to 15.45 V over the full range. Expect about ±15.05 V on the board that read 14.75 V.
+* **Headroom:** the +16.4 V / −16.5 V inputs leave at least 0.95 V; dropout is 450 mV (positive) / 410 mV (negative) max at 500 mA.
+* **Unchanged:** PGFB dividers (trip near 13.3 V), SET bypass capacitors, footprints, copper. **Not bench tested.**

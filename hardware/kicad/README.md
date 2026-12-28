@@ -16,7 +16,7 @@ on 2026-10-14; if the two ever disagree, the schematic and `pin_config.h` win.
 | `power_button` | LTC2954CDDB-2 (INT# to GPIO1), AONR21307 high-side P-FET with slow-start gate network and 15 V clamp, KILL# bias, red standby LED through 13 kΩ and one BSS138, TPD1E05U06 on the button line `PWR_BTN` (SW3 only; the J7 panel header went in rev 4) |
 | `rails_logic` | AP63205 buck with SRP4020TA-4R7M (12→5 V); TPS2116 selects +5V or USB VBUS into +5V_OR, priority to the 12 V side → TPS62822 buck with SRP4020TA-R47M (→3.3 V) |
 | `rails_15v` | ADP5071ACPZ dual converter at 1.2 MHz with SRP7050TA-3R3M and -6R8M (rev 1 values): the `+16V5` and `-16V5` rails |
-| `ldo_15v` ("LDO +-15V") | One LT3097 dual LDO (U21) from `+16V5` / `-16V5` to ±14.7 V (147 kΩ SET resistors); its PGP / PGN go to the `power_good` sheet. Split from `rails_15v` to keep each sheet under 30 parts |
+| `ldo_15v` ("LDO +-15V") | One LT3097 dual LDO (U21) from `+16V5` / `-16V5` to ±15 V (150 kΩ SET resistors); its PGP / PGN go to the `power_good` sheet. Split from `rails_15v` to keep each sheet under 30 parts |
 | `power_good` | One node and green LED per LT3097 PG pin (with a 470 k / 470 k guard and BSS138W so a missing -15 V pulls `PGN_15V` low), a BAT54AW AND of the two nodes into `PG_15V`, and the 3.3 V flag `PG_15V_N` on GPIO43 (low = both ±15 V rails good); both flags are also read by the MCP23S08 |
 | `signal_gen` | ECS-2520MV 16 MHz oscillator, AD9837 (LFCSP-10), OPA2991 dual U5 (A: gain 16.3; B: AD5453 output stage, 22 pF C1), R39 + MMBZ9V1 clamp into AD5453 VREF, AD5453 (decoder Y1); all digital parts on `+3V3_SG` |
 | `amp_control` | GPIO6 → BSS138 → BSS84 high-side 12 V to amplifier REM, red/green LED; a second BSS138 (Q9) in series with the level shifter's source is gated by `PG_15V`, so REM cannot turn on unless both ±15 V rails are good |
@@ -36,9 +36,8 @@ on 2026-10-14; if the two ever disagree, the schematic and `pin_config.h` win.
 ## ±15 V rails and power good
 
 The ADP5071 makes the two pre-regulated rails from `+5V_PS15` at 1.2 MHz (SYNC/FREQ low), with SEQ to VREG for a
-simultaneous start and SLEW to AGND for the slowest, quietest edges. One LT3097 post-regulates them to **±14.7 V**
-(V = 100 µA × R_SET, 147 kΩ; +15 V would sit at the top of the LT3097's 0–15 V positive range, so the nets keep their
-`+15V` / `-15V` names but run about 0.3 V low). The compensation and feedback values are from rev 1; check the loops on the
+simultaneous start and SLEW to AGND for the slowest, quietest edges. One LT3097 post-regulates them to **±15 V**
+(V = 100 µA × R_SET, 150 kΩ 1 %, the datasheet's Table 4 value for ±15 V). The compensation and feedback values are from rev 1; check the loops on the
 bench.
 
 `PGP_15V` and `PGN_15V` go to MCP23S08 GP0 and GP1, and the amplifier module logs which rail changed

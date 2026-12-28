@@ -1533,7 +1533,7 @@ def build_rails_15v(sh):
     sh.handwired = True
     sh.note(
         'ADP5071ACPZ (5 V in): +16.4 V boost and -16.5 V inverting rails; '
-        'the LDO +-15V sheet post-regulates them to +/-14.7 V.',
+        'the LDO +-15V sheet post-regulates them to +/-15 V.',
         20,
         15,
     )
@@ -1669,8 +1669,8 @@ def build_ldo_15v(sh):
     """
     sh.handwired = True
     sh.note(
-        'LT3097 post-regulates +16V5 / -16V5 to +/-14.7 V. VOUT = 100 uA x RSET '
-        '(147k = 14.7 V, +15 V is the top of its range).',
+        'LT3097 post-regulates +16V5 / -16V5 to +/-15 V. VOUT = 100 uA x RSET '
+        '(150k 1% = 15 V, datasheet Table 4).',
         20,
         15,
     )
@@ -1731,7 +1731,7 @@ def build_ldo_15v(sh):
         # SET resistor and bypass cap to ground
         pin = pin_cell(reg, setpoint)
         wire(sh, pin, (pin[0] + 14, pin[1]))
-        vres(sh, '147k', pin[0] + 8, pin[1])
+        vres(sh, '150k', pin[0] + 8, pin[1])
         vcap(sh, '1uF/50V', pin[0] + 14, pin[1], fp=C1206)
         wire(sh, (pin[0] + 8, pin[1] + 6), (pin[0] + 14, pin[1] + 6))
         drop_ground(sh, (pin[0] + 8, pin[1] + 6), 2)
@@ -1972,7 +1972,7 @@ def build_signal_gen(sh):
         15,
     )
     sh.note(
-        'VREF and RFB are limited to +/-12 V but the op-amps run from +/-14.7 V, so R50 '
+        'VREF and RFB are limited to +/-12 V but the op-amps run from +/-15 V, so R50 '
         'and a 9.1 V bidirectional clamp protect VREF (under 10.5 V; 56 mW in R50). '
         'About 10 Vpp at full code; ZE500.1 RCA input range 0.2-6 V.',
         20,

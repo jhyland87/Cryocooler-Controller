@@ -14,7 +14,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 2,C1210C226K3PACTU,Kemet,CAP CER 22UF 25V X5R 1210,C76 C77,22uF/25V,C_1210_3225Metric,ordered,12 V rail; substitute for CL32A226KAJNNNE
 1,CL31A106KBHNNNE,Samsung Electro-Mechanics,CAP CER 10UF 50V X5R 1206,C78,10uF/50V,C_1206_3216Metric,suggested,12 V rail (U15 input); 50 V so it is rated over the SMBJ16A clamp (about 26 V); JLCPCB C13585 (basic)
 2,CL10B473KB8NNNC,Samsung Electro-Mechanics,CAP CER 0.047UF 50V X7R 0603,C79 C80,47nF,C_0603_1608Metric,suggested,ADP5071 COMP1; Q1 gate-drain slow start
-2,CL31B105KBHNNNE,Samsung Electro-Mechanics,CAP CER 1UF 50V X7R 1206,C81 C82,1uF/50V,C_1206_3216Metric,suggested,LT3097 SETP / SETN bypass (the pins sit at 14.7 V DC)
+2,CL31B105KBHNNNE,Samsung Electro-Mechanics,CAP CER 1UF 50V X7R 1206,C81 C82,1uF/50V,C_1206_3216Metric,suggested,LT3097 SETP / SETN bypass (the pins sit at 15 V DC)
 2,CL21B474KBFNNNE,Samsung Electro-Mechanics,CAP CER 0.47UF 50V X7R 0805,C83 C84,470nF,C_0805_2012Metric,suggested,INA239 input filter across IN+/IN-; Q1 gate-source
 1,CL05C102JB5NNNC,Samsung Electro-Mechanics,CAP CER 1000PF 50V C0G 0402,C85,1nF/C0G,C_0402_1005Metric,suggested,across R35 + R92 (50.6k) in the sine gain stage
 1,CL05C220JB5NNNC,Samsung Electro-Mechanics,CAP CER 22PF 50V C0G 0402,C86,22pF/C0G,C_0402_1005Metric,suggested,"AD5453 output stage stability (datasheet C1), sized for the OPA2991"
@@ -73,7 +73,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,RC0402FR-072M55L,Yageo,RES 2.55M OHM 1% 1/16W 0402,R72,2.55M,R_0402_1005Metric,suggested,
 1,RC0402FR-07118KL,Yageo,RES 118K OHM 1% 1/16W 0402,R73,118k,R_0402_1005Metric,suggested,
 2,RC0402FR-07432KL,Yageo,RES 432K OHM 1% 1/16W 0402,R74 R75,432k,R_0402_1005Metric,suggested,
-2,RC0402FR-07147KL,Yageo,RES 147K OHM 1% 1/16W 0402,R76 R77,147k,R_0402_1005Metric,suggested,
+2,RC0402FR-07150KL,Yageo,RES 150K OHM 1% 1/16W 0402,R76 R77,150k,R_0402_1005Metric,suggested,
 1,WSL2512R0150FEA18,Vishay Dale,RES 0.015 OHM 1% 2W 2512,R78,15m,R_2512_6332Metric,suggested,"INA239 shunt, about 1.5 W at 10 A: needs 2 W or more; the ""18"" suffix is the 2 W part (WSL2512R0150FEA is 1 W)"
 2,RC0402FR-0749R9L,Yageo,RES 49.9 OHM 1% 1/16W 0402,R79 R80,49.9,R_0402_1005Metric,suggested,
 3,RC0402FR-071K5L,Yageo,RES 1.5K OHM 1% 1/16W 0402,R81 R403 R405,1.5k,R_0402_1005Metric,suggested,
