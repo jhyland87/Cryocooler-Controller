@@ -3061,53 +3061,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(bus
-		(pts
-			(xy 238.76 152.4) (xy 243.84 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b81e10c1-713a-5f48-95aa-3fc89769333e")
-	)
-	(bus
-		(pts
-			(xy 238.76 137.16) (xy 238.76 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a77f97a-c32b-547e-bb49-ce7d530a7f4c")
-	)
-	(bus_entry
-		(at 236.22 134.62)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1eebe661-c170-5678-ae09-4e1bc030b83d")
-	)
-	(bus_entry
-		(at 236.22 137.16)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "113ba64f-1a26-5892-a17e-63f2a81f8ead")
-	)
-	(bus_entry
-		(at 236.22 139.7)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fd1450c-5316-5cd7-8964-b06085d857d4")
-	)
 	(text "+15 V and +16.5 V analog rails (dark red)"
 		(exclude_from_sim no)
 		(at 30 41 0)
@@ -3393,6 +3346,33 @@
 		(at 289.56 139.7)
 		(uuid "cf388bdc-3996-5d46-95df-8372900f5d7e")
 	)
+	(bus_entry
+		(at 236.22 137.16)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "113ba64f-1a26-5892-a17e-63f2a81f8ead")
+	)
+	(bus_entry
+		(at 236.22 134.62)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1eebe661-c170-5678-ae09-4e1bc030b83d")
+	)
+	(bus_entry
+		(at 236.22 139.7)
+		(size 2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fd1450c-5316-5cd7-8964-b06085d857d4")
+	)
 	(wire
 		(pts
 			(xy 422.91 259.08) (xy 439.42 259.08)
@@ -3435,7 +3415,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 137.16) (xy 223.52 137.16)
+			(xy 205.74 137.16) (xy 236.22 137.16)
 		)
 		(stroke
 			(width 0)
@@ -3652,16 +3632,6 @@
 			(type default)
 		)
 		(uuid "2d4ef122-4d0d-5e15-b4cb-72a795b257f7")
-	)
-	(wire
-		(pts
-			(xy 223.52 134.62) (xy 236.22 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2dd460d7-3e17-51e4-9190-199b817cdb98")
 	)
 	(wire
 		(pts
@@ -3903,6 +3873,16 @@
 		)
 		(uuid "5902f520-61c8-51ec-a35b-8a44f5cf2f0e")
 	)
+	(bus
+		(pts
+			(xy 238.76 137.16) (xy 238.76 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a77f97a-c32b-547e-bb49-ce7d530a7f4c")
+	)
 	(wire
 		(pts
 			(xy 274.32 127) (xy 274.32 129.54)
@@ -3935,7 +3915,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 139.7) (xy 223.52 139.7)
+			(xy 205.74 139.7) (xy 236.22 139.7)
 		)
 		(stroke
 			(width 0)
@@ -4295,7 +4275,7 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 134.62) (xy 223.52 134.62)
+			(xy 205.74 134.62) (xy 236.22 134.62)
 		)
 		(stroke
 			(width 0)
@@ -4395,16 +4375,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 137.16) (xy 236.22 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac458e75-8835-5af2-9ce3-3b3084fa84d9")
-	)
-	(wire
-		(pts
 			(xy 254 142.24) (xy 259.08 142.24)
 		)
 		(stroke
@@ -4442,6 +4412,16 @@
 			(type default)
 		)
 		(uuid "b08e9ffd-17b4-585f-9050-0d8aae561880")
+	)
+	(bus
+		(pts
+			(xy 238.76 152.4) (xy 243.84 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b81e10c1-713a-5f48-95aa-3fc89769333e")
 	)
 	(wire
 		(pts
@@ -4725,16 +4705,6 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 139.7) (xy 236.22 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8e0eb01-f10c-50b3-8f91-2709d6c136e6")
-	)
-	(wire
-		(pts
 			(xy 427.99 254) (xy 439.42 254)
 		)
 		(stroke
@@ -4859,7 +4829,7 @@
 		(at 193.04 259.08 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -4903,7 +4873,7 @@
 		(at 91.44 116.84 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -4969,7 +4939,7 @@
 		(at 142.24 105.41 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -4991,7 +4961,7 @@
 		(at 346.71 261.62 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5013,7 +4983,7 @@
 		(at 91.44 127 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5035,7 +5005,7 @@
 		(at 171.45 129.54 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -5057,7 +5027,7 @@
 		(at 25.4 142.24 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -5145,7 +5115,7 @@
 		(at 171.45 111.76 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -5211,7 +5181,7 @@
 		(at 29.21 284.48 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5233,7 +5203,7 @@
 		(at 344.17 254 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5255,7 +5225,7 @@
 		(at 27.94 281.94 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5277,7 +5247,7 @@
 		(at 426.72 256.54 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5321,7 +5291,7 @@
 		(at 91.44 129.54 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5365,7 +5335,7 @@
 		(at 91.44 124.46 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5387,7 +5357,7 @@
 		(at 187.96 254 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -5453,7 +5423,7 @@
 		(at 335.28 251.46 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5541,7 +5511,7 @@
 		(at 209.55 104.14 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5585,7 +5555,7 @@
 		(at 209.55 144.78 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5695,7 +5665,7 @@
 		(at 91.44 121.92 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5893,7 +5863,7 @@
 		(at 271.78 307.34 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5937,7 +5907,7 @@
 		(at 426.72 261.62 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -5959,7 +5929,7 @@
 		(at 91.44 119.38 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6003,7 +5973,7 @@
 		(at 265.43 312.42 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -6157,7 +6127,7 @@
 		(at 187.96 281.94 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6201,7 +6171,7 @@
 		(at 427.99 254 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6311,7 +6281,7 @@
 		(at 504.19 254 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -6399,7 +6369,7 @@
 		(at 91.44 134.62 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6443,7 +6413,7 @@
 		(at 171.45 134.62 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right bottom)
 		)
@@ -6487,7 +6457,7 @@
 		(at 91.44 132.08 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6597,7 +6567,7 @@
 		(at 267.97 254 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6619,7 +6589,7 @@
 		(at 209.55 109.22 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -6729,7 +6699,7 @@
 		(at 190.5 307.34 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left bottom)
 		)
@@ -11049,7 +11019,7 @@
 			(uuid "f2f812cf-7c6d-5703-aeb1-f7da5d5a7b68")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11059,7 +11029,7 @@
 			(uuid "745f4ba5-f6d1-574e-8851-587d2966bef5")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11267,7 +11237,7 @@
 			(uuid "5075a832-7723-5124-ad1f-f1650b932459")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11333,7 +11303,7 @@
 			(uuid "bb4d3f15-3efa-5b9f-b5e9-3cb3a6a0376c")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11343,7 +11313,7 @@
 			(uuid "b6f6d0c6-5ee4-5bbb-93bc-5ba4ce8a21cf")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11363,7 +11333,7 @@
 			(uuid "a45883cf-c885-5b63-adf3-fe164bebe046")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11373,7 +11343,7 @@
 			(uuid "3f3cb623-1f23-59cd-a435-1132312f85bb")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -11607,7 +11577,7 @@
 			(uuid "dcf585c8-475b-5665-9d2a-8ce6cabe7eb6")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -11663,7 +11633,7 @@
 			(uuid "9be18a30-684e-5260-a8f5-c62414a44581")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11739,7 +11709,7 @@
 			(uuid "3c98331e-d0e3-5a9d-91b8-46d6f2d6078a")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11795,7 +11765,7 @@
 			(uuid "ca98fbfe-daf2-5d2c-a178-5566d71dff35")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11805,7 +11775,7 @@
 			(uuid "94856cdc-6a55-5e2e-9e78-e87924deba4f")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify right)
 			)
@@ -11861,7 +11831,7 @@
 			(uuid "b734f9b5-7435-55b6-9384-dde399ab717c")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11871,7 +11841,7 @@
 			(uuid "5460c431-77a5-567a-8aff-b24f0250b395")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11901,7 +11871,7 @@
 			(uuid "f107d59b-f2f9-564b-9387-e3873c28c458")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11967,7 +11937,7 @@
 			(uuid "feb1fe6c-eef6-51bd-8b9f-ae5b4c7b84bf")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify left)
 			)
@@ -11977,7 +11947,7 @@
 			(uuid "084cc464-ce19-5b7f-8fab-98023ccb2d68")
 			(effects
 				(font
-					(size 1.0 1.0)
+					(size 1 1)
 				)
 				(justify right)
 			)

@@ -969,9 +969,6 @@
 			(embedded_fonts no)
 		)
 		(symbol "cryocooler:SP3422-04UTG"
-			(pin_names
-				(offset 0.508)
-			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1455,53 +1452,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(bus
-		(pts
-			(xy 22.86 81.28) (xy 27.94 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53ee8da3-43fb-5d98-a795-3e08f1e5922c")
-	)
-	(bus
-		(pts
-			(xy 27.94 73.66) (xy 27.94 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50ccd3d3-e236-5f83-915a-0b6e91b402e3")
-	)
-	(bus_entry
-		(at 30.48 71.12)
-		(size -2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06ffd491-1b5c-569c-8f56-25022dc62617")
-	)
-	(bus_entry
-		(at 30.48 73.66)
-		(size -2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4551ef9e-66fa-5846-8334-8bedccbeb9e9")
-	)
-	(bus_entry
-		(at 30.48 76.2)
-		(size -2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fea95c58-1103-5292-ba52-84457558d87b")
-	)
 	(text "PT1000 4-wire ratiometric: IDAC1 (AIN3) excites through 1k (1.5 V at 250 uA if the cable shorts), AIN1/AIN0 sense, Rref (3.9k) on REFP0/REFN0. SPI mode 1 on the main bus (CS from the decoder), internal oscillator (CLK tied low)."
 		(exclude_from_sim no)
 		(at 20 15 0)
@@ -1639,6 +1589,33 @@
 		(at 91.44 71.12)
 		(uuid "fff75400-be12-548e-b50f-11cf3229d5cd")
 	)
+	(bus_entry
+		(at 30.48 71.12)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06ffd491-1b5c-569c-8f56-25022dc62617")
+	)
+	(bus_entry
+		(at 30.48 73.66)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4551ef9e-66fa-5846-8334-8bedccbeb9e9")
+	)
+	(bus_entry
+		(at 30.48 76.2)
+		(size -2.54 2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fea95c58-1103-5292-ba52-84457558d87b")
+	)
 	(wire
 		(pts
 			(xy 203.2 73.66) (xy 210.82 73.66)
@@ -1648,16 +1625,6 @@
 			(type default)
 		)
 		(uuid "05865791-1828-565d-8dd8-0fb422fa0915")
-	)
-	(wire
-		(pts
-			(xy 43.18 71.12) (xy 45.72 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "079b105f-1fd8-5305-ad2c-cde2f65bcc8d")
 	)
 	(wire
 		(pts
@@ -1698,16 +1665,6 @@
 			(type default)
 		)
 		(uuid "0fa10d1f-ef2e-5002-8595-0b826e3f3f82")
-	)
-	(wire
-		(pts
-			(xy 43.18 73.66) (xy 45.72 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1024208f-2a45-5bb5-a7fe-5598eeb8628f")
 	)
 	(wire
 		(pts
@@ -1761,7 +1718,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 73.66) (xy 43.18 73.66)
+			(xy 30.48 73.66) (xy 45.72 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1791,7 +1748,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 76.2) (xy 43.18 76.2)
+			(xy 30.48 76.2) (xy 45.72 76.2)
 		)
 		(stroke
 			(width 0)
@@ -1839,15 +1796,25 @@
 		)
 		(uuid "4cda542c-7737-5d82-b1b9-1c712cb155b6")
 	)
-	(wire
+	(bus
 		(pts
-			(xy 43.18 76.2) (xy 45.72 76.2)
+			(xy 27.94 73.66) (xy 27.94 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "55d9699c-1b4d-5efb-aa6f-da0c3bb9b083")
+		(uuid "50ccd3d3-e236-5f83-915a-0b6e91b402e3")
+	)
+	(bus
+		(pts
+			(xy 22.86 81.28) (xy 27.94 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53ee8da3-43fb-5d98-a795-3e08f1e5922c")
 	)
 	(wire
 		(pts
@@ -1871,7 +1838,7 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 71.12) (xy 43.18 71.12)
+			(xy 30.48 71.12) (xy 45.72 71.12)
 		)
 		(stroke
 			(width 0)
@@ -2394,7 +2361,7 @@
 		(at 30.48 68.58 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right)
 		)

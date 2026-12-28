@@ -2188,91 +2188,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(bus
-		(pts
-			(xy 151.13 71.12) (xy 218.44 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54450058-36b6-5d49-9671-6ec5009cb008")
-	)
-	(bus
-		(pts
-			(xy 218.44 71.12) (xy 218.44 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c174e982-24fb-584d-a0f4-06a81ddfa323")
-	)
-	(bus
-		(pts
-			(xy 151.13 71.12) (xy 151.13 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f001d1c-5ded-55f8-901d-6e4a851eb549")
-	)
-	(bus
-		(pts
-			(xy 151.13 91.44) (xy 151.13 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2be8653d-456b-5b2b-947a-f0e7190a2d82")
-	)
-	(bus_entry
-		(at 220.98 91.44)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc1c5b4f-8e4b-5ddf-97fb-f5fb983c9bb5")
-	)
-	(bus_entry
-		(at 220.98 93.98)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fcedce9-8040-5877-b6dd-68f58a628f5a")
-	)
-	(bus_entry
-		(at 148.59 86.36)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24d42754-0a83-5109-a049-ccf0771d1c99")
-	)
-	(bus_entry
-		(at 148.59 91.44)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3f5b5c2-b7d3-5e3f-bb95-60eb7839598c")
-	)
-	(bus_entry
-		(at 148.59 93.98)
-		(size 2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b3e2f29-cfe6-5655-ac31-f44ea10be0bd")
-	)
 	(text "TSC2046 DECOUPLING CAPACITORS"
 		(exclude_from_sim no)
 		(at 190.5 154.94 0)
@@ -2455,6 +2370,51 @@
 		(at 248.92 88.9)
 		(uuid "e319a58b-3d39-5fbb-aacf-1e9dea917b4d")
 	)
+	(bus_entry
+		(at 148.59 86.36)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24d42754-0a83-5109-a049-ccf0771d1c99")
+	)
+	(bus_entry
+		(at 220.98 93.98)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fcedce9-8040-5877-b6dd-68f58a628f5a")
+	)
+	(bus_entry
+		(at 148.59 93.98)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b3e2f29-cfe6-5655-ac31-f44ea10be0bd")
+	)
+	(bus_entry
+		(at 220.98 91.44)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc1c5b4f-8e4b-5ddf-97fb-f5fb983c9bb5")
+	)
+	(bus_entry
+		(at 148.59 91.44)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3f5b5c2-b7d3-5e3f-bb95-60eb7839598c")
+	)
 	(wire
 		(pts
 			(xy 58.42 165.1) (xy 64.77 165.1)
@@ -2507,16 +2467,6 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 93.98) (xy 248.92 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "10c322d9-e527-587c-ae1e-8ba3f46dfa88")
-	)
-	(wire
-		(pts
 			(xy 233.68 116.84) (xy 248.92 116.84)
 		)
 		(stroke
@@ -2547,17 +2497,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 91.44) (xy 248.92 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f43aa2f-8207-5bda-855c-b44e7f52d4ac")
-	)
-	(wire
-		(pts
-			(xy 116.84 91.44) (xy 135.89 91.44)
+			(xy 116.84 91.44) (xy 148.59 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2574,6 +2514,16 @@
 			(type default)
 		)
 		(uuid "28baffd6-029d-5e6d-baa8-51e4de811b66")
+	)
+	(bus
+		(pts
+			(xy 151.13 91.44) (xy 151.13 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2be8653d-456b-5b2b-947a-f0e7190a2d82")
 	)
 	(wire
 		(pts
@@ -2655,6 +2605,16 @@
 		)
 		(uuid "53268be8-99c7-57a6-b7bf-cbc3b612b276")
 	)
+	(bus
+		(pts
+			(xy 151.13 71.12) (xy 218.44 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54450058-36b6-5d49-9671-6ec5009cb008")
+	)
 	(wire
 		(pts
 			(xy 64.77 165.1) (xy 71.12 165.1)
@@ -2707,7 +2667,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 93.98) (xy 135.89 93.98)
+			(xy 116.84 93.98) (xy 148.59 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2747,16 +2707,6 @@
 	)
 	(wire
 		(pts
-			(xy 135.89 91.44) (xy 148.59 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "76976b4e-f71e-53ee-8ebf-9022ecb89337")
-	)
-	(wire
-		(pts
 			(xy 109.22 106.68) (xy 109.22 109.22)
 		)
 		(stroke
@@ -2764,16 +2714,6 @@
 			(type default)
 		)
 		(uuid "7855dafd-ae89-5aff-ba2e-bb645f64c623")
-	)
-	(wire
-		(pts
-			(xy 135.89 86.36) (xy 148.59 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f3c10c3-0f62-5611-b450-d99a7048221a")
 	)
 	(wire
 		(pts
@@ -2835,9 +2775,19 @@
 		)
 		(uuid "8ef5cedd-cc86-5960-b4a4-d7acaedda8f2")
 	)
+	(bus
+		(pts
+			(xy 151.13 71.12) (xy 151.13 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f001d1c-5ded-55f8-901d-6e4a851eb549")
+	)
 	(wire
 		(pts
-			(xy 220.98 93.98) (xy 233.68 93.98)
+			(xy 220.98 93.98) (xy 248.92 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2857,7 +2807,7 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 91.44) (xy 233.68 91.44)
+			(xy 220.98 91.44) (xy 248.92 91.44)
 		)
 		(stroke
 			(width 0)
@@ -2924,6 +2874,16 @@
 			(type default)
 		)
 		(uuid "bee91964-f147-5fb9-9611-d3ef66e87a82")
+	)
+	(bus
+		(pts
+			(xy 218.44 71.12) (xy 218.44 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c174e982-24fb-584d-a0f4-06a81ddfa323")
 	)
 	(wire
 		(pts
@@ -3017,7 +2977,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 86.36) (xy 135.89 86.36)
+			(xy 116.84 86.36) (xy 148.59 86.36)
 		)
 		(stroke
 			(width 0)
@@ -3074,16 +3034,6 @@
 			(type default)
 		)
 		(uuid "fb571f49-a93e-53c8-8b96-63fd792829c9")
-	)
-	(wire
-		(pts
-			(xy 135.89 93.98) (xy 148.59 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fff721bf-9752-5717-b75d-a49945ab69e6")
 	)
 	(label "SPI_SCK"
 		(at 233.68 93.98 180)
@@ -3544,7 +3494,7 @@
 		(at 233.68 101.6 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right)
 		)
@@ -3567,7 +3517,7 @@
 		(at 233.68 99.06 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right)
 		)
@@ -3590,7 +3540,7 @@
 		(at 121.92 88.9 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left)
 		)
@@ -3613,7 +3563,7 @@
 		(at 121.92 99.06 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left)
 		)
@@ -3636,7 +3586,7 @@
 		(at 147.32 147.32 90)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left)
 		)
