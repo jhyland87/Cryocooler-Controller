@@ -126,11 +126,11 @@ def build_imu(sh, column, row):
 
 
 def build_power_led(sh, column, row):
-    """+3V3 -> 1.5k -> green LED -> ground (about 1 mA)."""
+    """+3V3 -> 50k -> green LED -> ground (about 25 uA, a dim power light)."""
     sh.note('POWER LED', column * 1.27, (row - 8) * 1.27, 1.8)
     rail_symbol(sh, '+3V3', (column, row))
     wire(sh, (column, row), (column + 3, row))
-    hres(sh, '1.5k', column + 6, row)
+    hres(sh, '50k', column + 6, row)
     wire(sh, (column + 9, row), (column + 11, row))
     led = sh.add(
         'Device:LED',

@@ -282,7 +282,7 @@ and `${KIPRJMOD}/../lib` 3D model paths. Not yet fabricated or bench tested.
 
 * **Circuit:** U1 LSM6DSOXTR in 4-wire SPI (DS12814 Mode 1). SDx and SCx to GND, OCS_Aux and SDO_Aux open. 100 nF on
   VDD (C1) and VDDIO (C2), 10 uF bulk at J1 (C3), a 10k CS pull-up (R1) so the part stays deselected while the cable
-  is unplugged, and a green power LED (D1, 1.5k R2, about 1 mA). No I2C, LDO or level shifters: it runs on the main
+  is unplugged, and a green power LED (D1, 50k R2, about 25 uA, dim on purpose). No I2C, LDO or level shifters: it runs on the main
   board's 3.3 V. A test point for each cable net, named by function. Details in `DESIGN_REVIEW.md`, "IMU board".
 * **Connector:** J1 is the same Molex 505448-0891 as J14 with the same pin map, so the cable (two 505432-series
   8-circuit housings, not in the BOM) is wired pin for pin. The pin map is on the back silk, behind J1: each pin's number above its escape via and its
