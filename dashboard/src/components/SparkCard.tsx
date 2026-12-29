@@ -1,4 +1,5 @@
 import { SparkLineChart } from '@mui/x-charts/SparkLineChart';
+import { useChartCurve } from '../hooks/useChartSmoothing';
 import Box from '@mui/material/Box';
 import LinearProgress from '@mui/material/LinearProgress';
 import Typography from '@mui/material/Typography';
@@ -10,6 +11,7 @@ import { colors } from '../theme/theme';
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function SparkCard({ label, data, color, unit, dp = 1, scale, gauge }: SparkCardProps) {
+  const curve = useChartCurve();
   // Nulls stay in the list so gaps show; MUI types the data as numbers only.
   const values = data.map((p) => p.v) as number[];
   const hasData = data.some((p) => p.v !== null);
@@ -47,6 +49,7 @@ export function SparkCard({ label, data, color, unit, dp = 1, scale, gauge }: Sp
       {/* ── Sparkline ──────────────────────────────────────────────────── */}
       {hasData ? (
         <SparkLineChart
+          curve={curve}
           data={values}
           yAxis={scaledPointRange(data, scale)}
           height={chartHeight}

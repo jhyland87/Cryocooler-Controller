@@ -5,6 +5,9 @@
  * Commands can arrive from:
  *   - Serial (USB CDC): via service(), which feeds bytes to the line editor without blocking.
  *   - ESP-NOW: queued by the receive callback and run from espnow::service().
+ *   - Dashboard console: queued by the WebSocket handler and run from
+ *     dashboard::service() through processWebLine(), which refuses the
+ *     serial-only commands.
  *
  * Available commands (verb first: <verb> <item> [value]):
  *   start                       - Begin the cooldown process (from Off or Idle)
@@ -86,10 +89,15 @@
 #ifndef COMMANDS_H
 #define COMMANDS_H
 
+#include <stdint.h>
+
 // Forward declaration — resolved by <Arduino.h> on target, Print.h stub on native.
 class Print;
 
 namespace commands {
+
+/** Longest command line, not counting the terminator. */
+constexpr uint8_t LINE_MAX_CHARS = 80;
 
 /** Initialise the line editor and prompt state.  Call after Serial.begin(). */
 void init();
@@ -128,6 +136,25 @@ void consoleInput(char incomingChar);
  * @param out   Output stream for the response (Serial, stub…).
  */
 void processLine(const char* line, Print& out);
+
+/**
+ * Run one line typed into the dashboard console.  Same as processLine(), but
+ * refuses the commands that ask for a secret or a confirmation on the next
+ * line ('set wifi network', 'set dashboard password', 'set ota password',
+ * 'run ota update'), 'show wifi networks', and any line sent while the serial
+ * console has such a prompt open.  Loop task only.
+ *
+ * @param line  Null-terminated string (will not be modified).
+ * @param out   Output stream for the response.
+ */
+void processWebLine(const char* line, Print& out);
+
+/**
+ * Print the commands processWebLine() accepts as a JSON array of
+ * {"name", "help"} objects, for the dashboard console's autocomplete.
+ * Reads only the constant command table, so any task may call it.
+ */
+void printWebCommandsJson(Print& out);
 
 } // namespace commands
 

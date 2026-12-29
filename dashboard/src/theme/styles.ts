@@ -499,6 +499,13 @@ export const collapsibleHeader: SxProps<Theme> = {
   '&:hover': { bgcolor: `color-mix(in srgb, ${colors.primary.dark} 85%, ${colors.primary.main})` },
 };
 
+/** Title-bar controls, pushed to the right beside the collapse toggle. */
+export const collapsibleActions: SxProps<Theme> = {
+  ml: 'auto',
+  mr: 1,
+  cursor: 'default',
+};
+
 export const collapsibleToggle: SxProps<Theme> = {
   p: 0.25,
   color: 'text.disabled',
@@ -531,6 +538,18 @@ export const consoleLiveChip: SxProps<Theme> = {
   '&:hover': { bgcolor: `color-mix(in srgb, ${colors.primary.main} 20%, transparent)` },
 };
 
+/** Autocomplete on/off chip; outlined and muted when off. */
+export const consoleAutocompleteChip = (on: boolean): SxProps<Theme> => (on ? consoleLiveChip : {
+  height: 18,
+  fontSize: '0.6rem',
+  cursor: 'pointer',
+  bgcolor: 'transparent',
+  color: 'text.disabled',
+  border: '1px solid',
+  borderColor: 'divider',
+  '&:hover': { bgcolor: 'action.hover' },
+});
+
 export const consoleClearBtn: SxProps<Theme> = {
   p: 0.5,
   color: 'text.disabled',
@@ -550,6 +569,101 @@ export const consoleTerminal = (fill: boolean): SxProps<Theme> => ({
   '&::-webkit-scrollbar-thumb': { backgroundColor: colors.terminal.thumb, borderRadius: 3 },
   '&::-webkit-scrollbar-track': { backgroundColor: 'transparent' },
 });
+
+/** Small command buttons in a panel's dark title bar. */
+export const commandButtonRow: SxProps<Theme> = {
+  display: 'flex',
+  gap: 0.75,
+  color: 'common.white',
+  // Lighter status colours, as in the app bar, to read on the dark bar.
+  '--mui-palette-success-main': colors.success.light,
+  '--mui-palette-success-mainChannel': colors.success.lightChannel,
+  '--mui-palette-warning-main': colors.warning.light,
+  '--mui-palette-warning-mainChannel': colors.warning.lightChannel,
+  '--mui-palette-error-main': colors.error.light,
+  '--mui-palette-error-mainChannel': colors.error.lightChannel,
+  '& .MuiButton-root': { minWidth: 0, px: 1, py: 0, fontSize: '0.62rem', lineHeight: 1.9 },
+  '& .MuiButton-root.Mui-disabled': { color: onNavy(58), borderColor: onNavy(26) },
+};
+
+/** Holds the input row and anchors the suggestions that float above it. */
+export const consoleInputArea: SxProps<Theme> = {
+  position: 'relative',
+};
+
+/** Autocomplete suggestions, floating over the bottom of the terminal. */
+export const consoleSuggestions: SxProps<Theme> = {
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  bottom: '100%',
+  zIndex: 1,
+  border: '1px solid',
+  borderColor: 'divider',
+  boxShadow: 3,
+  py: 0.5,
+  maxHeight: 168,
+  overflowY: 'auto',
+  bgcolor: colors.terminal.bg,
+  borderRadius: 1,
+  fontFamily: '"Fira Code", "Cascadia Code", "JetBrains Mono", "Consolas", monospace',
+  fontSize: '0.72rem',
+};
+
+export const consoleSuggestion = (selected: boolean): SxProps<Theme> => ({
+  display: 'flex',
+  gap: 2,
+  px: '14px',
+  py: '2px',
+  cursor: 'pointer',
+  bgcolor: selected ? 'action.selected' : 'transparent',
+  '&:hover': { bgcolor: 'action.hover' },
+});
+
+export const consoleSuggestionName: SxProps<Theme> = {
+  color: colors.terminal.text,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  flexShrink: 0,
+  minWidth: '26ch',
+};
+
+export const consoleSuggestionHelp: SxProps<Theme> = {
+  color: colors.terminal.muted,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+};
+
+/** Command input row under the terminal. */
+export const consoleInputRow: SxProps<Theme> = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 1,
+  mt: 1,
+  px: '14px',
+  py: '4px',
+  bgcolor: colors.terminal.bg,
+  borderRadius: 1,
+  fontFamily: '"Fira Code", "Cascadia Code", "JetBrains Mono", "Consolas", monospace',
+  fontSize: '0.72rem',
+};
+
+export const consolePrompt: SxProps<Theme> = {
+  color: colors.terminal.muted,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  userSelect: 'none',
+};
+
+export const consoleInput: SxProps<Theme> = {
+  flex: 1,
+  color: colors.terminal.text,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+};
 
 /** Console panel body; stretches to its parent when `fill` is set. */
 export const consoleRoot = (fill: boolean): SxProps<Theme> => (

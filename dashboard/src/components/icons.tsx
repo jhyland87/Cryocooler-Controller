@@ -26,6 +26,7 @@ export const ConsoleIcon = outlineIcon('M3 5h18v14H3z M7 9l3 3-3 3 M12 15h5');
 export const LightModeIcon = outlineIcon('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M19 5l-1.5 1.5 M6.5 17.5 5 19');
 export const DarkModeIcon = outlineIcon('M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z');
 export const SystemModeIcon = outlineIcon('M3 5h18v11H3z M9 20h6 M12 16v4');
+export const SmoothCurveIcon = outlineIcon('M3 17c4 0 4-10 9-10s5 10 9 10');
 export const CollapseIcon = outlineIcon('M14 6l-6 6 6 6');
 export const ExpandIcon = outlineIcon('M10 6l6 6-6 6');
 export const CheckIcon = outlineIcon('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M8 12l3 3 5-6');

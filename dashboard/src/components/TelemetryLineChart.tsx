@@ -4,6 +4,7 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { useMemo, useState, useCallback } from 'preact/hooks';
 import type { DataPoint } from '../types/telemetry';
+import { useChartCurve } from '../hooks/useChartSmoothing';
 import type { ChartOverlay, ChartSeries, TelemetryLineChartProps } from '../types/components';
 import { useContainerWidth, calcTickStep } from '../hooks/useContainerWidth';
 import { createTimeFormatter } from '../utils/formatters';
@@ -105,6 +106,7 @@ function RangeOverlay({ overlays, xMin, xMax }: RangeOverlayProps) {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, nowMs, unit, scale, height = DEFAULT_HEIGHT }: TelemetryLineChartProps) {
+  const curve = useChartCurve();
   const [containerRef, containerWidth] = useContainerWidth<HTMLDivElement>();
   const [hidden, setHidden] = useState<Set<string>>(() => new Set());
 
@@ -153,7 +155,7 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, n
     data:     s.data.map((p) => p.v),
     color:    s.color,
     showMark: false,
-    curve:    'linear' as const,
+    curve,
     id:       s.label.replace(/[^a-zA-Z0-9]/g, '_'),
   }));
 

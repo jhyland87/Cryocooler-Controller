@@ -857,6 +857,61 @@ void test_sc_network_name_is_never_echoed() {
 }
 
 // ---------------------------------------------------------------------------
+// dashboard console (processWebLine)
+// ---------------------------------------------------------------------------
+
+void test_sc_web_line_runs_an_ordinary_command() {
+    resetAll();
+    Print output;
+    serial_commands::processWebLine("  show status", output);
+    TEST_ASSERT_TRUE(output.contains("Received > show status"));
+    TEST_ASSERT_FALSE(output.contains("[ERR]"));
+}
+
+void test_sc_web_line_refuses_secret_commands() {
+    resetAll();
+    Print output;
+    serial_commands::processWebLine("set dashboard password", output);
+    serial_commands::processWebLine("set ota password", output);
+    serial_commands::processWebLine("set wifi network HomeNet", output);
+    TEST_ASSERT_TRUE(output.contains("'set dashboard password' is only available on the USB serial console"));
+    TEST_ASSERT_TRUE(output.contains("'set ota password' is only available"));
+    TEST_ASSERT_TRUE(output.contains("'set wifi network' is only available"));
+    TEST_ASSERT_FALSE(output.contains("HomeNet"));
+
+    // No prompt was opened: the next serial line is a command, not a password.
+    Print next;
+    serial_commands::processLine("show status", next);
+    TEST_ASSERT_TRUE(next.contains("Received > show status"));
+    TEST_ASSERT_EQUAL_STRING("", web_auth_stub::dashboardPassword());
+}
+
+void test_sc_web_line_never_answers_a_serial_prompt() {
+    resetAll();
+    Print output;
+    serial_commands::processLine("set dashboard password", output);
+    serial_commands::processWebLine("web-guess", output);
+    TEST_ASSERT_TRUE(output.contains("web command not run"));
+    TEST_ASSERT_FALSE(output.contains("web-guess"));
+    TEST_ASSERT_EQUAL_STRING("", web_auth_stub::dashboardPassword());
+
+    // The prompt is still the serial console's to answer.
+    serial_commands::processLine("s3cret-dash", output);
+    TEST_ASSERT_EQUAL_STRING("s3cret-dash", web_auth_stub::dashboardPassword());
+}
+
+void test_sc_web_command_list_leaves_out_serial_only_commands() {
+    Print output;
+    serial_commands::printWebCommandsJson(output);
+    TEST_ASSERT_TRUE(output.contains("{\"name\":\"show status\",\"help\":\""));
+    TEST_ASSERT_TRUE(output.contains("\"name\":\"clear fault\""));
+    TEST_ASSERT_FALSE(output.contains("set dashboard password"));
+    TEST_ASSERT_FALSE(output.contains("set ota password"));
+    TEST_ASSERT_FALSE(output.contains("set wifi network"));
+    TEST_ASSERT_FALSE(output.contains("show wifi networks"));
+}
+
+// ---------------------------------------------------------------------------
 // Entry point called by the shared test runner in test_state_machine.cpp
 // ---------------------------------------------------------------------------
 
@@ -951,6 +1006,10 @@ void run_serial_command_tests() {
     RUN_TEST(test_sc_password_status_never_prints_a_password);
     RUN_TEST(test_wifi_passphrase_length_limits);
     RUN_TEST(test_sc_network_name_is_never_echoed);
+    RUN_TEST(test_sc_web_line_runs_an_ordinary_command);
+    RUN_TEST(test_sc_web_line_refuses_secret_commands);
+    RUN_TEST(test_sc_web_line_never_answers_a_serial_prompt);
+    RUN_TEST(test_sc_web_command_list_leaves_out_serial_only_commands);
 
     // line editor front end
     RUN_TEST(test_console_command_runs_on_enter);

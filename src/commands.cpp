@@ -4,6 +4,7 @@
  *
  * processLine() is transport-agnostic: it accepts any Print& as the response
  * sink, so the command table can be driven by serial input or unit tests.
+ * processWebLine() is its front door for the dashboard console.
  *
  * service() reads Serial without blocking and feeds each byte to consoleInput(),
  * where the embedded-cli line editor runs the command on Enter.
@@ -57,7 +58,7 @@ namespace commands {
 
 // ─── Prompt answer buffer ────────────────────────────────────────────────────
 
-static constexpr uint8_t maxLineLen = 80;
+static constexpr uint8_t maxLineLen = LINE_MAX_CHARS;
 
 // Holds a prompt's answer (secret or confirmation), which skips the line editor.
 static char    lineBuf[maxLineLen + 1];
@@ -1594,6 +1595,37 @@ static bool promptPending() {
 }
 
 /**
+ * Find the longest command name that starts @p line and is followed by
+ * end-of-string, space, or tab.
+ * @param nameLen  Set to the length of the matched name.
+ * @return nullptr if nothing matches.
+ */
+static const Command* findCommand(const char* line, size_t& nameLen) {
+    const Command* bestMatch = nullptr;
+    nameLen = 0;
+    for (const Command& candidate : commandMap) {
+        const size_t candidateLen = strlen(candidate.name);
+        if (candidateLen <= nameLen || strncmp(candidate.name, line, candidateLen) != 0) { continue; }
+        if (line[candidateLen] != '\0' && line[candidateLen] != ' ' && line[candidateLen] != '\t') { continue; }
+        bestMatch = &candidate;
+        nameLen   = candidateLen;
+    }
+    return bestMatch;
+}
+
+/**
+ * @return true for commands only the USB serial console may run: the ones that
+ *         open a prompt (secrets, OTA confirmation) or print only to the port.
+ */
+static bool isSerialOnly(const Command& command) {
+#ifdef ARDUINO
+    if (command.handler == handleUpdateImage) { return true; }
+#endif
+    return command.handler == handleWifiSet || command.handler == handleDashboardPassword ||
+           command.handler == handleOtaPassword || command.handler == handleWifiScan;
+}
+
+/**
  * A known verb with nothing that matches after it: list what the verb takes.
  * @return false if the first word of @p line is not a verb.
  */
@@ -1636,17 +1668,8 @@ void processLine(const char* line, Print& out) {
         return;
     }
 
-    // The longest name that fills the start of the line and is followed by
-    // end-of-string, space, or tab.
-    const Command* bestMatch   = nullptr;
     size_t         bestNameLen = 0;
-    for (const Command& candidate : commandMap) {
-        const size_t nameLen = strlen(candidate.name);
-        if (nameLen <= bestNameLen || strncmp(candidate.name, line, nameLen) != 0) { continue; }
-        if (line[nameLen] != '\0' && line[nameLen] != ' ' && line[nameLen] != '\t') { continue; }
-        bestMatch   = &candidate;
-        bestNameLen = nameLen;
-    }
+    const Command* bestMatch   = findCommand(line, bestNameLen);
 
     const char* tokenEnd = line;
     while (*tokenEnd && *tokenEnd != ' ' && *tokenEnd != '\t') { ++tokenEnd; }
@@ -1710,6 +1733,53 @@ void processLine(const char* line, Print& out) {
              "[ERR] Unknown command: '%.*s'  (type 'help')",
              static_cast<int>(tokenLen), line);
     out.println(msg);
+}
+
+void processWebLine(const char* line, Print& out) {
+    while (*line == ' ' || *line == '\t') { ++line; }
+    if (*line == '\0') { return; }
+
+    // An open prompt belongs to the serial console: a web line must not answer it.
+    if (promptPending()) {
+        out.println(F("[ERR] The serial console is waiting for an answer; web command not run"));
+        return;
+    }
+
+    size_t         nameLen = 0;
+    const Command* match   = findCommand(line, nameLen);
+    if (match != nullptr && isSerialOnly(*match)) {
+        // Name only: the arguments may hold a network name.
+        out.printf("[ERR] '%s' is only available on the USB serial console\n", match->name);
+        return;
+    }
+    processLine(line, out);
+}
+
+/** Print @p text as a JSON string, escaping quotes and backslashes. */
+static void printJsonString(const char* text, Print& out) {
+    out.print("\"");
+    for (; *text != '\0'; ++text) {
+        if (*text == '"' || *text == '\\') { out.print("\\"); }
+        const char single[2] = {*text, '\0'};
+        out.print(single);
+    }
+    out.print("\"");
+}
+
+void printWebCommandsJson(Print& out) {
+    out.print("[");
+    bool first = true;
+    for (const Command& command : commandMap) {
+        if (isSerialOnly(command)) { continue; }
+        if (!first) { out.print(","); }
+        first = false;
+        out.print("{\"name\":");
+        printJsonString(command.name, out);
+        out.print(",\"help\":");
+        printJsonString(command.help, out);
+        out.print("}");
+    }
+    out.print("]");
 }
 
 void init() {

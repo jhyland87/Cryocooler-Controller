@@ -24,6 +24,7 @@
 #include <ArduinoJson.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#include <freertos/queue.h>
 #include <ESPmDNS.h>
 #include "dashboard.h"
 #include "config.h"
@@ -35,6 +36,7 @@
 #include "state_machine.h"
 #include "wifi_credentials.h"
 #include "web_auth.h"
+#include "commands.h"
 
 static LogStream _Log = Log.createChildLogger("dashboard");
 // AsyncWebSocket is included via ESPAsyncWebServer.h
@@ -57,6 +59,9 @@ static constexpr uint32_t   broadcastIntervalMs = 1000;
 // telemetry payload is typically ~600-700 bytes; 2 KB gives comfortable
 // headroom for future field growth.
 static constexpr size_t     pbBufSize           = 2048;
+
+/// Console lines waiting for the loop task; more than this are refused.
+static constexpr UBaseType_t consoleQueueDepth  = 4;
 #endif
 
 // FreeRTOS task parameters.
@@ -110,21 +115,53 @@ static AsyncWebSocket   wsServer_("/ws");   // WebSocket endpoint for SPA
 #endif
 #if DASHBOARD_WEBSOCKET_ENABLED
 static uint8_t          pbBuf[pbBufSize];
+
+/** One command line typed into the dashboard console. */
+struct ConsoleLine {
+    char text[commands::LINE_MAX_CHARS + 1];
+};
+static QueueHandle_t    consoleQueue_ = nullptr;  ///< web server task → loop task
 #endif
 
 // ─── WebSocket event handler ──────────────────────────────────────────────────
 
 #if DASHBOARD_WEBSOCKET_ENABLED
 /**
- * Minimal WebSocket event handler.
+ * Queue a command line from the dashboard console for the loop task.
+ * A line is one whole text frame of printable ASCII; anything else is dropped.
+ */
+static void queueConsoleLine(const AwsFrameInfo* info, const uint8_t* data, size_t len) {
+    if (consoleQueue_ == nullptr) { return; }
+    if (info->opcode != WS_TEXT || !info->final || info->index != 0 || info->len != len) { return; }
+
+    while (len > 0 && (data[len - 1] == '\r' || data[len - 1] == '\n')) { --len; }
+    if (len == 0) { return; }
+    if (len > commands::LINE_MAX_CHARS) {
+        _Log.println(F("[ERR] Web command too long, not run"));
+        return;
+    }
+
+    ConsoleLine pending;
+    for (size_t charIndex = 0; charIndex < len; ++charIndex) {
+        if (data[charIndex] < ' ' || data[charIndex] > '~') { return; }
+        pending.text[charIndex] = static_cast<char>(data[charIndex]);
+    }
+    pending.text[len] = '\0';
+
+    if (xQueueSend(consoleQueue_, &pending, 0) != pdTRUE) {
+        _Log.println(F("[ERR] Web command queue full, command not run"));
+    }
+}
+
+/**
+ * WebSocket event handler.
  *
- * The ESP32 SPA dashboard connects here (ws://hostname/ws) and receives
- * Protobuf telemetry pushes at 1 Hz.  Incoming data from the browser is
- * accepted but ignored — control goes through the USB serial command
- * interface or the HTTP /api/* endpoints.
+ * The SPA dashboard connects here (ws://hostname/ws) and receives Protobuf
+ * telemetry pushes at 1 Hz.  A text frame from the browser is a console
+ * command line; binary frames are ignored.
  */
 static void onWsEvent(AsyncWebSocket* /*srv*/, AsyncWebSocketClient* client,
-                      AwsEventType type, void* /*arg*/, uint8_t* /*data*/, size_t /*len*/) {
+                      AwsEventType type, void* arg, uint8_t* data, size_t len) {
     switch (type) {
         case WS_EVT_CONNECT:
             // On a slow link, drop frames for this client instead of closing
@@ -138,6 +175,9 @@ static void onWsEvent(AsyncWebSocket* /*srv*/, AsyncWebSocketClient* client,
             break;
         case WS_EVT_ERROR:
             _Log.printf("WS client %u error\n", client->id());
+            break;
+        case WS_EVT_DATA:
+            queueConsoleLine(static_cast<const AwsFrameInfo*>(arg), data, len);
             break;
         default:
             break;
@@ -572,7 +612,16 @@ bool isEnabled() { return enabled_; }
  * No-op: the dashboard task manages its own schedule.
  * Kept so call sites in loop() compile without changes.
  */
-module::ServiceStatus service() { return module::MODULE_SERVICE_SKIPPED; }
+module::ServiceStatus service() {
+#if DASHBOARD_WEBSOCKET_ENABLED
+    // One dashboard console line per tick, here on the loop task.
+    ConsoleLine pending;
+    if (consoleQueue_ != nullptr && xQueueReceive(consoleQueue_, &pending, 0) == pdTRUE) {
+        commands::processWebLine(pending.text, Log);
+    }
+#endif
+    return module::MODULE_SERVICE_SKIPPED;
+}
 
 // ─── init() ──────────────────────────────────────────────────────────────────
 
@@ -731,6 +780,14 @@ bool setupServer() {
         request->send(200, "application/json", faultBuf);
     });
 
+    // GET /api/commands — commands the dashboard console may send, for autocomplete.
+    httpServer.on("/api/commands", HTTP_GET, [](AsyncWebServerRequest* request) {
+        if (!web_auth::allowDashboard(request)) return;
+        AsyncResponseStream* response = request->beginResponseStream("application/json");
+        commands::printWebCommandsJson(*response);
+        request->send(response);
+    });
+
     // OTA firmware-update endpoint (GET /ota — upload form, POST /ota — flash).
     // Registered here so it shares the same AsyncWebServer instance and port.
     ota::registerRoutes(httpServer);
@@ -741,6 +798,10 @@ bool setupServer() {
 #if DASHBOARD_WEBSOCKET_ENABLED
     // WebSocket endpoint for the Preact SPA dashboard.
     // Browsers connect to ws://<hostname>/ws and receive 1 Hz flat JSON pushes.
+    consoleQueue_ = xQueueCreate(consoleQueueDepth, sizeof(ConsoleLine));
+    if (consoleQueue_ == nullptr) {
+        _Log.println(F("Failed to allocate the console queue; web console input is off"));
+    }
     wsServer_.onEvent(onWsEvent);
     // The browser sends the session cookie on the handshake, same as any request.
     wsServer_.handleHandshake(web_auth::hasDashboardAccess);

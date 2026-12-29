@@ -7,7 +7,7 @@ import * as sx from '../theme/styles';
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function CollapsiblePanel({ title, defaultExpanded = true, expanded: controlledExpanded, children }: CollapsiblePanelProps) {
+export function CollapsiblePanel({ title, defaultExpanded = true, expanded: controlledExpanded, actions, children }: CollapsiblePanelProps) {
   const [open, setOpen] = useState(controlledExpanded ?? defaultExpanded);
   const prevControlled = useRef(controlledExpanded);
 
@@ -25,6 +25,11 @@ export function CollapsiblePanel({ title, defaultExpanded = true, expanded: cont
         <Typography variant="subtitle2" sx={sx.panelTitle}>
           {title}
         </Typography>
+        {actions && (
+          <Box onClick={(ev: MouseEvent) => ev.stopPropagation()} sx={sx.collapsibleActions}>
+            {actions}
+          </Box>
+        )}
         <IconButton size="small" sx={sx.collapsibleToggle}>
           {open ? '▲' : '▼'}
         </IconButton>

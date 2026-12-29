@@ -1,4 +1,5 @@
 import { SparkLineChart } from '@mui/x-charts/SparkLineChart';
+import { useChartCurve } from '../hooks/useChartSmoothing';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import type { MultiSparkCardProps } from '../types/components';
@@ -8,6 +9,7 @@ import { scaledPointRange } from '../utils/axisScale';
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function MultiSparkCard({ label, series, unit, dp = 1, scale }: MultiSparkCardProps) {
+  const curve = useChartCurve();
   return (
     <Box sx={sx.sparkCardRoot}>
       {/* ── Header ────────────────────────────────────────────────────────── */}
@@ -43,6 +45,7 @@ export function MultiSparkCard({ label, series, unit, dp = 1, scale }: MultiSpar
           return (
             <Box key={s.label} sx={sx.overlayLayer(i === 0)}>
               <SparkLineChart
+                curve={curve}
                 data={values}
                 yAxis={scaledPointRange(s.data, scale)}
                 height={60}

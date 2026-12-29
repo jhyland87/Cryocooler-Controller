@@ -28,9 +28,10 @@ namespace dashboard {
 module::InitStatus init();
 
 /**
- * No-op compatibility stub — the dashboard task is self-scheduling.
- * Safe (and harmless) to call from loop() on every tick.
- * @return SERVICE_SKIPPED always (work is done by the FreeRTOS task).
+ * Run one queued dashboard console line, if any.  Call from loop() every
+ * tick: commands may only run on the loop task.  Everything else the
+ * dashboard does is on its own FreeRTOS task.
+ * @return SERVICE_SKIPPED always.
  */
 module::ServiceStatus service();
 
@@ -99,7 +100,7 @@ void serviceWifiLink();
 
 struct Module : ModuleBase<Module> {
     static module::InitStatus    init()    { return _initStatus    = dashboard::init(); }
-    /** No-op: the FreeRTOS task self-schedules.  Call from loop() harmlessly. */
+    /** Runs a queued dashboard console line; the FreeRTOS task does the rest. */
     static module::ServiceStatus service() { return _serviceStatus = dashboard::service(); }
     static void enable()                   { dashboard::enable(); }
     static void disable()                  { dashboard::disable(); }

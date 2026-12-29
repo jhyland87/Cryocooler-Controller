@@ -12,6 +12,8 @@ paths:
   keeps moving and the trace ends.
 - **Missing data is a gap.** A sensor that sent nothing for a period shows an empty
   stretch on its chart. Don't join across it, interpolate, or hold the last value.
+  The header's smooth-lines setting (`useChartSmoothing`) only changes the line shape
+  between real samples (`monotoneX`, no overshoot); it must never bridge a gap.
 - **No default values.** A reading with no data shows `N/A` or `-`, never `0` or any
   other stand-in, unless the user says otherwise for that reading. Proto3 scalars
   decode as `0` when absent, so use the presence flag (e.g. `cold_head.has_temp`) or
