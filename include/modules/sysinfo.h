@@ -47,7 +47,7 @@ void setLastReadings(float voltage, float current, float power);
 
 // ── CPU ───────────────────────────────────────────────────────────────────────
 
-float    getCpuUsagePercent();
+float    getCpuUsagePercent();   ///< CPU load in %, NAN until the estimator has a reference
 uint32_t getCpuFreqMHz();
 
 // ── Heap (internal SRAM) ──────────────────────────────────────────────────────

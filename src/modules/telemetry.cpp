@@ -321,7 +321,6 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("system.voltage_vdc",     "%.2f", sysinfo::getVoltage())
             .field("system.current_a",    "%.2f", sysinfo::getCurrent())
             .field("system.power_w",      "%.2f", sysinfo::getPower())
-            .field("system.cpu_usage_percent", "%.2f", sysinfo::getCpuUsagePercent())
             .field("system.cpu_freq_mhz", "%.2f", sysinfo::getCpuFreqMHz())
             .field("system.total_heap_bytes", "%.2f", sysinfo::getTotalHeapBytes())
             .field("system.free_heap_bytes", "%.2f", sysinfo::getFreeHeapBytes())
@@ -334,6 +333,12 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("system.uptime_ms", "%.2f", sysinfo::getUptimeMs())
             .field("system.num_cores", "%.2f", sysinfo::getNumCores())
             .field("system.chip_model", "%s", sysinfo::getChipModel());
+        // CPU usage has no value until the estimator has a reference.
+        if (isnan(sysinfo::getCpuUsagePercent())) {
+            frame.field("system.cpu_usage_percent", "%s", "");
+        } else {
+            frame.field("system.cpu_usage_percent", "%.2f", sysinfo::getCpuUsagePercent());
+        }
     } else {
         frame
             .field("system.voltage_v",     "%s", "")

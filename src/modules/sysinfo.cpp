@@ -33,7 +33,7 @@ static float current = 0.0f;
 static float power   = 0.0f;
 
 // ── CPU usage tracking ──────────────────────────────────────────────────────
-static float              cpuUsage            = 0.0f;
+static float              cpuUsage            = NAN;   // no value until first measured
 static volatile uint32_t  idleCountCore0      = 0;
 static volatile uint32_t  idleCountCore1      = 0;
 static uint32_t           prevIdleTotal       = 0;
@@ -62,6 +62,8 @@ static void updateCpuUsage() {
 
     if (delta > maxIdleDeltaPerSec) {
         maxIdleDeltaPerSec = delta;
+        // Until a sample falls below the reference it only calibrates; it would read 0 %.
+        if (isnan(cpuUsage)) return;
     }
 
     if (maxIdleDeltaPerSec > 0) {
