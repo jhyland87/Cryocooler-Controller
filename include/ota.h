@@ -24,7 +24,7 @@
  *      which internally calls esp_ota_write() into the inactive OTA slot.
  *   3. On completion, Update.end(true) calls esp_ota_set_boot_partition() to
  *      mark the new image as the boot target.
- *   4. A FreeRTOS reboot task fires 500 ms after the HTTP response is sent,
+ *   4. A FreeRTOS reboot task fires 2 s after the HTTP response is sent,
  *      giving the browser time to receive the "Rebooting…" message.
  *   5. On the next boot the new firmware runs from the previously-inactive slot.
  *
