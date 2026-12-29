@@ -535,7 +535,7 @@ void enableMock(float tempC) {
     // If the module hasn't initialised successfully yet (e.g. ADS1220 absent),
     // run init() now — it will short-circuit through initRTD()'s mock branch and
     // set _initStatus = SUCCESS.  This means the caller never needs a separate
-    // reinit command just to enable the cold-head mock.
+    // 'run reinit' just to enable the cold-head mock.
     if (Module::getInitStatus() != module::MODULE_INIT_SUCCESS) {
         Module::init();
     }
@@ -544,7 +544,7 @@ void enableMock(float tempC) {
 
 void disableMock() {
     sLocalMockEnabled = false;
-    _Log.println(F("Local RTD mock disabled - will use real ADS1220 after next reinit"));
+    _Log.println(F("Local RTD mock disabled - will use real ADS1220 after the next 'run reinit'"));
 }
 
 bool isMockEnabled() {

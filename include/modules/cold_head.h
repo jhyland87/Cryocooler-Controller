@@ -174,11 +174,11 @@ TrackingMonitor<float>::State getTemperatureTrackingState();
 // normally on real hardware.
 //
 // Typical use (probe not yet installed):
-//   mock coldhead 26.85  — enable at 26.85°C (room temperature)
-//   reinit               — cold_head init bypasses ADS1220 hardware
-//   start                — rest of system runs normally
-//   mock coldhead -188.15 — adjust temperature at any time, even while running
-//   mock coldhead off    — disable; next reinit uses real probe
+//   set mock coldhead 26.85   — enable at 26.85°C (room temperature)
+//   run reinit                — cold_head init bypasses ADS1220 hardware
+//   start                     — rest of system runs normally
+//   set mock coldhead -188.15 — adjust temperature at any time, even while running
+//   set mock coldhead off     — disable; next 'run reinit' uses real probe
 // ---------------------------------------------------------------------------
 
 /**

@@ -66,15 +66,15 @@ void test_sc_unknown_command_returns_error() {
 void test_sc_command_with_leading_whitespace() {
     resetAll();
     Print output;
-    serial_commands::processLine("  status", output);
+    serial_commands::processLine("  show status", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
 }
 
 void test_sc_command_with_trailing_garbage_still_matches() {
-    // Parser only matches on the first token, so "status blah" == "status".
+    // The longest matching name runs and the rest is its argument, so "status blah" == "show status".
     resetAll();
     Print output;
-    serial_commands::processLine("status blah blah", output);
+    serial_commands::processLine("show status blah blah", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
 }
 
@@ -185,20 +185,20 @@ void test_sc_off_when_already_off_returns_error() {
 }
 
 // ---------------------------------------------------------------------------
-// status
+// show status
 // ---------------------------------------------------------------------------
 
 void test_sc_status_returns_ok() {
     resetAll();
     Print output;
-    serial_commands::processLine("status", output);
+    serial_commands::processLine("show status", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
 }
 
 void test_sc_status_contains_state_name() {
     resetAll();
     Print output;
-    serial_commands::processLine("status", output);
+    serial_commands::processLine("show status", output);
     // In Off state the state name is "Off"
     TEST_ASSERT_TRUE(output.contains("Off"));
 }
@@ -207,7 +207,7 @@ void test_sc_status_shows_running_yes_when_running() {
     resetAll();
     tick::setNowMs(100); state_machine::start();
     Print output;
-    serial_commands::processLine("status", output);
+    serial_commands::processLine("show status", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_TRUE(output.contains("yes"));
 }
@@ -215,7 +215,7 @@ void test_sc_status_shows_running_yes_when_running() {
 void test_sc_status_shows_running_no_when_stopped() {
     resetAll();
     Print output;
-    serial_commands::processLine("status", output);
+    serial_commands::processLine("show status", output);
     TEST_ASSERT_TRUE(output.contains("no"));
 }
 
@@ -231,37 +231,72 @@ void test_sc_help_lists_all_commands() {
     TEST_ASSERT_TRUE(output.contains("start"));
     TEST_ASSERT_TRUE(output.contains("stop"));
     TEST_ASSERT_TRUE(output.contains("off"));
-    TEST_ASSERT_TRUE(output.contains("status"));
-    TEST_ASSERT_TRUE(output.contains("board"));
+    TEST_ASSERT_TRUE(output.contains("show status"));
+    TEST_ASSERT_TRUE(output.contains("show board"));
     TEST_ASSERT_TRUE(output.contains("help"));
 }
 
+/** Every entry `help` prints starts with a verb; `help` itself is the exception. */
+void test_sc_help_entries_start_with_a_verb() {
+    static const char* const allowedWords[] = {"start", "stop", "off", "reboot", "shutdown", "show", "set",
+                                               "enable", "disable", "clear", "run", "help"};
+    resetAll();
+    Print output;
+    serial_commands::processLine("help", output);
+    TEST_ASSERT_LESS_THAN_UINT32(Print::kCapacity - 1, output.length());  // nothing truncated
+
+    // Entries are the lines indented by two spaces.
+    size_t entryCount = 0;
+    for (const char* entry = strstr(output.str(), "\n  "); entry != nullptr; entry = strstr(entry + 1, "\n  ")) {
+        const char*  word    = entry + 3;
+        const size_t wordLen = strcspn(word, " \n");
+        bool isAllowed = false;
+        for (const char* allowedWord : allowedWords) {
+            if (strlen(allowedWord) == wordLen && strncmp(word, allowedWord, wordLen) == 0) { isAllowed = true; }
+        }
+        TEST_ASSERT_TRUE_MESSAGE(isAllowed, word);
+        ++entryCount;
+    }
+    TEST_ASSERT_GREATER_THAN_UINT32(0, entryCount);
+}
+
+void test_sc_bare_or_unknown_item_prints_verb_usage() {
+    static const char* const lines[] = {"show", "show bogus"};
+    for (const char* line : lines) {
+        resetAll();
+        Print output;
+        serial_commands::processLine(line, output);
+        TEST_ASSERT_TRUE_MESSAGE(output.contains("[ERR] Usage: show <item>, one of:"), line);
+        TEST_ASSERT_TRUE_MESSAGE(output.contains("show status"), line);
+    }
+}
+
 // ---------------------------------------------------------------------------
-// board
+// show board
 // ---------------------------------------------------------------------------
 
 void test_sc_board_returns_ok() {
     resetAll();
     Print output;
-    serial_commands::processLine("board", output);
+    serial_commands::processLine("show board", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
 }
 
 // ---------------------------------------------------------------------------
-// summary
+// show summary
 // ---------------------------------------------------------------------------
 
 void test_sc_summary_returns_ok() {
     resetAll();
     Print output;
-    serial_commands::processLine("summary", output);
+    serial_commands::processLine("show summary", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
 }
 
 void test_sc_summary_contains_state_name() {
     resetAll();
     Print output;
-    serial_commands::processLine("summary", output);
+    serial_commands::processLine("show summary", output);
     // In Off state the machine reports "Off"
     TEST_ASSERT_TRUE(output.contains("Off"));
 }
@@ -270,7 +305,7 @@ void test_sc_summary_shows_running_status() {
     resetAll();
     tick::setNowMs(100); state_machine::start();
     Print output;
-    serial_commands::processLine("summary", output);
+    serial_commands::processLine("show summary", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_TRUE(output.contains("yes"));  // running: yes
 }
@@ -279,18 +314,18 @@ void test_sc_help_lists_summary() {
     resetAll();
     Print output;
     serial_commands::processLine("help", output);
-    TEST_ASSERT_TRUE(output.contains("summary"));
+    TEST_ASSERT_TRUE(output.contains("show summary"));
 }
 
 // ---------------------------------------------------------------------------
-// telemetry on / off
+// enable / disable telemetry
 // ---------------------------------------------------------------------------
 
 void test_sc_telemetry_off_disables() {
     resetAll();
     TEST_ASSERT_TRUE(telemetry::isEnabled());
     Print output;
-    serial_commands::processLine("telemetry off", output);
+    serial_commands::processLine("disable telemetry", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_FALSE(telemetry::isEnabled());
 }
@@ -299,7 +334,7 @@ void test_sc_telemetry_on_enables() {
     resetAll();
     telemetry::disable();  // start disabled
     Print output;
-    serial_commands::processLine("telemetry on", output);
+    serial_commands::processLine("enable telemetry", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_TRUE(telemetry::isEnabled());
 }
@@ -308,25 +343,25 @@ void test_sc_telemetry_off_idempotent() {
     // Disabling twice should not error.
     resetAll();
     Print output;
-    serial_commands::processLine("telemetry off", output);
+    serial_commands::processLine("disable telemetry", output);
     output.reset();
-    serial_commands::processLine("telemetry off", output);
+    serial_commands::processLine("disable telemetry", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_FALSE(telemetry::isEnabled());
 }
 
 // ---------------------------------------------------------------------------
-// telemetry serial on / off
+// enable / disable telemetry serial
 // ---------------------------------------------------------------------------
 
 void test_sc_telemetry_serial_on_enables() {
     resetAll();
     telemetry::disableSerial();
     Print output;
-    serial_commands::processLine("telemetry serial on", output);
+    serial_commands::processLine("enable telemetry serial", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_TRUE(telemetry::isSerialEnabled());
-    // Must not be swallowed by the shorter "telemetry on" command.
+    // Must not be swallowed by the shorter "enable telemetry" command.
     TEST_ASSERT_TRUE(telemetry::isEnabled());
 }
 
@@ -334,19 +369,19 @@ void test_sc_telemetry_serial_off_disables() {
     resetAll();
     telemetry::enableSerial();
     Print output;
-    serial_commands::processLine("telemetry serial off", output);
+    serial_commands::processLine("disable telemetry serial", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_FALSE(telemetry::isSerialEnabled());
 }
 
 // ---------------------------------------------------------------------------
-// cooling fan <N>
+// set cooling fan <N>
 // ---------------------------------------------------------------------------
 
 void test_sc_cooling_fan_sets_speed() {
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan 40%", output);
+    serial_commands::processLine("set cooling fan 40%", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_EQUAL_UINT8(40u, cooling::getFanSpeed());
 }
@@ -355,7 +390,7 @@ void test_sc_cooling_fan_zero_turns_off_fan() {
     resetAll();
     cooling::setFanSpeed(75);  // pre-set non-zero
     Print output;
-    serial_commands::processLine("cooling fan 0%", output);
+    serial_commands::processLine("set cooling fan 0%", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_EQUAL_UINT8(0u, cooling::getFanSpeed());
 }
@@ -363,7 +398,7 @@ void test_sc_cooling_fan_zero_turns_off_fan() {
 void test_sc_cooling_fan_100_percent() {
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan 100%", output);
+    serial_commands::processLine("set cooling fan 100%", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_EQUAL_UINT8(100u, cooling::getFanSpeed());
 }
@@ -371,14 +406,14 @@ void test_sc_cooling_fan_100_percent() {
 void test_sc_cooling_fan_no_arg_returns_error() {
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan", output);
+    serial_commands::processLine("set cooling fan", output);
     TEST_ASSERT_TRUE(output.contains("[ERR]"));
 }
 
 void test_sc_cooling_fan_out_of_range_returns_error() {
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan 101%", output);
+    serial_commands::processLine("set cooling fan 101%", output);
     TEST_ASSERT_TRUE(output.contains("[ERR]"));
     // Fan speed must not have changed.
     TEST_ASSERT_EQUAL_UINT8(0u, cooling::getFanSpeed());
@@ -387,16 +422,16 @@ void test_sc_cooling_fan_out_of_range_returns_error() {
 void test_sc_cooling_fan_non_numeric_returns_error() {
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan abc", output);
+    serial_commands::processLine("set cooling fan abc", output);
     TEST_ASSERT_TRUE(output.contains("[ERR]"));
     TEST_ASSERT_EQUAL_UINT8(0u, cooling::getFanSpeed());
 }
 
 void test_sc_cooling_fan_does_not_match_cooling_on() {
-    // Sending "cooling fan 50%" must not accidentally trigger "cooling on".
+    // Sending "set cooling fan 50%" must not accidentally trigger "cooling on".
     resetAll();
     Print output;
-    serial_commands::processLine("cooling fan 50%", output);
+    serial_commands::processLine("set cooling fan 50%", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     // cooling::enable() sets the pump on; it should NOT have been called.
     TEST_ASSERT_FALSE(cooling::isCoolingPumpOn());
@@ -410,15 +445,15 @@ void test_sc_cooling_fan_does_not_match_cooling_on() {
 void test_sc_wifi_set_echo_hides_network_name() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
-    TEST_ASSERT_TRUE(p.contains("wifi set <hidden>"));
+    serial_commands::processLine("set wifi network MyNetwork", p);
+    TEST_ASSERT_TRUE(p.contains("set wifi network <hidden>"));
     TEST_ASSERT_FALSE(p.contains("MyNetwork"));
 }
 
 void test_sc_wifi_set_saves_and_requests_reconnect() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set My Network  ", p);
+    serial_commands::processLine("set wifi network My Network  ", p);
     TEST_ASSERT_FALSE(wifi_stub::hasSaved());  // nothing saved until the passphrase arrives
     serial_commands::processLine("correct horse", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
@@ -430,7 +465,7 @@ void test_sc_wifi_set_saves_and_requests_reconnect() {
 void test_sc_wifi_passphrase_never_printed() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
+    serial_commands::processLine("set wifi network MyNetwork", p);
     serial_commands::processLine("hunter2hunter2", p);
     TEST_ASSERT_FALSE(p.contains("hunter2"));
     TEST_ASSERT_FALSE(p.contains("MyNetwork"));
@@ -440,7 +475,7 @@ void test_sc_wifi_passphrase_is_not_run_as_a_command() {
     resetAll();
     state_machine::init();
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
+    serial_commands::processLine("set wifi network MyNetwork", p);
     serial_commands::processLine("start now please", p);
     TEST_ASSERT_FALSE(state_machine::isRunning());
     TEST_ASSERT_EQUAL_STRING("start now please", wifi_stub::savedPassphrase());
@@ -449,7 +484,7 @@ void test_sc_wifi_passphrase_is_not_run_as_a_command() {
 void test_sc_wifi_set_open_network() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set Guest", p);
+    serial_commands::processLine("set wifi network Guest", p);
     serial_commands::processLine("open", p);
     TEST_ASSERT_TRUE(wifi_stub::hasSaved());
     TEST_ASSERT_EQUAL_STRING("", wifi_stub::savedPassphrase());
@@ -458,7 +493,7 @@ void test_sc_wifi_set_open_network() {
 void test_sc_wifi_set_short_passphrase_saves_nothing() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
+    serial_commands::processLine("set wifi network MyNetwork", p);
     serial_commands::processLine("short", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     TEST_ASSERT_FALSE(p.contains("short\n"));
@@ -467,22 +502,22 @@ void test_sc_wifi_set_short_passphrase_saves_nothing() {
 
     // The prompt is over: the next line is an ordinary command again.
     p.reset();
-    serial_commands::processLine("status", p);
+    serial_commands::processLine("show status", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
 }
 
 void test_sc_wifi_set_rejects_bad_ssid() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set", p);
+    serial_commands::processLine("set wifi network", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     p.reset();
-    serial_commands::processLine("wifi set 123456789012345678901234567890123", p);  // 33
+    serial_commands::processLine("set wifi network 123456789012345678901234567890123", p);  // 33
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
 
     // No prompt was opened, so this is a command, not a passphrase.
     p.reset();
-    serial_commands::processLine("status", p);
+    serial_commands::processLine("show status", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
     TEST_ASSERT_FALSE(wifi_stub::hasSaved());
 }
@@ -490,11 +525,11 @@ void test_sc_wifi_set_rejects_bad_ssid() {
 void test_sc_wifi_set_times_out() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
+    serial_commands::processLine("set wifi network MyNetwork", p);
     stub_setMillis(60000);
-    serial_commands::processLine("status", p);
+    serial_commands::processLine("show status", p);
     TEST_ASSERT_TRUE(p.contains("timed out"));
-    TEST_ASSERT_TRUE(p.contains("Received > status"));
+    TEST_ASSERT_TRUE(p.contains("Received > show status"));
     TEST_ASSERT_FALSE(wifi_stub::hasSaved());
 }
 
@@ -502,7 +537,7 @@ void test_sc_wifi_set_reports_flash_failure() {
     resetAll();
     wifi_stub::setSaveFails(true);
     Print p;
-    serial_commands::processLine("wifi set MyNetwork", p);
+    serial_commands::processLine("set wifi network MyNetwork", p);
     serial_commands::processLine("hunter2hunter2", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     TEST_ASSERT_FALSE(wifi_stub::reloadRequested());
@@ -512,7 +547,7 @@ void test_sc_wifi_forget_erases_and_reloads() {
     resetAll();
     wifi_credentials::save("MyNetwork", "hunter2hunter2");
     Print p;
-    serial_commands::processLine("wifi forget", p);
+    serial_commands::processLine("clear wifi network", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
     TEST_ASSERT_FALSE(wifi_stub::hasSaved());
     TEST_ASSERT_TRUE(wifi_stub::reloadRequested());
@@ -521,10 +556,10 @@ void test_sc_wifi_forget_erases_and_reloads() {
 void test_sc_wifi_on_off_do_not_touch_the_boot_setting() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi off", p);
+    serial_commands::processLine("disable wifi", p);
     TEST_ASSERT_FALSE(dashboard::isWifiEnabled());
     TEST_ASSERT_TRUE(wifi_stub::onBoot());
-    serial_commands::processLine("wifi on", p);
+    serial_commands::processLine("enable wifi", p);
     TEST_ASSERT_TRUE(dashboard::isWifiEnabled());
 }
 
@@ -535,10 +570,10 @@ void test_sc_wifi_onboot_accepts_each_spelling() {
     for (size_t wordIndex = 0; wordIndex < 5; ++wordIndex) {
         resetAll();
         Print p;
-        snprintf(line, sizeof(line), "wifi onboot %s", offWords[wordIndex]);
+        snprintf(line, sizeof(line), "set wifi onboot %s", offWords[wordIndex]);
         serial_commands::processLine(line, p);
         TEST_ASSERT_FALSE_MESSAGE(wifi_stub::onBoot(), line);
-        snprintf(line, sizeof(line), "wifi onboot %s", onWords[wordIndex]);
+        snprintf(line, sizeof(line), "set wifi onboot %s", onWords[wordIndex]);
         serial_commands::processLine(line, p);
         TEST_ASSERT_TRUE_MESSAGE(wifi_stub::onBoot(), line);
         TEST_ASSERT_TRUE(dashboard::isWifiEnabled());  // the running state is untouched
@@ -548,7 +583,7 @@ void test_sc_wifi_onboot_accepts_each_spelling() {
 void test_sc_wifi_onboot_rejects_other_words() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi onboot maybe", p);
+    serial_commands::processLine("set wifi onboot maybe", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     TEST_ASSERT_TRUE(wifi_stub::onBoot());
 }
@@ -556,22 +591,22 @@ void test_sc_wifi_onboot_rejects_other_words() {
 void test_sc_wifi_onboot_without_argument_prints_setting() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi onboot off", p);
+    serial_commands::processLine("set wifi onboot off", p);
     p.reset();
-    serial_commands::processLine("wifi onboot", p);
+    serial_commands::processLine("set wifi onboot", p);
     TEST_ASSERT_TRUE(p.contains("on boot: off"));
 }
 
 void test_sc_wifi_scan_refused_while_off() {
     resetAll();
     Print p;
-    serial_commands::processLine("wifi off", p);
-    serial_commands::processLine("wifi scan", p);
+    serial_commands::processLine("disable wifi", p);
+    serial_commands::processLine("show wifi networks", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     TEST_ASSERT_FALSE(wifi_stub::scanRequested());
 
-    serial_commands::processLine("wifi on", p);
-    serial_commands::processLine("wifi scan", p);
+    serial_commands::processLine("enable wifi", p);
+    serial_commands::processLine("show wifi networks", p);
     TEST_ASSERT_TRUE(wifi_stub::scanRequested());
 }
 
@@ -582,7 +617,7 @@ void test_sc_wifi_scan_refused_while_off() {
 void test_sc_dashboard_password_is_saved_and_never_printed() {
     resetAll();
     Print p;
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     TEST_ASSERT_EQUAL_STRING("", web_auth_stub::dashboardPassword());  // not until the next line
     serial_commands::processLine("s3cret-dash", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
@@ -594,7 +629,7 @@ void test_sc_dashboard_password_none_removes_it() {
     resetAll();
     Print p;
     web_auth::setDashboardPassword("s3cret-dash");
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     serial_commands::processLine("none", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
     TEST_ASSERT_FALSE(web_auth::hasDashboardPassword());
@@ -603,10 +638,10 @@ void test_sc_dashboard_password_none_removes_it() {
 void test_sc_dashboard_password_change_ends_every_login() {
     resetAll();
     Print p;
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     serial_commands::processLine("s3cret-dash", p);
     TEST_ASSERT_EQUAL_UINT(1, web_auth_stub::sessionClears());
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     serial_commands::processLine("none", p);
     TEST_ASSERT_EQUAL_UINT(2, web_auth_stub::sessionClears());
 }
@@ -614,7 +649,7 @@ void test_sc_dashboard_password_change_ends_every_login() {
 void test_sc_dashboard_logout_ends_every_login() {
     resetAll();
     Print p;
-    serial_commands::processLine("dashboard logout", p);
+    serial_commands::processLine("clear dashboard logins", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
     TEST_ASSERT_EQUAL_UINT(1, web_auth_stub::sessionClears());
 }
@@ -622,7 +657,7 @@ void test_sc_dashboard_logout_ends_every_login() {
 void test_sc_ota_password_change_keeps_dashboard_logins() {
     resetAll();
     Print p;
-    serial_commands::processLine("ota password", p);
+    serial_commands::processLine("set ota password", p);
     serial_commands::processLine("firmware-0nly", p);
     TEST_ASSERT_EQUAL_UINT(0, web_auth_stub::sessionClears());
 }
@@ -637,7 +672,7 @@ void test_sc_ota_password_starts_at_the_default() {
 void test_sc_ota_password_is_saved_and_never_printed() {
     resetAll();
     Print p;
-    serial_commands::processLine("ota password", p);
+    serial_commands::processLine("set ota password", p);
     serial_commands::processLine("firmware-0nly", p);
     TEST_ASSERT_TRUE(p.contains("[OK]"));
     TEST_ASSERT_EQUAL_STRING("firmware-0nly", web_auth_stub::otaPassword());
@@ -649,7 +684,7 @@ void test_sc_ota_password_default_restores_it() {
     resetAll();
     Print p;
     web_auth::setOtaPassword("firmware-0nly");
-    serial_commands::processLine("ota password", p);
+    serial_commands::processLine("set ota password", p);
     serial_commands::processLine("default", p);
     TEST_ASSERT_TRUE(web_auth::isOtaPasswordDefault());
 }
@@ -663,14 +698,14 @@ void test_sc_web_password_rejects_bad_input() {
     for (const char* badPassword : badPasswords) {
         resetAll();
         Print p;
-        serial_commands::processLine("ota password", p);
+        serial_commands::processLine("set ota password", p);
         serial_commands::processLine(badPassword, p);
         TEST_ASSERT_TRUE_MESSAGE(p.contains("[ERR]"), badPassword);
         TEST_ASSERT_TRUE_MESSAGE(web_auth::isOtaPasswordDefault(), badPassword);
 
         // The prompt is over: the next line is an ordinary command again.
         p.reset();
-        serial_commands::processLine("status", p);
+        serial_commands::processLine("show status", p);
         TEST_ASSERT_TRUE(p.contains("[OK]"));
     }
 }
@@ -679,7 +714,7 @@ void test_sc_web_password_reports_flash_failure() {
     resetAll();
     web_auth_stub::setSaveFails(true);
     Print p;
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     serial_commands::processLine("s3cret-dash", p);
     TEST_ASSERT_TRUE(p.contains("[ERR]"));
     TEST_ASSERT_FALSE(web_auth::hasDashboardPassword());
@@ -688,9 +723,9 @@ void test_sc_web_password_reports_flash_failure() {
 void test_sc_web_password_prompt_times_out() {
     resetAll();
     Print p;
-    serial_commands::processLine("dashboard password", p);
+    serial_commands::processLine("set dashboard password", p);
     stub_setMillis(60000);
-    serial_commands::processLine("status", p);
+    serial_commands::processLine("show status", p);
     TEST_ASSERT_TRUE(p.contains("timed out"));
     TEST_ASSERT_FALSE(web_auth::hasDashboardPassword());
 }
@@ -699,7 +734,7 @@ void test_sc_password_status_never_prints_a_password() {
     resetAll();
     web_auth::setDashboardPassword("s3cret-dash");
     Print p;
-    serial_commands::processLine("password status", p);
+    serial_commands::processLine("show passwords", p);
     TEST_ASSERT_TRUE(p.contains("Dashboard password: set"));
     TEST_ASSERT_TRUE(p.contains("OTA password: default"));
     TEST_ASSERT_FALSE(p.contains("s3cret-dash"));
@@ -734,6 +769,94 @@ void test_wifi_passphrase_length_limits() {
 }
 
 // ---------------------------------------------------------------------------
+// Line editor (embedded-cli) front end
+// ---------------------------------------------------------------------------
+
+/** Type @p text into the console one byte at a time. */
+static void typeText(const char* text) {
+    for (const char* cursor = text; *cursor != '\0'; ++cursor) {
+        serial_commands::consoleInput(*cursor);
+    }
+}
+
+void test_console_command_runs_on_enter() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("show status");
+    TEST_ASSERT_EQUAL_UINT32(0, output.length());  // nothing until Enter
+    typeText("\r\n");
+    TEST_ASSERT_TRUE(output.contains("[commands] Received > show status"));
+    TEST_ASSERT_TRUE(output.contains("[OK]"));
+    TEST_ASSERT_TRUE(terminal.contains("show status"));  // typed characters are echoed
+}
+
+void test_console_unknown_command_reports_error() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("disable telemetry\n");
+    TEST_ASSERT_FALSE(telemetry::isEnabled());
+    output.reset();
+    typeText("frobniculate\n");
+    TEST_ASSERT_TRUE(output.contains("[ERR] Unknown command"));
+}
+
+void test_console_backspace_edits_the_line() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("disable telemetrx\by\n");
+    TEST_ASSERT_FALSE(telemetry::isEnabled());
+}
+
+void test_console_up_arrow_recalls_history() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("disable telemetry\n");
+    telemetry::enable();
+    typeText("\x1B[A\n");
+    TEST_ASSERT_FALSE(telemetry::isEnabled());
+}
+
+void test_console_tab_completes_a_verb() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("sho\tstatus\n");  // Tab adds the space after the verb
+    TEST_ASSERT_TRUE(output.contains("[commands] Received > show status"));
+}
+
+void test_console_secret_is_not_echoed_or_recalled() {
+    resetAll();
+    Print terminal;
+    Print output;
+    serial_commands::setConsoleSinks(terminal, output);
+    typeText("set dashboard password\r\n");
+    typeText("s3cret-dash\r\n");
+    TEST_ASSERT_EQUAL_STRING("s3cret-dash", web_auth_stub::dashboardPassword());
+    TEST_ASSERT_FALSE(terminal.contains("s3cret-dash"));
+    TEST_ASSERT_FALSE(output.contains("s3cret-dash"));
+    typeText("\x1B[A\x1B[A\x1B[A");  // walk back through history
+    TEST_ASSERT_FALSE(terminal.contains("s3cret-dash"));
+}
+
+void test_sc_network_name_is_never_echoed() {
+    resetAll();
+    Print output;
+    serial_commands::processLine("set wifi network HomeNet", output);
+    serial_commands::processLine("wifi set HomeNet", output);         // old name
+    serial_commands::processLine("set wifi netwrk HomeNet", output);  // typo
+    TEST_ASSERT_FALSE(output.contains("HomeNet"));
+}
+
+// ---------------------------------------------------------------------------
 // Entry point called by the shared test runner in test_state_machine.cpp
 // ---------------------------------------------------------------------------
 
@@ -759,7 +882,7 @@ void run_serial_command_tests() {
     RUN_TEST(test_sc_off_from_idle_succeeds);
     RUN_TEST(test_sc_off_when_already_off_returns_error);
 
-    // status
+    // show status
     RUN_TEST(test_sc_status_returns_ok);
     RUN_TEST(test_sc_status_contains_state_name);
     RUN_TEST(test_sc_status_shows_running_yes_when_running);
@@ -768,23 +891,25 @@ void run_serial_command_tests() {
     // help
     RUN_TEST(test_sc_help_lists_all_commands);
     RUN_TEST(test_sc_help_lists_summary);
+    RUN_TEST(test_sc_help_entries_start_with_a_verb);
+    RUN_TEST(test_sc_bare_or_unknown_item_prints_verb_usage);
 
-    // board
+    // show board
     RUN_TEST(test_sc_board_returns_ok);
 
-    // summary
+    // show summary
     RUN_TEST(test_sc_summary_returns_ok);
     RUN_TEST(test_sc_summary_contains_state_name);
     RUN_TEST(test_sc_summary_shows_running_status);
 
-    // telemetry on / off
+    // enable / disable telemetry
     RUN_TEST(test_sc_telemetry_off_disables);
     RUN_TEST(test_sc_telemetry_on_enables);
     RUN_TEST(test_sc_telemetry_off_idempotent);
     RUN_TEST(test_sc_telemetry_serial_on_enables);
     RUN_TEST(test_sc_telemetry_serial_off_disables);
 
-    // cooling fan <N>
+    // set cooling fan <N>
     RUN_TEST(test_sc_cooling_fan_sets_speed);
     RUN_TEST(test_sc_cooling_fan_zero_turns_off_fan);
     RUN_TEST(test_sc_cooling_fan_100_percent);
@@ -825,4 +950,13 @@ void run_serial_command_tests() {
     RUN_TEST(test_sc_web_password_prompt_times_out);
     RUN_TEST(test_sc_password_status_never_prints_a_password);
     RUN_TEST(test_wifi_passphrase_length_limits);
+    RUN_TEST(test_sc_network_name_is_never_echoed);
+
+    // line editor front end
+    RUN_TEST(test_console_command_runs_on_enter);
+    RUN_TEST(test_console_unknown_command_reports_error);
+    RUN_TEST(test_console_backspace_edits_the_line);
+    RUN_TEST(test_console_up_arrow_recalls_history);
+    RUN_TEST(test_console_tab_completes_a_verb);
+    RUN_TEST(test_console_secret_is_not_echoed_or_recalled);
 }

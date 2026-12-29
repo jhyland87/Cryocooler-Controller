@@ -354,8 +354,8 @@ bool takeDeferredStop();
  * A single fault record — one entry into State::Fault and the optional clear.
  *
  * clearedBy is a static string literal set when the fault is resolved:
- *   "clearFault"  — operator issued the 'fault clear' serial command (manual)
- *   "reinit"      — operator issued 'reinit', which also exits Fault
+ *   "clearFault"  — operator issued the 'clear fault' serial command (manual)
+ *   "reinit"      — operator issued 'run reinit', which also exits Fault
  *   "off"         — operator issued 'off', powering the system down
  *   nullptr       — fault is still active
  */

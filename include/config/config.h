@@ -34,7 +34,7 @@
 #define ENABLE_COMPRESSOR false
 
 // Hard upper limit on how long a timed compressor run may last.
-// Any 'compressor start' duration exceeding this value is clamped to it.
+// Any 'start compressor' duration exceeding this value is clamped to it.
 // Set to 0 to disable the limit (not recommended).
 #define COMPRESSOR_MAX_RUN_MS   static_cast<uint32_t>(120u * 60u * 1000u)  // 2 hours in milliseconds
 
@@ -56,8 +56,8 @@
 
 // Login for the dashboard and OTA pages (HTTP digest). The user name is fixed;
 // the passwords are set from the serial console and saved in flash
-// ('dashboard password', 'ota password'). The dashboard is open until a password
-// is set. OTA always needs one and starts at this default: change it.
+// ('set dashboard password', 'set ota password'). The dashboard is open until a
+// password is set. OTA always needs one and starts at this default: change it.
 #define WEB_AUTH_USERNAME     "admin"
 #define OTA_DEFAULT_PASSWORD  "cryocooler123"
 

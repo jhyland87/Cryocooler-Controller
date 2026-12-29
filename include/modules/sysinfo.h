@@ -40,7 +40,7 @@ float getAmbientTemperature();
 /**
  * Inject cached readings directly, bypassing the INA239 hardware read.
  * Used in mock mode so that telemetry and the dashboard reflect the values
- * set via `mock voltage` and `mock current` without touching the SPI bus.
+ * set via `set mock voltage` and `set mock current` without touching the SPI bus.
  * Power is derived as voltage * current.
  */
 void setLastReadings(float voltage, float current, float power);

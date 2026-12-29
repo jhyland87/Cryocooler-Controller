@@ -2,7 +2,7 @@
  * @file web_auth.h
  * @brief Passwords for the dashboard and for OTA updates, stored in NVS flash.
  *
- * Set from the serial console only (`dashboard password`, `ota password`).
+ * Set from the serial console only (`set dashboard password`, `set ota password`).
  * The dashboard has no password until one is set; OTA always has one and starts
  * at OTA_DEFAULT_PASSWORD. NVS is not encrypted, so both are plaintext in flash.
  *

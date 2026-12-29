@@ -237,7 +237,7 @@ Controls the cooling fan and pump directly from the ESP32: LEDC generates 25 kHz
 
 ### compressor
 
-Manages the compressor relay (GPIO 16 → high-side +12 V switch) with timed-run support. `compressor start <duration>` energises the relay for a specified duration (e.g. `1h30m`, `45s`), clamped to `COMPRESSOR_MAX_RUN_MS`. Can be disabled at compile time with `ENABLE_COMPRESSOR false`.
+Manages the compressor relay (GPIO 16 → high-side +12 V switch) with timed-run support. `start compressor <duration>` energises the relay for a specified duration (e.g. `1h30m`, `45s`), clamped to `COMPRESSOR_MAX_RUN_MS`. Can be disabled at compile time with `ENABLE_COMPRESSOR false`.
 
 ---
 
@@ -267,7 +267,7 @@ Connects to WiFi and serves a Preact single-page application with real-time tele
 - **Network menu** (header): shows the joined WiFi network and signal bars; click it for hostname, IP address and signal strength, from the `network.*` telemetry group
 - **mDNS**: `cryocooler.local` by default. Change `HOSTNAME` in `include/config/config.h`; the firmware and the dashboard build both read it, so rebuild both (a full `pio run`).
 
-The dashboard frontend uses Preact + MUI + Vite and is bundled into firmware flash at build time via `scripts/embed_web.py`. WiFi credentials are set from the serial console (`wifi set`) and saved in NVS flash; see [WiFi credentials](#wifi-credentials).
+The dashboard frontend uses Preact + MUI + Vite and is bundled into firmware flash at build time via `scripts/embed_web.py`. WiFi credentials are set from the serial console (`set wifi network`) and saved in NVS flash; see [WiFi credentials](#wifi-credentials).
 
 ---
 
@@ -285,58 +285,62 @@ HTTP OTA firmware update endpoint. `GET /ota` serves an upload form; `POST /ota`
 
 ### commands
 
-Non-blocking USB serial command handler. `service()` accumulates characters and dispatches completed lines. The same `processLine()` function is used by the TCP server and by unit tests with a stub `Print`.
+Non-blocking USB serial command handler. `service()` feeds each byte to the line editor. `processLine()` dispatches one line; the serial console and ESP-NOW call it, as do the unit tests with a stub `Print`.
+
+Commands are verb-first (`<verb> <item> [value]`), with single spaces between words. The USB serial console has line editing, history (up arrow) and Tab completion of the verb via the [embedded-cli](https://github.com/funbiscuit/embedded-cli) library, and runs a command on Enter, so the serial monitor must send a line ending. Over the serial console `help` lists the verbs and a bare verb (such as `show`) lists its items.
 
 | Command | Action |
 |---------|--------|
 | `start` | Begin cooldown (from Off or Idle) |
+| `start compressor <dur>` | Start timed compressor run (e.g. `1h30m`) |
 | `stop` | Abort and return to Idle |
+| `stop compressor` | Stop the compressor immediately |
 | `off` | Power off the system entirely |
 | `reboot` | Reboot the MCU |
-| `status` | Print current state and running flag |
-| `summary` | Full snapshot of all sensor and actuator values |
-| `fsm state` | Print current FSM state with time-in-state |
-| `fsm history` | Print recent FSM state transitions |
-| `fault clear` | Clear an active fault and return to Idle |
-| `fault push` | Push a fault record |
-| `fault history` | Print fault log with reason and clear method |
-| `board` | Print compile-time board/platform info |
-| `reinit` | Re-initialise all or named modules |
-| `wifi status` | Print WiFi on/off state, saved settings, link, signal, TX power and last disconnect reason |
-| `wifi retry` | Start a new WiFi connection attempt now |
-| `wifi on` / `wifi off` | Turn WiFi on or off until reboot |
-| `wifi onboot <on\|off>` | Save whether WiFi starts at boot (also `true`/`false`/`1`/`0`); no argument prints the setting |
-| `wifi scan` | List visible networks with RSSI, channel and security (serial port only) |
-| `wifi set <ssid>` | Save a network; the passphrase is asked for on the next line |
-| `wifi forget` | Erase the saved network and disconnect |
-| `dashboard password` | Set or remove the dashboard password; asked for on the next line (`none` removes it) |
-| `ota password` | Set the OTA update password; asked for on the next line (`default` restores the default) |
-| `dashboard logout` | End every dashboard login, including remembered ones |
-| `password status` | Show whether each password is set (never prints them) |
-| `wifi txpower <dBm>` | Set max WiFi TX power until reboot; retries if not connected |
-| `cooling on/off` | Enable / disable cooling system |
-| `cooling fan <N>` | Set fan: raw duty (0–255) or percent (0–100%) |
-| `cooling pump <N>` | Set pump: raw duty (0–255) or percent (0–100%) |
-| `set vout <V>` | Set DAC output voltage (0–120 V, 0–100 %, or `auto`) |
-| `dac raw <N>` | Raw SPI write to the AD5453 (0–16383), bypassing firmware DAC management |
-| `get vout` | Get current DAC output voltage |
-| `set bemf limit <V>` | Temporary back-EMF overstroke limit (V RMS) until reboot. It can only tighten the check; `0` removes it |
-| `get bemf` | Show the back-EMF estimate and the limit in force |
-| `relay` | Show current state of both relays |
-| `relay amplifier on/off` | Control amplifier relay |
-| `relay compressor on/off` | Control compressor relay |
-| `compressor start <dur>` | Start timed compressor run (e.g. `1h30m`) |
-| `compressor status` | Show compressor state and remaining time |
-| `compressor stop` | Stop the compressor immediately |
-| `telemetry on/off` | Enable / disable telemetry output |
-| `telemetry serial on/off` | Enable / disable the tab-delimited telemetry dump on USB Serial (off by default) |
-| `telemetry delta on/off` | Delta-only or full frames for the serial dump |
-| `dashboard on/off` | Enable / disable dashboard WebSocket broadcasts |
-| `mock ...` | Sensor mock: `enable`, `disable`, `status`, `temp`, etc. |
-| `log level <L>` | Set runtime log level (0–5 or off/error/warn/info/debug/verbose) |
 | `shutdown` | Shut the system down |
-| `ota status` | Print OTA partition and firmware version info |
-| `update image` | Flash new firmware via HTTP upload |
+| `show status` | Print current state and running flag |
+| `show summary` | Full snapshot of all sensor and actuator values |
+| `show board` | Print compile-time board/platform info |
+| `show fsm` | Print current FSM state with time-in-state |
+| `show fsm history` | Print recent FSM state transitions |
+| `show fault history` | Print fault log with reason and clear method |
+| `show wifi` | Print WiFi on/off state, saved settings, link, signal, TX power and last disconnect reason |
+| `show wifi networks` | List visible networks with RSSI, channel and security (serial port only) |
+| `show passwords` | Show whether each password is set (never prints them) |
+| `show vout` | Get current DAC output voltage |
+| `show bemf` | Show the back-EMF estimate and the limit in force |
+| `show relay` | Show current state of both relays |
+| `show compressor` | Show compressor state and remaining time |
+| `show ota` | Print OTA partition and firmware version info |
+| `show mock` | Print the sensor mock values |
+| `set fault <reason>` | Push a fault record |
+| `set cooling fan <N>` | Set fan: raw duty (0–255) or percent (0–100%) |
+| `set cooling pump <N>` | Set pump: raw duty (0–255) or percent (0–100%) |
+| `set wifi network <ssid>` | Save a network; the passphrase is asked for on the next line |
+| `set wifi onboot <on\|off>` | Save whether WiFi starts at boot (also `true`/`false`/`1`/`0`); no argument prints the setting |
+| `set wifi txpower <dBm>` | Set max WiFi TX power until reboot; retries if not connected |
+| `set dashboard password` | Set or remove the dashboard password; asked for on the next line (`none` removes it) |
+| `set ota password` | Set the OTA update password; asked for on the next line (`default` restores the default) |
+| `set vout <V>` | Set DAC output voltage (0–120 V, 0–100 %, or `auto`) |
+| `set bemf limit <V>` | Temporary back-EMF overstroke limit (V RMS) until reboot. It can only tighten the check; `0` removes it |
+| `set relay amplifier on/off` | Control amplifier relay |
+| `set relay compressor on/off` | Control compressor relay |
+| `set log level <L>` | Set runtime log level (0–5 or off/error/warn/info/debug/verbose) |
+| `set dac raw <N>` | Raw SPI write to the AD5453 (0–16383), bypassing firmware DAC management |
+| `set mock ...` | Sensor mock values: `temp`, `rate`, `rms`, `current`, `voltage`, `stall`, `coldhead`, `ramp`, `relay` |
+| `enable telemetry` / `disable telemetry` | Enable / disable telemetry output |
+| `enable telemetry serial` / `disable telemetry serial` | Enable / disable the tab-delimited telemetry dump on USB Serial (off by default) |
+| `enable telemetry delta` / `disable telemetry delta` | Delta-only or full frames for the serial dump |
+| `enable cooling` / `disable cooling` | Enable / disable cooling system |
+| `enable wifi` / `disable wifi` | Turn WiFi on or off until reboot |
+| `enable dashboard` / `disable dashboard` | Enable / disable dashboard WebSocket broadcasts |
+| `enable mock` / `disable mock` | Enter / leave sensor mock mode |
+| `clear fault` | Clear an active fault and return to Idle |
+| `clear wifi network` | Erase the saved network and disconnect |
+| `clear dashboard logins` | End every dashboard login, including remembered ones |
+| `run reinit` | Re-initialise all or named modules |
+| `run wifi retry` | Start a new WiFi connection attempt now |
+| `run ota update` | Flash new firmware via HTTP upload |
 | `help` | List all commands |
 
 ---
@@ -370,7 +374,7 @@ Header-only pure-math utilities with no hardware dependencies — safe for nativ
 
 ### sensor_mock
 
-Injects synthetic sensor values into all modules for hardware-free FSM testing. When `sensor_mock::isActive()`, `read()`/`service()` in each module pull from `sensor_mock::get()` instead of hardware. Activated via the `mock` serial command.
+Injects synthetic sensor values into all modules for hardware-free FSM testing. When `sensor_mock::isActive()`, `read()`/`service()` in each module pull from `sensor_mock::get()` instead of hardware. Activated via the `enable mock` serial command.
 
 ---
 
@@ -385,8 +389,8 @@ stateDiagram-v2
     direction TB
 
     [*] --> Off
-    Off  --> Initialize : reinit
-    Idle --> Initialize : reinit
+    Off  --> Initialize : run reinit
+    Idle --> Initialize : run reinit
     Initialize --> Idle : init timer
 
     state "Cooldown Phase" as COOLDOWN {
@@ -574,16 +578,16 @@ Credentials are set over the USB serial console and saved in NVS flash, so they
 survive reboots and firmware updates. A board with nothing saved stays offline.
 
 ```text
-wifi scan              list the networks in range
-wifi set My Network    the name is the rest of the line, spaces included
-<passphrase>           asked for next; type "open" for a network without one
+show wifi networks             list the networks in range
+set wifi network My Network    the name is the rest of the line, spaces included
+<passphrase>                   asked for next; type "open" for a network without one
 ```
 
 - The passphrase line is never echoed or logged, and scan results are printed to
   the serial port only, so neither shows in the dashboard's log panel. The
   dashboard's header network menu does show the network the board is joined to.
-- `wifi forget` erases the saved network. `wifi off` / `wifi on` switch the radio
-  until reboot; `wifi onboot off` keeps it off at boot.
+- `clear wifi network` erases the saved network. `disable wifi` / `enable wifi`
+  switch the radio until reboot; `set wifi onboot off` keeps it off at boot.
 - NVS is not encrypted: the passphrase is plaintext in flash, readable by anyone
   with physical access to the board.
 
@@ -594,13 +598,13 @@ over the USB serial console only and saved in NVS flash.
 
 | | Default | Set with | Protects | Login |
 |---|---|---|---|---|
-| Dashboard | none (open) | `dashboard password` | the dashboard page, `/api/*` and the `/ws` WebSocket | login page and session cookie |
-| OTA | `cryocooler123` | `ota password` | `/ota` (the upload page and the upload itself) | HTTP digest, user `admin` |
+| Dashboard | none (open) | `set dashboard password` | the dashboard page, `/api/*` and the `/ws` WebSocket | login page and session cookie |
+| OTA | `cryocooler123` | `set ota password` | `/ota` (the upload page and the upload itself) | HTTP digest, user `admin` |
 
 - Each command asks for the password on the next line. That line is never echoed
   or logged. Passwords are 8-32 characters with no spaces.
 - At the prompt, `none` removes the dashboard password and `default` restores the
-  OTA default. `password status` shows which are set. **Change the OTA default.**
+  OTA default. `show passwords` shows which are set. **Change the OTA default.**
 
 **Dashboard login.** With a password set, the board serves a login page. The
 password is not sent: the page returns a keyed hash of a one-time value from the
@@ -610,7 +614,7 @@ board. A correct login gets a session cookie.
   closes. With it, the session is saved in flash and lasts
   `DASHBOARD_REMEMBER_DAYS` (30) days, across reboots. The board stores only a
   hash of the session, and keeps up to four of each kind; a fifth replaces the oldest.
-- The header's "Log out" button ends that browser's session. `dashboard logout`
+- The header's "Log out" button ends that browser's session. `clear dashboard logins`
   on the serial console ends all of them, as does changing or removing the password.
 - Five wrong passwords in a row lock logins for 30 seconds.
 - A dashboard session never unlocks `/ota`.
@@ -627,7 +631,7 @@ board. A correct login gets a session cookie.
 **Limits.** The connection is plain HTTP. Neither password crosses the network,
 but the session cookie does, on every request: someone who can capture traffic on
 your network can copy it and use the dashboard until it expires or you run
-`dashboard logout`. Telemetry and firmware uploads are not encrypted. NVS is not
+`clear dashboard logins`. Telemetry and firmware uploads are not encrypted. NVS is not
 encrypted either, so both passwords are plaintext in flash.
 
 ### Key tuning parameters

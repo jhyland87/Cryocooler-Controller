@@ -14,8 +14,8 @@ stateDiagram-v2
     direction TB
 
     [*] --> Off
-    Off  --> Initialize : reinit
-    Idle --> Initialize : reinit
+    Off  --> Initialize : run reinit
+    Idle --> Initialize : run reinit
     Initialize --> Idle : init timer
 
     state "Cooldown Phase" as COOLDOWN {

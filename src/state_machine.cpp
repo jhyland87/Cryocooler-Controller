@@ -230,7 +230,7 @@ static const char* statusTextForState(State state) {
         if (mask == 0u) return "Fault: Unknown reason";
         // More than one bit set — composite fault; direct operator to the log.
         if ((mask & (mask - 1u)) != 0u) {
-            return "Fault: Multiple conditions active - use 'fault history' for details";
+            return "Fault: Multiple conditions active - use 'show fault history' for details";
         }
         // Exactly one bit set — return the specific description.
         switch (faultReason) {
@@ -241,7 +241,7 @@ static const char* statusTextForState(State state) {
             case FaultReason::StateOscillation: return "Fault: FSM oscillating between states - manual clearFault() required";
             case FaultReason::SensorFault:      return "Fault: Sensor hardware fault or reading missing / out of range";
             case FaultReason::RmsOvercurrent:   return "Fault: RMS output current exceeded safe limit";
-            case FaultReason::ModuleNotReady:   return "Fault: A required control module was not initialised - reinit and try again";
+            case FaultReason::ModuleNotReady:   return "Fault: A required control module was not initialised - 'run reinit' and try again";
             default:                            return "Fault: Unknown reason";
         }
     }
@@ -565,7 +565,7 @@ static void buildFsm() {
     // onExitFault() fires automatically on the Fault → Initialize transition,
     // resetting faultReason and backoff state before Initialize is entered.
     // Initialize is included so that a failed startup (stuck in Initialize)
-    // can be retried with a single reinit command rather than off + reinit.
+    // can be retried with a single 'run reinit' rather than 'off' first.
     fsm->add_transition(&fsmStateOff,   &fsmStateInit, EVT_REINITIALIZE, nullptr);
     fsm->add_transition(&fsmStateIdle,  &fsmStateInit, EVT_REINITIALIZE, nullptr);
     fsm->add_transition(&fsmStateInit,  &fsmStateInit, EVT_REINITIALIZE, nullptr);

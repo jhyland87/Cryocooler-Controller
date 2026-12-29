@@ -5,7 +5,8 @@
  * processLine() is transport-agnostic: it accepts any Print& as the response
  * sink, so the command table can be driven by serial input or unit tests.
  *
- * service() handles the Serial-specific accumulation (non-blocking).
+ * service() reads Serial without blocking and feeds each byte to consoleInput(),
+ * where the embedded-cli line editor runs the command on Enter.
  */
 
 #ifdef ARDUINO
@@ -50,21 +51,35 @@
 #include "logger.h"
 #include "spi_device.h"
 
+#include <embedded_cli.h>
+
 namespace commands {
 
-// ─── Line buffer (serial accumulator) ────────────────────────────────────────
+// ─── Prompt answer buffer ────────────────────────────────────────────────────
 
-static constexpr uint8_t  maxLineLen       = 80;
-static constexpr uint32_t commandTimeoutMs = 100;  ///< dispatch after this many ms with no new byte
+static constexpr uint8_t maxLineLen = 80;
 
-static char     lineBuf[maxLineLen + 1];
-static uint8_t  lineLen    = 0;
-static uint32_t lastCharMs = 0;  ///< millis() of the most recently buffered printable byte
+// Holds a prompt's answer (secret or confirmation), which skips the line editor.
+static char    lineBuf[maxLineLen + 1];
+static uint8_t lineLen = 0;
+
+// ─── Line editor (embedded-cli) ──────────────────────────────────────────────
+
+static constexpr uint16_t CLI_RX_BUFFER_BYTES  = 16;   ///< drained after every byte
+static constexpr uint16_t CLI_CMD_BUFFER_BYTES = maxLineLen + 2;
+static constexpr uint16_t CLI_HISTORY_BYTES    = 256;
+static constexpr uint16_t CLI_MAX_BINDINGS     = 12;
+static constexpr uint16_t CLI_STORAGE_BYTES    = 1024;
+
+static CLI_UINT     s_cliStorage[BYTES_TO_CLI_UINTS(CLI_STORAGE_BYTES)];
+static EmbeddedCli* s_cli        = nullptr;
+static Print*       s_terminal   = nullptr;  ///< typed-character echo and the prompt
+static Print*       s_commandOut = nullptr;  ///< command responses
 
 #ifdef ARDUINO
 // ─── OTA confirmation state ───────────────────────────────────────────────────
 //
-// 'update image' sets this flag and prompts the user to type 'yes'.
+// 'run ota update' sets this flag and prompts the user to type 'yes'.
 // processLine() intercepts the next non-empty input while the flag is set:
 //   • "yes" → print the OTA URL and arm the endpoint
 //   • anything else → cancel and reset
@@ -79,7 +94,8 @@ static TaskHandle_t s_commandTask = nullptr;
 
 // ─── Hidden prompt state ──────────────────────────────────────────────────────
 //
-// 'wifi set <ssid>', 'dashboard password' and 'ota password' set this.
+// 'set wifi network <ssid>', 'set dashboard password' and 'set ota password' set
+// this.
 // processLine() takes the next line as the secret before the echo, so it never
 // reaches the log.
 
@@ -180,7 +196,7 @@ static void handleReinit(const char* args, Print& out) {
         currentState != state_machine::State::Fault) {
         char buf[80];
         snprintf(buf, sizeof(buf),
-                 "[ERR] Cannot reinit while in %s - stop the system first",
+                 "[ERR] Cannot run reinit while in %s - stop the system first",
                  state_machine::stateName(currentState));
         out.println(buf);
         return;
@@ -337,7 +353,7 @@ static void handleStatus(const char* /*args*/, Print& out) {
 static void handleTelemetryOff(const char* /*args*/, Print& out) {
     telemetry::disable();
 #ifdef ARDUINO
-    // Also silence the WebSocket broadcast.  Use `dashboard on` to re-enable
+    // Also silence the WebSocket broadcast.  Use `enable dashboard` to re-enable
     // it independently if needed.
     dashboard::disable();
 #endif
@@ -368,7 +384,7 @@ static void handleWifiStatus(const char* /*args*/, Print& out) {
 
 static void handleWifiScan(const char* /*args*/, Print& out) {
     if (!dashboard::isWifiEnabled()) {
-        out.println(F("[ERR] WiFi is off - run 'wifi on' first"));
+        out.println(F("[ERR] WiFi is off - run 'enable wifi' first"));
         return;
     }
     dashboard::requestWifiScan();
@@ -381,7 +397,7 @@ static void handleWifiSet(const char* args, Print& out) {
         --ssidLen;
     }
     if (ssidLen < 1 || ssidLen > wifi_credentials::SSID_MAX_CHARS) {
-        out.println(F("[ERR] Usage: wifi set <ssid>  (1-32 characters; the passphrase is asked for next)"));
+        out.println(F("[ERR] Usage: set wifi network <ssid>  (1-32 characters; the passphrase is asked for next)"));
         return;
     }
     memcpy(s_pendingWifiSsid, args, ssidLen);
@@ -391,7 +407,7 @@ static void handleWifiSet(const char* args, Print& out) {
     out.println(F("It is not echoed or logged. The prompt cancels after 60 s."));
 }
 
-/** Take @p line as the passphrase for the pending `wifi set`, save, and reconnect. */
+/** Take @p line as the passphrase for the pending `set wifi network`, save, and reconnect. */
 static void handleWifiPassphrase(const char* line, Print& out) {
     const char* passphrase = (strcmp(line, "open") == 0) ? "" : line;
     if (!wifi_credentials::isValidPassphrase(passphrase)) {
@@ -405,7 +421,7 @@ static void handleWifiPassphrase(const char* line, Print& out) {
     dashboard::reloadWifiCredentials();
     out.println(dashboard::isWifiEnabled()
                     ? F("[OK] WiFi credentials saved; connecting")
-                    : F("[OK] WiFi credentials saved; WiFi is off - run 'wifi on' to connect"));
+                    : F("[OK] WiFi credentials saved; WiFi is off - run 'enable wifi' to connect"));
 }
 
 // ─── Dashboard and OTA passwords ──────────────────────────────────────────────
@@ -458,7 +474,7 @@ static void handleDashboardLogout(const char* /*args*/, Print& out) {
 static void handlePasswordStatus(const char* /*args*/, Print& out) {
     out.println(web_auth::hasDashboardPassword() ? F("[OK] Dashboard password: set")
                                                  : F("[OK] Dashboard password: none (open)"));
-    out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default - change it with 'ota password'")
+    out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default - change it with 'set ota password'")
                                                  : F("     OTA password: set"));
     out.println(F("     User name for both: " WEB_AUTH_USERNAME));
 }
@@ -498,7 +514,7 @@ static void handleWifiOn(const char* /*args*/, Print& out) {
 
 static void handleWifiOff(const char* /*args*/, Print& out) {
     dashboard::setWifiEnabled(false);
-    out.println(F("[OK] WiFi off until reboot or 'wifi on' ('wifi onboot' sets the boot state)"));
+    out.println(F("[OK] WiFi off until reboot or 'enable wifi' ('set wifi onboot' sets the boot state)"));
 }
 
 static void handleWifiOnBoot(const char* args, Print& out) {
@@ -512,7 +528,7 @@ static void handleWifiOnBoot(const char* args, Print& out) {
     const bool wantOff = strcasecmp(args, "false") == 0 || strcmp(args, "0") == 0 ||
                          strcasecmp(args, "off") == 0;
     if (!wantOn && !wantOff) {
-        out.println(F("[ERR] Usage: wifi onboot <true|false|1|0|on|off>"));
+        out.println(F("[ERR] Usage: set wifi onboot <true|false|1|0|on|off>"));
         return;
     }
     if (!wifi_credentials::saveOnBoot(wantOn)) {
@@ -525,7 +541,7 @@ static void handleWifiOnBoot(const char* args, Print& out) {
 #ifdef ARDUINO
 static void handleWifiRetry(const char* /*args*/, Print& out) {
     if (!dashboard::isWifiEnabled()) {
-        out.println(F("[ERR] WiFi is off - run 'wifi on' first"));
+        out.println(F("[ERR] WiFi is off - run 'enable wifi' first"));
         return;
     }
     if (WiFi.status() == WL_CONNECTED) {
@@ -540,7 +556,7 @@ static void handleWifiTxPower(const char* args, Print& out) {
     char* parseEnd = nullptr;
     const float powerDbm = strtof(args, &parseEnd);
     if (parseEnd == args || *parseEnd != '\0' || !dashboard::setWifiTxPower(powerDbm)) {
-        out.println(F("[ERR] Usage: wifi txpower <19.5|19|18.5|17|15|13|11|8.5|7|5|2|-1> (dBm)"));
+        out.println(F("[ERR] Usage: set wifi txpower <19.5|19|18.5|17|15|13|11|8.5|7|5|2|-1> (dBm)"));
         return;
     }
     out.println(F("[OK] WiFi TX power change requested"));
@@ -598,7 +614,7 @@ static void handleVoutGet(const char* /*args*/, Print& out) {
     out.println(buf);
 }
 
-/** `get bemf`: print the back-EMF estimate and the limit in force. */
+/** `show bemf`: print the back-EMF estimate and the limit in force. */
 static void handleBackEmfGet(const char* /*args*/, Print& out) {
     char buf[96];
     snprintf(buf, sizeof(buf), "[OK] back-EMF %.2f V RMS, limit %.2f V (config %.2f V; 0 = off)",
@@ -653,7 +669,7 @@ static void handleVoutSet(const char* args, Print& out) {
     if (digits == 0) {
         char buf[64];
         snprintf(buf, sizeof(buf),
-                 "[ERR] vout set: invalid argument '%s' (expected 0-120V or 0-100%%)", args);
+                 "[ERR] set vout: invalid argument '%s' (expected 0-120V or 0-100%%)", args);
         out.println(buf);
         return;
     }
@@ -668,7 +684,7 @@ static void handleVoutSet(const char* args, Print& out) {
     if (*cursor != '\0' && *cursor != ' ' && *cursor != '\t') {
         char buf[64];
         snprintf(buf, sizeof(buf),
-                 "[ERR] vout set: invalid argument '%s' (expected 0-120V or 0-100%%)", args);
+                 "[ERR] set vout: invalid argument '%s' (expected 0-120V or 0-100%%)", args);
         out.println(buf);
         return;
     }
@@ -677,7 +693,7 @@ static void handleVoutSet(const char* args, Print& out) {
         if (val > 100u) {
             char buf[64];
             snprintf(buf, sizeof(buf),
-                     "[ERR] vout set: percent out of range '%u%%' (expected 0-100%%)",
+                     "[ERR] set vout: percent out of range '%u%%' (expected 0-100%%)",
                      static_cast<unsigned>(val));
             out.println(buf);
             return;
@@ -692,7 +708,7 @@ static void handleVoutSet(const char* args, Print& out) {
         if (val > static_cast<uint16_t>(AMPLIFIER_MAX_VOLTAGE_VAC)) {
             char buf[64];
             snprintf(buf, sizeof(buf),
-                     "[ERR] vout set: voltage out of range '%uV' (expected 0-%uV)",
+                     "[ERR] set vout: voltage out of range '%uV' (expected 0-%uV)",
                      static_cast<unsigned>(val),
                      static_cast<unsigned>(AMPLIFIER_MAX_VOLTAGE_VAC));
             out.println(buf);
@@ -710,10 +726,10 @@ static void handleVoutSet(const char* args, Print& out) {
 
 // Raw SPI DAC write — bypasses all firmware DAC management.
 // Identical to the working test sketch: re-inits SPI, toggles CS manually.
-// Usage: "dac raw <0-16383>"
+// Usage: "set dac raw <0-16383>"
 static void handleDacRaw(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: dac raw <0-16383>"));
+        out.println(F("[ERR] Usage: set dac raw <0-16383>"));
         return;
     }
     const uint16_t val = static_cast<uint16_t>(strtoul(args, nullptr, 10));
@@ -741,46 +757,12 @@ static void handleDacRaw(const char* args, Print& out) {
     out.println(buf);
 }
 
-// Temporary bring-up aid: holds the IMU chip select (decoder Y7) low so it can be
-// metered at U32 pin 7 and J14 pin 5. Blocks the loop, which keeps other devices
-// off the bus, so it refuses while the process runs.
-static void handleImuCsHold(const char* /*args*/, Print& out) {
-    static constexpr uint32_t IMU_CS_HOLD_MS = 1e4;
-
-    if (state_machine::isRunning()) {
-        out.println(F("[ERR] Stop the process first: this blocks the loop for 10 s"));
-        return;
-    }
-    out.println(F("[..] IMU CS (decoder Y7) low for 10 s: expect about 0 V at J14 pin 5"));
-    digitalWrite(LSM6DSOX_CS, LOW);
-    delay(IMU_CS_HOLD_MS);
-    digitalWrite(LSM6DSOX_CS, HIGH);
-    out.println(F("[OK] IMU CS released: expect 3.3 V"));
-}
-
-// Temporary bring-up aid: holds the ACS37800 chip select (GPIO17) low so the U41 /
-// U42 gates can be metered. Blocks the loop, which keeps other devices off the
-// bus, so it refuses while the process runs.
-static void handleAcsCsHold(const char* /*args*/, Print& out) {
-    static constexpr uint32_t ACS_CS_HOLD_MS = 1e4;
-
-    if (state_machine::isRunning()) {
-        out.println(F("[ERR] Stop the process first: this blocks the loop for 10 s"));
-        return;
-    }
-    out.println(F("[..] ACS CS (GPIO17) low for 10 s: expect about 0 V at U42 pin 1"));
-    digitalWrite(ACS37800_CS, LOW);
-    delay(ACS_CS_HOLD_MS);
-    digitalWrite(ACS37800_CS, HIGH);
-    out.println(F("[OK] ACS CS released: expect 3.3 V"));
-}
-
 static void handleCoolingFan(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: cooling fan <0-255> | <0-100%>"));
+        out.println(F("[ERR] Usage: set cooling fan <0-255> | <0-100%>"));
         out.println(F("       Plain number  = raw duty cycle (0-255)"));
         out.println(F("       With '%'      = fan speed 0-100%%"));
-        out.println(F("       'cooling on'  = restore LUT control"));
+        out.println(F("       'enable cooling' = restore LUT control"));
         return;
     }
 
@@ -797,7 +779,7 @@ static void handleCoolingFan(const char* args, Print& out) {
     if (digits == 0) {
         char buf[64];
         snprintf(buf, sizeof(buf),
-                 "[ERR] cooling fan: invalid argument '%s' (expected <duty> or <%%>)", args);
+                 "[ERR] set cooling fan: invalid argument '%s' (expected <duty> or <%%>)", args);
         out.println(buf);
         return;
     }
@@ -810,14 +792,14 @@ static void handleCoolingFan(const char* args, Print& out) {
     if (*cursor != '\0' && *cursor != ' ' && *cursor != '\t') {
         char buf[64];
         snprintf(buf, sizeof(buf),
-                 "[ERR] cooling fan: invalid argument '%s' (expected <duty> or <%%>)", args);
+                 "[ERR] set cooling fan: invalid argument '%s' (expected <duty> or <%%>)", args);
         out.println(buf);
         return;
     }
 
     if (isPercent) {
         if (val > 100u) {
-            out.println(F("[ERR] cooling fan: percentage must be 0-100"));
+            out.println(F("[ERR] set cooling fan: percentage must be 0-100"));
             return;
         }
         cooling::setFanSpeed(static_cast<uint8_t>(val), true);
@@ -827,7 +809,7 @@ static void handleCoolingFan(const char* args, Print& out) {
         out.println(buf);
     } else {
         if (val > 255u) {
-            out.println(F("[ERR] cooling fan: duty cycle must be 0-255"));
+            out.println(F("[ERR] set cooling fan: duty cycle must be 0-255"));
             return;
         }
         cooling::setFanDutyCycle(static_cast<uint8_t>(val));
@@ -840,10 +822,10 @@ static void handleCoolingFan(const char* args, Print& out) {
 
 static void handleCoolingPump(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: cooling pump <0-255> | <0-100%>"));
+        out.println(F("[ERR] Usage: set cooling pump <0-255> | <0-100%>"));
         out.println(F("       Plain number  = raw duty cycle (0-255)"));
         out.println(F("       With '%'      = pump speed 0-100%% (normalised)"));
-        out.println(F("       'cooling on'  = restore LUT control"));
+        out.println(F("       'enable cooling' = restore LUT control"));
         return;
     }
 
@@ -860,7 +842,7 @@ static void handleCoolingPump(const char* args, Print& out) {
     if (digits == 0) {
         char buf[96];
         snprintf(buf, sizeof(buf),
-                 "[ERR] cooling pump: invalid argument '%s' (expected <duty> or <%%>)", args);
+                 "[ERR] set cooling pump: invalid argument '%s' (expected <duty> or <%%>)", args);
         out.println(buf);
         return;
     }
@@ -873,7 +855,7 @@ static void handleCoolingPump(const char* args, Print& out) {
     if (*cursor != '\0' && *cursor != ' ' && *cursor != '\t') {
         char buf[96];
         snprintf(buf, sizeof(buf),
-                 "[ERR] cooling pump: invalid argument '%s' (expected <duty> or <%%>)", args);
+                 "[ERR] set cooling pump: invalid argument '%s' (expected <duty> or <%%>)", args);
         out.println(buf);
         return;
     }
@@ -881,7 +863,7 @@ static void handleCoolingPump(const char* args, Print& out) {
     if (isPercent) {
         // ── Normalised pump speed override (0–100 %) ─────────────────────
         if (val > 100u) {
-            out.println(F("[ERR] cooling pump: percentage must be 0-100"));
+            out.println(F("[ERR] set cooling pump: percentage must be 0-100"));
             return;
         }
         cooling::setPumpSpeed(static_cast<uint8_t>(val));
@@ -892,7 +874,7 @@ static void handleCoolingPump(const char* args, Print& out) {
     } else {
         // ── Raw duty cycle (0–255) ───────────────────────────────────────
         if (val > 255u) {
-            out.println(F("[ERR] cooling pump: duty cycle must be 0-255"));
+            out.println(F("[ERR] set cooling pump: duty cycle must be 0-255"));
             return;
         }
         cooling::setPumpDutyCycle(static_cast<uint8_t>(val));
@@ -907,11 +889,11 @@ static void handleCoolingPump(const char* args, Print& out) {
 static void handleFaultPush(const char* args, Print& out) {
     while (*args == ' ' || *args == '\t') ++args;
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: fault push <reason>  (numeric mask or name, e.g. RmsOvervoltage)"));
+        out.println(F("[ERR] Usage: set fault <reason>  (numeric mask or name, e.g. RmsOvervoltage)"));
         return;
     }
     if (state_machine::getState() == state_machine::State::Fault) {
-        out.println(F("[ERR] Already in fault state - 'fault clear' first"));
+        out.println(F("[ERR] Already in fault state - 'clear fault' first"));
         return;
     }
     state_machine::FaultReason reason;
@@ -1304,7 +1286,7 @@ static void handleRelayAmplifier(const char* args, Print& out) {
         amplifier::setRelayState(false);
         out.println(F("[OK] relay.amplifier = off"));
     } else {
-        out.println(F("[ERR] Usage: relay amplifier <on|off>"));
+        out.println(F("[ERR] Usage: set relay amplifier <on|off>"));
     }
 }
 
@@ -1316,7 +1298,7 @@ static void handleRelayCompressor(const char* args, Print& out) {
         compressor::setRelayState(false);
         out.println(F("[OK] relay.compressor = off"));
     } else {
-        out.println(F("[ERR] Usage: relay compressor <on|off>"));
+        out.println(F("[ERR] Usage: set relay compressor <on|off>"));
     }
 }
 
@@ -1327,7 +1309,7 @@ static void handleRelayCompressor(const char* args, Print& out) {
 
 static void handleCompressorStart(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: compressor start <duration>  e.g.  1h30m0s  |  30m  |  45s"));
+        out.println(F("[ERR] Usage: start compressor <duration>  e.g.  1h30m0s  |  30m  |  45s"));
         return;
     }
     char errBuf[48];
@@ -1335,7 +1317,7 @@ static void handleCompressorStart(const char* args, Print& out) {
     if (durationMs == 0u) {
         char buf[96];
         snprintf(buf, sizeof(buf),
-                 "[ERR] compressor start: bad duration \"%s\" (%s)", args, errBuf);
+                 "[ERR] start compressor: bad duration \"%s\" (%s)", args, errBuf);
         out.println(buf);
         return;
     }
@@ -1412,7 +1394,7 @@ static void handleLogLevel(const char* args, Print& out) {
     const int level = parseLogLevel(args);
 
     if (level < 0) {
-        out.println(F("[ERR] Usage: log level <0-5|off|error|warn|info|debug|verbose>"));
+        out.println(F("[ERR] Usage: set log level <0-5|off|error|warn|info|debug|verbose>"));
         return;
     }
 
@@ -1433,106 +1415,201 @@ static void handleShutdown(const char* /*args*/, Print& out) {
     out.println(F("[OK] System shutdown"));
 }
 
+#ifdef ARDUINO
+static void handleMockEnable(const char* /*args*/, Print& out)  { mock_commands::handleMock("enable", out); }
+static void handleMockDisable(const char* /*args*/, Print& out) { mock_commands::handleMock("disable", out); }
+static void handleMockStatus(const char* /*args*/, Print& out)  { mock_commands::handleMock("status", out); }
+#endif
+
 // ─── Command table ────────────────────────────────────────────────────────────
-// Multi-word commands ("telemetry off") must appear before any shorter prefix
-// command ("telemetry on") so the match loop finds the most specific one first.
+// Every name starts with a verb from verbs[] ("help" is the one exception).
+// processLine() runs the longest name that matches, so order is free.
+
+struct Verb {
+    const char* name;
+    const char* help;
+};
+
+static const Verb verbs[] = {
+    {"start",    "Start the cooldown, or: start compressor <duration>"},
+    {"stop",     "Abort the cooldown, or: stop compressor"},
+    {"off",      "Power off the system entirely"},
+    {"reboot",   "Reboot the system"},
+#ifdef ARDUINO
+    {"shutdown", "Shutdown the system"},
+#endif
+    {"show",     "Print a value or status; 'show' alone lists them"},
+    {"set",      "Change a setting; 'set' alone lists them"},
+    {"enable",   "Turn a feature on; 'enable' alone lists them"},
+    {"disable",  "Turn a feature off; 'disable' alone lists them"},
+    {"clear",    "Clear a fault or stored item; 'clear' alone lists them"},
+    {"run",      "Run a one-off action; 'run' alone lists them"},
+};
 
 static const Command commandMap[] = {
-    {"start",         handleStart,        "Begin the cooldown process (from Off or Idle)"},
-    {"stop",          handleStop,         "Abort the process and return to Idle"},
-    {"off",           handleOff,          "Power off the system entirely"},
-    {"reboot",        handleReboot,       "Reboot the system"},
-    {"status",        handleStatus,       "Print current state and running flag"},
-    {"summary",       handleSummary,      "Print a full snapshot of all system values"},
-    // "fsm history" must precede "fsm state" so the longer prefix wins.
-    {"fsm history",   handleFsmHistory,   "Print recent FSM state transitions (newest first)"},
-    {"fsm state",     handleFsmState,     "Print current FSM state with time-in-state and status"},
-    // "fault history" must precede "fault clear" so the longer prefix wins.
-    {"fault history", handleFaultHistory, "Print fault log with reason and clear method (newest first)"},
-    {"fault push",    handleFaultPush,    "Push a fault record"},
-    {"fault clear",   handleFaultClear,   "Clear an active fault and return to Idle"},
-    {"board",         handleBoard,        "Print compile-time board/platform info"},
-    {"help",          handleHelp,         "Show available commands"},
+    {"start",                    handleStart,              "Begin the cooldown process (from Off or Idle)"},
+    {"stop",                     handleStop,               "Abort the process and return to Idle"},
+    {"off",                      handleOff,                "Power off the system entirely"},
+    {"reboot",                   handleReboot,             "Reboot the system"},
+    {"help",                     handleHelp,               "Show available commands"},
+
+    {"show status",              handleStatus,             "Print current state and running flag"},
+    {"show summary",             handleSummary,            "Print a full snapshot of all system values"},
+    {"show board",               handleBoard,              "Print compile-time board/platform info"},
+    {"show fsm",                 handleFsmState,           "Print current FSM state with time-in-state and status"},
+    {"show fsm history",         handleFsmHistory,         "Print recent FSM state transitions (newest first)"},
+    {"show fault history",       handleFaultHistory,       "Print fault log with reason and clear method (newest first)"},
+    {"show wifi networks",       handleWifiScan,           "List visible WiFi networks (serial port only)"},
+    {"show passwords",           handlePasswordStatus,     "Show whether the dashboard and OTA passwords are set"},
+
+    {"set fault",                handleFaultPush,          "Push a fault record: set fault <reason>"},
+    {"set cooling fan",          handleCoolingFan,         "Set fan: <0-255> raw duty or <0-100%> percent. 'enable cooling' restores LUT."},
+    {"set cooling pump",         handleCoolingPump,        "Set pump: <0-255> raw duty or <0-100%> percent. 'enable cooling' restores LUT."},
+    {"set wifi network",         handleWifiSet,            "Save a network: set wifi network <ssid>, then enter the passphrase when asked"},
+    {"set wifi onboot",          handleWifiOnBoot,         "Start WiFi at boot: <true|false|1|0|on|off>; no argument prints the setting"},
+    {"set dashboard password",   handleDashboardPassword,  "Set or remove the dashboard password (asked for on the next line)"},
+    {"set ota password",         handleOtaPassword,        "Set the OTA update password (asked for on the next line)"},
+
+    {"enable telemetry",         handleTelemetryOn,        "Enable telemetry output"},
+    {"enable telemetry serial",  handleTelemetrySerialOn,  "Enable Serial frame dump"},
+    {"enable telemetry delta",   handleTelemetryDeltaOn,   "Emit only changed values each tick"},
+    {"enable cooling",           handleCoolingOn,          "Enable cooling system"},
+    {"enable wifi",              handleWifiOn,             "Turn WiFi on until reboot"},
+
+    {"disable telemetry",        handleTelemetryOff,       "Disable telemetry output"},
+    {"disable telemetry serial", handleTelemetrySerialOff, "Disable Serial frame dump (default)"},
+    {"disable telemetry delta",  handleTelemetryDeltaOff,  "Emit full frame each tick (default)"},
+    {"disable cooling",          handleCoolingOff,         "Disable cooling system"},
+    {"disable wifi",             handleWifiOff,            "Turn WiFi off until reboot"},
+
+    {"clear fault",              handleFaultClear,         "Clear an active fault and return to Idle"},
+    {"clear wifi network",       handleWifiForget,         "Erase the saved WiFi network and disconnect"},
+    {"clear dashboard logins",   handleDashboardLogout,    "End every dashboard login, remembered ones included"},
 #ifdef ARDUINO
-    {"reinit",        handleReinit,       "Re-initialize modules: 'reinit' (all) or 'reinit <name> [name...]'"},
-#endif
-    // "telemetry serial/delta ..." must precede "telemetry on/off" so the longer
-    // prefix is matched first by the linear scan in processLine().
-    {"telemetry serial off", handleTelemetrySerialOff, "Disable Serial frame dump (default)"},
-    {"telemetry serial on",  handleTelemetrySerialOn,  "Enable Serial frame dump"},
-    {"telemetry delta off", handleTelemetryDeltaOff, "Emit full frame each tick (default)"},
-    {"telemetry delta on",  handleTelemetryDeltaOn,  "Emit only changed values each tick"},
-    {"telemetry off",       handleTelemetryOff,      "Disable telemetry output"},
-    {"telemetry on",        handleTelemetryOn,       "Enable telemetry output"},
-    // "cooling fan/pump <N>" must precede "cooling on/off" so the longer prefix wins.
-    {"cooling fan",         handleCoolingFan,         "Set fan: <0-255> raw duty or <0-100%> percent. 'cooling on' restores LUT."},
-    {"cooling pump",        handleCoolingPump,        "Set pump: <0-255> raw duty or <0-100%> percent. 'cooling on' restores LUT."},
-    {"cooling on",          handleCoolingOn,           "Enable cooling system"},
-    {"cooling off",         handleCoolingOff,          "Disable cooling system"},
-    {"wifi onboot",         handleWifiOnBoot,   "Start WiFi at boot: <true|false|1|0|on|off>; no argument prints the setting"},
-    {"wifi on",             handleWifiOn,       "Turn WiFi on until reboot"},
-    {"wifi off",            handleWifiOff,      "Turn WiFi off until reboot"},
-    {"wifi scan",           handleWifiScan,     "List visible WiFi networks (serial port only)"},
-    {"wifi set",            handleWifiSet,      "Save a network: wifi set <ssid>, then enter the passphrase when asked"},
-    {"wifi forget",         handleWifiForget,   "Erase the saved WiFi network and disconnect"},
-    {"dashboard password",  handleDashboardPassword, "Set or remove the dashboard password (asked for on the next line)"},
-    {"dashboard logout",    handleDashboardLogout,   "End every dashboard login, remembered ones included"},
-    {"ota password",        handleOtaPassword,       "Set the OTA update password (asked for on the next line)"},
-    {"password status",     handlePasswordStatus,    "Show whether the dashboard and OTA passwords are set"},
-#ifdef ARDUINO
-    {"dashboard off",       handleDashboardOff, "Disable dashboard WebSocket broadcasts"},
-    {"dashboard on",        handleDashboardOn,  "Enable dashboard WebSocket broadcasts"},
-    {"wifi status",         handleWifiStatus,   "Print WiFi link, signal, TX power and last disconnect reason"},
-    {"wifi retry",          handleWifiRetry,    "Start a new WiFi connection attempt now"},
-    {"wifi txpower",        handleWifiTxPower,  "Set max WiFi TX power in dBm until reboot; retries if not connected"},
-    // "mock" is a catch-all; subcommands are parsed inside mock_commands::handleMock().
-    // Must follow any more-specific "mock ..." entries if those are ever added.
-    {"mock",                mock_commands::handleMock, "Sensor mock: enable|disable|status|temp|rate|rms|current|voltage|stall"},
-    {"dac raw",             handleDacRaw,          "Raw SPI write to AD5453 (0-16383) - bypasses firmware DAC management"},
-    {"imu cs hold",         handleImuCsHold,       "Temporary: hold the IMU chip select low for 10 s, to meter it"},
-    {"acs cs hold",         handleAcsCsHold,       "Temporary: hold the ACS37800 chip select low for 10 s, to meter U42"},
-    {"set vout",            handleVoutSet,         "Set dac output voltage (0-120V, 0-100%, or 'auto' to resume FSM)"},
-    {"get vout",            handleVoutGet,         "Get dac output voltage"},
-    {"set bemf limit",      handleBackEmfLimitSet, "Temporary back-EMF overstroke limit in V RMS (can only tighten; 0 removes)"},
-    {"get bemf",            handleBackEmfGet,      "Show the back-EMF estimate and the limit in force"},
-    // "relay amplifier/compressor" must precede bare "relay" so the longer prefix wins.
-    {"relay amplifier",     handleRelayAmplifier,   "Energise or de-energise the amplifier relay (on|off)"},
-    {"relay compressor",    handleRelayCompressor,  "Energise or de-energise the compressor relay (on|off)"},
-    {"relay",               handleRelayStatus,      "Show current state of both relays"},
-    // "compressor start" and "compressor status" share the prefix "compressor st";
-    // they are distinct because the match requires the full name, so order doesn't
-    // matter for correctness, but keep them together for readability.
-    {"compressor start",    handleCompressorStart,  "Start compressor run for <duration> (e.g. 1h30m, 45s)"},
-    {"compressor status",   handleCompressorStatus, "Show compressor state, elapsed, and remaining run time"},
-    {"compressor stop",     handleCompressorStop,   "Stop the compressor immediately"},
-    // OTA — "ota status" must precede any future "ota ..." entries.
-    {"ota status",          handleOtaStatus,       "Print OTA partition info, firmware version, and endpoint URL"},
-    {"update image",        handleUpdateImage,     "Flash new firmware via HTTP upload (prompts for confirmation)"},
-    {"log level",           handleLogLevel,        "Set runtime log level: <0-5|off|error|warn|info|debug|verbose>"},
-    {"shutdown",            handleShutdown,        "Shutdown the system"},
+    {"shutdown",                 handleShutdown,           "Shutdown the system"},
+    {"start compressor",         handleCompressorStart,    "Start compressor run for <duration> (e.g. 1h30m, 45s)"},
+    {"stop compressor",          handleCompressorStop,     "Stop the compressor immediately"},
+
+    {"show wifi",                handleWifiStatus,         "Print WiFi link, signal, TX power and last disconnect reason"},
+    {"show vout",                handleVoutGet,            "Get dac output voltage"},
+    {"show bemf",                handleBackEmfGet,         "Show the back-EMF estimate and the limit in force"},
+    {"show relay",               handleRelayStatus,        "Show current state of both relays"},
+    {"show compressor",          handleCompressorStatus,   "Show compressor state, elapsed, and remaining run time"},
+    {"show ota",                 handleOtaStatus,          "Print OTA partition info, firmware version, and endpoint URL"},
+    {"show mock",                handleMockStatus,         "Print the sensor mock values"},
+
+    {"set vout",                 handleVoutSet,            "Set dac output voltage (0-120V, 0-100%, or 'auto' to resume FSM)"},
+    {"set bemf limit",           handleBackEmfLimitSet,    "Temporary back-EMF overstroke limit in V RMS (can only tighten; 0 removes)"},
+    {"set wifi txpower",         handleWifiTxPower,        "Set max WiFi TX power in dBm until reboot; retries if not connected"},
+    {"set relay amplifier",      handleRelayAmplifier,     "Energise or de-energise the amplifier relay (on|off)"},
+    {"set relay compressor",     handleRelayCompressor,    "Energise or de-energise the compressor relay (on|off)"},
+    {"set log level",            handleLogLevel,           "Set runtime log level: <0-5|off|error|warn|info|debug|verbose>"},
+    {"set dac raw",              handleDacRaw,             "Raw SPI write to AD5453 (0-16383) - bypasses firmware DAC management"},
+    // The rest of the line goes to mock_commands::handleMock().
+    {"set mock",                 mock_commands::handleMock, "Sensor mock value: temp|rate|rms|current|voltage|stall|coldhead|ramp|relay"},
+
+    {"enable dashboard",         handleDashboardOn,        "Enable dashboard WebSocket broadcasts"},
+    {"enable mock",              handleMockEnable,         "Enter sensor mock mode"},
+    {"disable dashboard",        handleDashboardOff,       "Disable dashboard WebSocket broadcasts"},
+    {"disable mock",             handleMockDisable,        "Return to real sensors"},
+
+    {"run reinit",               handleReinit,             "Re-initialize modules: 'run reinit' (all) or 'run reinit <name> [name...]'"},
+    {"run wifi retry",           handleWifiRetry,          "Start a new WiFi connection attempt now"},
+    {"run ota update",           handleUpdateImage,        "Flash new firmware via HTTP upload (prompts for confirmation)"},
 #endif
 };
 
 static const uint8_t commandCount =
     static_cast<uint8_t>(sizeof(commandMap) / sizeof(commandMap[0]));
 
-/** @return true if @p line is a `wifi set` command, whose network name stays out of the log. */
-static bool isWifiSetLine(const char* line) {
-    static constexpr char name[] = "wifi set";
-    const size_t nameLen = sizeof(name) - 1;
-    return strncmp(line, name, nameLen) == 0 &&
-           (line[nameLen] == '\0' || line[nameLen] == ' ' || line[nameLen] == '\t');
-}
-
 static void handleHelp(const char* /*args*/, Print& out) {
     out.println(F("[OK] Available commands:"));
     for (uint8_t commandIndex = 0; commandIndex < commandCount; ++commandIndex) {
-        char line[80];
-        snprintf(line, sizeof(line), "  %-16s  %s",
+        char line[128];
+        snprintf(line, sizeof(line), "  %-24s  %s",
                  commandMap[commandIndex].name, commandMap[commandIndex].help);
         out.println(line);
     }
     out.println("");
+}
+
+// ─── Line editor bindings ─────────────────────────────────────────────────────
+// Each verb is bound, which gives it the editor's help and tab completion.
+
+/** Rebuild "<name> <args>" and run it through the command table. */
+static void runFromEditor(const char* name, const char* args) {
+    char line[maxLineLen + 2];
+    snprintf(line, sizeof(line), "%s %s", name, args != nullptr ? args : "");
+    processLine(line, *s_commandOut);
+}
+
+/** Editor callback for a bound verb; @p context is the verb's name. */
+static void editorRunVerb(EmbeddedCli* /*cli*/, char* args, void* context) {
+    runFromEditor(static_cast<const char*>(context), args);
+}
+
+/** Editor callback for anything unbound, so the table reports it. */
+static void editorOnCommand(EmbeddedCli* /*cli*/, CliCommand* command) {
+    runFromEditor(command->name, command->args);
+}
+
+static void editorWriteChar(EmbeddedCli* /*cli*/, char outgoingChar) {
+    s_terminal->write(static_cast<uint8_t>(outgoingChar));
+}
+
+/** Build the line editor in its static buffer and add the bindings. */
+static void createLineEditor() {
+    EmbeddedCliConfig* config  = embeddedCliDefaultConfig();
+    config->rxBufferSize       = CLI_RX_BUFFER_BYTES;
+    config->cmdBufferSize      = CLI_CMD_BUFFER_BYTES;
+    config->historyBufferSize  = CLI_HISTORY_BYTES;
+    config->maxBindingCount    = CLI_MAX_BINDINGS;
+    config->cliBuffer          = s_cliStorage;
+    config->cliBufferSize      = sizeof(s_cliStorage);
+    config->enableAutoComplete = false;  // Tab still completes; no live suggestions
+
+    s_cli = embeddedCliNew(config);  // nullptr if the buffer is too small
+    if (s_cli == nullptr) { return; }
+
+    s_cli->writeChar = editorWriteChar;
+    s_cli->onCommand = editorOnCommand;
+    for (const Verb& verb : verbs) {
+        embeddedCliAddBinding(s_cli, {verb.name, verb.help, false,
+                                      const_cast<char*>(verb.name), editorRunVerb});
+    }
+}
+
+/** @return true while the next line answers the 'run ota update' confirmation. */
+static bool confirmationPending() {
+#ifdef ARDUINO
+    return s_awaitingUpdateConfirm;
+#else
+    return false;
+#endif
+}
+
+/** @return true while the next line answers a hidden or confirmation prompt. */
+static bool promptPending() {
+    return confirmationPending() || s_secretPrompt != SecretPrompt::None;
+}
+
+/**
+ * A known verb with nothing that matches after it: list what the verb takes.
+ * @return false if the first word of @p line is not a verb.
+ */
+static bool printVerbUsage(const char* line, size_t tokenLen, Print& out) {
+    bool isVerb = false;
+    for (const Verb& verb : verbs) {
+        if (strlen(verb.name) == tokenLen && strncmp(verb.name, line, tokenLen) == 0) { isVerb = true; }
+    }
+    if (!isVerb) { return false; }
+
+    out.printf("[ERR] Usage: %.*s <item>, one of:\n", static_cast<int>(tokenLen), line);
+    for (const Command& candidate : commandMap) {
+        if (strncmp(candidate.name, line, tokenLen) != 0 || candidate.name[tokenLen] != ' ') { continue; }
+        out.printf("  %-24s  %s\n", candidate.name, candidate.help);
+    }
+    return true;
 }
 
 // ─── Public API ───────────────────────────────────────────────────────────────
@@ -1559,15 +1636,35 @@ void processLine(const char* line, Print& out) {
         return;
     }
 
-    if (isWifiSetLine(line)) {
-        out.println(F("[commands] Received > wifi set <hidden>"));
+    // The longest name that fills the start of the line and is followed by
+    // end-of-string, space, or tab.
+    const Command* bestMatch   = nullptr;
+    size_t         bestNameLen = 0;
+    for (const Command& candidate : commandMap) {
+        const size_t nameLen = strlen(candidate.name);
+        if (nameLen <= bestNameLen || strncmp(candidate.name, line, nameLen) != 0) { continue; }
+        if (line[nameLen] != '\0' && line[nameLen] != ' ' && line[nameLen] != '\t') { continue; }
+        bestMatch   = &candidate;
+        bestNameLen = nameLen;
+    }
+
+    const char* tokenEnd = line;
+    while (*tokenEnd && *tokenEnd != ' ' && *tokenEnd != '\t') { ++tokenEnd; }
+    const size_t tokenLen = static_cast<size_t>(tokenEnd - line);
+
+    // Echo. A network name stays out of the log, so the arguments of
+    // 'set wifi network' and of any line that matched nothing are left out.
+    if (bestMatch == nullptr && !confirmationPending()) {
+        out.printf("[commands] Received > %.*s\n", static_cast<int>(tokenLen), line);
+    } else if (bestMatch != nullptr && bestMatch->handler == handleWifiSet) {
+        out.println(F("[commands] Received > set wifi network <hidden>"));
     } else {
         out.printf("[commands] Received > %s\n", line);
     }
 
 #ifdef ARDUINO
     // ── OTA confirmation intercept ────────────────────────────────────────────
-    // When the operator has typed 'update image' we enter a confirmation gate.
+    // When the operator has typed 'run ota update' we enter a confirmation gate.
     // The very next non-empty input is treated as the confirmation response,
     // bypassing normal command dispatch entirely.
     if (s_awaitingUpdateConfirm) {
@@ -1587,7 +1684,7 @@ void processLine(const char* line, Print& out) {
                          WiFi.localIP().toString().c_str());
                 out.println(buf);
             } else {
-                out.println(F("     (WiFi not connected - connect first, then run 'ota status' for the URL)"));
+                out.println(F("     (WiFi not connected - connect first, then run 'show ota' for the URL)"));
             }
             out.println("");
         } else {
@@ -1598,73 +1695,72 @@ void processLine(const char* line, Print& out) {
     }
 #endif
 
-    // Match command names by prefix: the name must exactly fill the start of
-    // the line, followed by end-of-string, space, or tab.  Multi-word names
-    // like "telemetry off" win over shorter prefixes because of table order.
-    for (uint8_t commandIndex = 0; commandIndex < commandCount; ++commandIndex) {
-        const size_t nameLen = strlen(commandMap[commandIndex].name);
-        if (strncmp(commandMap[commandIndex].name, line, nameLen) == 0 &&
-            (line[nameLen] == '\0' || line[nameLen] == ' ' || line[nameLen] == '\t')) {
-            // Strip leading whitespace from whatever follows the command name.
-            const char* args = line + nameLen;
-            while (*args == ' ' || *args == '\t') { ++args; }
-            commandMap[commandIndex].handler(args, out);
-            return;
-        }
+    if (bestMatch != nullptr) {
+        const char* args = line + bestNameLen;
+        while (*args == ' ' || *args == '\t') { ++args; }
+        bestMatch->handler(args, out);
+        return;
     }
 
+    if (printVerbUsage(line, tokenLen, out)) { return; }
+
     // Unknown — show just the first token so the message stays tidy.
-    const char* end = line;
-    while (*end && *end != ' ' && *end != '\t') { ++end; }
     char msg[80];
     snprintf(msg, sizeof(msg),
              "[ERR] Unknown command: '%.*s'  (type 'help')",
-             static_cast<int>(end - line), line);
+             static_cast<int>(tokenLen), line);
     out.println(msg);
 }
 
 void init() {
     s_secretPrompt = SecretPrompt::None;
-    lineLen    = 0;
-    lineBuf[0] = '\0';
+    lineLen      = 0;
+    lineBuf[0]   = '\0';
+    s_terminal   = nullptr;
+    s_commandOut = nullptr;
+    createLineEditor();
 #ifdef ARDUINO
     s_commandTask = xTaskGetCurrentTaskHandle();  // setup() runs on the loop task
+    if (s_cli == nullptr) { Log.println(F("[ERR] Console line editor buffer too small")); }
+    setConsoleSinks(Serial, Log);
 #endif
+}
+
+void setConsoleSinks(Print& terminal, Print& out) {
+    s_terminal   = &terminal;
+    s_commandOut = &out;
+}
+
+void consoleInput(char incomingChar) {
+    if (s_cli == nullptr || s_commandOut == nullptr) { return; }
+
+    if (!promptPending()) {
+        embeddedCliReceiveChar(s_cli, incomingChar);
+        embeddedCliProcess(s_cli);
+        return;
+    }
+
+    // A prompt's answer skips the editor: no echo and no history.
+    if (incomingChar != '\r' && incomingChar != '\n') {
+        if (lineLen < maxLineLen) { lineBuf[lineLen++] = incomingChar; }
+        return;
+    }
+    if (lineLen == 0) { return; }
+    lineBuf[lineLen] = '\0';
+    lineLen          = 0;
+    processLine(lineBuf, *s_commandOut);
 }
 
 void service() {
 #ifdef ARDUINO
     if (secretPromptExpired()) {
         s_secretPrompt = SecretPrompt::None;
+        lineLen        = 0;
         Log.println(F("[ERR] The prompt timed out; nothing saved"));
     }
 
     while (Serial.available()) {
-        const char incomingChar = static_cast<char>(Serial.read());
-        if (incomingChar == '\r' || incomingChar == '\n') {
-            // Accept \r, \n, and \r\n line endings.
-            // For \r\n: \r processes the line; the following \n sees an empty
-            // buffer (lineLen == 0) and is a no-op — no double dispatch.
-            if (lineLen > 0) {
-                lineBuf[lineLen] = '\0';
-                processLine(lineBuf, Log);
-                lineLen = 0;
-            }
-        } else if (lineLen < maxLineLen) {
-            lineBuf[lineLen++] = incomingChar;
-            lastCharMs = millis();
-        }
-        // Characters beyond maxLineLen are silently dropped until next newline.
-    }
-
-    // Timeout-based dispatch: if bytes accumulated but no line terminator
-    // arrived within commandTimeoutMs, treat the buffer as a complete command.
-    // Handles monitors / tools (e.g. PlatformIO IDE with "None" EOL) that send
-    // the full string as one USB-CDC packet without appending \r or \n.
-    if (lineLen > 0 && (millis() - lastCharMs) >= commandTimeoutMs) {
-        lineBuf[lineLen] = '\0';
-        processLine(lineBuf, Log);
-        lineLen = 0;
+        consoleInput(static_cast<char>(Serial.read()));
     }
 #endif
 }

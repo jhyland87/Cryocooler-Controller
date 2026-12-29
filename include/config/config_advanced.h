@@ -236,7 +236,7 @@
 
 // Number of state-transition records retained.
 // Older entries are silently overwritten once the buffer is full.
-// Accessible via the 'fsm history' serial command.
+// Accessible via the 'show fsm history' serial command.
 #define FSM_HISTORY_LIMIT  static_cast<uint8_t>(20)
 
 // =============================================================================
@@ -245,7 +245,7 @@
 
 // Number of fault records retained (one record per Fault-state entry).
 // Older entries are silently overwritten once the buffer is full.
-// Accessible via the 'fault history' serial command.
+// Accessible via the 'show fault history' serial command.
 #define FAULT_HISTORY_LIMIT  static_cast<uint8_t>(8)
 
 // =============================================================================

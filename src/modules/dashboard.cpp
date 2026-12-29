@@ -213,7 +213,7 @@ static bool hasWifiCredentials() {
 
 static void loadWifiCredentials() {
     if (!wifi_credentials::load(wifiSsid_, sizeof(wifiSsid_), wifiPassphrase_, sizeof(wifiPassphrase_))) {
-        _Log.println(F("No WiFi credentials - run 'wifi set <ssid>'"));
+        _Log.println(F("No WiFi credentials - run 'set wifi network <ssid>'"));
     }
 }
 
@@ -227,7 +227,7 @@ static void startWifiRadio() {
     wifiRadioOn_ = true;
 }
 
-/** Print the results of a finished `wifi scan`. Serial only: network names stay out of the log. */
+/** Print the results of a finished `show wifi networks`. Serial only: network names stay out of the log. */
 static void printWifiScan(int16_t foundCount) {
     if (foundCount < 0) {
         Serial.printf("[ERR] WiFi scan failed (%d)\n", foundCount);
@@ -242,7 +242,7 @@ static void printWifiScan(int16_t foundCount) {
 }
 
 /**
- * Run a requested `wifi scan` without blocking the task.
+ * Run a requested `show wifi networks` without blocking the task.
  * @return true while a scan is starting or running, so connection attempts wait.
  */
 static bool serviceWifiScan() {
@@ -483,12 +483,12 @@ void printWifiStatus(Print& out) {
     char line[96];
     const bool connected = (WiFi.status() == WL_CONNECTED);
     if (!wifiEnabled_) {
-        out.println(F("WiFi: off ('wifi on' to enable)"));
+        out.println(F("WiFi: off ('enable wifi' to enable)"));
     } else {
         out.println(connected ? F("WiFi: connected") : F("WiFi: not connected"));
     }
     out.println(hasWifiCredentials() ? F("  Credentials: saved")
-                                     : F("  Credentials: none ('wifi set <ssid>' to add)"));
+                                     : F("  Credentials: none ('set wifi network <ssid>' to add)"));
     out.println(wifi_credentials::loadOnBoot() ? F("  On boot: on") : F("  On boot: off"));
     if (!wifiEnabled_) {
         return;
@@ -577,7 +577,7 @@ module::ServiceStatus service() { return module::MODULE_SERVICE_SKIPPED; }
 // ─── init() ──────────────────────────────────────────────────────────────────
 
 module::InitStatus init() {
-    // A repeat init (`reinit dashboard`) hands off to the task: it doesn't block
+    // A repeat init (`run reinit dashboard`) hands off to the task: it doesn't block
     // loop(), and the routes and task can't be registered twice.
     if (runtimeStarted_) {
         if (WiFi.status() == WL_CONNECTED) {
@@ -645,7 +645,7 @@ bool setupWifi() {
         // driver. Bring it up once, then switch the radio straight back off.
         WiFi.mode(WIFI_STA);
         WiFi.mode(WIFI_OFF);
-        _Log.println(F("WiFi is off at boot ('wifi onboot') - run 'wifi on' to enable"));
+        _Log.println(F("WiFi is off at boot ('set wifi onboot') - run 'enable wifi' to enable"));
         return false;
     }
     startWifiRadio();

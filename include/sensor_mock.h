@@ -8,15 +8,15 @@
  * can drive the state machine through any scenario without physical sensors:
  *
  * @verbatim
- *   mock enable                          -- enter mock mode (safe defaults)
- *   mock disable                         -- return to real hardware
- *   mock status                          -- print current override values
- *   mock temp   <C>                      -- cold-stage temperature (Celsius)
- *   mock rate   <C/min>                  -- cooling rate
- *   mock rms    <V>                      -- RMS voltage (compressor drive)
- *   mock current <A>                     -- INA239 current
- *   mock voltage <V>                     -- INA239 bus voltage
- *   mock stall  <0|1>                    -- temperature-stall flag
+ *   enable mock                          -- enter mock mode (safe defaults)
+ *   disable mock                         -- return to real hardware
+ *   show mock                            -- print current override values
+ *   set mock temp   <C>                      -- cold-stage temperature (Celsius)
+ *   set mock rate   <C/min>                  -- cooling rate
+ *   set mock rms    <V>                      -- RMS voltage (compressor drive)
+ *   set mock current <A>                     -- INA239 current
+ *   set mock voltage <V>                     -- INA239 bus voltage
+ *   set mock stall  <0|1>                    -- temperature-stall flag
  * @endverbatim
  *
  * Dynamic / time-varying behaviour
@@ -25,11 +25,11 @@
  * manual commands every loop tick:
  *
  * @verbatim
- *   mock ramp temp    <startC>  <endC>  <C/min>   -- e.g. mock ramp temp 26.85 -195.15 3.5
- *   mock ramp rms     <startV>  <endV>  <V/min>   -- e.g. mock ramp rms 0 1.5 0.05
- *   mock ramp voltage <startV>  <endV>  <V/min>   -- e.g. mock ramp voltage 24 10 1.0
- *   mock ramp stop                                 -- cancel all active ramps
- *   mock ramp stop temp                            -- cancel temp ramp only
+ *   set mock ramp temp    <startC>  <endC>  <C/min>   -- e.g. set mock ramp temp 26.85 -195.15 3.5
+ *   set mock ramp rms     <startV>  <endV>  <V/min>   -- e.g. set mock ramp rms 0 1.5 0.05
+ *   set mock ramp voltage <startV>  <endV>  <V/min>   -- e.g. set mock ramp voltage 24 10 1.0
+ *   set mock ramp stop                                 -- cancel all active ramps
+ *   set mock ramp stop temp                            -- cancel temp ramp only
  * @endverbatim
  *
  * While a temp ramp is active, sensor_mock::service() also auto-derives the

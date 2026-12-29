@@ -2,11 +2,12 @@
  * @file mock_commands.cpp
  * @brief Serial command handler for sensor mock mode.
  *
- * Registered in commands.cpp as the handler for the "mock" keyword.
+ * Registered in commands.cpp as the handler for 'set mock'; 'enable mock',
+ * 'disable mock' and 'show mock' call it too.
  * Subcommand parsing and output formatting live here so that commands.cpp
  * stays focused on dispatch mechanics.
  *
- * Adding a new subcommand:
+ * Adding a new subcommand ('set mock <name>'):
  *   1. Write a static handler:  static void handleFoo(const char* args, Print& out) { ... }
  *   2. Add one row to kSubCommands[] below.
  *   3. Update the doc-comment in mock_commands.h.
@@ -75,7 +76,7 @@ static void handleDisable(const char* /*args*/, Print& out) {
 static void handleTemp(const char* args, Print& out) {
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock temp <C>  (e.g. mock temp -188.15)"));
+        out.println(F("[ERR] Usage: set mock temp <C>  (e.g. set mock temp -188.15)"));
         return;
     }
     // Cancel any active temp ramp so the static value is not overwritten next tick.
@@ -89,19 +90,19 @@ static void handleTemp(const char* args, Print& out) {
 static void handleRate(const char* args, Print& out) {
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock rate <C/min>  (e.g. mock rate -1.5)"));
+        out.println(F("[ERR] Usage: set mock rate <C/min>  (e.g. set mock rate -1.5)"));
         return;
     }
     sensor_mock::get().coolingRate = value;
     char buf[48];
-    snprintf(buf, sizeof(buf), "[OK] mock.rate = %.3f K/min", value);
+    snprintf(buf, sizeof(buf), "[OK] mock.rate = %.3f C/min", value);
     out.println(buf);
 }
 
 static void handleRms(const char* args, Print& out) {
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock rms <V>  (e.g. mock rms 1.2)"));
+        out.println(F("[ERR] Usage: set mock rms <V>  (e.g. set mock rms 1.2)"));
         return;
     }
     sensor_mock::stopRamp(sensor_mock::RampField::Rms);
@@ -114,7 +115,7 @@ static void handleRms(const char* args, Print& out) {
 static void handleCurrent(const char* args, Print& out) {
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock current <A>  (e.g. mock current 2.5)"));
+        out.println(F("[ERR] Usage: set mock current <A>  (e.g. set mock current 2.5)"));
         return;
     }
     sensor_mock::get().current = value;
@@ -126,7 +127,7 @@ static void handleCurrent(const char* args, Print& out) {
 static void handleVoltage(const char* args, Print& out) {
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock voltage <V>  (e.g. mock voltage 12.0)"));
+        out.println(F("[ERR] Usage: set mock voltage <V>  (e.g. set mock voltage 12.0)"));
         return;
     }
     sensor_mock::stopRamp(sensor_mock::RampField::Voltage);
@@ -139,7 +140,7 @@ static void handleVoltage(const char* args, Print& out) {
 static void handleStall(const char* args, Print& out) {
     bool value;
     if (!parseBool(args, &value)) {
-        out.println(F("[ERR] Usage: mock stall <0|1>"));
+        out.println(F("[ERR] Usage: set mock stall <0|1>"));
         return;
     }
     sensor_mock::get().stalled = value;
@@ -149,12 +150,12 @@ static void handleStall(const char* args, Print& out) {
 }
 
 /**
- * Handle: `mock coldhead [<K> | off]`
+ * Handle: `set mock coldhead [<C> | off]`
  *
  * Examples:
- *   mock coldhead        -- print cold-head mock status
- *   mock coldhead 300    -- inject 300 K into the cold-head RTD
- *   mock coldhead off    -- disable cold-head RTD mock
+ *   set mock coldhead        -- print cold-head mock status
+ *   set mock coldhead 26.85  -- inject 26.85 C into the cold-head RTD
+ *   set mock coldhead off    -- disable cold-head RTD mock
  */
 static void handleColdhead(const char* args, Print& out) {
     if (args == nullptr || *args == '\0') {
@@ -173,33 +174,31 @@ static void handleColdhead(const char* args, Print& out) {
     if (strncmp(args, "off", 3) == 0 &&
         (args[3] == '\0' || args[3] == ' ' || args[3] == '\t')) {
         cold_head::disableMock();
-        out.println(F("[OK] Cold head RTD mock disabled (takes full effect after reinit)"));
+        out.println(F("[OK] Cold head RTD mock disabled (takes full effect after 'run reinit')"));
         return;
     }
 
     float value;
     if (!parseFloat(args, &value)) {
-        out.println(F("[ERR] Usage: mock coldhead <K>  (e.g. mock coldhead 300)"));
-        out.println(F("      or:    mock coldhead off"));
+        out.println(F("[ERR] Usage: set mock coldhead <C>  (e.g. set mock coldhead 26.85)"));
+        out.println(F("      or:    set mock coldhead off"));
         return;
     }
     cold_head::enableMock(value);
     char buf[80];
-    snprintf(buf, sizeof(buf),
-             "[OK] Cold head RTD mock set to %.3f K (%.3f C)",
-             value, value - 273.15f);
+    snprintf(buf, sizeof(buf), "[OK] Cold head RTD mock set to %.3f C", value);
     out.println(buf);
 }
 
 /**
- * Handle: `mock ramp [stop [<field>] | <field> <start> <end> <rate>]`
+ * Handle: `set mock ramp [stop [<field>] | <field> <start> <end> <rate>]`
  *
  * Examples:
- *   mock ramp temp 300 77 3.5        -- cool from 300 K to 77 K at 3.5 K/min
- *   mock ramp rms  0 1.5 0.05        -- ramp RMS voltage up
- *   mock ramp voltage 24 10 1.0      -- ramp supply voltage down
- *   mock ramp stop                   -- cancel all ramps
- *   mock ramp stop temp              -- cancel temp ramp only
+ *   set mock ramp temp 26.85 -196.15 3.5 -- cool from 26.85 C to -196.15 C at 3.5 C/min
+ *   set mock ramp rms  0 1.5 0.05        -- ramp RMS voltage up
+ *   set mock ramp voltage 24 10 1.0      -- ramp supply voltage down
+ *   set mock ramp stop                   -- cancel all ramps
+ *   set mock ramp stop temp              -- cancel temp ramp only
  */
 static void handleRamp(const char* args, Print& out) {
     if (args == nullptr || *args == '\0') {
@@ -256,8 +255,8 @@ static void handleRamp(const char* args, Print& out) {
         field = sensor_mock::RampField::Voltage;
         rest  = skipWs(args + 8);
     } else {
-        out.println(F("[ERR] Usage: mock ramp <temp|rms|voltage> <start> <end> <rate/min>"));
-        out.println(F("      or:    mock ramp stop [temp|rms|voltage]"));
+        out.println(F("[ERR] Usage: set mock ramp <temp|rms|voltage> <start> <end> <rate/min>"));
+        out.println(F("      or:    set mock ramp stop [temp|rms|voltage]"));
         return;
     }
 
@@ -290,7 +289,7 @@ static void handleRamp(const char* args, Print& out) {
         const char* fieldName = (field == sensor_mock::RampField::Temp)    ? "temp"
                               : (field == sensor_mock::RampField::Rms)     ? "rms"
                                                                            : "voltage";
-        const char* units     = (field == sensor_mock::RampField::Temp)    ? "K" : "V";
+        const char* units     = (field == sensor_mock::RampField::Temp)    ? "C" : "V";
         char buf[80];
         snprintf(buf, sizeof(buf),
                  "[OK] Ramp started: %s  %.3f %s -> %.3f %s  @ %.3f /min",
@@ -300,20 +299,20 @@ static void handleRamp(const char* args, Print& out) {
     return;
 
 bad_args:
-    out.println(F("[ERR] Usage: mock ramp <temp|rms|voltage> <start> <end> <rate/min>"));
-    out.println(F("  e.g.  mock ramp temp 300 77 3.5"));
-    out.println(F("  e.g.  mock ramp voltage 24 10 1.0"));
+    out.println(F("[ERR] Usage: set mock ramp <temp|rms|voltage> <start> <end> <rate/min>"));
+    out.println(F("  e.g.  set mock ramp temp 26.85 -196.15 3.5"));
+    out.println(F("  e.g.  set mock ramp voltage 24 10 1.0"));
 }
 
 /**
- * Handle: mock relay [<amplifier|compressor> <on|off>]
+ * Handle: set mock relay [<amplifier|compressor> <on|off>]
  *
  * Examples:
- *   mock relay                   -- print current relay states
- *   mock relay amplifier on      -- energise amplifier relay
- *   mock relay amplifier off     -- de-energise amplifier relay
- *   mock relay compressor on     -- energise compressor relay
- *   mock relay compressor off    -- de-energise compressor relay
+ *   set mock relay                   -- print current relay states
+ *   set mock relay amplifier on      -- energise amplifier relay
+ *   set mock relay amplifier off     -- de-energise amplifier relay
+ *   set mock relay compressor on     -- energise compressor relay
+ *   set mock relay compressor off    -- de-energise compressor relay
  */
 static void handleRelay(const char* args, Print& out) {
     // ── status (no args) ──────────────────────────────────────────────────────
@@ -341,13 +340,13 @@ static void handleRelay(const char* args, Print& out) {
         isAmplifier = false;
         rest = skipWs(args + 10);
     } else {
-        out.println(F("[ERR] Usage: mock relay <amplifier|compressor> <on|off>"));
+        out.println(F("[ERR] Usage: set mock relay <amplifier|compressor> <on|off>"));
         return;
     }
 
     // ── parse on / off ────────────────────────────────────────────────────────
     if (rest == nullptr || *rest == '\0') {
-        out.println(F("[ERR] Usage: mock relay <amplifier|compressor> <on|off>"));
+        out.println(F("[ERR] Usage: set mock relay <amplifier|compressor> <on|off>"));
         return;
     }
 
@@ -357,7 +356,7 @@ static void handleRelay(const char* args, Print& out) {
     } else if (strncmp(rest, "off", 3) == 0 && (rest[3] == '\0' || rest[3] == ' ' || rest[3] == '\t')) {
         state = false;
     } else {
-        out.println(F("[ERR] Usage: mock relay <amplifier|compressor> <on|off>"));
+        out.println(F("[ERR] Usage: set mock relay <amplifier|compressor> <on|off>"));
         return;
     }
 

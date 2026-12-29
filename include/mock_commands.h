@@ -3,7 +3,7 @@
  * @brief Serial command handler for sensor mock mode.
  *
  * Provides a single entry point — handleMock() — that is registered in the
- * command table in commands.cpp under the "mock" keyword.  All subcommand
+ * command table in commands.cpp as 'set mock'.  All subcommand
  * parsing lives in mock_commands.cpp so that the mock-related code stays
  * out of the main command dispatcher.
  *
@@ -22,17 +22,17 @@ class Print;
 namespace mock_commands {
 
 /**
- * Dispatch a "mock" subcommand.
+ * Dispatch a mock subcommand.
  *
- * @param args  Everything after the word "mock" (leading whitespace stripped).
+ * @param args  Everything after 'set mock' (leading whitespace stripped).
  * @param out   Response sink (Serial, test stub, etc.).
  *
- * Subcommands:
- *   (empty) / status                   Print current override values and active state
- *   enable                             Activate mock mode
- *   disable                            Deactivate mock mode, return to real hardware
- *   temp   \<K\>                         Cold-stage temperature (Kelvin)
- *   rate   \<K/min\>                     Cooling rate (negative = getting colder)
+ * Subcommands, typed as 'set mock <subcommand>' unless noted:
+ *   (empty) / status                   ('show mock') Print current override values and active state
+ *   enable                             ('enable mock') Activate mock mode
+ *   disable                            ('disable mock') Deactivate mock mode, return to real hardware
+ *   temp   \<C\>                         Cold-stage temperature (Celsius)
+ *   rate   \<C/min\>                     Cooling rate (negative = getting colder)
  *   rms    \<V\>                         Back-EMF RMS voltage
  *   current \<A\>                        INA239 current
  *   voltage \<V\>                        INA239 bus voltage

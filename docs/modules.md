@@ -189,7 +189,7 @@ Modules are organised into four arrays. **Order within each array encodes depend
 
 ### Persistent modules
 
-Initialised once at boot. Never re-initialised on `reinit`. These provide the communication path (console, dashboard, telemetry) that the operator uses to issue commands.
+Initialised once at boot. Never re-initialised on `run reinit`. These provide the communication path (console, dashboard, telemetry) that the operator uses to issue commands.
 
 ```mermaid
 flowchart LR
@@ -204,7 +204,7 @@ flowchart LR
 
 - OTA before dashboard (routes must be registered before the HTTP server starts)
 - dashboard before espnow (WiFi must be up)
-- run_recorder is persistent so a `reinit` keeps the recorded history
+- run_recorder is persistent so a `run reinit` keeps the recorded history
 
 ### Control modules
 

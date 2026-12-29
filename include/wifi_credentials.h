@@ -2,7 +2,7 @@
  * @file wifi_credentials.h
  * @brief WiFi network name, passphrase and on-boot setting, stored in NVS flash.
  *
- * Set from the serial console (`wifi set`, `wifi onboot`) and read by the dashboard module.
+ * Set from the serial console (`set wifi network`, `set wifi onboot`) and read by the dashboard module.
  * NVS is not encrypted on this board, so the passphrase is plaintext in flash.
  */
 

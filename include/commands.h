@@ -3,57 +3,74 @@
  * @brief Generic command handler — dispatches text commands from any source.
  *
  * Commands can arrive from:
- *   - Serial (USB CDC): via service(), which accumulates bytes non-blocking.
+ *   - Serial (USB CDC): via service(), which feeds bytes to the line editor without blocking.
  *   - ESP-NOW: queued by the receive callback and run from espnow::service().
  *
- * Available commands:
- *   start                - Begin the cooldown process (from Off or Idle)
- *   stop                 - Abort the process and return to Idle
- *   off                  - Power off the system entirely
- *   status               - Print current state and running flag
- *   summary              - Print a full snapshot of all system values
- *   fsm state            - Print current FSM state with time-in-state and status text
- *   fsm history          - Print recent FSM state transitions (newest first, up to FSM_HISTORY_LIMIT)
- *   fault history        - Print fault log with reason and clear method (newest first, up to FAULT_HISTORY_LIMIT)
- *   fault clear          - Clear an active fault and return to Idle
- *   board                - Print compile-time board/platform info
- *   help                 - List available commands
- *   telemetry off        - Disable telemetry
- *   telemetry on         - Enable telemetry
- *   telemetry serial off - Disable the Serial frame dump (default)
- *   telemetry serial on  - Enable the Serial frame dump
- *   dashboard off        - Disable dashboard WebSocket broadcasts
- *   dashboard on         - Enable dashboard WebSocket broadcasts
- *   wifi status          - Print WiFi state, saved settings, signal and last disconnect reason
- *   wifi retry           - Start a new WiFi connection attempt now
- *   wifi txpower \<dBm\>  - Set max WiFi TX power until reboot
- *   set bemf limit \<V\> - Temporary back-EMF overstroke limit (can only tighten)
- *   get bemf             - Show the back-EMF estimate and the limit in force
- *   wifi on              - Turn WiFi on until reboot
- *   wifi off             - Turn WiFi off until reboot
- *   wifi onboot <on|off> - Save whether WiFi starts at boot (also true/false/1/0)
- *   wifi scan            - List visible networks (serial port only)
- *   wifi set \<ssid\>    - Save a network; the passphrase is asked for on the next line
- *   wifi forget          - Erase the saved network and disconnect
- *   dashboard password   - Set or remove the dashboard password (asked for on the next line)
- *   dashboard logout     - End every dashboard login, including remembered ones
- *   ota password         - Set the OTA update password (asked for on the next line)
- *   password status      - Show whether the dashboard and OTA passwords are set
- *   cooling fan <0-100>  - Set cooling fan speed (percentage)
- *   cooling on           - Enable cooling system
- *   cooling off          - Disable cooling system
- *   mock                 - Print current mock sensor values and active state
- *   mock enable          - Activate sensor mock mode (bypass real hardware)
- *   mock disable         - Deactivate sensor mock mode (return to hardware)
- *   mock temp \<K\>        - Set cold-stage temperature (Kelvin)
- *   mock rate \<K/min\>    - Set cooling rate (negative = cooling down)
- *   mock rms \<V\>         - Set back-EMF RMS voltage
- *   mock current \<A\>     - Set INA239 current
- *   mock voltage \<V\>     - Set INA239 bus voltage
- *   mock stall <0|1>     - Set temperature-stall flag
- *   ota status           - Print OTA partition info, firmware version, and upload URL
- *   update image         - Flash new firmware via browser upload (prompts for confirmation)
- *   log level <0-5|off>  - Set runtime log level (0=off, 1=error … 5=verbose)
+ * Available commands (verb first: <verb> <item> [value]):
+ *   start                       - Begin the cooldown process (from Off or Idle)
+ *   start compressor \<dur\>      - Start a timed compressor run (e.g. 1h30m, 45s)
+ *   stop                        - Abort the process and return to Idle
+ *   stop compressor             - Stop the compressor immediately
+ *   off                         - Power off the system entirely
+ *   reboot                      - Reboot the MCU
+ *   shutdown                    - Shut the system down
+ *   help                        - List available commands
+ *
+ *   show status                 - Print current state and running flag
+ *   show summary                - Print a full snapshot of all system values
+ *   show board                  - Print compile-time board/platform info
+ *   show fsm                    - Print current FSM state with time-in-state and status text
+ *   show fsm history            - Print recent FSM state transitions (newest first, up to FSM_HISTORY_LIMIT)
+ *   show fault history          - Print fault log with reason and clear method (newest first, up to FAULT_HISTORY_LIMIT)
+ *   show wifi                   - Print WiFi state, saved settings, signal and last disconnect reason
+ *   show wifi networks          - List visible networks (serial port only)
+ *   show passwords              - Show whether the dashboard and OTA passwords are set
+ *   show vout                   - Print the DAC output voltage
+ *   show bemf                   - Show the back-EMF estimate and the limit in force
+ *   show relay                  - Show the state of both relays
+ *   show compressor             - Show compressor state and run time
+ *   show ota                    - Print OTA partition info, firmware version, and upload URL
+ *   show mock                   - Print current mock sensor values and active state
+ *
+ *   set fault \<reason\>          - Push a fault record
+ *   set cooling fan \<0-255|%\>   - Set cooling fan duty or speed
+ *   set cooling pump \<0-255|%\>  - Set cooling pump duty or speed
+ *   set wifi network \<ssid\>     - Save a network; the passphrase is asked for on the next line
+ *   set wifi onboot [on|off]    - Save whether WiFi starts at boot (also true/false/1/0)
+ *   set wifi txpower \<dBm\>      - Set max WiFi TX power until reboot
+ *   set dashboard password      - Set or remove the dashboard password (asked for on the next line)
+ *   set ota password            - Set the OTA update password (asked for on the next line)
+ *   set vout \<V|%|auto\>         - Set DAC output voltage, or resume FSM control
+ *   set bemf limit \<V\>          - Temporary back-EMF overstroke limit (can only tighten)
+ *   set relay amplifier \<on|off\>  - Energise or de-energise the amplifier relay
+ *   set relay compressor \<on|off\> - Energise or de-energise the compressor relay
+ *   set log level \<0-5|name\>    - Set runtime log level (0=off, 1=error ... 5=verbose)
+ *   set dac raw \<0-16383\>       - Raw SPI write to the DAC
+ *   set mock \<sub\> ...          - Sensor mock value: temp|rate|rms|current|voltage|stall|coldhead|ramp|relay
+ *
+ *   enable telemetry            - Enable telemetry
+ *   enable telemetry serial     - Enable the Serial frame dump
+ *   enable telemetry delta      - Emit only changed values
+ *   enable cooling              - Enable cooling system
+ *   enable wifi                 - Turn WiFi on until reboot
+ *   enable dashboard            - Enable dashboard WebSocket broadcasts
+ *   enable mock                 - Activate sensor mock mode (bypass real hardware)
+ *
+ *   disable telemetry           - Disable telemetry
+ *   disable telemetry serial    - Disable the Serial frame dump (default)
+ *   disable telemetry delta     - Emit a full frame each tick (default)
+ *   disable cooling             - Disable cooling system
+ *   disable wifi                - Turn WiFi off until reboot
+ *   disable dashboard           - Disable dashboard WebSocket broadcasts
+ *   disable mock                - Deactivate sensor mock mode (return to hardware)
+ *
+ *   clear fault                 - Clear an active fault and return to Idle
+ *   clear wifi network          - Erase the saved network and disconnect
+ *   clear dashboard logins      - End every dashboard login, including remembered ones
+ *
+ *   run reinit [name...]        - Re-initialise all or named modules
+ *   run wifi retry              - Start a new WiFi connection attempt now
+ *   run ota update              - Flash new firmware via browser upload (prompts for confirmation)
  *
  * Usage:
  *   Call commands::init() once in setup() after Serial.begin().
@@ -74,15 +91,31 @@ class Print;
 
 namespace commands {
 
-/** Initialise the serial line buffer.  Call after Serial.begin(). */
+/** Initialise the line editor and prompt state.  Call after Serial.begin(). */
 void init();
 
 /**
- * Non-blocking serial service call.  Reads available bytes from Serial,
- * accumulates them into a line buffer, and calls processLine() on each
- * newline.  Call every loop() iteration.
+ * Non-blocking serial service call.  Reads available bytes from Serial and
+ * passes each to consoleInput().  Call every loop() iteration.
  */
 void service();
+
+/**
+ * Choose where the console writes.  init() sets Serial and Log on target.
+ *
+ * @param terminal  Gets the typed-character echo and the prompt.
+ * @param out       Gets command responses.
+ */
+void setConsoleSinks(Print& terminal, Print& out);
+
+/**
+ * Feed one console byte to the line editor (embedded-cli), which runs the
+ * command on Enter.  While a hidden or confirmation prompt is open the byte
+ * skips the editor, so it is neither echoed nor kept in history.
+ *
+ * @param incomingChar  Byte received from the console.
+ */
+void consoleInput(char incomingChar);
 
 /**
  * Parse and dispatch one null-terminated command line.

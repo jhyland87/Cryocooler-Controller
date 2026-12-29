@@ -152,7 +152,7 @@ static bool sSerialWelcomeMessageSent = false;
  *
  * These modules are intentionally never re-initialised by reinit() because
  * they provide the communication path through which the operator issues
- * commands — including the reinit command itself.
+ * commands — including 'run reinit' itself.
  *
  * Array order encodes dependencies (OTA before dashboard, dashboard before
  * espnow).  telemetry::emitSafe() is called after each step so the dashboard
