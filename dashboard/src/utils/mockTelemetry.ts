@@ -210,10 +210,22 @@ function faultHistory(): FaultHistoryMessage {
 }
 
 /** Answer a device HTTP request from the simulation. */
+/** A few commands so autocomplete has something to offer without a board. */
+const MOCK_COMMANDS = [
+  { name: 'help',            help: 'List available commands' },
+  { name: 'start',           help: 'Begin the cooldown process (from Off or Idle)' },
+  { name: 'stop',            help: 'Abort the process and return to Idle' },
+  { name: 'show status',     help: 'Print current state and running flag' },
+  { name: 'show summary',    help: 'Print a full snapshot of all system values' },
+  { name: 'set cooling fan', help: 'Set cooling fan duty or speed' },
+  { name: 'set cooling pump', help: 'Set cooling pump duty or speed' },
+];
+
 export function mockResponse(path: string): Response {
   if (path.startsWith('/api/history')) return new Response(historyBody().buffer as ArrayBuffer);
   if (path === '/api/fault-history') return Response.json(faultHistory());
   if (path === '/api/telemetry') return Response.json({ logs: logs() });
   if (path === '/api/session') return Response.json({ passwordSet: false });
+  if (path === '/api/commands') return Response.json(MOCK_COMMANDS);
   return new Response(null, { status: 404 });
 }

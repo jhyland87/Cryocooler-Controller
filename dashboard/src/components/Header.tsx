@@ -6,11 +6,13 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import ToggleButton from '@mui/material/ToggleButton';
 import type { ConnectionStatus } from '../types/hooks';
 import type { HeaderProps } from '../types/components';
 import * as sx from '../theme/styles';
 import { HeaderNetwork } from './HeaderNetwork';
 import { ThemeModeToggle } from './ThemeModeToggle';
+import { SmoothCurveIcon } from './icons';
 
 // ─── Connection badge ─────────────────────────────────────────────────────────
 
@@ -54,7 +56,11 @@ export function Header({
   network,
   loading,
   onLogout,
+  smoothCharts,
+  onToggleSmoothCharts,
 }: HeaderProps) {
+  const smoothLabel = smoothCharts ? 'Smooth chart lines: on' : 'Smooth chart lines: off';
+
   if (loading) {
     return (
       <AppBar position="static" sx={sx.headerAppBar} elevation={0}>
@@ -142,6 +148,19 @@ export function Header({
         />
 
         <ThemeModeToggle />
+
+        {/* Chart line setting */}
+        <ToggleButton
+          size="small"
+          value="smooth"
+          selected={smoothCharts}
+          onChange={onToggleSmoothCharts}
+          aria-label={smoothLabel}
+          title={smoothLabel}
+          sx={sx.themeModeButton}
+        >
+          <SmoothCurveIcon fontSize="inherit" />
+        </ToggleButton>
 
         <LiveClock />
 

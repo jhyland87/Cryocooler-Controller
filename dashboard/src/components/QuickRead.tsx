@@ -11,6 +11,9 @@ import type { DataPoint, TelemetryData } from '../types/telemetry';
 import { getField } from '../types/telemetry';
 import { scaledRange } from '../utils/axisScale';
 import type { AxisScale } from '../utils/axisScale';
+import { linePath } from '../utils/linePath';
+import type { PathPoint } from '../utils/linePath';
+import { useChartCurve } from '../hooks/useChartSmoothing';
 import * as sx from '../theme/styles';
 
 // ─── Trend background ─────────────────────────────────────────────────────────
@@ -23,9 +26,11 @@ const TREND_MARGIN = 0.12;
 
 /**
  * SVG path for a trend line, scaled to the viewBox. Null points break the line,
- * so missing readings show as gaps like in the main charts.
+ * so missing readings show as gaps like in the main charts, smooth or not.
  */
-function trendPath(points: DataPoint[], nowMs: number, windowMs?: number, scale?: AxisScale): string {
+function trendPath(
+  points: DataPoint[], nowMs: number, smooth: boolean, windowMs?: number, scale?: AxisScale,
+): string {
   const values = points.flatMap((point) => (point.v === null ? [] : [point.v]));
   if (values.length < 2) return '';
 
@@ -37,27 +42,29 @@ function trendPath(points: DataPoint[], nowMs: number, windowMs?: number, scale?
   const usable = TREND_SIZE * (1 - 2 * TREND_MARGIN);
 
   let path = '';
-  let penDown = false;
+  let run: PathPoint[] = [];
   for (const point of points) {
     if (point.v === null) {
-      penDown = false;
+      path += linePath(run, smooth);
+      run = [];
       continue;
     }
-    const x = ((point.t - startMs) / spanMs) * TREND_SIZE;
     // A flat series sits on the centre line.
     const level = range === 0 ? 0.5 : (point.v - min) / range;
-    const y = TREND_SIZE * (1 - TREND_MARGIN) - level * usable;
-    path += `${penDown ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`;
-    penDown = true;
+    run.push({
+      x: ((point.t - startMs) / spanMs) * TREND_SIZE,
+      y: TREND_SIZE * (1 - TREND_MARGIN) - level * usable,
+    });
   }
-  return path;
+  return path + linePath(run, smooth);
 }
 
 /** Faint history line behind a tile's value. */
 function TileTrend({ points, color, nowMs, windowMs, scale }: {
   points: DataPoint[]; color: string; nowMs: number; windowMs?: number; scale?: AxisScale;
 }) {
-  const path = trendPath(points, nowMs, windowMs, scale);
+  const smooth = useChartCurve() === 'monotoneX';
+  const path = trendPath(points, nowMs, smooth, windowMs, scale);
   if (path === '') return null;
   return (
     <Box

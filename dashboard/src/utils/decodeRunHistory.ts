@@ -46,7 +46,8 @@ export function decodeRunHistory(body: Uint8Array, keys: readonly string[]): Run
 
   const channelIndex = new Map(header.channels.map((channel, index) => [channel, index]));
   samples.forEach((sample, row) => {
-    uptimeMs[row] = sample.uptimeMs;
+    // Samples kept from before a soft reboot come out negative: before this boot.
+    uptimeMs[row] = sample.uptimeMs - header.uptimeBaseMs;
     for (const key of keys) {
       const index = channelIndex.get(key);
       const value = index === undefined ? undefined : sample.values[index];

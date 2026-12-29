@@ -1,16 +1,48 @@
-import { useRef, useEffect, useState, useCallback } from 'preact/hooks';
+import { useRef, useEffect, useState, useCallback, useMemo } from 'preact/hooks';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import Tooltip from '@mui/material/Tooltip';
 import IconButton from '@mui/material/IconButton';
-import type { LogEntry } from '../types/hooks';
+import InputBase from '@mui/material/InputBase';
+import type { ConsoleCommand, LogEntry } from '../types/hooks';
 import type { ConsoleLogProps } from '../types/components';
 import * as sx from '../theme/styles';
 import { colors } from '../theme/theme';
 
+// ─── Configuration ────────────────────────────────────────────────────────────
+
+/** Longest command line the firmware takes (commands::LINE_MAX_CHARS). */
+const COMMAND_MAX_CHARS = 80;
+
+/** Sent commands kept for the up and down arrow keys. */
+const COMMAND_HISTORY_MAX = 50;
+
+/** localStorage key for the autocomplete switch; '0' means off. */
+const AUTOCOMPLETE_KEY = 'console-autocomplete';
+
+/** Most suggestions listed at once. */
+const SUGGESTIONS_MAX = 8;
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+
+function readAutocomplete(): boolean {
+  try {
+    return window.localStorage.getItem(AUTOCOMPLETE_KEY) !== '0';
+  } catch {
+    return true;  // storage blocked: default on
+  }
+}
+
+/** Commands whose name starts with what is typed; none once a name is complete. */
+function matchCommands(commands: ConsoleCommand[], typed: string): ConsoleCommand[] {
+  const prefix = typed.trimStart().toLowerCase();
+  if (prefix === '') return [];
+  return commands
+    .filter((item) => item.name.startsWith(prefix) && item.name !== prefix.trimEnd())
+    .slice(0, SUGGESTIONS_MAX);
+}
 
 function formatTime(entry: LogEntry): string {
   if (entry.epoch > 0) {
@@ -48,9 +80,102 @@ function lineColor(text: string): string {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export function ConsoleLog({ entries, onClear, fill = false, loading }: ConsoleLogProps) {
+export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, connected, commands }: ConsoleLogProps) {
   const scrollRef          = useRef<HTMLDivElement>(null);
   const [autoScroll, setAutoScroll] = useState(true);
+  const [command, setCommand] = useState('');
+  const sentRef      = useRef<string[]>([]);
+  /** Position in sentRef while browsing with the arrows; its length when not. */
+  const sentIndexRef = useRef(0);
+  const inputRef     = useRef<HTMLInputElement>(null);
+  /** Suggestion Tab will complete; reset whenever the text changes. */
+  const [selected, setSelected] = useState(0);
+
+  const [autocomplete, setAutocomplete] = useState(readAutocomplete);
+  /** Set by Escape; typing again brings the list back. */
+  const [dismissed, setDismissed] = useState(false);
+
+  const suggestions = useMemo(
+    () => (autocomplete && !dismissed ? matchCommands(commands, command) : []),
+    [autocomplete, dismissed, commands, command],
+  );
+
+  // A press anywhere outside the open list hides it, like Escape.
+  const listRef = useRef<HTMLDivElement>(null);
+  const listOpen = suggestions.length > 0;
+  useEffect(() => {
+    if (!listOpen) return undefined;
+    const handlePress = (ev: MouseEvent) => {
+      if (listRef.current?.contains(ev.target as Node)) return;
+      setDismissed(true);
+    };
+    document.addEventListener('mousedown', handlePress);
+    return () => document.removeEventListener('mousedown', handlePress);
+  }, [listOpen]);
+
+  const editCommand = useCallback((text: string) => {
+    setCommand(text);
+    setSelected(0);
+    setDismissed(false);
+  }, []);
+
+  const toggleAutocomplete = useCallback(() => {
+    setAutocomplete((on) => {
+      try {
+        window.localStorage.setItem(AUTOCOMPLETE_KEY, on ? '0' : '1');
+      } catch {
+        // Storage blocked: the choice lasts until the page reloads.
+      }
+      return !on;
+    });
+  }, []);
+
+  /** Fill in a suggestion, ready for its arguments. */
+  const complete = useCallback((item: ConsoleCommand) => {
+    editCommand(`${item.name} `);
+    inputRef.current?.focus();
+  }, [editCommand]);
+
+  const submit = useCallback(() => {
+    const line = command.trim();
+    if (line === '' || !onSend(line)) return;
+    const sent = sentRef.current;
+    if (sent[sent.length - 1] !== line) sent.push(line);
+    if (sent.length > COMMAND_HISTORY_MAX) sent.shift();
+    sentIndexRef.current = sent.length;
+    editCommand('');
+    setAutoScroll(true);
+  }, [command, onSend, editCommand]);
+
+  const handleKeyDown = useCallback((ev: KeyboardEvent) => {
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      submit();
+      return;
+    }
+    if (ev.key === 'Escape' && suggestions.length > 0) {
+      ev.preventDefault();
+      setDismissed(true);
+      return;
+    }
+    if (ev.key === 'Tab' && suggestions.length > 0) {
+      ev.preventDefault();
+      complete(suggestions[Math.min(selected, suggestions.length - 1)]);
+      return;
+    }
+    if (ev.key !== 'ArrowUp' && ev.key !== 'ArrowDown') return;
+    ev.preventDefault();
+    const step = ev.key === 'ArrowUp' ? -1 : 1;
+    // With suggestions showing the arrows pick one; otherwise they recall sent lines.
+    if (suggestions.length > 0) {
+      setSelected((index) => (index + step + suggestions.length) % suggestions.length);
+      return;
+    }
+    const sent = sentRef.current;
+    const next = Math.min(Math.max(sentIndexRef.current + step, 0), sent.length);
+    sentIndexRef.current = next;
+    editCommand(sent[next] ?? '');
+  }, [submit, suggestions, selected, complete, editCommand]);
 
   useEffect(() => {
     if (autoScroll && scrollRef.current) {
@@ -107,6 +232,16 @@ export function ConsoleLog({ entries, onClear, fill = false, loading }: ConsoleL
           </Tooltip>
         )}
 
+        {/* Autocomplete switch */}
+        <Tooltip title={autocomplete ? 'Turn command suggestions off' : 'Turn command suggestions on'}>
+          <Chip
+            label={autocomplete ? 'autocomplete on' : 'autocomplete off'}
+            size="small"
+            onClick={toggleAutocomplete}
+            sx={sx.consoleAutocompleteChip(autocomplete)}
+          />
+        </Tooltip>
+
         {/* Clear button */}
         <Tooltip title="Clear log">
           <IconButton size="small" onClick={onClear} sx={sx.consoleClearBtn}>
@@ -136,6 +271,48 @@ export function ConsoleLog({ entries, onClear, fill = false, loading }: ConsoleL
             </Box>
           ))
         )}
+      </Box>
+
+      <Box sx={sx.consoleInputArea}>
+        {/* ── Autocomplete ─────────────────────────────────────────────────── */}
+        {suggestions.length > 0 && (
+          <Box ref={listRef} role="listbox" aria-label="Matching commands" sx={sx.consoleSuggestions}>
+            {suggestions.map((item, i) => (
+              <Box
+                key={item.name}
+                role="option"
+                aria-selected={i === selected}
+                // mousedown, so the input keeps focus
+                onMouseDown={(ev: MouseEvent) => { ev.preventDefault(); complete(item); }}
+                sx={sx.consoleSuggestion(i === selected)}
+              >
+                <Typography component="span" sx={sx.consoleSuggestionName}>{item.name}</Typography>
+                <Typography component="span" sx={sx.consoleSuggestionHelp}>{item.help}</Typography>
+              </Box>
+            ))}
+          </Box>
+        )}
+
+        {/* ── Command input ────────────────────────────────────────────────── */}
+        <Box sx={sx.consoleInputRow}>
+          <Typography component="span" sx={sx.consolePrompt}>&gt;</Typography>
+          <InputBase
+            value={command}
+            inputRef={inputRef}
+            onChange={(ev) => editCommand((ev.target as HTMLInputElement).value)}
+            onKeyDown={handleKeyDown}
+            disabled={!connected}
+            placeholder={connected ? (autocomplete ? 'Type a command: Tab completes, Enter sends' : 'Type a command and press Enter') : 'Not connected'}
+            inputProps={{
+              'aria-label': 'Command',
+              maxLength: COMMAND_MAX_CHARS,
+              autoCapitalize: 'off',
+              autoCorrect: 'off',
+              spellCheck: false,
+            }}
+            sx={sx.consoleInput}
+          />
+        </Box>
       </Box>
     </Box>
   );

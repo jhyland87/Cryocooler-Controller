@@ -6,6 +6,7 @@
 import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import { CollapsiblePanel } from '../components/CollapsiblePanel';
+import { CommandButtons } from '../components/CommandButtons';
 import { EventsList } from '../components/EventsList';
 import { FaultHistoryPanel } from '../components/FaultHistoryPanel';
 import { HealthPanel } from '../components/HealthPanel';
@@ -14,16 +15,36 @@ import { StatePipeline } from '../components/StatePipeline';
 import { TemperatureChart } from '../components/TemperatureChart';
 import { TILE_GROUPS } from '../config/dashboard';
 import * as sx from '../theme/styles';
-import type { ViewProps } from '../types/components';
+import type { CommandAction, ViewProps } from '../types/components';
+
+// ─── Configuration ────────────────────────────────────────────────────────────
+
+/** Run controls in the Cooldown title bar. Stop sends at once. */
+const RUN_ACTIONS: CommandAction[] = [
+  { label: 'Start', command: 'start', color: 'success', confirm: true },
+  { label: 'Stop',  command: 'stop',  color: 'warning' },
+  { label: 'Off',   command: 'off',   color: 'error', confirm: true },
+];
+
+// ─── View ─────────────────────────────────────────────────────────────────────
 
 /** Landing view. */
 export function OverviewView({
   data, loading, series, tileTrend, windowMs, nowMs, temperatureOverlays, events, faults, faultsLoading,
+  sendCommand, connected,
 }: ViewProps) {
+  const faultActive = faults.some((f) => f.active);
+  const faultActions: CommandAction[] = [
+    { label: 'Clear fault', command: 'clear fault', color: 'warning', disabled: !faultActive },
+  ];
+
   return (
     <Grid container spacing={2}>
       <Grid size={{ xs: 12 }}>
-        <CollapsiblePanel title="Cooldown">
+        <CollapsiblePanel
+          title="Cooldown"
+          actions={<CommandButtons actions={RUN_ACTIONS} onSend={sendCommand} connected={connected} />}
+        >
           <StatePipeline data={data} />
         </CollapsiblePanel>
       </Grid>
@@ -60,7 +81,8 @@ export function OverviewView({
           <CollapsiblePanel
             title="Fault History"
             defaultExpanded={false}
-            expanded={faults.some((f) => f.active) ? true : undefined}
+            expanded={faultActive ? true : undefined}
+            actions={<CommandButtons actions={faultActions} onSend={sendCommand} connected={connected} />}
           >
             <FaultHistoryPanel faults={faults} loading={loading || faultsLoading} />
           </CollapsiblePanel>

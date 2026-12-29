@@ -7,6 +7,11 @@
  * is served at GET /api/history so the dashboard can show the whole run after a
  * page reload or a WiFi drop-out.
  *
+ * The samples survive a soft reboot (OTA update, 'reboot', a crash): PSRAM is
+ * not cleared by a reset, so init() keeps what is still intact there. A power
+ * cycle or EN-pin reset starts empty. Samples from before a reboot carry a time
+ * base (RunHistoryHeader.uptime_base_ms) that puts them just before this boot.
+ *
  * Response body: one length-delimited RunHistoryHeader, then length-delimited
  * HistorySample messages, oldest first (proto/telemetry.proto). The optional
  * `from` query parameter skips samples the client already has:
@@ -26,7 +31,15 @@ class AsyncWebServer;
 namespace run_recorder {
 
 /**
- * Allocate the ring buffer in PSRAM.
+ * Allocate the buffer in PSRAM without touching its contents. Call first thing
+ * in setup(), before anything else allocates there, so the block has the same
+ * address on every boot and init() can find the samples a reboot left behind.
+ */
+void reserveStorage();
+
+/**
+ * Start recording: keep the samples left by a soft reboot if they are intact
+ * and in this firmware's layout, else start empty.
  * @return MODULE_INIT_SUCCESS, or MODULE_INIT_HARDWARE_ERROR if the PSRAM
  *         allocation fails (the recorder then stays off; nothing else depends on it).
  */

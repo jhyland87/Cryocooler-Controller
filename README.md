@@ -263,18 +263,18 @@ At power-on the LED first runs a startup sequence: blue (held while `setup()` ru
 
 Connects to WiFi and serves a Preact single-page application with real-time telemetry:
 
-- **HTTP** (port 80): serves the embedded SPA (`index.html`, `app.js`, `style.css`, `favicon.ico`), a JSON telemetry endpoint at `GET /api/telemetry`, and the run history at `GET /api/history` (see run_recorder)
-- **WebSocket** (`ws://<hostname>/ws` on port 80): streams Protobuf-encoded telemetry frames at 1 Hz
+- **HTTP** (port 80): serves the embedded SPA (`index.html`, `app.js`, `style.css`, `favicon.ico`), a JSON telemetry endpoint at `GET /api/telemetry`, the console command list at `GET /api/commands`, and the run history at `GET /api/history` (see run_recorder)
+- **WebSocket** (`ws://<hostname>/ws` on port 80): streams Protobuf-encoded telemetry frames at 1 Hz. A text frame from the browser is one console command line (see [commands](#commands)); the reply appears in the log
 - **Network menu** (header): shows the joined WiFi network and signal bars; click it for hostname, IP address and signal strength, from the `network.*` telemetry group
 - **mDNS**: `cryocooler.local` by default. Change `HOSTNAME` in `include/config/config.h`; the firmware and the dashboard build both read it, so rebuild both (a full `pio run`).
 
-The dashboard frontend uses Preact + MUI + Vite and is bundled into firmware flash at build time via `scripts/embed_web.py`. WiFi credentials are set from the serial console (`set wifi network`) and saved in NVS flash; see [WiFi credentials](#wifi-credentials).
+The dashboard frontend uses Preact + MUI + Vite and is bundled into firmware flash at build time via `scripts/embed_web.py`. The curve button in the header switches the line charts, sparklines and Quick Read tile trends between straight segments and a smooth curve through the same samples (off by default, remembered per browser); missing data stays a gap either way. WiFi credentials are set from the serial console (`set wifi network`) and saved in NVS flash; see [WiFi credentials](#wifi-credentials).
 
 ---
 
 ### run_recorder
 
-Keeps the last 6 h of 33 measured telemetry channels, plus the FSM state, in a ring buffer in PSRAM (21,600 samples at 1 Hz, about 3.1 MB of the 16 MB). The length is `RUN_RECORDER_HOURS` in `include/config/config_advanced.h`; each hour costs about 0.5 MB, and the dashboard build reads the same value, so rebuild both (a full `pio run`). It samples through `telemetry::fillFrame()`, so the values match the WebSocket frames. `GET /api/history?from=<seq>` streams the samples as length-delimited Protobuf (`RunHistoryHeader`, then `HistorySample` messages). The dashboard loads it on every (re)connect, fetching only the gap after a drop-out, and its time-range toggle (2 min / 30 min / 4 h / All) charts the whole run. The history lives in RAM, so a reset or power cycle clears it.
+Keeps the last 6 h of 33 measured telemetry channels, plus the FSM state, in a ring buffer in PSRAM (21,600 samples at 1 Hz, about 3.1 MB of the 16 MB). The length is `RUN_RECORDER_HOURS` in `include/config/config_advanced.h`; each hour costs about 0.5 MB, and the dashboard build reads the same value, so rebuild both (a full `pio run`). It samples through `telemetry::fillFrame()`, so the values match the WebSocket frames. `GET /api/history?from=<seq>` streams the samples as length-delimited Protobuf (`RunHistoryHeader`, then `HistorySample` messages). The dashboard loads it on every (re)connect, fetching only the gap after a drop-out, and its time-range toggle (2 min / 30 min / 4 h / All) charts the whole run. The history lives in PSRAM. A soft reboot (OTA update, `reboot`, a crash) keeps it: the buffer is reserved first thing in `setup()` so it has the same address every boot, each sample carries a checksum, and `init()` keeps the samples that are intact and in the same layout (capacity, period and channel list). The charts then show the earlier data with a gap for the reboot. A power cycle or EN-pin reset clears it, as does a firmware that changes the channel list. The boot log says which happened (`Kept N samples from before the reboot` or `History starts empty`).
 
 ---
 
@@ -287,6 +287,8 @@ HTTP OTA firmware update endpoint. `GET /ota` serves an upload form; `POST /ota`
 ### commands
 
 Non-blocking USB serial command handler. `service()` feeds each byte to the line editor. `processLine()` dispatches one line; the serial console and ESP-NOW call it, as do the unit tests with a stub `Print`.
+
+The dashboard can send commands too: the Console view has an input line (Enter sends, up and down arrows recall earlier lines), and panel title bars carry small buttons: Start / Stop / Off on Cooldown and Clear fault on Fault History (Overview), Reinit on Health and Shutdown / Reboot on System Resources (System view). Start, Off, Shutdown and Reboot ask for a second click. The input suggests matching commands as you type (Tab completes, a click picks one, Escape or a click elsewhere hides the list, and the `autocomplete on` chip in the console header turns it off); the list comes from the board at `GET /api/commands`, which leaves out the serial-only commands. Each line goes to the board as a WebSocket text frame, is queued, and runs on the loop task through `processWebLine()`; the reply shows in the console log. Anyone who can open the dashboard can send them, so set a dashboard password on a shared network. The commands that ask for a secret or a confirmation on the next line (`set wifi network`, `set dashboard password`, `set ota password`, `run ota update`) and `show wifi networks` stay on the USB serial console, and a web line is refused while the serial console has such a prompt open.
 
 Commands are verb-first (`<verb> <item> [value]`), with single spaces between words. The USB serial console has line editing, history (up arrow) and Tab completion of the verb via the [embedded-cli](https://github.com/funbiscuit/embedded-cli) library, and runs a command on Enter, so the serial monitor must send a line ending. Over the serial console `help` lists the verbs and a bare verb (such as `show`) lists its items.
 
@@ -600,7 +602,7 @@ over the USB serial console only and saved in NVS flash.
 
 | | Default | Set with | Protects | Login |
 |---|---|---|---|---|
-| Dashboard | none (open) | `set dashboard password` | the dashboard page, `/api/*` and the `/ws` WebSocket | login page and session cookie |
+| Dashboard | none (open) | `set dashboard password` | the dashboard page, `/api/*` and the `/ws` WebSocket (telemetry and console commands) | login page and session cookie |
 | OTA | `cryocooler123` | `set ota password` | `/ota` (the upload page and the upload itself) | HTTP digest, user `admin` |
 
 - Each command asks for the password on the next line. That line is never echoed

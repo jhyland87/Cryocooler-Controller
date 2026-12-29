@@ -11,6 +11,8 @@ import { useHistoryBuffer } from './hooks/useHistoryBuffer';
 import { useRunHistory } from './hooks/useRunHistory';
 import { useFaultHistory } from './hooks/useFaultHistory';
 import { useSession } from './hooks/useSession';
+import { useCommandList } from './hooks/useCommandList';
+import { ChartSmoothingContext, useChartSmoothing } from './hooks/useChartSmoothing';
 import { useConsoleLogs } from './hooks/useConsoleLogs';
 import { useHashView } from './hooks/useHashView';
 import { useNow } from './hooks/useNow';
@@ -52,12 +54,14 @@ const NO_DATA: TelemetryData = {};
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 export function App() {
-  const { data, status, lastUpdate, frameCount, connectionCount, onData, onFaultHistory } = useTelemetry();
+  const { data, status, lastUpdate, frameCount, connectionCount, onData, onFaultHistory, sendCommand } = useTelemetry();
   const history                                        = useHistoryBuffer(HISTORY_KEYS);
   const { faults, loading: faultsLoading, pushUpdate } = useFaultHistory();
   const { logout } = useSession();
   // Held here so the log survives view changes.
   const { entries: logs, clear: clearLogs } = useConsoleLogs(data.log_epoch);
+  const commands = useCommandList(connectionCount);
+  const { smooth, toggleSmooth } = useChartSmoothing();
   const view = useHashView();
   const View = VIEWS[view];
 
@@ -145,6 +149,8 @@ export function App() {
           network={shown.network}
           loading={loading}
           onLogout={logout}
+          smoothCharts={smooth}
+          onToggleSmoothCharts={toggleSmooth}
         />
 
         <Box sx={sx.shellBody}>
@@ -162,6 +168,7 @@ export function App() {
               {RANGE_VIEWS.has(view) && (
                 <HistoryRangeToggle value={range} onChange={setRange} spanMs={history.spanMs} />
               )}
+              <ChartSmoothingContext.Provider value={smooth}>
               <View
                 data={shown}
                 loading={loading}
@@ -177,7 +184,11 @@ export function App() {
                 faultsLoading={faultsLoading}
                 logs={logs}
                 clearLogs={clearLogs}
+                sendCommand={sendCommand}
+                connected={live}
+                commands={commands}
               />
+              </ChartSmoothingContext.Provider>
             </Box>
           </Box>
         </Box>

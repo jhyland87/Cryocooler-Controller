@@ -192,6 +192,9 @@ static void initControlModules() {
 // =============================================================================
 
 void setup() {
+    // First, so the history buffer gets the same PSRAM address every boot.
+    run_recorder::reserveStorage();
+
     Serial.setRxBufferSize(1024);
     Serial.begin(SERIAL_BAUD);
     delay(1000);

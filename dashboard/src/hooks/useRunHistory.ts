@@ -12,7 +12,8 @@ import type { HistoryStore } from '../utils/historyStore';
  * Fetch GET /api/history whenever `connectionCount` changes and merge it into
  * `store`. After the first load only the gap since the last fetch is
  * requested (`?from=`). A new boot id means the device rebooted, so the store
- * is cleared and the whole history fetched again.
+ * is cleared and the whole history fetched again; after a soft reboot that
+ * includes the samples the device kept from before it.
  *
  * @param store            Chart history store to fill.
  * @param connectionCount  From useTelemetry; bumps on each (re)connect.

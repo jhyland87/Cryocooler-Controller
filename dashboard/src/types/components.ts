@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { DataPoint, TelemetryData } from './telemetry';
 import type { FaultRecord } from './faultHistory';
-import type { ConnectionStatus, LogEntry } from './hooks';
+import type { ConnectionStatus, ConsoleCommand, LogEntry } from './hooks';
 import type { AxisScale } from '../utils/axisScale';
 
 // ─── App ─────────────────────────────────────────────────────────────────────
@@ -92,6 +92,9 @@ export interface HeaderProps {
   loading?:          boolean;
   /** Ends the dashboard session; the button shows only when this is set. */
   onLogout?:         () => void;
+  /** True when chart lines are drawn as smooth curves. */
+  smoothCharts:      boolean;
+  onToggleSmoothCharts: () => void;
 }
 
 // ─── HeaderNetwork ───────────────────────────────────────────────────────────
@@ -106,6 +109,8 @@ export interface CollapsiblePanelProps {
   title: string;
   defaultExpanded?: boolean;
   expanded?: boolean;
+  /** Controls shown at the right of the title bar; clicking them does not collapse the panel. */
+  actions?: ComponentChildren;
   children: ComponentChildren;
 }
 
@@ -264,6 +269,33 @@ export interface ConsoleLogProps {
   /** Stretch the terminal to the parent's height. */
   fill?:    boolean;
   loading?: boolean;
+  /** Sends a command line to the device; returns false if it could not be sent. */
+  onSend:   (line: string) => boolean;
+  /** False while the device is unreachable, which disables the input. */
+  connected: boolean;
+  /** Commands offered by autocomplete, sorted by name. */
+  commands: ConsoleCommand[];
+}
+
+// ─── CommandButtons ──────────────────────────────────────────────────────────
+
+/** One button that sends a fixed console command. */
+export interface CommandAction {
+  label:     string;
+  /** Command line as typed on the console, e.g. 'clear fault'. */
+  command:   string;
+  /** Ask for a second click before sending. */
+  confirm?:  boolean;
+  color?:    'inherit' | 'success' | 'warning' | 'error';
+  disabled?: boolean;
+}
+
+export interface CommandButtonsProps {
+  actions:   CommandAction[];
+  /** Sends a command line to the device; returns false if it could not be sent. */
+  onSend:    (line: string) => boolean;
+  /** False while the device is unreachable, which disables the buttons. */
+  connected: boolean;
 }
 
 // ─── FaultHistoryPanel ───────────────────────────────────────────────────────
@@ -304,4 +336,10 @@ export interface ViewProps {
   faultsLoading: boolean;
   logs:          LogEntry[];
   clearLogs:     () => void;
+  /** Sends a console command line; returns false if it could not be sent. */
+  sendCommand:   (line: string) => boolean;
+  /** True while frames are arriving from the device. */
+  connected:     boolean;
+  /** Console commands the device accepts, for autocomplete. */
+  commands:      ConsoleCommand[];
 }

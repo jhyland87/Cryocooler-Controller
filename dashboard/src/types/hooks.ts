@@ -25,6 +25,16 @@ export interface LogEntry {
   text: string;
 }
 
+// ─── useCommandList ──────────────────────────────────────────────────────────
+
+/** One console command the device accepts from the dashboard. */
+export interface ConsoleCommand {
+  /** Command as typed, e.g. 'set cooling fan'. */
+  name: string;
+  /** One-line description from the firmware command table. */
+  help: string;
+}
+
 // ─── useFaultHistory ─────────────────────────────────────────────────────────
 
 import type { FaultRecord } from './faultHistory';

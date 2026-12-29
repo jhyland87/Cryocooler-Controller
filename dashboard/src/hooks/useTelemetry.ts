@@ -60,6 +60,7 @@ async function checkSession(): Promise<void> {
 export function useTelemetry(): TelemetryState & {
   onData: (cb: (d: TelemetryData, ts: number) => void) => void;
   onFaultHistory: (cb: (msg: FaultHistoryMessage) => void) => void;
+  sendCommand: (line: string) => boolean;
 } {
   const [data, setData]             = useState<TelemetryData>({});
   const [status, setStatus]         = useState<ConnectionStatus>('connecting');
@@ -93,6 +94,17 @@ export function useTelemetry(): TelemetryState & {
   /** Register a callback that fires on fault_history WS text frames. */
   const onFaultHistory = useCallback((cb: (msg: FaultHistoryMessage) => void) => {
     onFaultHistoryCbRef.current = cb;
+  }, []);
+
+  /**
+   * Send a console command line to the device as a text frame.
+   * @returns false when the socket is not open, so nothing was sent.
+   */
+  const sendCommand = useCallback((line: string): boolean => {
+    const ws = wsRef.current;
+    if (!ws || ws.readyState !== WebSocket.OPEN) return false;
+    ws.send(line);
+    return true;
   }, []);
 
   /** Apply a decoded TelemetryData frame to React state. */
@@ -228,5 +240,5 @@ export function useTelemetry(): TelemetryState & {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { data, status, lastUpdate, frameCount, connectionCount, onData, onFaultHistory };
+  return { data, status, lastUpdate, frameCount, connectionCount, onData, onFaultHistory, sendCommand };
 }

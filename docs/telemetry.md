@@ -14,7 +14,8 @@ Both paths share the same dot-notation key convention (`group.field_name`).
 The **run recorder** (`src/modules/run_recorder.cpp`) is not a third frame path:
 it samples the dashboard's chart channels from `telemetry::fillFrame()` once a
 second into PSRAM and serves the last `RUN_RECORDER_HOURS` (6 h) at `GET /api/history` (messages
-`RunHistoryHeader` and `HistorySample` in `telemetry.proto`). A new field only
+`RunHistoryHeader` and `HistorySample` in `telemetry.proto`). The buffer survives a soft
+reboot; changing the channel list changes its layout hash, so the next boot starts it empty. A new field only
 reaches it if you add it as a chart channel (Step 7a).
 
 ---
