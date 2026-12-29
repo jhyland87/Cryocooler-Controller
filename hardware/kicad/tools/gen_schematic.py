@@ -601,7 +601,7 @@ BOX_HEIGHT = {'cooling': 16, 'gpio_expander': 14, 'io': 22, 'expansion': 16}
 BLOCK_ORDER = (
     'cold_head', 'signal_gen', 'debug', 'amp_control', 'display', 'cooling',
     'imu', 'power_good', 'supply_switches', 'power_button', 'compressor_relay', 'indicators',
-    'ambient', 'ldo_15v', 'rails_15v', None, 'power_input', 'rails_logic',
+    'ambient', 'ldo_15v', 'rails_15v', 'power_input', 'usb_pd', 'rails_logic',
     'system_current', 'gpio_expander', 'io', 'expansion', 'aux_header', None,
     'amp_current',
 )
@@ -626,7 +626,12 @@ SHEET_PINS = {
         'CAN_TX': ('left', 4), 'CAN_RX': ('left', 6), 'PWR_BTN': ('left', 8),
         'ESP_EN': ('left', 2),
     },
-    'rails_logic': {'USB_VBUS': ('left', 4)},
+    'rails_logic': {'USB_5V': ('left', 4), 'PD_12V': ('left', 6)},
+    # its outputs face Rails 5V 3V3 beside it; the connector nets arrive by label
+    'usb_pd': {
+        'USB_VBUS': ('left', 2), 'USB_CC1': ('left', 4), 'USB_CC2': ('left', 6),
+        'USB_5V': ('right', 4), 'PD_12V': ('right', 6),
+    },
     'cooling': {net: ('left', 2 + 2 * index) for index, net in enumerate(COOLING_NETS)},
     'amp_current': {'ACS_CS': ('left', 4)},
     # Universal I/O: what leaves the group of I/O sheets for the root
@@ -671,7 +676,7 @@ LABEL_LINKED = {
     'aux_header': ('AUX_IO11', 'AUX_IO13'),
     'power_good': ('PG_15V_N', 'PG_15V'),
     'amp_control': ('PG_15V',),
-    'rails_logic': ('USB_VBUS',),
+    'usb_pd': ('USB_VBUS', 'USB_CC1', 'USB_CC2'),
     'power_button': ('PWR_INT', 'PWR_KILL'),
     'compressor_relay': ('COMP_RELAY_EN',),
     'indicators': ('STATUS_RGB',),
@@ -858,6 +863,9 @@ def root_links(sh):
     # the module's reset line, shared by the two neighbours (the ESP32 and
     # the Display reach it by label)
     link('ESP_EN', 'io', 'expansion')
+    # USB PD sink to the rails above it
+    link('USB_5V', 'usb_pd', 'rails_logic')
+    link('PD_12V', 'usb_pd', 'rails_logic')
     # the display's button output presses the power button's line
     pin = sheet_pin_cell('power_button', 'PWR_BTN')
     link('PWR_BTN', 'power_button', 'display', riser=pin[0] + 6)
@@ -1066,23 +1074,22 @@ def mcu_and_usb(sh):
     # VBUS: connector, 4.7 uF cap and the ESD clamp share one wire
     vbus_esd = pin_cell(esd, '5')
     vbus = pin_cell(usb, 'A4')
-    wire(sh, vbus_esd, (vbus_esd[0], 72), (226, 72), (226, vbus[1]), vbus)
-    # the flag sits left of the clamp's riser, clear of the wire
-    label_end = (vbus_esd[0] - 3, 72)
-    wire(sh, (vbus_esd[0], 72), label_end)
-    net_label(sh, 'USB_VBUS', label_end, 180, is_global=True)
-    # the VBUS capacitor and both CC pull-downs return on one ground bar. CC1
-    # steps up five rows before its pull-down, so neither line runs beside the
-    # other's resistor (pin 1 of each on the bar, as the board has it)
+    wire(sh, (210, 72), (214, 72), (220, 72), (226, 72), (226, vbus[1]), vbus)
+    net_label(sh, 'USB_VBUS', (210, 72), 180)
+    # the clamp rail is the guarded 5 V, not the connector's VBUS (up to 12 V)
+    riser = (vbus_esd[0], vbus_esd[1] - 2)
+    wire(sh, vbus_esd, riser, (riser[0] + 3, riser[1]))
+    net_label(sh, 'USB_5V', (riser[0] + 3, riser[1]), 0)
     vcap(sh, '4.7uF', 214, 72, fp=C0805)
     rail_flag(sh, (220, 72))
-    cc1, cc2 = pin_cell(usb, 'A5'), pin_cell(usb, 'B5')
-    wire(sh, (214, 78), (214, cc2[1]))
-    for cc, row in ((cc1, cc1[1] - 5), (cc2, cc2[1])):
-        hres(sh, '5.1k', 220, row, small=True)
-        wire(sh, (214, row), (218, row))
-        wire(sh, (222, row), (224, row), (224, cc[1]), cc)
-    drop_ground(sh, (214, cc2[1]), 1)
+    drop_ground(sh, (214, 78), 0)
+    # CC1 and CC2 go to the PD controller, which has its own Rd
+    for pin, net in (('A5', 'USB_CC1'), ('B5', 'USB_CC2')):
+        cc = pin_cell(usb, pin)
+        wire(sh, cc, (218, cc[1]))
+        net_label(sh, net, (218, cc[1]), 180)
+    # numbers of the removed CC pull-downs (R23, R24)
+    kicadgen.retire_refs('R', 2)
     for pin in ('A8', 'B8'):
         sh.nc(usb, pin)
     ground(sh, spur(sh, usb, 'A1', 2))
@@ -1220,7 +1227,7 @@ def build_power_button(sh):
     sh.note(
         'LTC2954-2: tap ~{PB} = on, hold = off. ~{EN} drives the P-FET gate; ~{KILL} from '
         'GPIO10 (active low, 100 ms pulse). ~{INT} tells GPIO1 to shut down cleanly; '
-        'holding ~{PB} cuts power about 6.4 s later (1 uF on PDT).',
+        'holding ~{PB} cuts power about 3 s later (470 nF on PDT).',
         20,
         15,
     )
@@ -1310,7 +1317,7 @@ def build_power_button(sh):
     # PDT cap, EN# to the P-FET gate, INT# with pull-up and its own GPIO
     pdt = pin_cell(u, '6')
     wire(sh, pdt, (80, pdt[1]))
-    vcap(sh, '1uF', 80, pdt[1])
+    vcap(sh, '470nF', 80, pdt[1], fp=C0603)
     drop_ground(sh, (80, pdt[1] + 6), 0)
     en, intr = pin_cell(u, '7'), pin_cell(u, '8')
     wire(sh, en, (72, en[1]), (72, 70), (100, 70))
@@ -1378,7 +1385,7 @@ def build_power_button(sh):
     # both lit means +5V is up but +3V3 is not
     sh.note(
         'STATUS LED: red = standby (about 0.8 mA from VIN, off when +3V3 is up), '
-        'green = on (+5V, about 1 mA), both = +3V3 missing',
+        'green = on (+5V through 50k), both = +3V3 missing',
         20 * 1.27,
         92 * 1.27,
         1.8,
@@ -1401,11 +1408,11 @@ def build_power_button(sh):
     green_k, red_k = spur(sh, indicator, '2', 2), spur(sh, indicator, '3', 2)
     wire(sh, green_k, red_k)
     drop_ground(sh, red_k, 2)
-    # green anode: +5V through 2.2k above the red line, stepping down at the LED
+    # green anode: +5V through 50k above the red line, stepping down at the LED
     rail_symbol(sh, '+5V', (76, 104))
     wire(sh, (76, 104), (80, 104))
     with extra_refs('R'):
-        hres(sh, '2.2k', 83, 104)
+        hres(sh, '50k', 83, 104)
     step = green_a[0] - 6
     wire(sh, (86, 104), (step, 104), (step, green_a[1]), (green_a[0] - 2, green_a[1]))
     net_label(sh, 'STATUS_GA', (88, 104), 0)
@@ -1792,10 +1799,21 @@ def build_rails_logic(sh):
         {},
         fp='Package_TO_SOT_SMD:TSOT-23-6',
     )
-    # input rail: +12V symbol, 10 uF and 100 nF down to ground, VIN and EN tied
-    # together
-    wire(sh, (44, 77), (50, 77), (64, 77), (77, 77), (79, 77))
-    rail_symbol(sh, '+12V', (44, 77))
+    # input rail +5V_BUCK_IN, fed from +12V or from the PD contract through one
+    # diode each: 10 uF and 100 nF down to ground, VIN and EN tied together
+    wire(sh, (33, 77), (36, 77), (38, 77), (41, 77), (50, 77), (64, 77), (77, 77), (79, 77))
+    wire(sh, (27, 77), (22, 77))
+    rail_symbol(sh, '+12V', (22, 77))
+    wire(sh, (22, 87), (27, 87))
+    wire(sh, (33, 87), (38, 87), (38, 77))
+    net_label(sh, 'PD_12V', (22, 87), 180, to_parent=True)
+    wire(sh, (41, 77), (41, 73))
+    net_label(sh, '+5V_BUCK_IN', (41, 73), 0)
+    rail_flag(sh, (36, 77))
+    with kicadgen.pinned_refs('D', 118):
+        for row in (77, 87):
+            diode(sh, 'Device:D_Schottky', 'DFLS240', '', '', 'Diode_SMD:D_PowerDI-123',
+                  pose=at(30, row, 180))
     cap(sh, '10uF/50V', '', '', pose=at(50, 80))
     cap(sh, '100nF', '', '', pose=at(64, 80))
     for column in (50, 64):
@@ -1885,14 +1903,19 @@ def build_rails_logic(sh):
 
 
 def usb_power_path(sh):
-    """TPS2116 feeding +5V_OR from +5V, or from USB VBUS when +5V falls below about
+    """TPS2116 feeding +5V_OR from +5V, or from the guarded USB 5 V when +5V falls below about
     4.3 V (0.92-1.08 V at PR1 through 33k / 10k). Priority mode needs MODE on VIN1.
     """
     sh.note(
-        '+5V_OR: USB alone powers +3V3 and the logic, not the +5V rail or the +-15 V stage. '
+        '+5V_OR: a 5 V USB source powers +3V3 and the logic, not the +5V rail or the +-15 V '
+        'stage. A 12 V PD contract powers +5V (so the +-15 V stage) through the buck, never +12V.',
+        20,
+        (RAILS_MUX_ROW - 23) * 1.27,
+    )
+    sh.note(
         'TPS2116 SLVSEH8 7.6.1: MODE on VIN1, divider VIN1 to PR1 sets the changeover.',
         20,
-        (RAILS_MUX_ROW - 20) * 1.27,
+        (RAILS_MUX_ROW - 19) * 1.27,
     )
     sh.note('+5V / USB POWER MUX (TPS2116)', 44 * 1.27, (RAILS_MUX_ROW - 12) * 1.27, 1.8)
     usb_row = RAILS_MUX_ROW + 16
@@ -1921,7 +1944,7 @@ def usb_power_path(sh):
         sh, usb_in, (84, usb_in[1]), (84, usb_row), (68, usb_row), (60, usb_row),
         (52, usb_row),
     )
-    net_label(sh, 'USB_VBUS', (52, usb_row), 180, is_global=True)
+    net_label(sh, 'USB_5V', (52, usb_row), 180, to_parent=True)
     with kicadgen.pinned_refs('C', 125):
         vcap(sh, '1uF', 60, usb_row)
     drop_ground(sh, (60, usb_row + 6), 0)
@@ -1938,6 +1961,172 @@ def usb_power_path(sh):
             test_point(sh, '+5V_OR', (156, out[1]), rot=0)
     sh.nc(mux, '8')
     drop_ground(sh, pin_cell(mux, '1'), 2)
+
+
+def build_usb_pd(sh):
+    """Hand-laid: PD sink controller with its straps (left), the 12 V P-FET
+    (top right) and the guard for a 5 V source (bottom right). The connector's
+    VBUS is 5 V from a host and 12 V after a PD contract.
+    """
+    sh.handwired = True
+    with kicadgen.pinned_refs('U', 124), kicadgen.pinned_refs('R', 695), \
+            kicadgen.pinned_refs('C', 454), kicadgen.pinned_refs('D', 120), \
+            kicadgen.pinned_refs('Q', 104):
+        usb_pd_controller(sh)
+
+
+def usb_pd_controller(sh):
+    """The CYPD3177 (002-25383), its straps, the P-FET and the 5 V guard."""
+    sh.note(
+        'CYPD3177 (002-25383 Table 2/3): 5.1k/2.4k on VBUS_MIN and VBUS_MAX = 12 V only, '
+        '5.1k/1k on ISNK_COARSE + ISNK_FINE to GND = 1 A. It has its own CC Rd.',
+        20,
+        15,
+    )
+    sh.note(
+        'PD charger with a 12 V output: PD_12V powers only the +5V buck. Any other source stays '
+        '5 V and powers the logic through the guard (clamps at about 5.4 V, opens at 7.6 V).',
+        20,
+        21,
+    )
+    sh.note(
+        'The ESP32 may reset once when a 12 V contract is made: USB_5V drops before the buck starts.',
+        20,
+        27,
+    )
+    cx, cy = 130, 110
+    sh.note('USB PD SINK CONTROLLER', (cx - 42) * 1.27, 46 * 1.27, 1.8)
+    u = place_ic(
+        sh,
+        'cryocooler:CYPD3177-24LQXQ',
+        'CYPD3177-24LQXQ',
+        cx,
+        cy,
+        'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm',
+    )
+    gnd_bus(sh, [pin_cell(u, '19'), pin_cell(u, '22'), pin_cell(u, '25')])
+    for pin in ('17', '16', '4', '9', '7', '8', '20', '21'):
+        sh.nc(u, pin)
+    # VBUS_IN with its bypass, fed from the connector
+    vbus = pin_cell(u, '18')
+    top = vbus[1]
+    wire(sh, vbus, (vbus[0], top - 4), (cx - 20, top - 4), (cx - 30, top - 4))
+    net_label(sh, 'USB_VBUS', (cx - 30, top - 4), 180, to_parent=True)
+    wire(sh, (cx - 20, top - 4), (cx - 20, top - 2))
+    vcap(sh, '100nF', cx - 20, top - 2)
+    drop_ground(sh, (cx - 20, top + 4), 0)
+    # VDDD: 3.3 V regulator output; one rail over its three capacitors and on
+    # down the pull-up column
+    vddd = pin_cell(u, '23')
+    rail, bus_column = top - 18, cx - 42
+    wire(sh, vddd, (vddd[0], rail))
+    wire(sh, (bus_column, rail), (cx - 36, rail), (cx - 24, rail), (cx - 12, rail), (vddd[0], rail))
+    net_label(sh, 'PD_VDDD', (cx - 34, rail), 0)
+    for column, value in ((cx - 36, '1uF'), (cx - 24, '100nF'), (cx - 12, '100nF')):
+        vcap(sh, value, column, rail)
+        drop_ground(sh, (column, rail + 6), 0)
+    # VCCD: 1.8 V regulator output capacitor
+    vccd = pin_cell(u, '24')
+    wire(sh, vccd, (vccd[0], top - 4), (cx + 8, top - 4), (cx + 20, top - 4))
+    net_label(sh, 'PD_VCCD', (cx + 8, top - 4), 0)
+    vcap(sh, '1uF', cx + 20, top - 4)
+    drop_ground(sh, (cx + 20, top + 2), 0)
+    # CC pins to the connector
+    for pin, net in (('15', 'USB_CC1'), ('14', 'USB_CC2')):
+        end = spur(sh, u, pin, 3)
+        net_label(sh, net, end, 180, to_parent=True)
+    # each pull-up stands above its line, tapped off the VDDD riser; dividers
+    # have the pull-down under the same line
+    pulls = (('1', '5.1k', '2.4k'), ('2', '5.1k', '2.4k'), ('5', '5.1k', '1k'),
+             ('10', '4.7k', None), ('12', '2.2k', None), ('13', '2.2k', None))
+    taps = []
+    for pin, up, down in pulls:
+        end = pin_cell(u, pin)
+        row = end[1]
+        tap = row - 6
+        taps.append(tap)
+        wire(sh, (bus_column, tap), (cx - 32, tap))
+        vres(sh, up, cx - 32, tap)
+        if down is None:
+            wire(sh, (cx - 32, row), end)
+            continue
+        wire(sh, (cx - 32, row), (cx - 24, row), end)
+        vres(sh, down, cx - 24, row)
+        drop_ground(sh, (cx - 24, row + 6), 0)
+    wire(sh, (bus_column, rail), *[(bus_column, tap) for tap in taps])
+    fine = pin_cell(u, '6')
+    wire(sh, fine, (fine[0] - 1, fine[1]))
+    drop_ground(sh, (fine[0] - 1, fine[1]), 2)
+    # P-FET: source on VBUS, drain PD_12V, gate from VBUS_FET_EN through 1k
+    enable = pin_cell(u, '3')
+    gate_row = enable[1]
+    sh.note('PD 12 V SWITCH', (cx + 46) * 1.27, (gate_row - 24) * 1.27, 1.8)
+    q = place_ic(
+        sh,
+        'cryocooler:AONR21307_PASS',
+        'AONR21307',
+        cx + 60,
+        gate_row - 10,
+        'cryocooler:AOS_DFN3x3A_8L_EP1',
+        ref_prefix='Q',
+    )
+    gate, source, drain = pin_cell(q, '4'), pin_cell(q, '1'), pin_cell(q, '5')
+    hres(sh, '1k', cx + 24, gate_row)
+    wire(sh, enable, (cx + 21, gate_row))
+    wire(sh, (cx + 27, gate_row), (cx + 32, gate_row), (cx + 46, gate_row), (gate[0], gate_row),
+         gate)
+    net_label(sh, 'PD_GATE', (cx + 32, gate_row), 0)
+    source_row = source[1]
+    vres(sh, '49.9k', cx + 46, source_row)
+    wire(sh, (cx + 46, source_row + 6), (cx + 46, gate_row))
+    wire(sh, (cx + 42, source_row), (cx + 46, source_row), source)
+    net_label(sh, 'USB_VBUS', (cx + 42, source_row), 180)
+    # PD_12V: capacitor, bleed, indicator, and out to the rails
+    out = drain[1]
+    sense = pin_cell(u, '11')
+    tap, cap_at, bleed_at, led_at, end = (cx + 68, cx + 80, cx + 92, cx + 104, cx + 114)
+    wire(sh, drain, (tap, out), (cap_at, out), (bleed_at, out), (led_at, out), (end, out))
+    wire(sh, sense, (tap, sense[1]), (tap, out))
+    net_label(sh, 'PD_12V', (end, out), 0, to_parent=True)
+    vcap(sh, '1uF/50V', cap_at, out, fp=C0603)
+    drop_ground(sh, (cap_at, out + 6), 0)
+    vres(sh, '10k', bleed_at, out)
+    drop_ground(sh, (bleed_at, out + 6), 0)
+    row = out + 20
+    wire(sh, (led_at, out), (led_at, row), (led_at + 3, row))
+    hres(sh, '200k', led_at + 6, row)
+    indicator = led_row_end(sh, 'PD 12V (green)', led_at + 28, row)
+    wire(sh, (led_at + 9, row), pin_cell(indicator, '2'))
+    net_label(sh, 'PD_LED_A', (led_at + 11, row), 0)
+    # 5 V guard between the connector and USB_5V
+    gx, gy = cx + 70, cy + 52
+    sh.note('5 V GUARD (TPS25200)', (gx - 30) * 1.27, (gy - 16) * 1.27, 1.8)
+    guard = place_ic(
+        sh,
+        'cryocooler:TPS25200DRVR',
+        'TPS25200DRVR',
+        gx,
+        gy,
+        'Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm',
+    )
+    vin, enable_pin = pin_cell(guard, '6'), pin_cell(guard, '4')
+    wire(sh, vin, (gx - 16, vin[1]), (gx - 30, vin[1]), (gx - 36, vin[1]))
+    net_label(sh, 'USB_VBUS', (gx - 36, vin[1]), 180)
+    vcap(sh, '1uF/50V', gx - 30, vin[1], fp=C0603)
+    drop_ground(sh, (gx - 30, vin[1] + 6), 0)
+    # EN through 470k from IN (datasheet 7.3.1: 300k or more)
+    vres(sh, '470k', gx - 16, vin[1])
+    wire(sh, (gx - 16, vin[1] + 6), (gx - 16, enable_pin[1]), enable_pin)
+    output, ilim = pin_cell(guard, '1'), pin_cell(guard, '2')
+    wire(sh, output, (gx + 26, output[1]), (gx + 32, output[1]))
+    net_label(sh, 'USB_5V', (gx + 32, output[1]), 0, to_parent=True)
+    vcap(sh, '1uF', gx + 26, output[1])
+    drop_ground(sh, (gx + 26, output[1] + 6), 0)
+    wire(sh, ilim, (gx + 14, ilim[1]))
+    vres(sh, '80.6k', gx + 14, ilim[1])
+    drop_ground(sh, (gx + 14, ilim[1] + 6), 0)
+    sh.nc(guard, '3')
+    gnd_bus(sh, [pin_cell(guard, '5'), pin_cell(guard, '7')])
 
 
 def place_ic(
@@ -2345,7 +2534,7 @@ def power_good_flag(sh, node):
 def power_good_led(sh, node_net, text):
     """A good node turns a BSS138W on and its drain lights the green die. A second
     BSS138W, gated by that drain (100k to +3V3), lights the red die when the node
-    is low. Green 2.2k from +5V, red 1.5k from +3V3, about 1 mA each. Drawn above
+    is low. Green 50k from +5V (dimmed on the bench), red 1.5k from +3V3. Drawn above
     its node line: resistors, LED, then the red driver (mirrored, so its gate
     faces the green driver's drain line) and the green driver.
     """
@@ -2367,7 +2556,7 @@ def power_good_led(sh, node_net, text):
         vres(sh, '100k', green_drain[0], led_row - 8, fp=R0402)
     rail_symbol(sh, '+3V3', (green_drain[0], led_row - 8))
     for row, rail, ohms, die in (
-        (led_row - 2, '+5V', '2.2k', 'GA'), (led_row + 8, '+3V3', '1.5k', 'RA'),
+        (led_row - 2, '+5V', '50k', 'GA'), (led_row + 8, '+3V3', '1.5k', 'RA'),
     ):
         rail_symbol(sh, rail, (PG_LED - 30, row))
         wire(sh, (PG_LED - 30, row), (PG_LED - 27, row))
@@ -2701,9 +2890,9 @@ def rem_switch(
     net_label(sh, bus_net, (104, 58), 0)
     vres(sh, '4.7k', 90, 58)
     drop_ground(sh, (90, 64), 0)
-    # state LED dies anti-parallel between +5V/2.2k and the bus: green when the
+    # state LED dies anti-parallel between +5V/15k and the bus: green when the
     # bus is at +12 V, red (through the 4.7k pull-down) when it is off
-    vres(sh, '2.2k', 96, 40)
+    vres(sh, '15k', 96, 40)
     rail_symbol(sh, '+5V', (96, 40))
     wire(sh, (96, 46), (96, 48))
     net_label(sh, f'{bus_net}_LED', (100, 48), 0)
@@ -3260,8 +3449,10 @@ DEBUG_RAIL_LEDS = (
     None,  # the 5V LED is the STATUS LED's green die now
     None,
     None,
-    ('ISO_5V', '3.3k', 'ISO 5V (green)', 'ISO_GND'),
+    ('ISO_5V', '50k', 'ISO 5V (green)', 'ISO_GND'),
 )
+# logic-alive LED, numbered above everything else: (rail, resistor, LED, R before, D before)
+LOGIC_RAIL_LED = ('+3V3', '20k', '3V3 (green)', 710, 121)
 
 
 def debug_unit(sh, kind, net, column, row):
@@ -3281,19 +3472,29 @@ def debug_unit(sh, kind, net, column, row):
     test_point(sh, net, (column, row + 3), rot=180)
 
 
+def led_row_end(sh, label, column, row, ground='GND'):
+    """The LED end of an indicator row: chip LED at `column` with its text
+    under it, cathode to ground.
+    """
+    indicator = chip_led(sh, label, column, row)
+    indicator.pinned_fields = dict(
+        zip(('Reference', 'Value'), side_fields(indicator, 'below@2.6'))
+    )
+    green_k = pin_cell(indicator, '1')
+    wire(sh, green_k, (green_k[0] + 4, green_k[1]))
+    rail_symbol(sh, ground, (green_k[0] + 4, green_k[1]))
+    return indicator
+
+
 def debug_rail_led(sh, net, ohms, label, column, row, ground='GND'):
     """Rail -> resistor -> green LED -> ground, drawn left to right."""
     rail_symbol(sh, net, (column, row))
     wire(sh, (column, row), (column + 3, row))
     hres(sh, ohms, column + 6, row)
     wire(sh, (column + 9, row), (column + 11, row))
-    indicator = chip_led(sh, label, column + 36, row)
-    green_a = pin_cell(indicator, '2')
-    wire(sh, (column + 11, row), green_a)
+    indicator = led_row_end(sh, label, column + 36, row, ground)
+    wire(sh, (column + 11, row), pin_cell(indicator, '2'))
     net_label(sh, f'{net}_LED_A', (column + 11, row), 0)
-    green_k = pin_cell(indicator, '1')
-    wire(sh, green_k, (green_k[0] + 4, green_k[1]))
-    rail_symbol(sh, ground, (green_k[0] + 4, green_k[1]))
     return indicator
 
 
@@ -3342,7 +3543,7 @@ def build_debug(sh):
             column += 28
     column = 24
     row += 30
-    sh.note('ISO 5V RAIL LED', 20 * 1.27, (row - 8) * 1.27, 1.8)
+    sh.note('RAIL LEDS: ISO 5V, +3V3', 20 * 1.27, (row - 8) * 1.27, 1.8)
     for entry in DEBUG_RAIL_LEDS:
         if entry is None:
             kicadgen.retire_refs('R', 1)
@@ -3350,7 +3551,10 @@ def build_debug(sh):
             continue
         net, ohms, label, *ground = entry
         debug_rail_led(sh, net, ohms, label, column, row, *ground)
-        column += 50
+        column += 62
+    net, ohms, label, last_r, last_d = LOGIC_RAIL_LED
+    with kicadgen.pinned_refs('R', last_r), kicadgen.pinned_refs('D', last_d):
+        debug_rail_led(sh, net, ohms, label, column, row)
 
 
 def build_gpio_expander(sh):
@@ -5777,6 +5981,8 @@ SHEETS += [
     (f'IO Channel {n}', f'io_ch{n}', build_io_channel(n), 'A3')
     for n in range(1, IO_CHANNELS + 1)
 ]
+# last, so no earlier sheet's page number moves
+SHEETS += [('USB Power Input', 'usb_pd', build_usb_pd, 'A3')]
 
 
 # Reference/Value positions in mm that the user set by hand in KiCad (b8e851e),
@@ -5835,11 +6041,18 @@ NET_CLASSES = [
         'Power5V',
         (200, 0, 0),
         (255, 40, 40),
-        '5 V rails and USB VBUS (red)',
-        ['+5V', '+5V_OR', '+5V_PS15', '+5V_IO', 'USB_VBUS'],
+        '5 V rails and USB 5 V (red)',
+        ['+5V', '+5V_OR', '+5V_PS15', '+5V_IO', 'USB_5V'],
         'Power',
     ),
-    ('Power12V', (175, 140, 0), (255, 220, 0), '12 V input (yellow)', [], None),
+    (
+        'Power12V',
+        (175, 140, 0),
+        (255, 220, 0),
+        '12 V input and USB VBUS / PD (yellow)',
+        ['VIN', 'VSW', '+12V', 'Net-(F1-Pad1)', 'USB_VBUS', 'PD_12V', '*/+5V_BUCK_IN'],
+        None,
+    ),
     (
         'PowerAnalogPos',
         (130, 0, 0),
@@ -5955,7 +6168,7 @@ def colour_legend(sh, x, y):
 # follows the part, so it survives a move. 'below>4' is below, 4 mm to the right;
 # 'above@3.5' sets the distance from the part's centre line in mm.
 FIELD_SIDES = {
-    'cryocooler.kicad_sch': {'above': 'R23', 'above>-1': 'R24', 'left': 'C63'},
+    'cryocooler.kicad_sch': {'left': 'C63'},
     'power_button.kicad_sch': {'right': 'C84 C41', 'left': 'D100 R56', 'below': 'R7', 'below@3.5': 'JP10'},
     'system_current.kicad_sch': {'below': 'R80', 'right': 'C68'},
     'cooling.kicad_sch': {'left': 'R15 R16'},
@@ -5976,7 +6189,12 @@ FIELD_SIDES = {
     'cold_head.kicad_sch': {'left': 'R62', 'right': 'C70'},
     'indicators.kicad_sch': {'left': 'R10'},
     'display.kicad_sch': {'below': 'F2 R517 R518', 'right': 'J42 JP20'},
-    'rails_logic.kicad_sch': {'left': 'C3', 'right': 'C5 C30 C87'},
+    'rails_logic.kicad_sch': {
+        'left': 'C3', 'right': 'C5 C30 C87', 'above@2.6': 'D119 D120',
+    },
+    'usb_pd.kicad_sch': {
+        'left': 'R696 R698 R700 R702 R703 R704 R706 C455', 'right': 'R697 R699 R701 C460',
+    },
     'supply_switches.kicad_sch': {'above@4.5': 'FB3 FB4', 'below@3.5': 'JP1 JP2 JP3 JP4 JP5 JP6'},
 }
 FIELD_LINE = 2.1  # mm between a part's reference line and its value line

@@ -11,10 +11,11 @@ on 2026-10-14; if the two ever disagree, the schematic and `pin_config.h` win.
 
 | Sheet | Contents |
 |---|---|
-| `cryocooler.kicad_sch` (root) | ESP32-S3-WROOM-2-N32R16V, EN/BOOT, USB-C (GCT USB4205-GF-A, flag type) + ESD |
+| `cryocooler.kicad_sch` (root) | ESP32-S3-WROOM-2-N32R16V, EN/BOOT, USB-C (GCT USB4205-GF-A, flag type) + ESD; VBUS and CC go to `usb_pd` |
 | `power_input` | 12 V DC jack (5.5 x 2.1 mm), 5 A fuse, SMBJ16A TVS, bulk caps Rev 5 (2026-11-16): sized for 10 A. J2 is a Molex Mini-Fit Jr 2 x 2 pinned as the ATX 12 V (CPU) connector (1, 2 ground; 3, 4 +12 V) and F1 is 10 A. |
 | `power_button` | LTC2954CDDB-2 (INT# to GPIO1), AONR21307 high-side P-FET with slow-start gate network and 15 V clamp, KILL# bias, red standby LED through 13 kΩ and one BSS138, TPD1E05U06 on the button line `PWR_BTN` (the J7 panel header went in rev 4). Rev 5: `PWR_BTN` is a global label, so the display's digital output on the `display` sheet (J21) presses the same line as SW3 Rev 5: optional auto power-on (JP, 2.2 µF and a diode on `PWR_BTN`), jumper not fitted, not bench tested. |
-| `rails_logic` | AP63205 buck with SRP4020TA-4R7M (12→5 V); TPS2116 selects +5V or USB VBUS into +5V_OR, priority to the 12 V side → TPS62822 buck with SRP4020TA-R47M (→3.3 V) |
+| `rails_logic` | AP63205 buck with SRP4020TA-4R7M (12→5 V), fed through DFLS240 diodes from +12V or PD_12V; TPS2116 selects +5V or the guarded USB_5V into +5V_OR, priority to +5V → TPS62822 buck with SRP4020TA-R47M (→3.3 V) |
+| `usb_pd` ("USB Power Input") | CYPD3177 asks a PD charger for 12 V at 1 A and switches it onto PD_12V through an AONR21307; a TPS25200 passes a 5 V source to USB_5V. A 5 V USB host powers +3V3 and the logic only; a 12 V PD contract powers +5V (and the ±15 V stage) through the buck, never +12V. |
 | `rails_15v` | ADP5071ACPZ dual converter at 1.2 MHz with SRP7050TA-3R3M and -6R8M (rev 1 values) → one LT3097 dual LDO (±14.7 V, 147 kΩ SET resistors); the LT3097 PGP / PGN go to the `power_good` sheet Rev 5 (2026-11-16): the LT3097 (no stock) is replaced by an LT3045 (MSOP-12, U21) and an LT3094 (DFN-12, U22) with the same SET, PGFB and output parts. |
 | `ldo_15v` ("Regulators +-15V") | The LT3045 (+15 V) and LT3094 (-15 V) post-regulators with their SET, PGFB and output parts. Split off `rails_15v` in the schematic redraw (that sheet was over 30 parts); the circuit and the references are unchanged. Its block carries the PGP_15V / PGN_15V pins. |
 | `power_good` | One node and green LED per LT3097 PG pin (with a 470 k / 470 k guard and BSS138W so a missing -15 V pulls `PGN_15V` low), a BAT54AW AND of the two nodes into `PG_15V`, and the 3.3 V flag `PG_15V_N` on GPIO43 (low = both ±15 V rails good); both flags are also read by the MCP23S08 |
@@ -156,7 +157,7 @@ and a 45° entry onto a short bus that ends in one global `{SPI}` label. `SPI` i
 (`SPI_SCK`, not `SPI.SCK`). Chip selects are single labelled nets (above).
 
 **Wire colours.** Power nets are colour-coded by net class in the schematic and the PCB editor, using the
-ATX power-supply wire colours: 3.3 V orange (`Power`), 5 V and USB VBUS red (`Power5V`), 12 V input yellow
+ATX power-supply wire colours: 3.3 V orange (`Power`), 5 V and USB_5V red (`Power5V`), 12 V input, USB VBUS and PD_12V yellow
 (`Power12V`), negative analog rails blue (`PowerAnalogNeg`), and by extension +15 V / +16.5 V dark red
 (`PowerAnalogPos`) and the isolated 5 V purple (`PowerIso`, after ATX's separate 5 V standby). Schematic shades
 are darker for the light sheet. Signals keep the default colour so colour means power; their classes (SPI,

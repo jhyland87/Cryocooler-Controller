@@ -83,6 +83,9 @@ CAPS = {
         'CL10B683KB8NNNC', 'CAP CER 0.068UF 50V X7R 0603', 'ADP5071 COMP2'),
     ('1uF', 'C_0603_1608Metric'): (
         'CL10A105KB8NNNC', 'CAP CER 1UF 50V X5R 0603', ''),
+    ('470nF', 'C_0603_1608Metric'): (
+        'CL10B474KA8NNNC', 'CAP CER 0.47UF 25V X7R 0603',
+        'LTC2954 PDT timing: about 3 s hold to force power off'),
     ('100nF', 'C_0805_2012Metric'): (
         'CL21B104KBCNNNC', 'CAP CER 0.1UF 50V X7R 0805', ''),
     ('10nF', 'C_0603_1608Metric'): (
@@ -99,6 +102,9 @@ CAPS = {
     ('470nF', 'C_0805_2012Metric'): (
         'CL21B474KBFNNNE', 'CAP CER 0.47UF 50V X7R 0805',
         'INA239 input filter across IN+/IN-; Q1 gate-source'),
+    ('1uF/50V', 'C_0603_1608Metric'): (
+        'CL10A105KB8NNNC', 'CAP CER 1UF 50V X5R 0603',
+        'PD_12V and the TPS25200 input, up to 12 V. Stock not checked'),
     ('10uF/50V', 'C_1206_3216Metric'): (
         'CL31A106KBHNNNE', 'CAP CER 10UF 50V X5R 1206',
         '12 V rail (U15 input); 50 V so it is rated over the SMBJ16A clamp (about 26 V); '
@@ -297,9 +303,15 @@ PARTS = {
     ('TPS62822DLCR', 'Texas_VSON-HR-8_1.5x2mm_P0.5mm'): (
         'Texas Instruments', 'TPS62822DLCR', 'IC REG BUCK ADJ 2A 8VSON-HR',
         'design', ''),
+    ('CYPD3177-24LQXQ', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm'): (
+        'Infineon', 'CYPD3177-24LQXQ', 'IC USB PD SINK CONTROLLER 24QFN', 'design',
+        'USB PD sink, 12 V set by resistors. Stock not checked'),
+    ('TPS25200DRVR', 'WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm'): (
+        'Texas Instruments', 'TPS25200DRVR', 'IC EFUSE 5V OVP CLAMP 6WSON', 'design',
+        '5 V guard for USB_5V. Stock not checked'),
     ('TPS2116DRLR', 'SOT-583-8'): (
         'Texas Instruments', 'TPS2116DRLR', 'IC POWER MUX 2 INPUT 2.5A SOT583-8',
-        'design', '+5V / USB VBUS priority mux into +5V_OR'),
+        'design', '+5V / USB_5V priority mux into +5V_OR'),
     ('LTC2954CDDB-2', 'DFN-8-1EP_2x3mm_P0.5mm_EP0.61x2.2mm'): (
         'Analog Devices', 'LTC2954CDDB-2#TRMPBF',
         'IC PUSHBUTTON ON/OFF CONTROLLER 8DFN', 'suggested',
@@ -426,13 +438,13 @@ PARTS = {
         'design', 'SW1 reset, SW2 boot; 3.5 x 2.9 x 1.7 mm, 5.0 N, grey actuator, 100,000 cycles'),
     ('APGB0607G22R23C', 'LED_Kingbright_APGB0607'): (
         'Kingbright', 'APGB0607G22R23C', 'LED GREEN/RED BICOLOR 0.65X0.65MM SMD',
-        'design', 'two-state indicators; independent dies, about 1 mA each'),
+        'design', 'two-state indicators; independent dies'),
     ('APHHS1005SURCK', 'LED_Kingbright_APHHS1005'): (
         'Kingbright', 'APHHS1005SURCK', 'LED RED (630 NM) CLEAR 0402 SMD',
         'design', 'D6 INA239 ALERT, about 0.9 mA (1.5k on 3.3 V); Vf 1.95 V typ at 20 mA'),
     ('APHHS1005LZGCK-V', 'LED_Kingbright_APHHS1005'): (
         'Kingbright', 'APHHS1005LZGCK-V', 'LED GREEN (525 NM) CLEAR 0402 SMD',
-        'design', 'D10 isolated 5 V rail, about 0.7 mA (3.3k on 5 V); Vf 2.65 V typ '
+        'design', 'D10 isolated 5 V rail (50k on 5 V, dimmed); Vf 2.65 V typ '
         'at 2 mA; InGaN, 450 V HBM'),
     ('TACTILE', 'SW_Panasonic_EVQ-P2F'): (
         'Panasonic', 'EVQ-P2F02K', 'SWITCH TACTILE SPST-NO 20MA 15V SMD',

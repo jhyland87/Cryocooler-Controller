@@ -5,7 +5,7 @@ Routes each unconnected pair from a kicad-cli DRC report on F.Cu / In2.Cu /
 B.Cu (In1 is the GND plane), with 0.45/0.2 through vias, then saves.
 Env knobs: FIRST=U20,U21 (pairs on those parts first), CLEAR=0.15 (clearance, mm), FINE=1 (0.1 mm
 clearance), VIA_TRACK_CLEAR=0.15 (new via to tracks and vias, mm), IN1=1 / IN1_COST, VIA_COST,
-HWEIGHT, MAX_EXPAND.
+HWEIGHT, MAX_EXPAND, IN2_COST (step cost on In2.Cu, to keep long routes out of the +3V3 pour).
 """
 import heapq
 import os
@@ -73,6 +73,8 @@ ROUTE_LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
 if os.environ.get('IN1') == '1':
     ROUTE_LAYERS.append(pcbnew.In1_Cu)
 LAYER_COST = {pcbnew.In1_Cu: float(os.environ.get('IN1_COST', '8'))}
+if os.environ.get('IN2_COST'):
+    LAYER_COST[pcbnew.In2_Cu] = float(os.environ['IN2_COST'])
 ALL_LAYERS = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu]
 WIDTHS = {
     'Power': 0.3, 'Power5V': 0.3, 'PowerAnalogPos': 0.3, 'PowerAnalogNeg': 0.3,
@@ -288,6 +290,8 @@ NEIGHBOURS = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
 
 def astar(grid, starts, goals):
     goal_cells = {index for _, index in goals}
+    if not goal_cells or not starts:
+        return None
     goal_set = set(goals)
     gx = sum(index % NX for index in goal_cells) / len(goal_cells)
     gy = sum(index // NX for index in goal_cells) / len(goal_cells)

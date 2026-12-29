@@ -16,14 +16,14 @@ def f(value):
     return '0' if text in ('-0', '') else text
 
 
-def pin_line(side, number, name, ptype, x, y, hide=False):
+def pin_line(side, number, name, ptype, x, y, hide=False, length=GRID):
     angle = {'left': 0, 'right': 180, 'top': 270, 'bottom': 90}[side]
     hidden = ' (hide yes)' if hide else ''
     # a barred name is drawn smaller so its bar clears the pin above
     size = '1' if '~{' in name else '1.27'
     return (
         f'\t\t\t(pin {ptype} line (at {f(x)} {f(y)} {angle}) (length '
-        f'{GRID}){hidden}\n'
+        f'{length}){hidden}\n'
         f'\t\t\t\t(name "{name}" (effects (font (size {size} {size}))))\n'
         f'\t\t\t\t(number "{number}" (effects (font (size 1.27 '
         f'1.27))))\n\t\t\t)'
@@ -44,6 +44,7 @@ def symbol(
     y_override=None,
     tip_x=None,
     half_height_min=0.0,
+    pin_length=GRID,
 ):
     """Each pin: (number_or_list, name, type). A list of numbers stacks them on
     one location.
@@ -94,16 +95,16 @@ def symbol(
                     round((half_height - GRID - index * GRID) / 1.27) * 1.27,
                 )
                 x = (
-                    -(half_width + GRID)
+                    -(half_width + pin_length)
                     if side == 'left'
-                    else half_width + GRID
+                    else half_width + pin_length
                 )
             else:
                 x = (index - (count - 1) / 2) * 2 * GRID
                 y = (
-                    half_height + GRID
+                    half_height + pin_length
                     if side == 'top'
-                    else -(half_height + GRID)
+                    else -(half_height + pin_length)
                 )
             numbers = numbers if isinstance(numbers, list) else [numbers]
             for position, number in enumerate(numbers):
@@ -118,6 +119,7 @@ def symbol(
                         x,
                         y,
                         hide=position > 0,
+                        length=pin_length,
                     )
                 )
 
@@ -787,6 +789,18 @@ SYMBOLS = [
         keywords='pmos power switch',
     ),
     symbol(
+        'AONR21307_PASS',
+        'Q',
+        'AOS P-channel MOSFET, -30 V, 11 mOhm at -10 V, 3 x 3 mm DFN; drawn as a series '
+        'pass switch',
+        'https://www.aosmd.com/res/datasheets/AONR21307.pdf',
+        'cryocooler:AOS_DFN3x3A_8L_EP1',
+        left=[(['1', '2', '3'], 'S', 'passive')],
+        right=[(['5', '6', '7', '8'], 'D', 'passive')],
+        bottom=[('4', 'G', 'input')],
+        keywords='pmos power switch',
+    ),
+    symbol(
         'MMBZ9V1ALT1G',
         'D',
         'onsemi dual common-anode 9.1 V Zener, SOT-23. Pins 1 and 2 with pin 3 '
@@ -879,6 +893,76 @@ SYMBOLS = [
         bottom=[('3', 'AGND', 'power_in'), ('5', 'PGND', 'power_in')],
         keywords='buck regulator',
         tip_x=10.16,
+    ),
+    symbol(
+        'CYPD3177-24LQXQ',
+        'U',
+        'Infineon EZ-PD BCR USB PD sink controller, resistor-set voltage and '
+        'current, QFN-24 4 x 4 mm',
+        'https://www.infineon.com/dgdl/Infineon-EZ-PD_BCR_Datasheet_USB_Type-C_Port_Controller_'
+        'for_Power_Sinks-DataSheet-v03_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee7ce9d70ad',
+        'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm',
+        # strap, FLIP and I2C pins on the left, each far enough apart for its resistors
+        left=[
+            ('15', 'CC1', 'bidirectional'),
+            ('14', 'CC2', 'bidirectional'),
+            ('17', 'D+', 'bidirectional'),
+            ('16', 'D-', 'bidirectional'),
+            ('1', 'VBUS_MIN', 'input'),
+            ('2', 'VBUS_MAX', 'input'),
+            ('5', 'ISNK_COARSE', 'input'),
+            ('6', 'ISNK_FINE', 'input'),
+            ('10', 'FLIP', 'open_collector'),
+            ('12', 'HPI_SDA', 'bidirectional'),
+            ('13', 'HPI_SCL', 'bidirectional'),
+        ],
+        right=[
+            ('3', 'VBUS_FET_EN', 'output'),
+            ('11', 'VDC_OUT', 'input'),
+            ('4', 'SAFE_PWR_EN', 'output'),
+            ('9', 'FAULT', 'output'),
+            ('7', 'HPI_INT', 'output'),
+            ('8', 'GPIO_1', 'bidirectional'),
+            ('20', 'DNU1', 'passive'),
+            ('21', 'DNU2', 'passive'),
+        ],
+        top=[
+            ('18', 'VBUS_IN', 'power_in'),
+            ('23', 'VDDD', 'power_out'),
+            ('24', 'VCCD', 'power_out'),
+        ],
+        bottom=[('19', 'GND', 'power_in'), ('22', 'VSS', 'power_in'), ('25', 'EPAD', 'power_in')],
+        keywords='usb pd sink trigger',
+        # tip_x = half width + GRID, as symbol() reads it
+        tip_x=17.78,
+        pin_length=2 * GRID,
+        half_height_min=43.18,
+        y_override={
+            '15': 35.56, '14': 33.02, '17': 30.48, '16': 27.94, '1': 22.86, '2': 10.16,
+            '5': -2.54, '6': -7.62, '10': -15.24, '12': -25.4, '13': -35.56,
+            '3': 25.4, '11': 20.32, '4': 5.08, '9': 0, '7': -5.08, '8': -10.16,
+            '20': -20.32, '21': -25.4,
+        },
+    ),
+    symbol(
+        'TPS25200DRVR',
+        'U',
+        'TI 5 V eFuse with 5.4 V output clamp, 7.6 V cut-off and set current limit, '
+        'WSON-6 2 x 2 mm',
+        'https://www.ti.com/lit/ds/symlink/tps25200.pdf',
+        'Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm',
+        left=[('6', 'IN', 'power_in'), ('4', 'EN', 'input')],
+        right=[
+            ('1', 'OUT', 'power_out'),
+            ('2', 'ILIM', 'passive'),
+            ('3', '~{FAULT}', 'open_collector'),
+        ],
+        bottom=[('5', 'GND', 'power_in'), ('7', 'PAD', 'power_in')],
+        keywords='efuse overvoltage clamp current limit',
+        tip_x=10.16,
+        # EN sits well below IN: its pull-up hangs between the two
+        y_override={'6': 5.08, '4': -5.08, '1': 5.08, '2': 0, '3': -5.08},
+        half_height_min=12.7,
     ),
     symbol(
         'TPS2116DRLR',

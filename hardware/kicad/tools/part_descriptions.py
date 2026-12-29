@@ -10,12 +10,13 @@ DESCRIPTIONS = {
     # ── root: MCU, USB, chip-select decoder ──────────────────────────────
     'U1': 'ESP32-S3 module (32 MB flash, 16 MB PSRAM): runs the cooldown state '
           'machine, WiFi dashboard and every peripheral on this board',
-    'U2': 'USB ESD clamp on D+, D- and VBUS at the USB-C connector J1',
+    'U2': 'USB ESD clamp on D+, D- at the USB-C connector J1; its supply pin sits on the '
+          'guarded USB_5V, not on VBUS (up to 12 V)',
     'U32': '4-to-16 decoder: makes the SPI chip selects, the ACS37800 included (one low at a '
            'time) from four ESP32 address lines and an enable',
     'U51': '1.8 V to 3.3 V buffer: lifts GPIO47 to the decoder U32 address bit D',
-    'J1': 'USB-C receptacle: native USB console and firmware upload, and 5 V for '
-          'the logic when 12 V is absent',
+    'J1': 'USB-C receptacle: native USB console and firmware upload; a host gives 5 V for '
+          'the logic, a PD charger 12 V for the +5V rail too',
     'SW1': 'RESET button: pulls ESP32 EN low',
     'SW2': 'BOOT button: pulls GPIO0 low to enter the USB download mode',
     'R1': 'Pull-up resistor for ESP32 EN; with C42 it forms the power-on reset delay',
@@ -24,8 +25,6 @@ DESCRIPTIONS = {
     'R18': 'Pull-up resistor for CS_EN_N: keeps decoder U32 disabled, so every chip '
            'select is high, until firmware runs',
     'R19': 'Pull-down resistor for CS_ADDR_C (GPIO45 strap: holds its default low level)',
-    'R23': 'USB-C CC1 pull-down (Rd, 5.1 k): tells the host this is a device',
-    'R24': 'USB-C CC2 pull-down (Rd, 5.1 k): tells the host this is a device',
     'R514': 'Pull-down resistor for the U51 buffer input: address bit D reads 0 '
             'while GPIO47 floats at boot',
     'C1': 'Bulk decoupling capacitor for the ESP32 module U1 (+3V3)',
@@ -33,7 +32,7 @@ DESCRIPTIONS = {
     'C14': 'Debounce capacitor on the BOOT button line (GPIO0)',
     'C39': 'Decoupling capacitor for the chip-select decoder U32 (+3V3)',
     'C42': 'Reset delay capacitor on ESP32 EN (RC with R1)',
-    'C63': 'USB VBUS filter capacitor at connector J1',
+    'C63': 'USB VBUS filter capacitor at connector J1 (5 V, or 12 V on a PD contract)',
     'C306': 'Decoupling capacitor for the address bit D buffer U51 (+3V3)',
     # ── ambient temperature ──────────────────────────────────────────────
     'U50': 'Ambient temperature sensor (16-bit, SPI mode 3) on the shared bus',
@@ -257,10 +256,10 @@ DESCRIPTIONS = {
     'C82': 'Capacitor across the LT3094 SET resistor: filters reference noise and '
            'sets the soft start',
     # ── 5 V and 3.3 V rails ──────────────────────────────────────────────
-    'U15': 'Buck regulator: 12 V to the +5V rail',
+    'U15': 'Buck regulator: +5V_BUCK_IN (+12V or PD_12V) to the +5V rail',
     'U16': 'Buck regulator: +5V_OR to the +3V3 logic rail',
-    'U28': 'Power mux: feeds +5V_OR from the +5V rail, or from USB VBUS when 12 V '
-           'is absent',
+    'U28': 'Power mux: feeds +5V_OR from the +5V rail, or from the guarded USB_5V when '
+           '+5V is absent',
     'L1': 'Output inductor of the 5 V buck regulator U15 (LC filter with C2 / C4)',
     'L4': 'Output inductor of the 3.3 V buck regulator U16 (LC filter with C5)',
     'R21': 'Lower resistor of the TPS2116 PR1 divider: sets the +5V to USB '
@@ -274,11 +273,48 @@ DESCRIPTIONS = {
           'buck U16 (+5V_OR)',
     'C4': 'Output capacitor of the 5 V buck regulator U15 (LC filter with L1)',
     'C5': 'Output capacitor of the 3.3 V buck regulator U16 (LC filter with L4)',
-    'C28': 'High-frequency input bypass capacitor for the 5 V buck U15 (+12V)',
+    'C28': 'High-frequency input bypass capacitor for the 5 V buck U15 (+5V_BUCK_IN)',
     'C29': 'Bootstrap capacitor for the 5 V buck U15 high-side driver (SW to BST)',
     'C30': 'High-frequency bypass capacitor on the +3V3 rail at the buck output',
-    'C48': 'Input capacitor on the USB VBUS side of the power mux U28',
-    'C78': 'Input capacitor for the 5 V buck U15 (+12V)',
+    'C48': 'Input capacitor on the USB_5V side of the power mux U28',
+    'C78': 'Input capacitor for the 5 V buck U15 (+5V_BUCK_IN)',
+    # ── USB PD sink and 5 V guard ────────────────────────────────────────
+    'D119': 'OR diode from +12V into the 5 V buck input +5V_BUCK_IN; blocks the PD supply '
+            'from the +12V rail',
+    'D120': 'OR diode from PD_12V into the 5 V buck input +5V_BUCK_IN; blocks +12V from the '
+            'USB side',
+    'U125': 'USB PD sink controller: asks a charger for 12 V at 1 A and turns Q105 on once '
+            'it has it; also presents Rd on CC1 / CC2',
+    'U126': '5 V guard: passes a 5 V USB source to USB_5V, clamps at about 5.4 V and opens '
+            'above about 7.6 V, so a 12 V contract never reaches the logic',
+    'Q105': 'P-FET switch from the connector VBUS to PD_12V, on only after a 12 V contract',
+    'D121': 'PD 12 V indicator LED (green): a 12 V contract is up',
+    'R696': 'Upper resistor of the CYPD3177 VBUS_MIN divider (sets 12 V)',
+    'R697': 'Lower resistor of the CYPD3177 VBUS_MIN divider (sets 12 V)',
+    'R698': 'Upper resistor of the CYPD3177 VBUS_MAX divider (sets 12 V)',
+    'R699': 'Lower resistor of the CYPD3177 VBUS_MAX divider (sets 12 V)',
+    'R700': 'Upper resistor of the CYPD3177 ISNK_COARSE divider (sets 1 A)',
+    'R701': 'Lower resistor of the CYPD3177 ISNK_COARSE divider (sets 1 A)',
+    'R702': 'Pull-up for the CYPD3177 FLIP pin; 4.7k reports the port as data capable',
+    'R703': 'Pull-up for the unused CYPD3177 HPI_SDA line',
+    'R704': 'Pull-up for the unused CYPD3177 HPI_SCL line',
+    'R705': 'Series gate resistor from CYPD3177 VBUS_FET_EN to Q105',
+    'R706': 'Gate-source resistor of Q105: holds it off until VBUS_FET_EN pulls the gate low',
+    'R707': 'Bleed resistor on PD_12V: discharges it when the contract ends',
+    'R708': 'Current-limit resistor for the PD 12 V LED D121 (about 50 uA)',
+    'R709': 'Pull-up from IN to EN of the 5 V guard U126; 300k or more keeps EN safe at 12 V',
+    'R710': 'ILIM resistor of the 5 V guard U126: current limit about 1.2 A',
+    'C455': 'Input capacitor of the CYPD3177 internal regulator, on VBUS_IN',
+    'C456': 'Output capacitor of the CYPD3177 internal 3.3 V regulator (PD_VDDD)',
+    'C457': 'Output capacitor of the CYPD3177 internal 3.3 V regulator (datasheet: 1 uF and two 100 nF)',
+    'C458': 'Output capacitor of the CYPD3177 internal 3.3 V regulator (datasheet: 1 uF and two 100 nF)',
+    'C459': 'Output capacitor of the CYPD3177 internal 1.8 V regulator (PD_VCCD)',
+    'C460': 'Output capacitor of the PD switch Q105: holds PD_12V steady',
+    'C461': 'Input capacitor of the 5 V guard U126 (rated for the 12 V contract)',
+    'C462': 'Output capacitor of the 5 V guard U126 (USB_5V)',
+    # ── logic-alive indicator ────────────────────────────────────────────
+    'D122': '+3V3 logic rail indicator LED (green)',
+    'R711': 'Current-limit resistor for the +3V3 LED D122 (about 40 uA)',
     'C87': 'Feed-forward capacitor across the upper +3V3 feedback resistor R94',
     # ── signal generator ─────────────────────────────────────────────────
     'U3': '16 MHz oscillator: master clock for the AD9837 DDS',
@@ -395,7 +431,20 @@ NET_DESCRIPTIONS = {
     'ESP_EN': 'ESP32 enable / reset, active low: RESET button, power-on RC delay '
               'and the display reset line (J15)',
     'ESP_BOOT': 'ESP32 GPIO0 boot strap: held low at reset for USB download mode',
-    'USB_VBUS': 'USB-C 5 V from the host: feeds +5V_OR when the 12 V supply is absent',
+    'USB_VBUS': 'USB-C VBUS straight from the connector: 5 V from a host, 12 V after a PD '
+                'contract',
+    'USB_CC1': 'USB-C CC1 from J1 to the PD controller U125',
+    'USB_CC2': 'USB-C CC2 from J1 to the PD controller U125',
+    'USB_5V': 'Guarded USB 5 V from U126: feeds +5V_OR through U28 when +5V is absent, and '
+              'the ESD clamp U2',
+    'PD_12V': '12 V from a PD charger behind Q105: feeds only the +5V buck, through D120',
+    'PD_GATE': 'Gate of the PD switch Q105: low = on',
+    'PD_VDDD': '3.3 V from the CYPD3177 internal regulator, for its straps and pull-ups only',
+    'PD_VCCD': '1.8 V core supply from the CYPD3177 internal regulator',
+    'PD_LED_A': 'Anode of the PD 12 V indicator LED D121',
+    '+5V_BUCK_IN': 'Input of the 5 V buck U15: the higher of +12V and PD_12V, after the OR '
+                   'diodes',
+    '+3V3_LED_A': 'Anode of the +3V3 indicator LED D122',
     'STATUS_RGB': 'Data line to the WS2812B status LED (GPIO38, before the level '
                   'shifter)',
     # power button

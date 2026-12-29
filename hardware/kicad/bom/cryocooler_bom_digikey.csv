@@ -1,8 +1,9 @@
 Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Value,Package,MPN basis,Notes
 6,CL31A226KPHNNNE,Samsung Electro-Mechanics,CAP CER 22UF 10V X5R 1206,C1-C6,22uF/10V,C_1206_3216Metric,suggested,"5 V and 3.3 V buck outputs, ISOW7741 VDD and VISOOUT, ESP32"
 6,CL21A106KACLRNC,Samsung Electro-Mechanics,CAP CER 10UF 25V X5R 0805,C7-C12,10uF,C_0805_2012Metric,ordered,substitute for CL21A106KAYNNNE
-60,CL05B104KB54PNC,Samsung Electro-Mechanics,CAP CER 0.1UF 50V X7R 0402,C13-C20 C23-C35 C39 C40 C52 C53 C301 C302 C305-C307 C401 C402 C404 C405 C407 C409 C410 C415 C416 C418-C422 C425 C428 C431 C434-C439 C442-C444 C447-C449 C452,100nF,C_0402_1005Metric,suggested,
-14,CL10A105KB8NNNC,Samsung Electro-Mechanics,CAP CER 1UF 50V X5R 0603,C41-C46 C48-C50 C403 C406 C408 C423 C424,1uF,C_0603_1608Metric,suggested,
+63,CL05B104KB54PNC,Samsung Electro-Mechanics,CAP CER 0.1UF 50V X7R 0402,C13-C20 C23-C35 C39 C40 C52 C53 C301 C302 C305-C307 C401 C402 C404 C405 C407 C409 C410 C415 C416 C418-C422 C425 C428 C431 C434-C439 C442-C444 C447-C449 C452 C455 C457 C458,100nF,C_0402_1005Metric,suggested,
+1,CL10B474KA8NNNC,Samsung Electro-Mechanics,CAP CER 0.47UF 25V X7R 0603,C41,470nF,C_0603_1608Metric,suggested,LTC2954 PDT timing: about 3 s hold to force power off
+18,CL10A105KB8NNNC,Samsung Electro-Mechanics,CAP CER 1UF 50V X5R 0603,C42-C46 C48-C50 C403 C406 C408 C423 C424 C456 C459-C462,1uF,C_0603_1608Metric,suggested,"PD_12V and the TPS25200 input, up to 12 V. Stock not checked"
 1,CL10B683KB8NNNC,Samsung Electro-Mechanics,CAP CER 0.068UF 50V X7R 0603,C55,68nF,C_0603_1608Metric,suggested,ADP5071 COMP2
 7,GRM32ER71E226KE15L,Murata,CAP CER 22UF 25V X7R 1210,C56-C62,22uF/25V X7R,C_1210_3225Metric,suggested,"ADP5071 outputs / regulator inputs and the +-15 V outputs; the LT3045 / LT3094 need >= 10 uF effective at 15 V DC bias (INN and both outputs have two in parallel; INP needs 4.7 uF), so check the DC-bias curve"
 1,C2012X5R1E475K085AC,TDK,CAP CER 4.7UF 25V X5R 0805,C63,4.7uF,C_0805_2012Metric,ordered,USB VBUS filter; substitute for CL21A475KAQNNNE
@@ -22,10 +23,10 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 4,CL05C020CB5NNNC,Samsung Electro-Mechanics,CAP CER 2PF 50V C0G 0402,C411-C414,2pF/C0G,C_0402_1005Metric,suggested,AD5453 output stage stability (datasheet C1)
 1,C3216X5R1E106K085AC,TDK,CAP CER 10UF 25V X5R 1206,C417,10uF/25V,C_1206_3216Metric,ordered,12 V rail; substitute for CL31A106KAHNNNE
 1,SMBJ16A,Littelfuse,TVS DIODE 16VWM 26VC DO214AA,D1,SMBJ16A,D_SMB,design,unidirectional
-5,APGB0607G22R23C,Kingbright,LED GREEN/RED BICOLOR 0.65X0.65MM SMD,D2 D3 D7 D11 D12,APGB0607G22R23C,LED_Kingbright_APGB0607,design,"two-state indicators; independent dies, about 1 mA each"
-2,DFLS240-7,Diodes Incorporated,DIODE SCHOTTKY 40V 2A POWERDI123,D4 D5,DFLS240,D_PowerDI-123,design,
+5,APGB0607G22R23C,Kingbright,LED GREEN/RED BICOLOR 0.65X0.65MM SMD,D2 D3 D7 D11 D12,APGB0607G22R23C,LED_Kingbright_APGB0607,design,two-state indicators; independent dies
+4,DFLS240-7,Diodes Incorporated,DIODE SCHOTTKY 40V 2A POWERDI123,D4 D5 D119 D120,DFLS240,D_PowerDI-123,design,
 1,APHHS1005SURCK,Kingbright,LED RED (630 NM) CLEAR 0402 SMD,D6,APHHS1005SURCK,LED_Kingbright_APHHS1005,design,"D6 INA239 ALERT, about 0.9 mA (1.5k on 3.3 V); Vf 1.95 V typ at 20 mA"
-1,APHHS1005LZGCK-V,Kingbright,LED GREEN (525 NM) CLEAR 0402 SMD,D10,APHHS1005LZGCK-V,LED_Kingbright_APHHS1005,design,"D10 isolated 5 V rail, about 0.7 mA (3.3k on 5 V); Vf 2.65 V typ at 2 mA; InGaN, 450 V HBM"
+3,APHHS1005LZGCK-V,Kingbright,LED GREEN (525 NM) CLEAR 0402 SMD,D10 D121 D122,APHHS1005LZGCK-V,LED_Kingbright_APHHS1005,design,"D10 isolated 5 V rail (50k on 5 V, dimmed); Vf 2.65 V typ at 2 mA; InGaN, 450 V HBM"
 1,4684,Adafruit,LED RGB NEOPIXEL NANO WS2812B-2020 2 X 2 MM (10 pack),D13,WS2812B-2020,LED_WS2812B-2020_PLCC4_2.0x2.0mm,design,Adafruit listed the 10 pack out of stock on 2026-11-06; the 100 pack is Adafruit 6428. Check JLCPCB/LCSC for a WS2812B-2020 if you assemble there
 4,1N4148W-7-F,Diodes Incorporated,DIODE GEN PURP 75V 150MA SOD123,D14 D100 D109 D112,1N4148W,D_SOD-123,design,
 1,BAT54AW-7-F,Diodes Incorporated,DIODE ARR SCHOTTKY 30V 200MA SOT323,D15,BAT54AW,SOT-323_SC-70,design,"common anode on PG_15V (pin 3), cathodes on pins 1 and 2"
@@ -57,24 +58,24 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,SRP7050TA-3R3M,Bourns,FIXED IND 3.3UH 12A 20.9MOHM SMD,L2,SRP7050TA-3R3M,L_Bourns_SRP7050TA,design,ADP5071 boost inductor (rev 1 value)
 1,SRP7050TA-6R8M,Bourns,FIXED IND 6.8UH 8.5A 51.5MOHM SMD,L3,SRP7050TA-6R8M,L_Bourns_SRP7050TA,design,ADP5071 inverting inductor (rev 1 value)
 1,SRP4020TA-R47M,Bourns,FIXED IND 0.47UH 8A 14MOHM SMD,L4,SRP4020TA-R47M,L_Bourns_SRP4020TA,design,"TPS62822 inductor, shielded"
-1,AONR21307,Alpha & Omega Semiconductor,MOSFET P-CH 30V DFN3X3,Q1,AONR21307,AOS_DFN3x3A_8L_EP1,design,"Q1 main power switch; check the turn-on and turn-off SOA on the bench; datasheet has no package outline, confirm the DFN3x3A land pattern"
+2,AONR21307,Alpha & Omega Semiconductor,MOSFET P-CH 30V DFN3X3,Q1 Q105,AONR21307,AOS_DFN3x3A_8L_EP1,design,"Q1 main power switch; check the turn-on and turn-off SOA on the bench; datasheet has no package outline, confirm the DFN3x3A land pattern"
 4,BSS138-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT23-3,Q5 Q7 Q21 Q41,BSS138,SOT-23,suggested,
 2,BSS84,onsemi,MOSFET P-CH 50V 130MA SOT23-3,Q6 Q8,BSS84,SOT-23,ordered,output stage is limited to about 130 mA; substitute for BSS84-7-F
 6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138,SOT-323_SC-70,suggested,"power-good stage: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain); -15 V power good guard"
 1,BSS138DW-7-F,Diodes Incorporated,MOSFET 2N-CH 50V 200MA SOT363,Q61,BSS138DW,SOT-363_SC-70-6,design,fan and pump PWM drivers in one package
 5,CSD17381F4,Texas Instruments,MOSFET N-CH 30V 3.1A 3PICOSTAR,Q100-Q104,CSD17381F4,Texas_FemtoFET_F4_1.0x0.6mm,design,loop burden switches of the universal I/O channels
-37,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R13 R15-R21 R501 R511 R512 R515 R612-R616 R625 R634 R640 R641 R648 R658 R661 R671 R674 R681 R689,10k,R_0402_1005Metric,suggested,
-2,RC0402FR-075K1L,Yageo,RES 5.1K OHM 1% 1/16W 0402,R23 R24,5.1k,R_0402_1005Metric,suggested,
+38,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R13 R15-R21 R501 R511 R512 R515 R612-R616 R625 R634 R640 R641 R648 R658 R661 R671 R674 R681 R689 R707,10k,R_0402_1005Metric,suggested,
 36,RC0402FR-07100KL,Yageo,RES 100K OHM 1% 1/16W 0402,R25-R31 R34 R402 R404 R514 R608-R611 R617-R624 R637 R639 R649 R650 R660 R662 R663 R673 R675 R676 R683 R684 R691,100k,R_0402_1005Metric,suggested,
 1,RC0402FR-0747KL,Yageo,RES 47K OHM 1% 1/16W 0402,R35,47k,R_0402_1005Metric,suggested,
-2,RC0402FR-073K3L,Yageo,RES 3.3K OHM 1% 1/16W 0402,R36 R38,3.3k,R_0402_1005Metric,suggested,
+1,RC0402FR-073K3L,Yageo,RES 3.3K OHM 1% 1/16W 0402,R36,3.3k,R_0402_1005Metric,suggested,
+4,RC0402FR-0750KL,Yageo,RES 50K OHM 1% 1/16W 0402,R38 R83 R84 R401,50k,R_0402_1005Metric,suggested,
 1,RC0402FR-07220RL,Yageo,RES 220 OHM 1% 1/16W 0402,R39,220,R_0402_1005Metric,suggested,
 9,RC0402FR-07100RL,Yageo,RES 100 OHM 1% 1/16W 0402,R40 R517 R518 R643-R646 R692 R694,100,R_0402_1005Metric,suggested,
-3,RC0402FR-074K7L,Yageo,RES 4.7K OHM 1% 1/16W 0402,R43-R45,4.7k,R_0402_1005Metric,suggested,
-15,RC0402FR-071KL,Yageo,RES 1K OHM 1% 1/16W 0402,R48-R55 R628 R629 R647 R654 R655 R667 R668,1k,R_0402_1005Metric,suggested,
+4,RC0402FR-074K7L,Yageo,RES 4.7K OHM 1% 1/16W 0402,R43-R45 R702,4.7k,R_0402_1005Metric,suggested,
+17,RC0402FR-071KL,Yageo,RES 1K OHM 1% 1/16W 0402,R48-R55 R628 R629 R647 R654 R655 R667 R668 R701 R705,1k,R_0402_1005Metric,suggested,
 3,RC0402FR-07220KL,Yageo,RES 220K OHM 1% 1/16W 0402,R56-R58,220k,R_0402_1005Metric,suggested,
 1,RC0402FR-0782KL,Yageo,RES 82K OHM 1% 1/16W 0402,R59,82k,R_0402_1005Metric,suggested,
-11,RC0402FR-072K2L,Yageo,RES 2.2K OHM 1% 1/16W 0402,R60 R61 R83 R84 R401 R630-R633 R636 R638,2.2k,R_0402_1005Metric,suggested,
+2,RC0402FR-0715KL,Yageo,RES 15K OHM 1% 1/16W 0402,R60 R61,15k,R_0402_1005Metric,suggested,
 1,RT0402BRD073K9L,Yageo,RES 3.9K OHM 0.1% 25PPM 1/16W 0402,R62,3.9k,R_0402_1005Metric,suggested,"Rref for the ADS1220; the firmware assumes 3854 ohm (PT1000_REF_R), so measure it and update the constant"
 1,RC0603FR-074K02L,Yageo,RES 4.02K OHM 1% 1/10W 0603,R63,4.02k,R_0603_1608Metric,suggested,ACS37800 voltage divider tap
 4,RC1206FR-071ML,Yageo,RES 1M OHM 1% 1/4W 1206,R64-R67,1M,R_1206_3216Metric,suggested,
@@ -91,20 +92,25 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 3,RC0402FR-071K5L,Yageo,RES 1.5K OHM 1% 1/16W 0402,R81 R403 R405,1.5k,R_0402_1005Metric,suggested,
 1,RC0402FR-07330RL,Yageo,RES 330 OHM 1% 1/16W 0402,R85,330,R_0402_1005Metric,suggested,
 2,RC0402FR-0762KL,Yageo,RES 62K OHM 1% 1/16W 0402,R86 R87,62k,R_0402_1005Metric,suggested,
-3,RC0402FR-07470KL,Yageo,RES 470K OHM 1% 1/16W 0402,R88-R90,470k,R_0402_1005Metric,suggested,
+4,RC0402FR-07470KL,Yageo,RES 470K OHM 1% 1/16W 0402,R88-R90 R709,470k,R_0402_1005Metric,suggested,
 1,RC1206FR-073K6L,Yageo,RES 3.6K OHM 1% 1/4W 1206,R92,3.6k,R_1206_or_Bourns_3313J,suggested,"trim land: fit a Bourns 3313J-1-502E (5k) instead to adjust (wiper tied to pin 3, clockwise raises it)"
 1,RC0402FR-0713KL,Yageo,RES 13K OHM 1% 1/16W 0402,R93,13k,R_0402_1005Metric,suggested,
 1,RC0402FR-07453KL,Yageo,RES 453K OHM 1% 1/16W 0402,R94,453k,R_0402_1005Metric,suggested,
 1,RC0402FR-0733KL,Yageo,RES 33K OHM 1% 1/16W 0402,R95,33k,R_0402_1005Metric,suggested,
 1,RC1206JR-070RL,Yageo,RES 0 OHM JUMPER 1/4W 1206,R96,0,R_1206_or_Bourns_3313J,suggested,"trim land: fit a Bourns 3313J-1-102E (1k) instead to adjust (wiper tied to pin 3, clockwise raises it)"
 2,RC1206FR-07120RL,Yageo,RES 120 OHM 1% 1/4W 1206,R516 R642,120,R_1206_3216Metric,suggested,CAN and RS-485 bus terminations
-4,RC0402FR-0749K9L,Yageo,RES 49.9K OHM 1% 1/16W 0402,R600 R602 R604 R606,49.9k,R_0402_1005Metric,suggested,
+5,RC0402FR-0749K9L,Yageo,RES 49.9K OHM 1% 1/16W 0402,R600 R602 R604 R606 R706,49.9k,R_0402_1005Metric,suggested,
 4,RC0402FR-07191KL,Yageo,RES 191K OHM 1% 1/16W 0402,R601 R603 R605 R607,191k,R_0402_1005Metric,suggested,
 7,RC0402FR-071ML,Yageo,RES 1M OHM 1% 1/16W 0402,R626 R653 R656 R666 R669 R679 R687,1M,R_0402_1005Metric,suggested,
 5,RC0402FR-0753K6L,Yageo,RES 53.6K OHM 1% 1/16W 0402,R627 R657 R670 R680 R688,53.6k,R_0402_1005Metric,suggested,
+8,RC0402FR-072K2L,Yageo,RES 2.2K OHM 1% 1/16W 0402,R630-R633 R636 R638 R703 R704,2.2k,R_0402_1005Metric,suggested,
 5,RC0402FR-0722KL,Yageo,RES 22K OHM 1% 1/16W 0402,R635 R659 R672 R682 R690,22k,R_0402_1005Metric,suggested,
-4,RC0402FR-0720KL,Yageo,RES 20K OHM 1% 1/16W 0402,R651 R664 R677 R685,20k,R_0402_1005Metric,suggested,
+5,RC0402FR-0720KL,Yageo,RES 20K OHM 1% 1/16W 0402,R651 R664 R677 R685 R711,20k,R_0402_1005Metric,suggested,
 4,CRM2512-FX-1200ELF,Bourns,RES 120 OHM 1% 2W 2512,R652 R665 R678 R686,120,R_2512_6332Metric,suggested,loop burden of the universal I/O channels; 2 W so 12 V on the pin (1.2 W) does not damage it. Stock not checked
+3,RC0402FR-075K1L,Yageo,RES 5.1K OHM 1% 1/16W 0402,R696 R698 R700,5.1k,R_0402_1005Metric,suggested,
+2,RC0402FR-072K4L,Yageo,RES 2.4K OHM 1% 1/16W 0402,R697 R699,2.4k,R_0402_1005Metric,suggested,
+1,RC0402FR-07200KL,Yageo,RES 200K OHM 1% 1/16W 0402,R708,200k,R_0402_1005Metric,suggested,
+1,RC0402FR-0780K6L,Yageo,RES 80.6K OHM 1% 1/16W 0402,R710,80.6k,R_0402_1005Metric,suggested,
 1,YC124-JR-074K7L,Yageo,RES ARRAY 4 RES 4.7K OHM 5% 0804,RN1,4.7k,R_Array_Convex_4x0402,suggested,"four isolated 0402 elements, 2.0 x 1.0 mm"
 1,YC124-JR-0710KL,Yageo,RES ARRAY 4 RES 10K OHM 5% 0804,RN2,10k,R_Array_Convex_4x0402,suggested,"four isolated 0402 elements, 2.0 x 1.0 mm"
 2,EVP-AA802Q,Panasonic,SWITCH TACTILE SPST-NO 20MA 15V SMD J-LEAD,SW1 SW2,TACTILE,SW_Panasonic_EVP-AA,design,"SW1 reset, SW2 boot; 3.5 x 2.9 x 1.7 mm, 5.0 N, grey actuator, 100,000 cycles"
@@ -129,7 +135,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,INA239AIDGSR,Texas Instruments,IC CURRENT/POWER MONITOR 10VSSOP,U23,INA239AIDGSR,TSSOP-10_3x3mm_P0.5mm,design,
 1,"74AHCT1G125GM,115",Nexperia,IC BUF NON-INVERT 5.5V 6XSON,U24,74AHCT1G125GM,Nexperia_XSON-6_SOT886_1.0x1.45mm_P0.5mm,design,5 V level shifter for the WS2812B
 1,MCP23S08-E/ML,Microchip,IC I/O EXPANDER SPI 8B 20QFN,U25,MCP23S08-E/ML,QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm,suggested,stock not checked; MCP23S08T-E/ML is the reel
-1,TPS2116DRLR,Texas Instruments,IC POWER MUX 2 INPUT 2.5A SOT583-8,U28,TPS2116DRLR,SOT-583-8,design,+5V / USB VBUS priority mux into +5V_OR
+1,TPS2116DRLR,Texas Instruments,IC POWER MUX 2 INPUT 2.5A SOT583-8,U28,TPS2116DRLR,SOT-583-8,design,+5V / USB_5V priority mux into +5V_OR
 1,"74HC154BQ,118",Nexperia,IC DECODER/DEMUX 1X4:16 24DHVQFN,U32,74HC154BQ,Nexperia_SOT815-1_DHVQFN-24-1EP_3.5x5.5mm_P0.5mm,design,decodes the 16 shared SPI bus chip selects; exposed pad floating
 2,SP3422-04UTG,Littelfuse,TVS DIODE 5VWM 4CH 5UDFN,U33 U35,SP3422-04UTG,Littelfuse_DFN-5_1.0x0.6mm_P0.35mm,design,"ESD clamps on tach lines, NTC and J10"
 5,TPD1E05U06DPYR,Texas Instruments,TVS DIODE 5.5VWM 1CH X1SON-2,U34 U53 U54 U123 U124,TPD1E05U06DPYR,Texas_DPY0002A_0.6x1mm_P0.65mm,design,ESD clamp on the panel button line
@@ -148,3 +154,5 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,"SC16IS750IBS,128",NXP,IC UART SPI/I2C 64B FIFO 24HVQFN,U110,SC16IS750IBS,HVQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,design,"RS-485 port UART; Mouser showed 8,243 in stock on 2026-11-15"
 1,THVD2410DRBR,Texas Instruments,IC TRANSCEIVER RS485 HALF 8VSON,U111,THVD2410DRBR,VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,design,RS-485 port; +-70 V bus fault protection
 2,SN74LVC1G3157DSFR,Texas Instruments,IC SWITCH SPDT 6SON,U115 U118,SN74LVC1G3157DSFR,Texas_DSF0006A_X2SON-6_1x1mm_P0.35mm,design,output gates of the fast universal I/O channels
+1,CYPD3177-24LQXQ,Infineon,IC USB PD SINK CONTROLLER 24QFN,U125,CYPD3177-24LQXQ,QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm,design,"USB PD sink, 12 V set by resistors. Stock not checked"
+1,TPS25200DRVR,Texas Instruments,IC EFUSE 5V OVP CLAMP 6WSON,U126,TPS25200DRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,design,5 V guard for USB_5V. Stock not checked

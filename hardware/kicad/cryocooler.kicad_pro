@@ -60,13 +60,13 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.5,
+          "min_clearance": 0.3,
           "min_island_area": 10.0,
-          "min_thickness": 0.25,
-          "pad_connection": 1,
+          "min_thickness": 0.2,
+          "pad_connection": 2,
           "remove_islands": 0,
-          "thermal_relief_gap": 0.5,
-          "thermal_relief_spoke_width": 0.5
+          "thermal_relief_gap": 0.3,
+          "thermal_relief_spoke_width": 0.4
         }
       },
       "diff_pair_dimensions": [],
@@ -88,7 +88,7 @@
         "duplicate_footprints": "warning",
         "extra_footprint": "warning",
         "footprint": "error",
-        "footprint_filters_mismatch": "ignore",
+        "footprint_filters_mismatch": "warning",
         "footprint_symbol_field_mismatch": "warning",
         "footprint_symbol_mismatch": "warning",
         "footprint_type_mismatch": "ignore",
@@ -101,7 +101,7 @@
         "items_not_allowed": "error",
         "length_out_of_range": "error",
         "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "warning",
+        "lib_footprint_mismatch": "ignore",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
@@ -140,7 +140,7 @@
       },
       "rules": {
         "max_error": 0.005,
-        "min_clearance": 0.1,
+        "min_clearance": 0.15,
         "min_connection": 0.0,
         "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
@@ -507,10 +507,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -526,10 +526,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -545,10 +545,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -564,10 +564,10 @@
         "pcb_color": "rgb(110, 110, 110)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -602,7 +602,7 @@
         "pcb_color": "rgb(255, 220, 0)",
         "priority": -1,
         "schematic_color": "rgb(175, 140, 0)",
-        "track_width": 0.5,
+        "track_width": 0.8,
         "tuning_profile": "",
         "via_diameter": 0.7,
         "via_drill": 0.35,
@@ -697,10 +697,10 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.25,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
@@ -746,22 +746,6 @@
         "pattern": "+3V3_CH"
       },
       {
-        "netclass": "Power12V",
-        "pattern": "VIN"
-      },
-      {
-        "netclass": "Power12V",
-        "pattern": "VSW"
-      },
-      {
-        "netclass": "Power12V",
-        "pattern": "+12V"
-      },
-      {
-        "netclass": "Power12V",
-        "pattern": "Net-(F1-Pad1)"
-      },
-      {
         "netclass": "Usb",
         "pattern": "Net-(U1-USB_D+)"
       },
@@ -795,11 +779,47 @@
       },
       {
         "netclass": "Power5V",
-        "pattern": "USB_VBUS"
+        "pattern": "USB_5V"
       },
       {
         "netclass": "Power5V",
+        "pattern": "/USB_5V"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "VSW"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "+12V"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "Net-(F1-Pad1)"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "USB_VBUS"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "PD_12V"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "*/+5V_BUCK_IN"
+      },
+      {
+        "netclass": "Power12V",
         "pattern": "/USB_VBUS"
+      },
+      {
+        "netclass": "Power12V",
+        "pattern": "/PD_12V"
       },
       {
         "netclass": "PowerAnalogPos",
@@ -1036,6 +1056,230 @@
       {
         "netclass": "Ground",
         "pattern": "ISO_GND"
+      },
+      {
+        "netclass": "Power5V",
+        "pattern": "+5V_ISO"
+      },
+      {
+        "netclass": "PowerIso",
+        "pattern": "VISOOUT"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/ACS_MISO"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/ACS_SCK"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_A"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_B"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/CS_ADDR_C"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{ACS_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{AD5453_SYNC}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{AD9833_FSYNC}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{ADS1220_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{CS_EN}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{DISP_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{EXPANDER_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{IMU_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{INA239_CS}"
+      },
+      {
+        "netclass": "SPI",
+        "pattern": "*/~{TOUCH_CS}"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/TOUCH_X?"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/TOUCH_Y?"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/DDS_SINE"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/NTC_ADC"
+      },
+      {
+        "netclass": "Analog",
+        "pattern": "*/SIG_SINE"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "TOUCH_IRQ"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "DISP_RST"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "DISP_DC*"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "DISP_BL_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AMP_REM_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO11"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO12"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO13"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO5"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/AUX_IO7"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/COMP_RELAY_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_BL_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_DC"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/DISP_DC_1V8"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/ESP_EN"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FAN_PWM"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FAN_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/FLOW_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/IMU_INT1"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/IMU_INT2"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PGN_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PGP_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PG_15V"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PUMP_PWM"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/PUMP_TACH"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/STATUS_RGB"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{DISP_RST}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{ESP_BOOT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{INA239_ALERT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PG_15V}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PWR_INT}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{PWR_KILL}"
+      },
+      {
+        "netclass": "Control",
+        "pattern": "*/~{TOUCH_IRQ}"
+      },
+      {
+        "netclass": "Ground",
+        "pattern": "ISO_GND2"
       }
     ]
   },
@@ -1186,7 +1430,7 @@
         "uuid": "8aa5b67b-a486-4448-878d-4d9f2d51f462"
       }
     ],
-    "used_designators": "#PWR334-335,J7,J19",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [
@@ -1325,6 +1569,10 @@
     [
       "9a4af401-1ac8-5095-b0fb-8aaad49c74d4",
       "IO Channel 4"
+    ],
+    [
+      "dc1089bf-f496-5f98-8cf1-09e3b3ce236f",
+      "USB Power Input"
     ]
   ],
   "text_variables": {},

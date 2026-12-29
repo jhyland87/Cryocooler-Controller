@@ -12,6 +12,9 @@ import gen_bom
 
 # MPN prefix -> datasheet URL (longest prefix wins)
 DATASHEETS = {
+    'CYPD3177': 'https://www.infineon.com/dgdl/Infineon-EZ-PD_BCR_Datasheet_USB_Type-C_Port_'
+    'Controller_for_Power_Sinks-DataSheet-v03_00-EN.pdf?fileId=8ac78c8c7d0d8da4017d0ee7ce9d70ad',
+    'TPS25200': 'https://www.ti.com/lit/ds/symlink/tps25200.pdf',
     'TSB582': 'https://www.st.com/resource/en/datasheet/tsb582.pdf',
     '39-30-0040': 'https://www.molex.com/pdm_docs/sd/039300020_sd.pdf',
     'WSK2512': 'https://www.vishay.com/docs/30108/wsk2512.pdf',

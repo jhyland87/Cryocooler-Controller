@@ -148,8 +148,8 @@ RULES = [
     ('res', 'ADP5071ACPZ', '11', '2.55M', '-16V5'),
     ('resjoin', 'ADP5071ACPZ', '11', '118k', 'ADP5071ACPZ', '12'),
     # the boost diode conducts into +16V5, the inverting diode out of -16V5
-    ('net', 'DFLS240', '1', ('+16V5', 'Net-(D5-K)')),
-    ('net', 'DFLS240', '2', ('Net-(D4-A)', '-16V5')),
+    ('net', 'DFLS240', '1', ('+16V5', 'Net-(D5-K)', '+5V_BUCK_IN')),
+    ('net', 'DFLS240', '2', ('Net-(D4-A)', '-16V5', '+12V', 'PD_12V')),
     # J14: off-board Adafruit LSM6DSOX module, wired by the J14 table in
     # kicad/README.md (the pins don't follow its pad order); its 3Vo pad is not
     # wired. Vin = 3.3 V keeps the module's logic at 3.3 V. Each signal passes a
@@ -171,7 +171,7 @@ RULES = [
     # SRL05P7 (MCC rev 3-5): GND 2, VBUS 5; 1-6 and 3-4 are joined inside, so each
     # data line passes through it (connector on 1/3, ESP32 on 6/4)
     ('net', 'SRL05P7', '2', 'GND'),
-    ('net', 'SRL05P7', '5', 'USB_VBUS'),
+    ('net', 'SRL05P7', '5', 'USB_5V'),
     ('join', 'SRL05P7', '1', 'USB_C', 'A6'),
     ('join', 'SRL05P7', '3', 'USB_C', 'A7'),
     ('join', 'SRL05P7', '6', 'ESP32-S3-WROOM-2-N32R16V', '14'),
@@ -342,8 +342,12 @@ RULES = [
     ('between', '1N4148W', ('NET', 'COMP_RELAY'), ('NET', 'GND')),
     # AP63205 5 V buck (datasheet Fig. 1 / Table 3): 1 FB, 2 EN, 3 VIN, 4 GND,
     # 5 SW, 6 BST
-    ('net', 'AP63205WU-7', '3', '+12V'),
-    ('net', 'AP63205WU-7', '2', '+12V'),
+    ('net', 'AP63205WU-7', '3', '+5V_BUCK_IN'),
+    ('net', 'AP63205WU-7', '2', '+5V_BUCK_IN'),
+    # OR diodes (DFLS240, 1 cathode, 2 anode) from +12V and PD_12V into the buck
+    ('part', 'DFLS240', {'1': '+5V_BUCK_IN', '2': '+12V'}),
+    ('part', 'DFLS240', {'1': '+5V_BUCK_IN', '2': 'PD_12V'}),
+    ('between', '10uF/50V', ('NET', '+5V_BUCK_IN'), ('NET', 'GND')),
     ('net', 'AP63205WU-7', '4', 'GND'),
     ('net', 'AP63205WU-7', '1', '+5V'),
     ('between', 'SRP4020TA-4R7M', ('AP63205WU-7', '5'), ('NET', '+5V')),
@@ -364,7 +368,7 @@ RULES = [
     # 8 ST. MODE on VIN1 selects priority; 33k / 10k from VIN1 sets about 4.3 V
     ('net', 'TPS2116DRLR', '3', '+5V'),
     ('net', 'TPS2116DRLR', '5', '+5V'),
-    ('net', 'TPS2116DRLR', '6', 'USB_VBUS'),
+    ('net', 'TPS2116DRLR', '6', 'USB_5V'),
     ('net', 'TPS2116DRLR', '2', '+5V_OR'),
     ('net', 'TPS2116DRLR', '7', '+5V_OR'),
     ('net', 'TPS2116DRLR', '1', 'GND'),
@@ -387,43 +391,43 @@ RULES = [
     ('between', '47nF', ('AONR21307', '4'), ('NET', 'VSW')),
     ('res', 'AONR21307', '4', '100k', 'VIN'),
     # LTC2954-2 (DDB): 1 GND, 2 ONT, 3 PB, 4 VIN, 5 KILL, 6 PDT, 7 EN, 8 INT, 9 pad.
-    # 1 uF on PDT gives about 6.4 s for firmware to shut down
+    # 470 nF on PDT gives about 3 s for firmware to shut down (datasheet: 1 uF = 6.4 s)
     ('net', 'LTC2954CDDB-2', '4', 'VIN'),
     ('net', 'LTC2954CDDB-2', '1', 'GND'),
     ('net', 'LTC2954CDDB-2', '9', 'GND'),
     ('nc', 'LTC2954CDDB-2', '2'),
     ('net', 'LTC2954CDDB-2', '8', 'PWR_INT'),
     ('res', 'LTC2954CDDB-2', '8', '10k', '+3V3'),
-    ('between', '1uF', ('LTC2954CDDB-2', '6'), ('NET', 'GND')),
+    ('between', '470nF', ('LTC2954CDDB-2', '6'), ('NET', 'GND')),
     ('resjoin', 'LTC2954CDDB-2', '5', '220k', 'LM4040DBZ-5', '1'),
     ('net', 'LM4040DBZ-5', '2', 'GND'),
     ('resjoin', 'LM4040DBZ-5', '1', '82k', 'LTC2954CDDB-2', '4'),
     # status LED (Kingbright APGB0607G22R23C rev V.3A: 1 GA, 2 GK, 3 RK, 4 RA): red
-    # 13k from VIN, shorted by a BSS138 once +3V3 is up; green 2.2k from +5V
+    # 13k from VIN, shorted by a BSS138 once +3V3 is up; green 50k from +5V
     ('between', '13k', ('NET', 'VIN'), ('STATUS G=on R=standby', '4')),
     ('net', 'STATUS G=on R=standby', '3', 'GND'),
     ('net', 'STATUS G=on R=standby', '2', 'GND'),
-    ('res', 'STATUS G=on R=standby', '1', '2.2k', '+5V'),
-    # switch state LEDs: dies anti-parallel between the bus and 2.2k to +5V, so
+    ('res', 'STATUS G=on R=standby', '1', '50k', '+5V'),
+    # switch state LEDs: dies anti-parallel between the bus and 15k to +5V, so
     # each die's reverse voltage is the other's VF (< 5 V VR)
     ('net', 'AMP_REM G=on R=off', '1', 'AMP_REM'),
     ('net', 'AMP_REM G=on R=off', '3', 'AMP_REM'),
-    ('res', 'AMP_REM G=on R=off', '2', '2.2k', '+5V'),
-    ('res', 'AMP_REM G=on R=off', '4', '2.2k', '+5V'),
+    ('res', 'AMP_REM G=on R=off', '2', '15k', '+5V'),
+    ('res', 'AMP_REM G=on R=off', '4', '15k', '+5V'),
     ('net', 'COMP_RELAY G=on R=off', '1', 'COMP_RELAY'),
     ('net', 'COMP_RELAY G=on R=off', '3', 'COMP_RELAY'),
-    ('res', 'COMP_RELAY G=on R=off', '2', '2.2k', '+5V'),
-    ('res', 'COMP_RELAY G=on R=off', '4', '2.2k', '+5V'),
-    # power good LEDs: green 2.2k from +5V (VF up to 3.3 V), red 1.5k from +3V3
-    ('res', 'PG +15V G=good R=bad', '1', '2.2k', '+5V'),
+    ('res', 'COMP_RELAY G=on R=off', '2', '15k', '+5V'),
+    ('res', 'COMP_RELAY G=on R=off', '4', '15k', '+5V'),
+    # power good LEDs: green 50k from +5V, red 1.5k from +3V3
+    ('res', 'PG +15V G=good R=bad', '1', '50k', '+5V'),
     ('res', 'PG +15V G=good R=bad', '4', '1.5k', '+3V3'),
-    ('res', 'PG -15V G=good R=bad', '1', '2.2k', '+5V'),
+    ('res', 'PG -15V G=good R=bad', '1', '50k', '+5V'),
     ('res', 'PG -15V G=good R=bad', '4', '1.5k', '+3V3'),
     # single LEDs, Kingbright APHHS1005SURCK (V.18A) / APHHS1005LZGCK-V (V.6B):
     # 1 cathode, 2 anode
     ('net', 'ALERT (red)', '1', 'INA239_ALERT'),
     ('res', 'ALERT (red)', '2', '1.5k', '+3V3'),
-    ('res', 'ISO 5V (green)', '2', '3.3k', 'ISO_5V'),
+    ('res', 'ISO 5V (green)', '2', '50k', 'ISO_5V'),
     ('net', 'ISO 5V (green)', '1', 'ISO_GND'),
     # 74AHCT1G125GM (Nexperia rev 15.1, SOT886): 1 OE, 2 A, 3 GND, 4 Y, 5 n.c., 6 VCC
     ('net', '74AHCT1G125GM', '6', '+5V'),
@@ -759,6 +763,58 @@ RULES = [
     ('net', 'CRYOCOOLER (+ / - / GND)', '3', 'GND'),
     ('net', 'CRYOCOOLER (+ / - / GND)', '2', 'ISO_GND'),
     ('net', 'AMP OUT (+ / -)', '2', 'ISO_GND'),
+    # USB-C CC to the PD controller, which has its own Rd (no 5.1k pull-downs)
+    ('net', 'USB_C', 'A5', 'USB_CC1'),
+    ('net', 'USB_C', 'B5', 'USB_CC2'),
+    ('net', 'USB_C', 'A4', 'USB_VBUS'),
+    # CYPD3177-24LQXQ (002-25383 *C, Table 1): VBUS_IN, CC, regulators, grounds
+    ('net', 'CYPD3177-24LQXQ', '18', 'USB_VBUS'),
+    ('net', 'CYPD3177-24LQXQ', '15', 'USB_CC1'),
+    ('net', 'CYPD3177-24LQXQ', '14', 'USB_CC2'),
+    ('net', 'CYPD3177-24LQXQ', '23', 'PD_VDDD'),
+    ('net', 'CYPD3177-24LQXQ', '24', 'PD_VCCD'),
+    ('net', 'CYPD3177-24LQXQ', '19', 'GND'),
+    ('net', 'CYPD3177-24LQXQ', '22', 'GND'),
+    ('net', 'CYPD3177-24LQXQ', '25', 'GND'),
+    ('net', 'CYPD3177-24LQXQ', '11', 'PD_12V'),
+    ('net', 'CYPD3177-24LQXQ', '6', 'GND'),
+    *(('nc', 'CYPD3177-24LQXQ', pin) for pin in ('4', '7', '8', '9', '16', '17', '20', '21')),
+    ('between', '100nF', ('NET', 'USB_VBUS'), ('NET', 'GND')),
+    ('caps', 'PD_VDDD', '1uF', 1, 'GND'),
+    ('caps', 'PD_VDDD', '100nF', 2, 'GND'),
+    ('caps', 'PD_VCCD', '1uF', 1, 'GND'),
+    # Table 2/3: 5.1k / 2.4k = 12 V (MIN and MAX), 5.1k / 1k = 1 A, FINE to GND = +0
+    ('res', 'CYPD3177-24LQXQ', '1', '5.1k', 'PD_VDDD'),
+    ('res', 'CYPD3177-24LQXQ', '1', '2.4k', 'GND'),
+    ('res', 'CYPD3177-24LQXQ', '2', '5.1k', 'PD_VDDD'),
+    ('res', 'CYPD3177-24LQXQ', '2', '2.4k', 'GND'),
+    ('res', 'CYPD3177-24LQXQ', '5', '5.1k', 'PD_VDDD'),
+    ('res', 'CYPD3177-24LQXQ', '5', '1k', 'GND'),
+    ('res', 'CYPD3177-24LQXQ', '10', '4.7k', 'PD_VDDD'),
+    ('res', 'CYPD3177-24LQXQ', '12', '2.2k', 'PD_VDDD'),
+    ('res', 'CYPD3177-24LQXQ', '13', '2.2k', 'PD_VDDD'),
+    # P-FET (1-3 S, 4 G, 5-8 D): VBUS to PD_12V, gate from VBUS_FET_EN through 1k
+    ('res', 'CYPD3177-24LQXQ', '3', '1k', 'PD_GATE'),
+    ('between', '49.9k', ('NET', 'USB_VBUS'), ('NET', 'PD_GATE')),
+    ('part', 'AONR21307', {'1': 'USB_VBUS', '2': 'USB_VBUS', '3': 'USB_VBUS', '4': 'PD_GATE',
+                           '5': 'PD_12V', '6': 'PD_12V', '7': 'PD_12V', '8': 'PD_12V'}),
+    ('between', '1uF/50V', ('NET', 'PD_12V'), ('NET', 'GND')),
+    ('between', '10k', ('NET', 'PD_12V'), ('NET', 'GND')),
+    ('between', '200k', ('NET', 'PD_12V'), ('PD 12V (green)', '2')),
+    ('net', 'PD 12V (green)', '1', 'GND'),
+    # TPS25200 (SLVSCJ0F): 1 OUT, 2 ILIM, 3 FAULT, 4 EN, 5 GND, 6 IN, 7 pad
+    ('net', 'TPS25200DRVR', '6', 'USB_VBUS'),
+    ('net', 'TPS25200DRVR', '1', 'USB_5V'),
+    ('net', 'TPS25200DRVR', '5', 'GND'),
+    ('net', 'TPS25200DRVR', '7', 'GND'),
+    ('nc', 'TPS25200DRVR', '3'),
+    ('res', 'TPS25200DRVR', '4', '470k', 'USB_VBUS'),
+    ('res', 'TPS25200DRVR', '2', '80.6k', 'GND'),
+    ('between', '1uF/50V', ('NET', 'USB_VBUS'), ('NET', 'GND')),
+    ('between', '1uF', ('NET', 'USB_5V'), ('NET', 'GND')),
+    # logic-alive LED
+    ('between', '20k', ('NET', '+3V3'), ('3V3 (green)', '2')),
+    ('net', '3V3 (green)', '1', 'GND'),
 ]
 
 
@@ -835,6 +891,14 @@ def run(path, rules=RULES):
                   f'{other} (found {found})')
             continue
         refs = refs_by_value.get(value)
+        if kind == 'part':
+            # one part of this value has every listed pin on its net
+            found = any(
+                all(pin_net.get((r, pin)) == net for pin, net in rule[2].items())
+                for r in refs or []
+            )
+            check(found, f'{value} with ' + ', '.join(f'{p}={n}' for p, n in rule[2].items()))
+            continue
         if not refs:
             check(False, f'{value}: part not found')
             continue

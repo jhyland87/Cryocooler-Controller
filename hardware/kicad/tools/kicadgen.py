@@ -504,6 +504,11 @@ LABEL_DIRECTION = {
 # Nets the root only passes from one sheet to another: sheet file -> shape of
 # the net's label there and of its pin on that sheet's block.
 PASSED_BETWEEN_SHEETS = {
+    'USB_VBUS': {'usb_pd.kicad_sch': 'input'},
+    'USB_CC1': {'usb_pd.kicad_sch': 'bidirectional'},
+    'USB_CC2': {'usb_pd.kicad_sch': 'bidirectional'},
+    'USB_5V': {'usb_pd.kicad_sch': 'output', 'rails_logic.kicad_sch': 'input'},
+    'PD_12V': {'usb_pd.kicad_sch': 'output', 'rails_logic.kicad_sch': 'input'},
     'SIG_SINE': {
         'signal_gen.kicad_sch': 'output',
         'amp_control.kicad_sch': 'input',

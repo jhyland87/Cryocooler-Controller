@@ -284,7 +284,7 @@ The PCB is rev 3 as well. Status, PCB notes and bench list are in `../HANDOFF_re
 * **AD5453 interface:** C1,C0 = 11 changes the data clock edge, so firmware never sends it. It powers up at zero scale.
 * **Q1 gate:** a gate-drain capacitor alone (C80) would couple hot-plug edges into the gate and turn Q1 on. C84 (470 nF gate-source) was added beyond the plan to hold it off. R20 and D17 (15 V) keep the gate inside the ±25 V limit.
 * **Q1 part:** AONR21307 replaces AONR21305C, which you could not buy. Same -30 V rating and same pinout. 11 mΩ max at -10 V instead of 6.5 mΩ, about 0.38 W at 5 A hot instead of about 0.25 W, and 28 W instead of 42 W at 25 °C case. Turn-on estimate with about 154 µF on +12V: about 2.8 A for about 0.7 ms, about 34 W peak, against about 70 W for 1 ms in its Fig. 10. Its datasheet names the package DFN 3x3 EP, the same as the AONR21305C, but has no outline drawing. The footprint is still the AOS DFN3x3A_8L_EP1 pattern, so check it against the part in hand or a drawing from AOS.
-* **LTC2954 INT# can pulse for only 32 ms**, so firmware uses an interrupt rather than polling. C41 = 1 µF gives 6.4 s forced off, and the firmware's 5 s limit stays under that.
+* **LTC2954 INT# can pulse for only 32 ms**, so firmware uses an interrupt rather than polling. C41 = 470 nF gives about 3 s forced off (ported from rev 4 on 2026-12-29; scaled from the datasheet's 1 µF = 6.4 s example, formula not re-read, not timed on a rev 6 board), and the firmware's 2.5 s limit sits under the nominal figure.
 * **LTC2954-2 DFN pinout differs from TSOT-23** (VIN is pin 4, not pin 1).
 * **TSC2046E PENIRQ** has an internal pull-up (nominal 50 kΩ), so GP7 needs no pull-up. It is disabled during a conversion, and the last control byte needs PD0 = 0.
 * **ACS37800-015B5:** ±15 A, 1833.3 LSB/A, 6.15 LSB/mW at 5 V, voltage 110 LSB/mV. **The amplifier current range halves from ±30 A.** `AMPLIFIER_MAX_CURRENT_A` is 5 A.
@@ -604,3 +604,34 @@ Schematic only. Your decision, after Freerouting could not close the 615-part bo
 * **JP20** (0603 0 R link, fitted) in series with the 120 R terminator R516: the board stays a bus end by default; remove JP20 when the bus runs on through J42.
 * **Board changes:** J41 sits right of J40 (the space left of it belongs to the cooling section), J42 top left of the Display section, JP20 beside R516. The only copper removed is the short R516-to-CAN_H track on the front and seven GND stitching vias under J42 and JP20; J41's +3V3 reaches R695's pad through a via, as the +3V3 plane stops short of it. J15's pin names moved below its pins (J42 covers the space above), with `J15 DISPLAY` beside them; the Display title and R515's label moved clear of J42. J41 and J42 have no pin names on the board yet. J41 and J42 use JST's own STEP models (the user's BM04B-SRSS-TB.STEP and B3B-PH-SM4-TB.STEP), both Y-up and turned -90 about x; the B3B file also takes a half turn about z and the B6B pose's offset. Close-up renders show the tails on the signal pads and the fittings on the MP pads. DRC with schematic parity: 0 errors, 0 unconnected, 0 parity.
 * **Schematic:** F2 and its VIN symbol now sit right of the J15 feed (drawing only; netlist identical).
+
+## Rev 6: USB PD sink, 5 V guard, indicators (2026-12-29)
+
+Schematic only; the board is not updated. Sheet `usb_pd` ("USB Power Input").
+
+**Parts.** U125 Infineon CYPD3177-24LQXQ (PD sink), Q105 AONR21307 (PD switch), U126 TI TPS25200DRVR (5 V guard), D119 / D120 DFLS240 (OR diodes into the 5 V buck), D121 / D122 green LEDs.
+
+**Datasheet facts used.**
+* CYPD3177 (002-25383 Rev *C): voltage and current are set by resistor dividers from VDDD; VBUS_MIN = VBUS_MAX = 12 V (5.1k / 2.4k) asks for 12 V only; ISNK_COARSE 5.1k / 1k and ISNK_FINE to GND = 1 A. VBUS_FET_EN drives only after a contract in range. D+ / D- are left unconnected. It has Rd on CC1 / CC2 (dead-battery Rd included), so R23 / R24 are removed. VBUS_IN and VDC_OUT absolute maximum 30 V. It does not enforce the current limit; the load has to stay within it.
+* TPS2116 (SLVSFG1A): VIN absolute maximum 6 V, hence the guard between VBUS and VIN2.
+* TPS25200 (SLVSCJ0F): output clamp 5.25 / 5.4 / 5.55 V, OVLO 6.8 / 7.6 / 8.45 V, IN absolute maximum 20 V, EN pulled to IN through 300k or more (470k fitted; EN leakage is 2 uA max). ILIM 80.6k = 1.11-1.30 A.
+* AONR21307: Vgs +-25 V, so 12 V needs no gate Zener.
+* DFLS240: 40 V, 2 A, Vf 0.52 V typical at 1 A.
+
+**Changes of behaviour.**
+* The +5V buck U15 is now fed from `+5V_BUCK_IN` through a diode (D119 from +12V), so it sees about 0.5 V less.
+* A PD charger now powers +5V (and so the +-15 V stage). Before, USB never powered +5V. The +12V rail is still never powered from USB.
+* J1 VBUS (`USB_VBUS`) is 5 V or 12 V. U2's supply pin and U28 VIN2 moved to the guarded `USB_5V`.
+* **Single FET** in place of the datasheet's back-to-back pair: D120 blocks reverse flow. The datasheet figure's gate soft-start parts (10k and 1 uF to the gate, Zener) are not fitted; a 10k bleed to GND on PD_12V is added.
+* LED resistors 20k (+3V3) and 200k (PD 12 V) are estimated for about 50 uA; not bench values.
+
+**Values ported from rev 4.** R38 / R83 / R84 / R401 50k, R60 / R61 15k, C41 470nF, firmware power-off timeout 2.5 s.
+
+**Not verified.**
+* Stock for all new parts.
+* What the CYPD3177 does with a non-PD Type-C source, beyond VBUS staying at 5 V.
+* Inrush when Q105 turns on (no gate capacitor), and whether the +5V loads stay within 12 V / 1 A.
+* The ESP32 is expected to reset once when a 12 V contract is made (USB_5V drops before the buck starts).
+* Footprints: the CYPD3177 datasheet gives a package outline only (body, pitch and 2.75 mm pad match KiCad's QFN-24). KiCad's WSON-6 pads (0.375 x 0.4 mm, 1.775 mm apart) differ from TI's DRV0006A example (0.45 x 0.3 mm, 1.95 mm apart).
+* Nothing bench tested.
+* Board: the new parts are unplaced; nets `USB_5V`, `USB_CC1`, `USB_CC2`, `+5V_BUCK_IN` and `PD_12V` need renaming or routing, R23 / R24 need removing, and `USB_VBUS` moved to the `Power12V` net class.

@@ -13,6 +13,64 @@ tested, not ordered. Details and reasons: `kicad/DESIGN_REVIEW.md`, "Rev 6".
   6 `silk_edge_clearance` (J2, J11), 4 `silk_over_copper` (U32),
   2 `lib_footprint_mismatch` (U1, U18).
 
+## USB PD sink (2026-12-29)
+
+Sheet `usb_pd`: CYPD3177 asks a PD charger for 12 V at 1 A, which feeds
+the +5V buck through a diode; a 5 V source goes to the logic through a TPS25200 guard. R23 / R24
+removed, +3V3 and PD 12 V LEDs added. See `kicad/DESIGN_REVIEW.md`, "Rev 6: USB PD sink".
+
+Schematic checks: ERC 0, `datasheet_rules` 672 of 672, `verify_netlist` 529 parts / 402 nets,
+`check_symbols` 0.
+
+### Board (2026-12-29, uncommitted)
+
+On top of the user's hand track tidy (kept: 8,293 of 8,603 track and via items untouched).
+
+- **PD parts:** `tools/rev6_pd_board.py` (`sync`, then `place`; one-off). U125 and its 15 passives are on
+  the front at about (108, 47), the clear area north of J1; the first try right above J1 could not fan
+  out five pins. Q105, U126 and their passives are on the back beside J1. D119 / D120 are on the back
+  at the 5 V buck (the +12V feed to U15 is cut and goes through D119).
+- **Indicator column:** D13, D7, D11, D12, D2, D3, D122, D6, D121 in one column at x = 181.5,
+  y = 5 to 24.8 (top right, empty on all four layers), reference on the left and name on the right of each row (user request), resistors beside each LED, one +5V track down
+  the right. A first column at x = 137 sat over the In2 signal corridor and was undone. **D10 stays
+  put:** it is on the isolated side. The long nets to the column were grid-routed and carry several
+  vias each (`COMP_RELAY` 9, `STATUS_RA` 7, `INA239_ALERT` 5).
+- **`gridroute.py IN2_COST`:** long routes on In2 cut the +3V3 pour into islands; a step cost of 12
+  kept them on F.Cu / B.Cu.
+- **Section lines:** all 99 board-level silk segments removed at the user's request (titles kept).
+- **`octilinear.py`** ran on the whole board: off-angle segments 258 to 30. It changed some of the
+  user's power tracks (+12V, +3V3, VIN); a short it made on `VSW` / `Net-(U11-~{EN})` was put back.
+- **Labels:** `tools/rev6_pd_labels.py` (one-off). Rev 6 labels are plain silk text; **`mask_labels.json`
+  is rev 3 data, do not run `mask_labels.py` on this board.** The 24 new passives have no label.
+- **DRC:** 0 errors, 0 unconnected, 55 parity, all footprint-filter notes that the board had before;
+  6 `silk_edge_clearance`, 4 `silk_over_copper` (U32), as before. One GND stitching via at (104, 60)
+  is gone.
+- **`tidy_tracks.py`** (copied from branch `UCS-125-87-rev4.0.1`, `FINE_VIA_CLEAR` raised to 0.15 mm:
+  the 0.1 mm setting put tracks too close to vias here) ran on the 38 nets the grid router drew,
+  nothing else: 1,191 pieces to 649, 107 vias to 105. Journal: `tools/tidy_journal_rev6.json`;
+  5 changes were put back (`tools/tidy_keep.json`). The long LED nets keep their vias: the tool
+  straightens runs, it does not re-route.
+- **Whole-board tidy** (same day, after the user showed kinks in original B.Cu copper round U32):
+  `tidy_tracks.py` on every net, 767 runs changed, 2 put back. Track pieces 7,852 to 6,246, vias
+  1,510 to 1,507, small jogs (a piece under 1 mm between two parallel runs) 253 to 191. `--check`
+  now finds nothing more; the jogs left are held by neighbouring copper and need hand work or
+  re-routing. The user reviews copper closely and sends screenshots: expect more rounds.
+- **U32 back-layer fanout (hand pass):** pins 2, 6, 15, 22 and 24 re-drawn to leave the pad straight with one
+  45 degree step. Pins 3, 4, 5, 7 and 8 keep a small hook: their vias sit 0.15-0.3 mm off the pin rows and the
+  `/CS_ADDR_D_1V8` via at (119.5, 23.07) blocks rows 4 and 5; straightening pin 7 leaves 0.05 mm to the pin 6 via.
+  Re-placing the vias on the pin rows was searched by script on all four layers and does not fit: `/CS_ADDR_D_1V8`
+  (In2 from the west, F eastward under U32) and `/~{ESP_BOOT}` (F, diagonal under U32) cross the fanout, so
+  `ACS_CS` and `IO_DAC_CS` loop east under the pads on In2 and `EXPANDER_CS` crosses the other way on B.
+  Moving the two nets was studied and dropped too: `ESP_BOOT` (U1.27 to SW2) must cross the In2 runs at
+  y 17-21.6, so it needs F under U32, and `CS_ADDR_D_1V8` (U1.24 to U51.2) has no free path round U32.
+  A clean fanout needs a placement change (U51 west of U32, or U32 turned), not a local re-route.
+- BOM, CPL, renders and `cryocooler-schematic.pdf` regenerated. No Gerbers, no board ID stamp.
+
+Open: `gen_schematic.py` drops 56 of the user's net-class patterns from `cryocooler.kicad_pro` on every
+run (re-merge them). Stock not checked for the new parts. WSON-6 pads
+differ from TI's example land pattern; no vendor land pattern for the CYPD3177. Inrush, non-PD sources,
+the expected ESP32 reset at contract time: nothing bench tested.
+
 ## What changed from rev 5
 
 - **Board:** 212 x 84 mm (max PCB in this housing is 212 x 170). The connector wall
