@@ -17,6 +17,7 @@ stateDiagram-v2
     Off  --> Initialize : run reinit
     Idle --> Initialize : run reinit
     Initialize --> Idle : init timer
+    Initialize --> Off  : init timer (power-up)
 
     state "Cooldown Phase" as COOLDOWN {
         CoarseCooldown --> FineCooldown : temp < 85 K
@@ -148,6 +149,30 @@ Fault is a **terminal state**. The only exits are `clearFault()` to Idle and
 ---
 
 ## Behavioural Notes
+
+**Power-up** — `setup()` calls `reinit(State::Off)`: the machine passes
+through Initialize (control modules initialised, amber for
+`INDICATOR_INIT_AMBER_MS`) and then comes up in **Off** with both indicators
+off.  It never starts cooling on its own; the operator sends `start`.  A
+runtime `reinit()` still ends in Idle.  The fault checks are the same in
+Off, Initialize and Idle, so a fault present at power-up is still raised.
+
+**Resume after reset** — `RESUME_AFTER_RESET` in `config.h` (default `false`).
+When `true`, `run_resume` keeps a "was running" record in NVS flash and, at the
+next power-up, calls `start(tempC)` from Off by itself. All of these must hold:
+
+- the record is set: the system was running, and was not stopped, turned off or
+  faulted before the reset (a low-supply-voltage fault on its own keeps the
+  record, because that is how a power cut looks just before the reset);
+- the reset reason is power-on or brown-out, not a crash, watchdog, `reboot`
+  or OTA restart;
+- the machine reached Off with no fault, `cold_head::hasValidTemp()` is true
+  and the cooling, amplifier and cold-head modules are initialised, within
+  `RESUME_AFTER_RESET_TIMEOUT_MS` (30 s).
+
+The record is cleared as it is read, so one power cut gives at most one
+restart. With the setting `false` nothing is written and power-up always ends
+in Off.
 
 **start() resume logic** — The starting state is chosen from the current
 cold-stage temperature so the system resumes correctly after a power cycle

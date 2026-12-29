@@ -145,6 +145,10 @@
 // Flash period for "slow" flashing (1 Hz → 1000 ms full cycle).
 #define INDICATOR_FLASH_SLOW_PERIOD_MS    static_cast<uint32_t>(1000)
 
+// How long after power-up a RESUME_AFTER_RESET restart waits for a valid
+// cold-head temperature and initialised control modules before giving up (ms).
+#define RESUME_AFTER_RESET_TIMEOUT_MS     static_cast<uint32_t>(3e4)
+
 // Duration of the AMBER power-on flash during Initialize (state 0).
 #define INDICATOR_INIT_AMBER_MS           static_cast<uint32_t>(1500)
 

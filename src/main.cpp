@@ -36,6 +36,7 @@
 #include "ota.h"
 #include "espnow.h"
 #include "run_recorder.h"
+#include "run_resume.h"
 #include "tick.h"
 // =============================================================================
 // Logging
@@ -238,8 +239,10 @@ void setup() {
     // Register initControlModules as the onInitialize callback, then call
     // reinit() to enter the Initialize state.  This runs initControlModules()
     // synchronously — the same path taken on every subsequent reinit().
+    // Power-up ends in Off (not Idle): the operator starts the system.
     state_machine::setOnInitializeCallback(initControlModules);
-    state_machine::reinit();
+    state_machine::reinit(state_machine::State::Off);
+    run_resume::begin();
 
     // Zero the DAC before any software-triggered reset (esp_restart(), IDF
     // watchdog recovery, etc.).  Hard resets (reset button, power cut) cannot
@@ -373,6 +376,7 @@ void loop() {
     // each event counts once.
     if (imuOverstroke)        { imu::clearOverstroke(); }
     if (electricalOverstroke) { amplifier::clearElectricalOverstroke(); }
+    run_resume::service();
 
     // ---- 3. Drive actuators ---------------------------------------------
     indicator::setFaultMode(out.faultIndMode);
