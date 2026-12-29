@@ -178,11 +178,14 @@ message RunHistoryHeader {
   repeated string channels  = 2;  // telemetry keys, in HistorySample.values order
   uint32          first_seq = 3;  // seq of the first sample in this response
   uint32          end_seq   = 4;  // one past the newest seq in this response
+  // HistorySample.uptime_ms minus this is the uptime in the current boot; samples
+  // kept from before a soft reboot come out negative. 0 when nothing was kept.
+  uint32          uptime_base_ms = 5;
 }
 
 message HistorySample {
-  uint32         seq       = 1;  // sample number since boot
-  uint32         uptime_ms = 2;  // device uptime when sampled
+  uint32         seq       = 1;  // sample number since the recording started
+  uint32         uptime_ms = 2;  // device uptime when sampled, plus that boot's time base
   sint32         state_id  = 3;  // FSM state id (sint32: Off is -1)
   repeated float values    = 4;  // one per RunHistoryHeader.channels; NaN = no valid reading
 }

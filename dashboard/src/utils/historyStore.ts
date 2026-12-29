@@ -17,7 +17,7 @@ import { getField } from '../types/telemetry';
 
 /** A block of samples, sorted by uptime, to merge into the store. */
 export interface HistoryBatch {
-  /** Device uptime (ms) of each sample, ascending. */
+  /** Device uptime (ms) of each sample, ascending; negative for samples from before the last soft reboot. */
   uptimeMs: Float64Array;
   /** One column per channel key, same length as `uptimeMs`; NaN = no reading. */
   columns: Record<string, Float32Array>;

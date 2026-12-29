@@ -2,6 +2,10 @@
  * @file run_recorder.cpp
  * @brief PSRAM run recorder and the GET /api/history endpoint.
  *
+ * reserveStorage() takes the buffer first thing in setup(), so it lands at the
+ * same PSRAM address every boot; init() then keeps the samples a soft reboot
+ * (OTA, 'reboot', a crash) left there. A power cycle starts empty.
+ *
  * service() runs on loop() (Core 1) and pushes one sample a second. The HTTP
  * filler runs in the async TCP task and reads samples by sequence number. A
  * spinlock guards each push and copy; a sample overwritten while a response is
@@ -12,9 +16,11 @@
 #include <ESPAsyncWebServer.h>
 #include <esp_heap_caps.h>
 #include <esp_random.h>
+#include <esp_system.h>
 #include <freertos/FreeRTOS.h>
 #include <pb_encode.h>
 #include <algorithm>
+#include <cstring>
 #include <memory>
 
 #include "run_recorder.h"
@@ -91,6 +97,18 @@ static_assert(run_history::CHANNEL_COUNT <= sizeof(cryocooler_RunHistoryHeader{}
 
 // ─── State ────────────────────────────────────────────────────────────────────
 
+// Marks the PSRAM block as holding samples in this firmware's layout.
+struct StorageHeader {
+    uint32_t magic;
+    uint32_t layout;   ///< layoutHash(): capacity, sample size and the channel keys
+};
+static constexpr uint32_t STORAGE_MAGIC = 0x52484953;  // "RHIS"
+
+/// Recorder time must stay well inside uint32 after a restore.
+static constexpr uint32_t MAX_RESTORED_TIME_MS = 0x7FFFFFFF;
+
+static StorageHeader*             sStorageHeader = nullptr;
+static uint32_t                   sTimeBaseMs    = 0;   ///< added to uptime for every sample
 static run_history::Ring          sRing;
 static portMUX_TYPE               sRingLock      = portMUX_INITIALIZER_UNLOCKED;
 static uint32_t                   sBootId        = 0;
@@ -98,22 +116,108 @@ static uint32_t                   sLastSampleMs  = 0;
 static bool                       sHasSampled    = false;
 static cryocooler_TelemetryFrame  sFrame;   // fillFrame() scratch, loop() only
 
+// ─── Storage ──────────────────────────────────────────────────────────────────
+
+static constexpr size_t SAMPLE_BYTES =
+    static_cast<size_t>(RUN_RECORDER_CAPACITY) * sizeof(run_history::Sample);
+
+/** FNV-1a over what a kept buffer must share with this firmware to be readable. */
+static uint32_t layoutHash() {
+    uint32_t hash = 2166136261u;
+    const auto add = [&hash](const void* data, size_t length) {
+        const auto* bytes = static_cast<const uint8_t*>(data);
+        for (size_t index = 0; index < length; ++index) {
+            hash = (hash ^ bytes[index]) * 16777619u;
+        }
+    };
+    const uint32_t capacity   = RUN_RECORDER_CAPACITY;
+    const uint32_t sampleSize = sizeof(run_history::Sample);
+    const uint32_t periodMs   = RUN_RECORDER_PERIOD_MS;
+    add(&capacity, sizeof(capacity));
+    add(&sampleSize, sizeof(sampleSize));
+    add(&periodMs, sizeof(periodMs));
+    for (const Channel& channel : CHANNELS) {
+        add(channel.key, strlen(channel.key) + 1);
+    }
+    return hash;
+}
+
+/** @return true if PSRAM kept its contents through the last reset. */
+static bool resetKeepsPsram() {
+    switch (esp_reset_reason()) {
+        case ESP_RST_SW:
+        case ESP_RST_PANIC:
+        case ESP_RST_INT_WDT:
+        case ESP_RST_TASK_WDT:
+        case ESP_RST_WDT:
+            return true;
+        default:
+            return false;  // power-on, brownout, EN pin: contents unknown
+    }
+}
+
+static run_history::Sample* sampleStorage() {
+    return reinterpret_cast<run_history::Sample*>(sStorageHeader + 1);
+}
+
+void reserveStorage() {
+    if (sStorageHeader != nullptr) return;
+    sStorageHeader = static_cast<StorageHeader*>(
+        heap_caps_malloc(sizeof(StorageHeader) + SAMPLE_BYTES, MALLOC_CAP_SPIRAM));
+}
+
+/**
+ * Adopt the samples a soft reboot left in the buffer and continue their time
+ * base one period after the newest.
+ * @return Samples kept; 0 if the buffer can't be trusted.
+ */
+static uint32_t restoreSamples() {
+    if (!resetKeepsPsram()) return 0;
+    if (sStorageHeader->magic != STORAGE_MAGIC || sStorageHeader->layout != layoutHash()) return 0;
+
+    const uint32_t kept = sRing.restore(sampleStorage(), RUN_RECORDER_CAPACITY);
+    run_history::Sample newest{};
+    if (kept == 0 || !sRing.copyAt(sRing.endSeq() - 1, newest)) return 0;
+    if (newest.uptimeMs > MAX_RESTORED_TIME_MS) return 0;
+
+    sTimeBaseMs = newest.uptimeMs + RUN_RECORDER_PERIOD_MS;
+    return kept;
+}
+
 // ─── Lifecycle ────────────────────────────────────────────────────────────────
 
 module::InitStatus init() {
-    const size_t bytes = static_cast<size_t>(RUN_RECORDER_CAPACITY) * sizeof(run_history::Sample);
-    auto* storage = static_cast<run_history::Sample*>(heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM));
-    if (storage == nullptr) {
+    if (Module::isInitialized()) return module::MODULE_INIT_SUCCESS;  // keep the recording
+
+    reserveStorage();
+    if (sStorageHeader == nullptr) {
         _Log.printf("PSRAM allocation of %u bytes failed, recorder off\n",
-                    static_cast<unsigned>(bytes));
+                    static_cast<unsigned>(sizeof(StorageHeader) + SAMPLE_BYTES));
         return module::MODULE_INIT_HARDWARE_ERROR;
     }
-    sRing.attach(storage, RUN_RECORDER_CAPACITY);
+
+    const uint32_t kept = restoreSamples();
+    if (kept == 0) {
+        // Start empty. Clear the block so a later restore can't pick up old samples.
+        sStorageHeader->magic = 0;
+        memset(sampleStorage(), 0, SAMPLE_BYTES);
+        sRing.attach(sampleStorage(), RUN_RECORDER_CAPACITY);
+        sTimeBaseMs            = 0;
+        sStorageHeader->layout = layoutHash();
+        sStorageHeader->magic  = STORAGE_MAGIC;
+    }
+
     sBootId = esp_random();
-    _Log.printf("Recording %u samples every %u ms in %u KB of PSRAM\n",
+    _Log.printf("Recording %u samples every %u ms in %u KB of PSRAM at %p\n",
                 static_cast<unsigned>(RUN_RECORDER_CAPACITY),
                 static_cast<unsigned>(RUN_RECORDER_PERIOD_MS),
-                static_cast<unsigned>(bytes / 1024u));
+                static_cast<unsigned>(SAMPLE_BYTES / 1024u),
+                static_cast<void*>(sStorageHeader));
+    if (kept > 0) {
+        _Log.printf("Kept %u samples from before the reboot\n", static_cast<unsigned>(kept));
+    } else {
+        _Log.println(F("History starts empty"));
+    }
     return module::MODULE_INIT_SUCCESS;
 }
 
@@ -135,7 +239,7 @@ module::ServiceStatus service() {
     const auto stateId = static_cast<int8_t>(sFrame.state.id);
 
     portENTER_CRITICAL(&sRingLock);
-    sRing.push(nowMs, stateId, values);
+    sRing.push(nowMs + sTimeBaseMs, stateId, values);
     portEXIT_CRITICAL(&sRingLock);
     return module::MODULE_SERVICE_OK;
 }
@@ -174,6 +278,7 @@ private:
         header.boot_id        = sBootId;
         header.first_seq      = nextSeq_;
         header.end_seq        = endSeq_;
+        header.uptime_base_ms = sTimeBaseMs;
         header.channels_count = run_history::CHANNEL_COUNT;
         for (size_t index = 0; index < run_history::CHANNEL_COUNT; ++index) {
             strlcpy(header.channels[index], CHANNELS[index].key, sizeof(header.channels[index]));

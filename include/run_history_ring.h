@@ -19,11 +19,20 @@ static constexpr size_t CHANNEL_COUNT = 36;
 
 /// One recorded sample. NaN in @c values marks a channel with no valid reading.
 struct Sample {
-    uint32_t seq;                     ///< Sample number since boot
-    uint32_t uptimeMs;                ///< Device uptime when sampled
+    uint32_t seq;                     ///< Sample number since the recording started
+    uint32_t uptimeMs;                ///< Recorder time: uptime plus the time base of its boot
     int8_t   stateId;                 ///< FSM state id (Off is -1)
+    uint16_t check;                   ///< sampleCheck() of the other fields
     float    values[CHANNEL_COUNT];   ///< Channel readings, recorder table order
 };
+
+/**
+ * Checksum over a sample's seq, time, state and values (Fletcher-16).
+ * restore() uses it to tell a kept sample from stale or damaged memory.
+ * @param sample  Sample to sum; its @c check field is not read.
+ * @return The checksum to store in @c check.
+ */
+uint16_t sampleCheck(const Sample& sample);
 
 /**
  * Ring buffer that keeps the newest @c capacity samples.
@@ -49,6 +58,18 @@ public:
      */
     void attach(Sample* storage, uint32_t capacity);
 
+    /**
+     * Use @p storage and keep the samples already in it, as left by an earlier
+     * ring of the same capacity (e.g. before a soft reboot). A sample is kept
+     * if its checksum holds and its sequence number fits its slot and the
+     * window ending at the newest one; the rest read as overwritten.
+     *
+     * @param storage   Caller-owned array of at least @p capacity samples.
+     * @param capacity  Number of samples the earlier ring held.
+     * @return Number of samples kept; 0 leaves the ring empty, as attach() does.
+     */
+    uint32_t restore(Sample* storage, uint32_t capacity);
+
     /** @return true once attach() has been given storage. */
     bool isAttached() const { return storage_ != nullptr && capacity_ > 0; }
 
@@ -71,7 +92,8 @@ public:
      * Copy the sample with sequence number @p seq.
      * @param seq  Sequence number to read.
      * @param out  Receives the sample.
-     * @return false if @p seq was overwritten or hasn't been written yet.
+     * @return false if @p seq was overwritten, hasn't been written yet, or was
+     *         not kept by restore().
      */
     bool copyAt(uint32_t seq, Sample& out) const;
 

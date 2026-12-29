@@ -8,6 +8,8 @@
 #include <unity.h>
 #include "run_history_ring.h"
 
+#include <cstring>
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -112,6 +114,70 @@ void test_rhr_attach_clears(void) {
     TEST_ASSERT_FALSE(ring.copyAt(0, sample));
 }
 
+void test_rhr_restore_keeps_samples_across_a_new_ring(void) {
+    run_history::Ring before;
+    before.attach(sStorage, TEST_CAPACITY);
+    pushSamples(before, TEST_CAPACITY + 2);   // seq 2..5 held
+
+    run_history::Ring after;                  // same memory, as after a soft reboot
+    TEST_ASSERT_EQUAL_UINT32(TEST_CAPACITY, after.restore(sStorage, TEST_CAPACITY));
+    TEST_ASSERT_EQUAL_UINT32(2, after.oldestSeq());
+    TEST_ASSERT_EQUAL_UINT32(TEST_CAPACITY + 2, after.endSeq());
+    run_history::Sample sample{};
+    TEST_ASSERT_TRUE(after.copyAt(5, sample));
+    TEST_ASSERT_EQUAL_UINT32(5000, sample.uptimeMs);
+    TEST_ASSERT_EQUAL_FLOAT(5.0f, sample.values[0]);
+
+    // Recording carries on with the next sequence number.
+    pushSamples(after, 1);
+    TEST_ASSERT_TRUE(after.copyAt(6, sample));
+    TEST_ASSERT_FALSE(after.copyAt(2, sample));
+}
+
+void test_rhr_restore_of_blank_or_random_memory_is_empty(void) {
+    memset(sStorage, 0, sizeof(sStorage));
+    run_history::Ring ring;
+    TEST_ASSERT_EQUAL_UINT32(0, ring.restore(sStorage, TEST_CAPACITY));
+    TEST_ASSERT_EQUAL_UINT32(0, ring.endSeq());
+
+    memset(sStorage, 0xA5, sizeof(sStorage));
+    TEST_ASSERT_EQUAL_UINT32(0, ring.restore(sStorage, TEST_CAPACITY));
+    run_history::Sample sample{};
+    TEST_ASSERT_FALSE(ring.copyAt(0, sample));
+}
+
+void test_rhr_restore_drops_a_damaged_sample_only(void) {
+    run_history::Ring before;
+    before.attach(sStorage, TEST_CAPACITY);
+    pushSamples(before, 3);                   // seq 0..2
+    sStorage[1].values[4] += 1.0f;            // damage seq 1
+
+    run_history::Ring after;
+    TEST_ASSERT_EQUAL_UINT32(2, after.restore(sStorage, TEST_CAPACITY));
+    run_history::Sample sample{};
+    TEST_ASSERT_TRUE(after.copyAt(0, sample));
+    TEST_ASSERT_FALSE(after.copyAt(1, sample));
+    TEST_ASSERT_TRUE(after.copyAt(2, sample));
+}
+
+void test_rhr_restore_ignores_a_sample_from_an_older_lap(void) {
+    run_history::Ring before;
+    before.attach(sStorage, TEST_CAPACITY);
+    pushSamples(before, 2);                   // seq 0..1 in slots 0..1
+    // An intact sample from another recording, in the slot its seq maps to.
+    sStorage[3].seq   = 3 + 5 * TEST_CAPACITY;
+    sStorage[3].check = run_history::sampleCheck(sStorage[3]);
+
+    run_history::Ring after;
+    after.restore(sStorage, TEST_CAPACITY);
+    // It is the newest, so the window ends there and the two older ones fall outside it.
+    run_history::Sample sample{};
+    TEST_ASSERT_EQUAL_UINT32(3 + 5 * TEST_CAPACITY + 1, after.endSeq());
+    TEST_ASSERT_FALSE(after.copyAt(0, sample));
+    TEST_ASSERT_FALSE(after.copyAt(after.endSeq() - 2, sample));
+    TEST_ASSERT_TRUE(after.copyAt(after.endSeq() - 1, sample));
+}
+
 void run_run_history_ring_tests() {
     RUN_TEST(test_rhr_unattached_has_nothing);
     RUN_TEST(test_rhr_starts_empty);
@@ -120,4 +186,8 @@ void run_run_history_ring_tests() {
     RUN_TEST(test_rhr_copy_past_end_fails);
     RUN_TEST(test_rhr_wrap_drops_oldest);
     RUN_TEST(test_rhr_attach_clears);
+    RUN_TEST(test_rhr_restore_keeps_samples_across_a_new_ring);
+    RUN_TEST(test_rhr_restore_of_blank_or_random_memory_is_empty);
+    RUN_TEST(test_rhr_restore_drops_a_damaged_sample_only);
+    RUN_TEST(test_rhr_restore_ignores_a_sample_from_an_older_lap);
 }
