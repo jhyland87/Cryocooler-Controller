@@ -54,6 +54,14 @@ static constexpr RgbColor COLOR_CYAN    = {   0, 255, 255 };
 static constexpr RgbColor COLOR_MAGENTA = { 255,   0, 255 };
 static constexpr RgbColor COLOR_WHITE   = { 255, 255, 255 };
 
+// Startup sequence. These colours have no state meaning, so the sequence can't
+// be mistaken for a fault or ready indication.
+static constexpr RgbColor STARTUP_COLORS[] = {
+    COLOR_BLUE, COLOR_CYAN, COLOR_MAGENTA, COLOR_WHITE,
+};
+static constexpr uint32_t STARTUP_COLOR_COUNT =
+    sizeof(STARTUP_COLORS) / sizeof(STARTUP_COLORS[0]);
+
 // ---------------------------------------------------------------------------
 // Module state
 // ---------------------------------------------------------------------------
@@ -70,6 +78,11 @@ static uint32_t readyLastMs = 0;
 // Cached result of last update() — used by isFaultOn() / isReadyOn()
 static bool faultOnCached = false;
 static bool readyOnCached = false;
+
+// Startup sequence progress; the clock starts on the first update() call.
+static bool     sStartupActive  = false;
+static bool     sStartupStarted = false;
+static uint32_t sStartupStartMs = 0;
 
 // ---------------------------------------------------------------------------
 // Internal helpers
@@ -197,9 +210,11 @@ namespace indicator {
 
 module::InitStatus init()
 {
-    // rgbLedWrite() initialises the RMT channel on first call — no explicit
-    // setup required beyond the call itself.
-    writeLed(COLOR_OFF);
+    // writeLed() sets up the RMT channel on its first call. The first startup
+    // colour stays lit through the rest of setup(); update() steps the others.
+    sStartupActive  = true;
+    sStartupStarted = false;
+    writeLed(STARTUP_COLORS[0]);
     return module::MODULE_INIT_SUCCESS;
 }
 
@@ -229,6 +244,19 @@ void update()
 
     faultOnCached = faultOn;
     readyOnCached = readyOn;
+
+    if (sStartupActive) {
+        if (!sStartupStarted) {
+            sStartupStarted = true;
+            sStartupStartMs = nowMs;
+        }
+        const uint32_t stepIndex = (nowMs - sStartupStartMs) / INDICATOR_STARTUP_STEP_MS;
+        if (stepIndex < STARTUP_COLOR_COUNT) {
+            writeLed(STARTUP_COLORS[stepIndex]);
+            return;
+        }
+        sStartupActive = false;
+    }
 
     // WS2812 — fault takes priority; both active simultaneously shows amber
     RgbColor colour = COLOR_OFF;

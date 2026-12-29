@@ -1049,7 +1049,7 @@ def build_power_button(sh):
     rail_symbol(sh, '+5V', (84, 100))
     wire(sh, (84, 100), (88, 100))
     with extra_refs('R'):
-        hres(sh, '2.2k', 91, 100)
+        hres(sh, '50k', 91, 100)
     wire(sh, (94, 100), (96, 100), pin_cell(indicator, '1'))
     net_label(sh, 'STATUS_GA', (96, 100), 0)
     wire(sh, (60, 104), pin_cell(shunt, '3'))
@@ -1918,7 +1918,7 @@ def power_good_led(sh, node_net, text, column, row, line, start):
     rail_symbol(sh, '+3V3', (node[0], node[1] - 6))
     bad_drain = pin_cell(bad, '3')
     top = row - 26
-    for offset, rail, ohms, die in ((0, '+5V', '2.2k', 'GA'), (4, '+3V3', '1.5k', 'RA')):
+    for offset, rail, ohms, die in ((0, '+5V', '50k', 'GA'), (4, '+3V3', '1.5k', 'RA')):
         cell_row = top + offset
         rail_symbol(sh, rail, (column - 6, cell_row))
         wire(sh, (column - 6, cell_row), (column - 3, cell_row))
@@ -2221,10 +2221,10 @@ def rem_switch(
     # AMP_REM bus: drain, pull-down, LED branch and the REM terminal
     vres(sh, '4.7k', 90, 58)
     drop_ground(sh, (90, 64), 0)
-    # state LED dies anti-parallel between +5V/2.2k and the bus: green when the
+    # state LED dies anti-parallel between +5V/15k and the bus: green when the
     # bus is at +12 V, red (through the 4.7k pull-down) when it is off
     series = 132
-    vres(sh, '2.2k', series, 42)
+    vres(sh, '15k', series, 42)
     rail_symbol(sh, '+5V', (series, 42))
     indicator = rg_led(
         sh,
@@ -2795,7 +2795,7 @@ DEBUG_RAIL_LEDS = (
     None,  # the 5V LED is the STATUS LED's green die now
     None,
     None,
-    ('ISO_5V', '3.3k', 'ISO 5V (green)', 'ISO_GND'),
+    ('ISO_5V', '50k', 'ISO 5V (green)', 'ISO_GND'),
 )
 
 
@@ -3261,11 +3261,11 @@ def build_cold_head(sh):
     sh.nc(adc, '5')
     j_rtd = conn(
         sh,
-        'Connector_Generic:Conn_01x04',
+        'Connector_Generic_MountingPin:Conn_01x04_MountingPin',
         'RTD PT1000 4-wire',
         170 * 1.27,
         60 * 1.27,
-        {},
+        {'MP': None},  # solder tabs, on no net
         PH_4P,
     )
     fp_pin, sp_pin, sn_pin, ref_pin = (

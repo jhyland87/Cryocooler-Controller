@@ -254,6 +254,8 @@ Drives the on-board WS2812 RGB LED (GPIO 38) according to the state machine's re
 | `FlashSlowGreen` | Green | 1 Hz |
 | `FlashFastGreen` | Green | 2 Hz |
 
+At power-on the LED first runs a startup sequence: blue (held while `setup()` runs), then cyan, magenta and white for `INDICATOR_STARTUP_STEP_MS` (300 ms) each. The state colours take over when it ends. The `indicator.fault` / `indicator.ready` telemetry reports the state indication throughout.
+
 ---
 
 ### dashboard

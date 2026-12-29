@@ -555,7 +555,12 @@ SYMBOLS = [
             ('7', 'INT', 'output'),
         ],
         top=[('18', 'VDD', 'power_in')],
-        bottom=[('17', 'VSS', 'power_in'), ('21', 'EP', 'passive')],
+        bottom=[
+            ('17', 'VSS', 'power_in'),
+            ('21', 'EP', 'passive'),
+            ('6', 'NC', 'no_connect'),
+            ('8', 'NC', 'no_connect'),
+        ],
         keywords='spi gpio expander',
     ),
     # SRL05P7 (MCC DFN1510-6): same pin functions as the USBLC6-2SC6, with
@@ -590,6 +595,8 @@ SYMBOLS = [
         'Conn_02x04_Rails_At_Ends',
         'J',
         right=['4', '8', '7', '6', '5', '3', '1', '2'],
+        bottom=['MP'],
+        extra_pins={'MP': ('MountPin', 'no_connect')},  # solder tabs, on no net
         keywords='connector 2x04 micro-lock',
     ),
     symbol(

@@ -106,6 +106,10 @@
 #define SYSINFO_INA239_REPROBE_INTERVAL_MS  static_cast<uint32_t>(2000)
 #define COLD_HEAD_ADC_REPROBE_INTERVAL_MS   static_cast<uint32_t>(2000)
 
+// Bring-up aid: 1 logs the raw ACS37800 registers and the MISO pull check
+// every 10 s. Off for now.
+#define AMPLIFIER_ACS_RAW_LOG_ENABLED       0
+
 // IMU: WHO_AM_I is checked this often (ms); this many wrong answers in a row
 // mark it missing.
 #define IMU_PRESENCE_CHECK_INTERVAL_MS      static_cast<uint32_t>(1000)
@@ -143,6 +147,10 @@
 
 // Duration of the AMBER power-on flash during Initialize (state 0).
 #define INDICATOR_INIT_AMBER_MS           static_cast<uint32_t>(1500)
+
+// Time each colour of the power-on LED sequence is shown (blue, cyan, magenta,
+// white). The state colours are held back until the sequence ends.
+#define INDICATOR_STARTUP_STEP_MS         static_cast<uint32_t>(300)
 
 // =============================================================================
 // Loop & service timing

@@ -16,6 +16,9 @@
  *   7 Oper | OFF                | ON GREEN
  *   8 Flt  | ON RED             | OFF
  *
+ * After init() the LED first runs a startup sequence (blue, cyan, magenta,
+ * white, INDICATOR_STARTUP_STEP_MS each); the state colours follow it.
+ *
  * Flash fast = 2 Hz (INDICATOR_FLASH_FAST_PERIOD_MS)
  * Flash slow = 1 Hz (INDICATOR_FLASH_SLOW_PERIOD_MS)
  *
@@ -44,7 +47,7 @@ enum class Mode : uint8_t {
 };
 
 /**
- * Initialize GPIO pins and the WS2812 driver.
+ * Initialize the WS2812 driver and arm the startup colour sequence.
  * Must be called once in setup().
  * @return MODULE_INIT_SUCCESS always.
  */

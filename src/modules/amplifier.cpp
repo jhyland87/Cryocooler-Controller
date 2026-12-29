@@ -620,6 +620,7 @@ module::ServiceStatus service() {
     // -- DEBUG: dump raw ACS37800 register contents periodically -------------
     // Runs regardless of sAcsAvailable so we can see what SPI reads return
     // even when the init probe failed.  Remove once SPI is confirmed working.
+#if AMPLIFIER_ACS_RAW_LOG_ENABLED
     {
         static constexpr uint32_t ACS_RAW_LOG_INTERVAL_MS = 1e4;
         static uint32_t lastAcsRawLogMs = 0;
@@ -651,6 +652,7 @@ module::ServiceStatus service() {
                         static_cast<unsigned>(pulledUp), static_cast<unsigned>(pulledDown));
         }
     }
+#endif
 
     // Chip absent or offline: look for it again every so often, so restoring
     // its isolated supply brings the readings back without a reinit.

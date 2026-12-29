@@ -54,7 +54,7 @@ Baseline is commit `f857de5`.
 | `compare_netlists.py --strict --renamed` | | 309 parts, 246 nets, 0 differences, 49 nets renamed |
 | ERC | 4 (all from the bodge sheet) | 0 |
 | `datasheet_rules.py` | 396 / 396 | 396 / 396 (394 / 394 since 2026-12-25: the four -15 V guard rules became two when Q22-Q24, Q51, Q52 took the value BSS138W) |
-| `verify_netlist.py` | 309 parts, 246 nets | the same, 0 unbarred active-low nets |
+| `verify_netlist.py` | 309 parts, 246 nets | the same, 0 unbarred active-low nets (250 nets since 2026-12-28: U25 pins 6 and 8 and the J10 and J14 solder tabs became no-connect pins) |
 | `check_symbols.py` | 0 / 0 / 0 | 0 / 0 / 0 |
 | DRC with parity | 23 warnings, 0 unconnected, 201 parity | same 23 warnings, 0 unconnected, 199 parity: U21's two do-not-populate items are gone; the rest are Description fields, none about nets |
 | `check_sheet_structure.py`: `global_label` | 128 | 0 (`{SPI}` is allowed) |

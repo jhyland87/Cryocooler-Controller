@@ -395,30 +395,30 @@ RULES = [
     ('net', 'LM4040DBZ-5', '2', 'GND'),
     ('resjoin', 'LM4040DBZ-5', '1', '82k', 'LTC2954CDDB-2', '4'),
     # status LED (Kingbright APGB0607G22R23C rev V.3A: 1 GA, 2 GK, 3 RK, 4 RA): red
-    # 13k from VIN, shorted by a BSS138 once +3V3 is up; green 2.2k from +5V
+    # 13k from VIN, shorted by a BSS138 once +3V3 is up; green 50k from +5V
     ('between', '13k', ('NET', 'VIN'), ('STATUS G=on R=standby', '4')),
     ('net', 'STATUS G=on R=standby', '3', 'GND'),
     ('net', 'STATUS G=on R=standby', '2', 'GND'),
-    ('res', 'STATUS G=on R=standby', '1', '2.2k', '+5V'),
-    # switch state LEDs: dies anti-parallel between the bus and 2.2k to +5V, so
+    ('res', 'STATUS G=on R=standby', '1', '50k', '+5V'),
+    # switch state LEDs: dies anti-parallel between the bus and 15k to +5V, so
     # each die's reverse voltage is the other's VF (< 5 V VR)
     ('net', 'AMP_REM G=on R=off', '1', 'AMP_REM'),
     ('net', 'AMP_REM G=on R=off', '3', 'AMP_REM'),
-    ('res', 'AMP_REM G=on R=off', '2', '2.2k', '+5V'),
-    ('res', 'AMP_REM G=on R=off', '4', '2.2k', '+5V'),
+    ('res', 'AMP_REM G=on R=off', '2', '15k', '+5V'),
+    ('res', 'AMP_REM G=on R=off', '4', '15k', '+5V'),
     ('net', 'COMP_RELAY G=on R=off', '1', 'COMP_RELAY'),
     ('net', 'COMP_RELAY G=on R=off', '3', 'COMP_RELAY'),
-    ('res', 'COMP_RELAY G=on R=off', '2', '2.2k', '+5V'),
-    ('res', 'COMP_RELAY G=on R=off', '4', '2.2k', '+5V'),
-    # power good LEDs: green 2.2k from +5V (VF up to 3.3 V), red 1.5k from +3V3
-    ('res', 'PG +15V G=good R=bad', '1', '2.2k', '+5V'),
+    ('res', 'COMP_RELAY G=on R=off', '2', '15k', '+5V'),
+    ('res', 'COMP_RELAY G=on R=off', '4', '15k', '+5V'),
+    # power good LEDs: green 50k from +5V, red 1.5k from +3V3
+    ('res', 'PG +15V G=good R=bad', '1', '50k', '+5V'),
     ('res', 'PG +15V G=good R=bad', '4', '1.5k', '+3V3'),
-    ('res', 'PG -15V G=good R=bad', '1', '2.2k', '+5V'),
+    ('res', 'PG -15V G=good R=bad', '1', '50k', '+5V'),
     ('res', 'PG -15V G=good R=bad', '4', '1.5k', '+3V3'),
     # single-die indicators
     ('net', 'ALERT (red)', '3', 'INA239_ALERT'),
     ('res', 'ALERT (red)', '4', '1.5k', '+3V3'),
-    ('res', 'ISO 5V (green)', '1', '3.3k', 'ISO_5V'),
+    ('res', 'ISO 5V (green)', '1', '50k', 'ISO_5V'),
     ('net', 'ISO 5V (green)', '2', 'ISO_GND'),
     # 74AHCT1G125GM (Nexperia rev 15.1, SOT886): 1 OE, 2 A, 3 GND, 4 Y, 5 n.c., 6 VCC
     ('net', '74AHCT1G125GM', '6', '+5V'),

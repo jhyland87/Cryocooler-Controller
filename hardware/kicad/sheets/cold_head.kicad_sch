@@ -10,7 +10,7 @@
 		(company "Cryocooler Controller")
 	)
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x04"
+		(symbol "Connector_Generic_MountingPin:Conn_01x04_MountingPin"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -30,14 +30,15 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x04"
-				(at 0 -7.62 0)
+			(property "Value" "Conn_01x04_MountingPin"
+				(at 1.27 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -62,7 +63,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -84,7 +85,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -95,7 +96,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x04_1_1"
+			(symbol "Conn_01x04_MountingPin_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 1.27 -6.35)
@@ -149,6 +150,26 @@
 					)
 					(fill
 						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -7.112) (xy 1.016 -7.112)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 0 -6.731 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
 					)
 				)
 				(pin passive line
@@ -216,6 +237,24 @@
 						)
 					)
 					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1463,7 +1502,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "53ee8da3-43fb-5d98-a795-3e08f1e5922c")
+		(uuid "50ccd3d3-e236-5f83-915a-0b6e91b402e3")
 	)
 	(bus
 		(pts
@@ -1473,7 +1512,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "50ccd3d3-e236-5f83-915a-0b6e91b402e3")
+		(uuid "06ffd491-1b5c-569c-8f56-25022dc62617")
 	)
 	(bus_entry
 		(at 30.48 71.12)
@@ -1482,7 +1521,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "06ffd491-1b5c-569c-8f56-25022dc62617")
+		(uuid "4551ef9e-66fa-5846-8334-8bedccbeb9e9")
 	)
 	(bus_entry
 		(at 30.48 73.66)
@@ -1491,7 +1530,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4551ef9e-66fa-5846-8334-8bedccbeb9e9")
+		(uuid "fea95c58-1103-5292-ba52-84457558d87b")
 	)
 	(bus_entry
 		(at 30.48 76.2)
@@ -1500,18 +1539,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "fea95c58-1103-5292-ba52-84457558d87b")
-	)
-	(text "PT1000 4-wire ratiometric: IDAC1 (AIN3) excites through 1k (1.5 V at 250 uA if the cable shorts), AIN1/AIN0 sense, Rref (3.9k) on REFP0/REFN0. SPI mode 1 on the main bus (CS from the decoder), internal oscillator (CLK tied low)."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "c3b61821-9d4b-5e2a-86ba-7863c87629be")
+		(uuid "12eb2eaf-5922-59dc-8bce-6bfc9fd7fc12")
 	)
 	(text "ADS1220 DECOUPLING CAPACITORS"
 		(exclude_from_sim no)
@@ -1522,11 +1550,22 @@
 			)
 			(justify left top)
 		)
-		(uuid "d0aedde7-49cb-5ed6-acb4-a061930d1e32")
+		(uuid "2aceef4b-7d5e-55ca-a3ad-d1f0bee008f0")
 	)
 	(text "DRDY goes to its test point only: firmware polls the conversion. The ESD clamp sits on the connector side of the 1k resistors; 10 nA of leakage is about 0.01 K."
 		(exclude_from_sim no)
 		(at 20 21 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "d0aedde7-49cb-5ed6-acb4-a061930d1e32")
+	)
+	(text "PT1000 4-wire ratiometric: IDAC1 (AIN3) excites through 1k (1.5 V at 250 uA if the cable shorts), AIN1/AIN0 sense, Rref (3.9k) on REFP0/REFN0. SPI mode 1 on the main bus (CS from the decoder), internal oscillator (CLK tied low)."
+		(exclude_from_sim no)
+		(at 20 15 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -1630,6 +1669,10 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e340d91a-c4fc-5d7e-82a1-7633fd998287")
+	)
+	(no_connect
+		(at 215.9 86.36)
+		(uuid "53ee8da3-43fb-5d98-a795-3e08f1e5922c")
 	)
 	(no_connect
 		(at 45.72 78.74)
@@ -2199,50 +2242,6 @@
 		)
 		(uuid "fb435119-43c9-5bcc-85ca-cb67f59093db")
 	)
-	(label "RTD_1"
-		(at 163.83 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "00ec8bc2-5319-5ded-8690-f46012dd3bea")
-		(property "Description" "PT1000 lead 1 (J10 pin 1): excitation current from the ADS1220"
-			(at 163.83 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "SPI_MISO"
-		(at 43.18 76.2 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7c6c09d5-b7c8-5e1f-afc9-a9f452352b46")
-		(property "Description" "Shared SPI bus data from the selected device to the ESP32 (GPIO40)"
-			(at 43.18 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(label "SPI_MOSI"
 		(at 43.18 73.66 180)
 		(effects
@@ -2251,7 +2250,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7f47d7b8-4853-51d7-9d17-13571c73241f")
+		(uuid "7c6c09d5-b7c8-5e1f-afc9-a9f452352b46")
 		(property "Description" "Shared SPI bus data from the ESP32 to the devices (GPIO41)"
 			(at 43.18 73.66 0)
 			(hide yes)
@@ -2273,7 +2272,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a9056436-75a4-539b-a3cd-29e49f979e07")
+		(uuid "7f47d7b8-4853-51d7-9d17-13571c73241f")
 		(property "Description" "Shared SPI bus clock from the ESP32 (GPIO42)"
 			(at 43.18 71.12 0)
 			(hide yes)
@@ -2287,8 +2286,8 @@
 			)
 		)
 	)
-	(label "RTD_2"
-		(at 142.24 63.5 0)
+	(label "RTD_1"
+		(at 163.83 55.88 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2296,8 +2295,8 @@
 			(justify left bottom)
 		)
 		(uuid "bc24fb79-979e-514a-a53d-aec3656de0bb")
-		(property "Description" "PT1000 lead 2 (J10 pin 2): sense line to ADS1220 AIN1"
-			(at 142.24 63.5 0)
+		(property "Description" "PT1000 lead 1 (J10 pin 1): excitation current from the ADS1220"
+			(at 163.83 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2317,7 +2316,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d7cbfade-5cbe-51dd-8e16-7d3a7eb9ec24")
+		(uuid "c3b61821-9d4b-5e2a-86ba-7863c87629be")
 		(property "Description" "PT1000 lead 4 (J10 pin 4): current return through the reference resistor R62"
 			(at 142.24 101.6 0)
 			(hide yes)
@@ -2331,6 +2330,28 @@
 			)
 		)
 	)
+	(label "SPI_MISO"
+		(at 43.18 76.2 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d1efcc28-0746-57b3-b9ba-623b293f3543")
+		(property "Description" "Shared SPI bus data from the selected device to the ESP32 (GPIO40)"
+			(at 43.18 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(label "RTD_3"
 		(at 142.24 86.36 0)
 		(effects
@@ -2339,9 +2360,31 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e4328d7f-2c6a-5aff-8de9-dec149d006e4")
+		(uuid "d7cbfade-5cbe-51dd-8e16-7d3a7eb9ec24")
 		(property "Description" "PT1000 lead 3 (J10 pin 3): sense line to ADS1220 AIN0"
 			(at 142.24 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "RTD_2"
+		(at 142.24 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e4328d7f-2c6a-5aff-8de9-dec149d006e4")
+		(property "Description" "PT1000 lead 2 (J10 pin 2): sense line to ADS1220 AIN1"
+			(at 142.24 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2363,7 +2406,7 @@
 			)
 			(justify right)
 		)
-		(uuid "d1efcc28-0746-57b3-b9ba-623b293f3543")
+		(uuid "00ec8bc2-5319-5ded-8690-f46012dd3bea")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 22.86 81.28 0)
 			(hide yes)
@@ -2398,7 +2441,7 @@
 			)
 			(justify right)
 		)
-		(uuid "12eb2eaf-5922-59dc-8bce-6bfc9fd7fc12")
+		(uuid "a9056436-75a4-539b-a3cd-29e49f979e07")
 		(property "Description" "Chip select (active low) for the ADS1220 cold head ADC, decoder Y6"
 			(at 30.48 68.58 0)
 			(hide yes)
@@ -2479,7 +2522,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "65278530-c12a-57c4-b6d1-a28bc3947ee9")
+			(uuid "9ade4e1f-02a1-55c5-83bc-aa62a47539b6")
 		)
 		(instances
 			(project "cryocooler"
@@ -2568,10 +2611,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "58c89592-b4da-542b-b5a1-0908218cdf86")
+			(uuid "cea28538-77ea-5a7b-9363-a572010c15fc")
 		)
 		(pin "2"
-			(uuid "cea28538-77ea-5a7b-9363-a572010c15fc")
+			(uuid "eb0e043a-00ca-5de9-b05e-f51e725e6637")
 		)
 		(instances
 			(project "cryocooler"
@@ -2583,7 +2626,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
 		(at 215.9 76.2 0)
 		(unit 1)
 		(body_style 1)
@@ -2660,16 +2703,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "2918ad7f-154e-5ef1-9e3f-7ee0c7c0cec4")
-		)
-		(pin "2"
 			(uuid "97fc384d-3167-52f2-b048-d50bb1861a3b")
 		)
-		(pin "3"
+		(pin "2"
 			(uuid "b8c25bd6-55b0-5c82-bdef-f8893a32878e")
 		)
-		(pin "4"
+		(pin "3"
 			(uuid "2f524853-9018-587b-9b69-f4dbeef21a61")
+		)
+		(pin "4"
+			(uuid "0da3e923-ef98-51b5-8725-bd5e82346279")
+		)
+		(pin "MP"
+			(uuid "5fbdbaef-c2dc-5b5e-b890-863c9285f882")
 		)
 		(instances
 			(project "cryocooler"
@@ -2746,7 +2792,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d17cd31d-b4ed-5ecb-98fb-669d930227a6")
+			(uuid "93829702-0ce2-529f-be68-3791fb1eb223")
 		)
 		(instances
 			(project "cryocooler"
@@ -2824,7 +2870,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "71db29c2-dc5b-51ad-b4b2-c4aa8491b7b1")
+			(uuid "2918ad7f-154e-5ef1-9e3f-7ee0c7c0cec4")
 		)
 		(instances
 			(project "cryocooler"
@@ -2913,10 +2959,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "59490bd7-52a7-5d98-a46a-5eda2115c76d")
+			(uuid "65278530-c12a-57c4-b6d1-a28bc3947ee9")
 		)
 		(pin "2"
-			(uuid "76b11b65-d520-5b22-93b1-6d9bc7fadc99")
+			(uuid "5899a97b-f92c-57aa-b6da-35e87193f895")
 		)
 		(instances
 			(project "cryocooler"
@@ -3005,10 +3051,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5899a97b-f92c-57aa-b6da-35e87193f895")
+			(uuid "3bf393e6-f83d-5b96-b96b-942c99fe236e")
 		)
 		(pin "2"
-			(uuid "9ade4e1f-02a1-55c5-83bc-aa62a47539b6")
+			(uuid "282f6ddf-47af-53be-9d7b-e7e0b44f4459")
 		)
 		(instances
 			(project "cryocooler"
@@ -3097,55 +3143,55 @@
 			)
 		)
 		(pin "16"
-			(uuid "2aceef4b-7d5e-55ca-a3ad-d1f0bee008f0")
-		)
-		(pin "15"
 			(uuid "0432ab7a-2225-518c-bc9f-295130ef3459")
 		)
-		(pin "14"
+		(pin "15"
 			(uuid "15844dea-f9e6-5542-93ff-b74bb6bf4742")
 		)
-		(pin "13"
+		(pin "14"
 			(uuid "9e9fd3c4-430c-5187-894f-4666eedf106e")
 		)
-		(pin "12"
+		(pin "13"
 			(uuid "50d26bf2-b798-5ef3-8e20-a8c5aba363b6")
 		)
-		(pin "4"
+		(pin "12"
 			(uuid "a7d402a9-dd9d-523c-9c46-3cbbca2e3095")
 		)
-		(pin "5"
+		(pin "4"
 			(uuid "fc89ce57-9ee2-5eff-9950-e8417b52eb4f")
 		)
-		(pin "8"
+		(pin "5"
 			(uuid "9883ed21-28e8-5136-ad4c-95e519a3640c")
 		)
-		(pin "9"
+		(pin "8"
 			(uuid "b8b6cedd-2e3a-5c1d-896c-c7f3158ed0ca")
 		)
-		(pin "7"
+		(pin "9"
 			(uuid "617f31a6-190f-5966-a160-14aec8997744")
 		)
-		(pin "10"
+		(pin "7"
 			(uuid "e20647b1-aa5b-5488-9340-3fff29353b35")
 		)
-		(pin "11"
+		(pin "10"
 			(uuid "d1fcb78e-5379-5af5-8b80-031d9ee61040")
 		)
-		(pin "6"
+		(pin "11"
 			(uuid "b1641eef-f279-5424-9c28-3fd64dac5e4b")
 		)
-		(pin "3"
+		(pin "6"
 			(uuid "e50ab545-3e13-578c-9232-f39f3944756a")
 		)
-		(pin "2"
+		(pin "3"
 			(uuid "ab39e105-5c2e-5e69-937b-2147859e3d34")
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "a0e8b059-9b48-57b5-b60e-2cbcd8357057")
 		)
-		(pin "17"
+		(pin "1"
 			(uuid "eaff34d4-2842-5242-bee6-e445e3e05ede")
+		)
+		(pin "17"
+			(uuid "cf4155ad-0dff-592f-8f97-838c5a1839e5")
 		)
 		(instances
 			(project "cryocooler"
@@ -3223,7 +3269,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "bc70ea81-30af-5eeb-b5d3-d6675a91d2ce")
+			(uuid "a5c6601b-4e00-5db6-ba9f-6110556280f9")
 		)
 		(instances
 			(project "cryocooler"
@@ -3310,10 +3356,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "07cee972-b6af-59db-bd35-a346d81571f7")
+			(uuid "59490bd7-52a7-5d98-a46a-5eda2115c76d")
 		)
 		(pin "2"
-			(uuid "84fd48f6-0807-5e5d-aa7f-244caab8c8ff")
+			(uuid "76b11b65-d520-5b22-93b1-6d9bc7fadc99")
 		)
 		(instances
 			(project "cryocooler"
@@ -3402,19 +3448,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "22d72b67-e892-5c74-a99a-400cf3bb58ef")
-		)
-		(pin "3"
-			(uuid "4597aae3-5747-58a9-8107-df939b81cdfc")
-		)
-		(pin "4"
 			(uuid "da16b1ea-103f-5ff4-93b8-38c0de0c0c0e")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "1b8b384a-8545-5d8d-b90d-ba0b318a20c7")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "5a3f65c5-cfa4-530b-bfc5-61359e56a76e")
+		)
+		(pin "5"
+			(uuid "c6c312d5-74eb-587b-b8be-74896a1fa81f")
+		)
+		(pin "2"
+			(uuid "0ed9d02a-68ce-538b-a903-58d256472b87")
 		)
 		(instances
 			(project "cryocooler"
@@ -3492,7 +3538,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "93829702-0ce2-529f-be68-3791fb1eb223")
+			(uuid "58c89592-b4da-542b-b5a1-0908218cdf86")
 		)
 		(instances
 			(project "cryocooler"
@@ -3581,19 +3627,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "15e2960e-d163-50e1-9909-2b48611041f4")
-		)
-		(pin "3"
-			(uuid "b898b6a6-1277-58b9-b061-758b80eed4d5")
-		)
-		(pin "4"
 			(uuid "176b1441-087e-5a90-a9db-a3ea75cd982f")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "cc3e11f2-594b-5930-8b2c-bfb6a0699800")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "e9d5891a-b580-5e36-983a-8896bdb55231")
+		)
+		(pin "5"
+			(uuid "16315f7b-366e-58f4-b5a0-c8e405e417b8")
+		)
+		(pin "2"
+			(uuid "6371e158-3742-5220-be43-35a33b1397ce")
 		)
 		(instances
 			(project "cryocooler"
@@ -3682,10 +3728,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "eb0e043a-00ca-5de9-b05e-f51e725e6637")
+			(uuid "844aedb8-4abc-5111-82fe-25bc533f63d7")
 		)
 		(pin "2"
-			(uuid "844aedb8-4abc-5111-82fe-25bc533f63d7")
+			(uuid "71db29c2-dc5b-51ad-b4b2-c4aa8491b7b1")
 		)
 		(instances
 			(project "cryocooler"
@@ -3774,19 +3820,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "16315f7b-366e-58f4-b5a0-c8e405e417b8")
-		)
-		(pin "3"
-			(uuid "6371e158-3742-5220-be43-35a33b1397ce")
-		)
-		(pin "4"
 			(uuid "b42f7756-1028-5084-bf29-e004baaa39f6")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "a9856908-319a-58b5-8e26-58a64b552c03")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "62c7fd04-c724-59ee-b54e-f593c582c17e")
+		)
+		(pin "5"
+			(uuid "22d72b67-e892-5c74-a99a-400cf3bb58ef")
+		)
+		(pin "2"
+			(uuid "4597aae3-5747-58a9-8107-df939b81cdfc")
 		)
 		(instances
 			(project "cryocooler"
@@ -3864,7 +3910,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f54f7121-d8bf-5557-b634-0021978d7b17")
+			(uuid "77b6539b-65fa-540d-b0e3-ef8c2b472eb6")
 		)
 		(instances
 			(project "cryocooler"
@@ -3953,19 +3999,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "0c7aba58-270a-5c76-a07c-ea8f44ea730f")
-		)
-		(pin "3"
-			(uuid "77b6539b-65fa-540d-b0e3-ef8c2b472eb6")
-		)
-		(pin "4"
 			(uuid "4dbbca75-93cd-540a-9bf1-b8ca6bb1d7d4")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "7c235e6f-c9df-50ef-b506-6a5f8ba854de")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "4f9339c2-c2bb-5528-bad6-d00698d27085")
+		)
+		(pin "5"
+			(uuid "15e2960e-d163-50e1-9909-2b48611041f4")
+		)
+		(pin "2"
+			(uuid "b898b6a6-1277-58b9-b061-758b80eed4d5")
 		)
 		(instances
 			(project "cryocooler"
@@ -4043,7 +4089,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "3bf393e6-f83d-5b96-b96b-942c99fe236e")
+			(uuid "7d34351d-4674-57a4-8bd2-a7802546df5d")
 		)
 		(instances
 			(project "cryocooler"
@@ -4130,10 +4176,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0da3e923-ef98-51b5-8725-bd5e82346279")
+			(uuid "27314d95-8fcd-5c2f-9e34-e99108672757")
 		)
 		(pin "2"
-			(uuid "5fbdbaef-c2dc-5b5e-b890-863c9285f882")
+			(uuid "126841a4-faa1-53fd-93c8-594a11c0a5de")
 		)
 		(instances
 			(project "cryocooler"
@@ -4222,10 +4268,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "282f6ddf-47af-53be-9d7b-e7e0b44f4459")
+			(uuid "f54f7121-d8bf-5557-b634-0021978d7b17")
 		)
 		(pin "2"
-			(uuid "7d34351d-4674-57a4-8bd2-a7802546df5d")
+			(uuid "0c7aba58-270a-5c76-a07c-ea8f44ea730f")
 		)
 		(instances
 			(project "cryocooler"
@@ -4314,10 +4360,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9df5071-379b-55d0-af87-81d7d33bb176")
+			(uuid "07cee972-b6af-59db-bd35-a346d81571f7")
 		)
 		(pin "2"
-			(uuid "aa46fa36-12a7-51f3-bf1d-4a4c1f84340a")
+			(uuid "84fd48f6-0807-5e5d-aa7f-244caab8c8ff")
 		)
 		(instances
 			(project "cryocooler"
@@ -4406,10 +4452,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d828379-f529-5106-bee5-8c1f87f1e359")
+			(uuid "a118e874-e5f1-5066-9e0b-0a2c917daa32")
 		)
 		(pin "2"
-			(uuid "150d9263-ba5f-535c-9bbe-9f93325952be")
+			(uuid "f9df5071-379b-55d0-af87-81d7d33bb176")
 		)
 		(instances
 			(project "cryocooler"
@@ -4486,7 +4532,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf4155ad-0dff-592f-8f97-838c5a1839e5")
+			(uuid "d17cd31d-b4ed-5ecb-98fb-669d930227a6")
 		)
 		(instances
 			(project "cryocooler"
@@ -4564,7 +4610,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a118e874-e5f1-5066-9e0b-0a2c917daa32")
+			(uuid "aa46fa36-12a7-51f3-bf1d-4a4c1f84340a")
 		)
 		(instances
 			(project "cryocooler"
@@ -4653,19 +4699,19 @@
 			)
 		)
 		(pin "1"
-			(uuid "c6c312d5-74eb-587b-b8be-74896a1fa81f")
-		)
-		(pin "3"
-			(uuid "0ed9d02a-68ce-538b-a903-58d256472b87")
-		)
-		(pin "4"
 			(uuid "9e159a53-c46f-51b0-a46f-c35efe1938c6")
 		)
-		(pin "5"
+		(pin "3"
 			(uuid "9f65d535-73d5-5756-8639-bcaceaefaab4")
 		)
-		(pin "2"
+		(pin "4"
 			(uuid "776241e8-398d-5272-a306-7590c9ceeba7")
+		)
+		(pin "5"
+			(uuid "bc70ea81-30af-5eeb-b5d3-d6675a91d2ce")
+		)
+		(pin "2"
+			(uuid "4bdf4b31-b0c0-5737-895b-92a0e40bfd10")
 		)
 		(instances
 			(project "cryocooler"
@@ -4752,10 +4798,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "27314d95-8fcd-5c2f-9e34-e99108672757")
+			(uuid "0d828379-f529-5106-bee5-8c1f87f1e359")
 		)
 		(pin "2"
-			(uuid "126841a4-faa1-53fd-93c8-594a11c0a5de")
+			(uuid "150d9263-ba5f-535c-9bbe-9f93325952be")
 		)
 		(instances
 			(project "cryocooler"

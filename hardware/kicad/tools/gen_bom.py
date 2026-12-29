@@ -626,8 +626,7 @@ def classify(value, footprint):
                 'suggested', 'fault indicators at ~1 mA; AlGaInP hyper red, '
                 'Vf 1.95 V typ')
         return ('Kingbright', 'APHHS1005CGCK', 'LED GREEN (570 NM) CLEAR 0402 SMD',
-                'suggested', 'indicators sized for ~1 mA (1.5k on 3.3 V, '
-                '3.3k on 5 V, 13k on 15 V); AlGaInP green, Vf 2.1 V typ')
+                'suggested', 'indicator; AlGaInP green, Vf 2.1 V typ')
     if footprint.startswith('LED_0603'):
         color = re.search(r'\((\w+)\)', value)
         color = color.group(1) if color else 'red'

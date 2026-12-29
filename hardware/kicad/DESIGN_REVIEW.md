@@ -321,11 +321,13 @@ The PCB is rev 3 as well. Status, PCB notes and bench list are in `../HANDOFF_re
 
 | LED | Green | Red |
 |---|---|---|
-| D7 STATUS (was D7 standby + D8 3V3 + D9 5V) | on: 2.2k from +5V, ~1 mA | standby: 13k from VIN, shorted once +3V3 is up. Both lit = +5V up but +3V3 missing |
-| D2 AMP, D3 COMP | output on: +12 V bus → green → 2.2k → +5V, ~1.9 mA | output off: +5V → 2.2k → red → bus → 4.7k pull-down, ~0.45 mA |
+| D7 STATUS (was D7 standby + D8 3V3 + D9 5V) | on: 50k from +5V | standby: 13k from VIN, shorted once +3V3 is up. Both lit = +5V up but +3V3 missing |
+| D2 AMP, D3 COMP | output on: +12 V bus → green → 15k → +5V | output off: +5V → 15k → red → bus → 4.7k pull-down |
 | D11 PG +15V, D12 PG −15V | node good: the existing BSS138W pulls GK low | node bad: a second BSS138W (Q51, Q52), gated by the first one's drain with 100k to +3V3, pulls RK low; 1.5k from +3V3 |
 | D6 ALERT | unused | INA239 ALERT low, 1.5k from +3V3 (as before) |
-| D10 ISO 5V | ISO_5V, 3.3k to ISO_GND (as before) | unused |
+| D10 ISO 5V | ISO_5V, 50k to ISO_GND | unused |
+
+Dimmed on 2026-12-28, your call after seeing them on the built board: R401, R83, R84 (STATUS and power good green) 2.2k → 50k, R38 (ISO 5V) 3.3k → 50k, R60, R61 (AMP, COMP) 2.2k → 15k. This reverses the earlier ~1 mA sizing for these six; the LED currents at the new values were not calculated or measured.
 
 * D2/D3 dies are anti-parallel, so each one's reverse voltage is the other's VF (under 3.3 V, inside the 5 V VR).
 * Off, the AMP and COMP buses still sit at about 2.1 V through the red die and the 4.7k pull-down, as with the old 1206 part.
