@@ -124,7 +124,7 @@ The core of the controller. Ingests sensor readings every tick and outputs a com
 | # | Name | Description | FAULT LED | READY LED | DAC |
 |---|------|-------------|-----------|-----------|-----|
 | -1 | Off | System powered down | Off | Off | 0 |
-| 0 | Initialize | Power-up self-check | Solid Amber | Solid Amber | 0 |
+| 0 | Initialize | Power-up self-check; ends in Off at power-up, Idle after `reinit` | Solid Amber | Solid Amber | 0 |
 | 1 | Idle | Warm standby | Solid Red | Off | 0 |
 | 2 | CoarseCooldown | Cooling above 85 K | Flash Fast Red | Off | proportional to temp |
 | 3 | FineCooldown | Cooling below 85 K | Flash Fast Red | Flash Slow Green | proportional to temp |
@@ -154,6 +154,7 @@ The core of the controller. Ingests sensor readings every tick and outputs a com
 | `BACK_EMF_LIMIT_VRMS` | 0 (off) | Estimated back-EMF that raises an overstroke backoff |
 | `BACK_EMF_IMPEDANCE_DROP_FRACTION` | 0 (off) | Sudden load-impedance drop that raises an overstroke backoff |
 | `BACK_EMF_MIN_CURRENT_A` | 0.3 A | Below this current no back-EMF estimate is made |
+| `RESUME_AFTER_RESET` | `false` | `true`: restart cooling by itself after a power cut if it was running (see [`docs/state_machine.md`](docs/state_machine.md)); `false`: always power up in Off |
 
 ---
 
@@ -388,6 +389,7 @@ stateDiagram-v2
     Off  --> Initialize : reinit
     Idle --> Initialize : reinit
     Initialize --> Idle : init timer
+    Initialize --> Off  : init timer (power-up)
 
     state "Cooldown Phase" as COOLDOWN {
         CoarseCooldown --> FineCooldown : temp < 85 K

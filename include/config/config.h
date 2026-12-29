@@ -296,6 +296,15 @@
 #define SHUTDOWN_DURATION_MS  static_cast<uint32_t>(5000)    // 5 s
 
 // =============================================================================
+// Power-up behaviour
+// =============================================================================
+
+// true: if the system was running when power was lost, start cooling again by
+// itself at the next power-up (power-on or brown-out reset only).
+// false: always power up in Off; the operator sends `start`.
+#define RESUME_AFTER_RESET  false
+
+// =============================================================================
 // Cooling — behaviour
 // =============================================================================
 

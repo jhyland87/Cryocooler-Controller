@@ -52,6 +52,7 @@ void run_acs37800_fields_tests();
 
 // Back-EMF estimate and detector tests (defined in test_back_emf.cpp)
 void run_back_emf_tests();
+void run_run_resume_tests();
 
 // ---------------------------------------------------------------------------
 // Helper: fast-forward the state machine by skipping time
@@ -141,6 +142,91 @@ void test_init_starts_in_off(void) {
     tick::setNowMs(0); state_machine::init();
     TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Off),
                       static_cast<int8_t>(state_machine::getState()));
+}
+
+// ---------------------------------------------------------------------------
+// Power-up: reinit(State::Off) runs Initialize, then comes up in Off
+// ---------------------------------------------------------------------------
+
+/** Helper: init + power-up reinit, then run one update() past the init timer. */
+static state_machine::Output bootPastInitTimer(float systemVoltage = 0.0f) {
+    tick::setNowMs(0); state_machine::init();
+    state_machine::reinit(state_machine::State::Off);
+    tick::setNowMs(INDICATOR_INIT_AMBER_MS);
+    return state_machine::update(22.0f, 0.0f, 0.0f, false, false, systemVoltage);
+}
+
+void test_boot_enters_initialize_first(void) {
+    tick::setNowMs(0); state_machine::init();
+    state_machine::reinit(state_machine::State::Off);
+    tick::setNowMs(INDICATOR_INIT_AMBER_MS - 1);
+    auto out = state_machine::update(22.0f, 0.0f, 0.0f, false);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Initialize),
+                      static_cast<int8_t>(out.state));
+}
+
+void test_boot_ends_in_off_not_idle(void) {
+    auto out = bootPastInitTimer();
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Off),
+                      static_cast<int8_t>(out.state));
+    TEST_ASSERT_FALSE(state_machine::isRunning());
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(indicator::Mode::Off),
+                      static_cast<uint8_t>(out.faultIndMode));
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(indicator::Mode::Off),
+                      static_cast<uint8_t>(out.readyIndMode));
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(state_machine::FaultReason::None),
+                      static_cast<uint8_t>(state_machine::getFaultReason()));
+}
+
+void test_boot_stays_off_until_started(void) {
+    bootPastInitTimer();
+    tick::setNowMs(INDICATOR_INIT_AMBER_MS + 60000u);
+    auto out = state_machine::update(22.0f, 0.0f, 0.0f, false);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Off),
+                      static_cast<int8_t>(out.state));
+    state_machine::start();
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::CoarseCooldown),
+                      static_cast<int8_t>(state_machine::getState()));
+}
+
+void test_boot_low_voltage_faults_during_initialize(void) {
+    tick::setNowMs(0); state_machine::init();
+    state_machine::reinit(state_machine::State::Off);
+    tick::setNowMs(1);
+    auto out = state_machine::update(22.0f, 0.0f, 0.0f, false, false,
+                                     MIN_SYSTEM_VOLTAGE_VDC - 1.0f);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Fault),
+                      static_cast<int8_t>(out.state));
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(state_machine::FaultReason::LowSystemVoltage),
+                      static_cast<uint8_t>(state_machine::getFaultReason()));
+}
+
+void test_boot_low_voltage_faults_from_off(void) {
+    bootPastInitTimer();
+    tick::setNowMs(INDICATOR_INIT_AMBER_MS + 1);
+    auto out = state_machine::update(22.0f, 0.0f, 0.0f, false, false,
+                                     MIN_SYSTEM_VOLTAGE_VDC - 1.0f);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Fault),
+                      static_cast<int8_t>(out.state));
+    TEST_ASSERT_EQUAL(static_cast<uint8_t>(state_machine::FaultReason::LowSystemVoltage),
+                      static_cast<uint8_t>(state_machine::getFaultReason()));
+}
+
+void test_boot_external_fault_from_off(void) {
+    bootPastInitTimer();
+    state_machine::triggerFault(state_machine::FaultReason::LowSystemVoltage);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Fault),
+                      static_cast<int8_t>(state_machine::getState()));
+}
+
+void test_reinit_default_still_ends_in_idle(void) {
+    // A runtime reinit after a power-up one must not inherit the Off ending.
+    bootPastInitTimer();
+    tick::setNowMs(10000u); state_machine::reinit();
+    tick::setNowMs(10000u + INDICATOR_INIT_AMBER_MS);
+    auto out = state_machine::update(22.0f, 0.0f, 0.0f, false);
+    TEST_ASSERT_EQUAL(static_cast<int8_t>(state_machine::State::Idle),
+                      static_cast<int8_t>(out.state));
 }
 
 void test_off_output_is_bypass_indicators_off(void) {
@@ -1635,6 +1721,15 @@ int main(int argc, char **argv) {
     RUN_TEST(test_off_output_is_bypass_indicators_off);
     RUN_TEST(test_off_stays_in_off);
 
+    // Power-up boot state
+    RUN_TEST(test_boot_enters_initialize_first);
+    RUN_TEST(test_boot_ends_in_off_not_idle);
+    RUN_TEST(test_boot_stays_off_until_started);
+    RUN_TEST(test_boot_low_voltage_faults_during_initialize);
+    RUN_TEST(test_boot_low_voltage_faults_from_off);
+    RUN_TEST(test_boot_external_fault_from_off);
+    RUN_TEST(test_reinit_default_still_ends_in_idle);
+
     // Idle state
     RUN_TEST(test_idle_output_is_fault_red_bypass);
     RUN_TEST(test_idle_does_not_auto_transition);
@@ -1825,6 +1920,7 @@ int main(int argc, char **argv) {
     // ACS37800 register field decoders
     run_acs37800_fields_tests();
     run_back_emf_tests();
+    run_run_resume_tests();
 
     return UNITY_END();
 }

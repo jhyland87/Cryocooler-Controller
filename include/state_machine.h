@@ -312,14 +312,17 @@ void setOnInitializeCallback(void (*cb)());
  *
  * Typical use:
  *   - At startup: after state_machine::Module::init() and
- *     setOnInitializeCallback(), call reinit(millis()) to kick off the
- *     control-module init sequence without a separate setupModules() loop.
+ *     setOnInitializeCallback(), call reinit(State::Off) to run the
+ *     control-module init sequence and come up in Off.
  *   - At runtime: call off() or stop() to bring the machine to a safe state
- *     first, then call reinit(nowMs) to re-run hardware module inits and
+ *     first, then call reinit() to re-run hardware module inits and
  *     return to Idle.
  *
+ * @param endState  State entered when the Initialize timer expires:
+ *                  State::Idle (default) or State::Off.  Any other value
+ *                  is treated as State::Idle.
  */
-void reinit();
+void reinit(State endState = State::Idle);
 
 /**
  * Force a transition to the Fault state with the given reason bitmask.

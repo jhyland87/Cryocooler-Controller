@@ -114,6 +114,10 @@ static uint32_t     lastBackoffDecayMs  = 0;
 static uint32_t     delayMs           = 0;  ///< duration to hold in Delay state
 static int          delayNextEvent    = EVT_DELAY_TO_IDLE; ///< event fired when timer expires
 
+// Event fired when the Initialize timer expires — set by reinit().
+// EVT_INIT_DONE ends in Idle, EVT_POWER_OFF ends in Off (power-up).
+static int          initDoneEvent     = EVT_INIT_DONE;
+
 // Injected timestamp — set before every trigger() call so on_enter callbacks
 // can capture the correct entry time without calling millis() directly.
 // Named sNowMs (not nowMs) to prevent shadowing by same-named function parameters.
@@ -686,6 +690,7 @@ module::InitStatus init() {
     settleStartMs           = 0;
     delayMs                 = 0;
     delayNextEvent          = EVT_DELAY_TO_IDLE;
+    initDoneEvent           = EVT_INIT_DONE;
     dependencyFaultPending  = false;
     histReset();
 
@@ -847,8 +852,10 @@ Output update(float    tempC,
 
             case State::Initialize:
                 if (elapsed >= INDICATOR_INIT_AMBER_MS) {
-                    _Log.println(F("Triggering EVT_INIT_DONE"));
-                    fsmTrigger(EVT_INIT_DONE, "init_timer");
+                    _Log.println(initDoneEvent == EVT_POWER_OFF
+                                     ? F("Init done -> Off")
+                                     : F("Triggering EVT_INIT_DONE"));
+                    fsmTrigger(initDoneEvent, "init_timer");
                 }
                 break;
 
@@ -1067,8 +1074,9 @@ void setOnInitializeCallback(void (*cb)()) {
     onInitializeCb = cb;
 }
 
-void reinit() {
+void reinit(State endState) {
     ESP_LOGD(TAG, "reinit()");
+    initDoneEvent = (endState == State::Off) ? EVT_POWER_OFF : EVT_INIT_DONE;
     // Reset module state variables without recreating the FSM.
     // The arduino-fsm library's destructor does not free the realloc-managed
     // transitions buffer, so calling delete+new crashes when the FSM already
