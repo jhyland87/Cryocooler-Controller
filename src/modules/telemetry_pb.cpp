@@ -122,9 +122,10 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
     // voltage_v / current_a come from the amplifier module, gate on its status
     frame.cold_head.voltage_v  = amplifierOk ? cold_head::getLastRmsVoltage()  : NAN;
     frame.cold_head.current_a  = amplifierOk ? cold_head::getLastRmsCurrent()  : NAN;
-    // ambient_temp_c is the IMU die temperature: send it only for a real reading
+    // ambient_temp_c is the IMU die temperature: send it only for a real reading.
+    // Read the IMU directly; cold_head's copy is 0 until its first service.
     const bool imuTempOk = imuOk && imu::isTemperaturePlausible();
-    frame.cold_head.ambient_temp_c = imuTempOk ? cold_head::getLastAmbientTempC() : NAN;
+    frame.cold_head.ambient_temp_c = imuTempOk ? imu::getTemperature() : NAN;
     frame.cold_head.target_temp_c  = cold_head::getTargetTempC();
 
     // ── Amplifier ────────────────────────────────────────────────────────────
