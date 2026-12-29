@@ -142,10 +142,11 @@ export function TelemetryLineChart({ title, series, yAxis, overlays, windowMs, n
   const padding = range
     ? (range.max - range.min) * 0.1 || Math.max(Math.abs(range.max) * 0.01, 0.1)
     : 0;
-  // An edge that sits on zero stays there, so the chart has no strip below zero.
-  const zeroEdge = scale?.includeZero === true;
-  const yMin  = range ? (zeroEdge && range.min === 0 ? 0 : range.min - padding) : (yAxis?.min ?? 0);
-  const yMax  = range ? (zeroEdge && range.max === 0 ? 0 : range.max + padding) : (yAxis?.max ?? 1);
+  // A bottom edge on zero stays there, so the chart has no strip below zero.
+  // The top always gets headroom, so a line never runs along the chart's top edge.
+  const zeroFloor = scale?.includeZero === true && range?.min === 0;
+  const yMin  = range ? (zeroFloor ? 0 : range.min - padding) : (yAxis?.min ?? 0);
+  const yMax  = range ? range.max + padding : (yAxis?.max ?? 1);
 
   const chartSeries = visibleSeries.map((s) => ({
     label:    s.label,
