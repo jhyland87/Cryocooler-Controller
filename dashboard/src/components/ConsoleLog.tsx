@@ -25,6 +25,9 @@ const AUTOCOMPLETE_KEY = 'console-autocomplete';
 /** Most suggestions listed at once. */
 const SUGGESTIONS_MAX = 8;
 
+/** Sent commands, oldest first. Kept here so they outlast a change of view. */
+const sentCommands: string[] = [];
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function readAutocomplete(): boolean {
@@ -84,9 +87,8 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
   const scrollRef          = useRef<HTMLDivElement>(null);
   const [autoScroll, setAutoScroll] = useState(true);
   const [command, setCommand] = useState('');
-  const sentRef      = useRef<string[]>([]);
-  /** Position in sentRef while browsing with the arrows; its length when not. */
-  const sentIndexRef = useRef(0);
+  /** Position in sentCommands while browsing with the arrows; its length when not. */
+  const sentIndexRef = useRef(sentCommands.length);
   const inputRef     = useRef<HTMLInputElement>(null);
   /** Suggestion Tab will complete; reset whenever the text changes. */
   const [selected, setSelected] = useState(0);
@@ -139,10 +141,9 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
   const submit = useCallback(() => {
     const line = command.trim();
     if (line === '' || !onSend(line)) return;
-    const sent = sentRef.current;
-    if (sent[sent.length - 1] !== line) sent.push(line);
-    if (sent.length > COMMAND_HISTORY_MAX) sent.shift();
-    sentIndexRef.current = sent.length;
+    if (sentCommands[sentCommands.length - 1] !== line) sentCommands.push(line);
+    if (sentCommands.length > COMMAND_HISTORY_MAX) sentCommands.shift();
+    sentIndexRef.current = sentCommands.length;
     editCommand('');
     setAutoScroll(true);
   }, [command, onSend, editCommand]);
@@ -171,11 +172,17 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
       setSelected((index) => (index + step + suggestions.length) % suggestions.length);
       return;
     }
-    const sent = sentRef.current;
-    const next = Math.min(Math.max(sentIndexRef.current + step, 0), sent.length);
+    const next = Math.min(Math.max(sentIndexRef.current + step, 0), sentCommands.length);
     sentIndexRef.current = next;
-    editCommand(sent[next] ?? '');
+    editCommand(sentCommands[next] ?? '');
+    // No suggestions for a recalled line, so the next arrow keeps recalling.
+    setDismissed(true);
   }, [submit, suggestions, selected, complete, editCommand]);
+
+  // The input is disabled while the link is down, which drops its focus.
+  useEffect(() => {
+    if (fill && connected && !loading) inputRef.current?.focus();
+  }, [fill, connected, loading]);
 
   useEffect(() => {
     if (autoScroll && scrollRef.current) {
@@ -299,7 +306,10 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
           <InputBase
             value={command}
             inputRef={inputRef}
-            onChange={(ev) => editCommand((ev.target as HTMLInputElement).value)}
+            onChange={(ev) => {
+              sentIndexRef.current = sentCommands.length;
+              editCommand((ev.target as HTMLInputElement).value);
+            }}
             onKeyDown={handleKeyDown}
             disabled={!connected}
             placeholder={connected ? (autocomplete ? 'Type a command: Tab completes, Enter sends' : 'Type a command and press Enter') : 'Not connected'}
