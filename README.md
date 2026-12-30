@@ -642,8 +642,10 @@ board. A correct login gets a session cookie.
   (`dashboard/src/utils/mockTelemetry.ts`) instead of connecting to a board.
 
 **OTA.** `curl --digest -u admin ...`, or `OTA_PASSWORD=... bash scripts/ota-update.sh`.
-While `OTA_REQUIRE_PASSWORD` is `false` no login is checked: plain `curl -F ...` works,
-and the script takes any value for `OTA_PASSWORD`.
+While `OTA_REQUIRE_PASSWORD` is `false` no login is checked: use plain `curl -F ...`
+with no `--digest -u` (digest sends an empty first request, which the board answers
+with 400 "no data received"). The script reads the switch from `config.h` and leaves
+the login out.
 
 **Limits.** The connection is plain HTTP. Neither password crosses the network,
 but the session cookie does, on every request: someone who can capture traffic on

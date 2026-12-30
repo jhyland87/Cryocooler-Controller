@@ -11,15 +11,17 @@ if [ -z "$HOSTNAME_VALUE" ]; then
 fi
 DEVICE_HOST="$HOSTNAME_VALUE.local"
 
-# Log in as "admin". Set OTA_PASSWORD for a non-interactive run; otherwise curl asks.
-if [ -n "$OTA_PASSWORD" ]; then
-	LOGIN="admin:$OTA_PASSWORD"
-else
-	LOGIN="admin"
+# With OTA_REQUIRE_PASSWORD false the board checks no login, and curl must not
+# offer one: digest sends an empty first request, which the board answers with 400.
+# Otherwise log in as "admin": set OTA_PASSWORD for a non-interactive run, or curl asks.
+REQUIRE_PASSWORD=$(sed -nE 's/^#define[[:space:]]+OTA_REQUIRE_PASSWORD[[:space:]]+(true|false).*/\1/p' include/config/config.h)
+LOGIN_ARGS=()
+if [ "$REQUIRE_PASSWORD" != "false" ]; then
+	LOGIN_ARGS=(--digest -u "admin${OTA_PASSWORD:+:$OTA_PASSWORD}")
 fi
 
 pio run -e esp32s3 &&
-	curl --fail --digest -u "$LOGIN" -F "firmware=@.pio/build/esp32s3/firmware.bin" "http://$DEVICE_HOST/ota" &&
+	curl --fail "${LOGIN_ARGS[@]}" -F "firmware=@.pio/build/esp32s3/firmware.bin" "http://$DEVICE_HOST/ota" &&
 	printf "\nWaiting for device.." &&
 	until nc -z "$DEVICE_HOST" 80; do
 		printf ".";
