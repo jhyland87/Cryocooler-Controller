@@ -597,7 +597,7 @@ MCU_SHIFT = 50 + ESP_ROOM
 # drives directly, rows 3 to 5 the universal I/O.
 BOX_ORIGIN, BOX_PITCH, BOX_SIZE = (36, 180), (58, 22), (40, 10)
 # Blocks with more pins than the standard height holds: stem -> cells.
-BOX_HEIGHT = {'cooling': 16, 'gpio_expander': 14, 'io': 22, 'expansion': 16}
+BOX_HEIGHT = {'cooling': 16, 'gpio_expander': 20, 'io': 22, 'expansion': 16, 'usb_pd': 12}
 BLOCK_ORDER = (
     'cold_head', 'signal_gen', 'debug', 'amp_control', 'display', 'cooling',
     'imu', 'power_good', 'supply_switches', 'power_button', 'compressor_relay', 'indicators',
@@ -626,17 +626,21 @@ SHEET_PINS = {
         'CAN_TX': ('left', 4), 'CAN_RX': ('left', 6), 'PWR_BTN': ('left', 8),
         'ESP_EN': ('left', 2),
     },
-    'rails_logic': {'USB_5V': ('left', 4), 'PD_12V': ('left', 6)},
+    'rails_logic': {
+        'USB_5V': ('left', 4), 'PD_12V': ('left', 6),
+        'PWR_ON_USB_N': ('right', 2), 'PG_3V3': ('right', 4),
+    },
     # its outputs face Rails 5V 3V3 beside it; the connector nets arrive by label
     'usb_pd': {
         'USB_VBUS': ('left', 2), 'USB_CC1': ('left', 4), 'USB_CC2': ('left', 6),
-        'USB_5V': ('right', 4), 'PD_12V': ('right', 6),
+        'USB_5V': ('right', 4), 'PD_12V': ('right', 6), 'PD_FAULT': ('right', 8),
+        'USB_5V_FLT_N': ('right', 10),
     },
     'cooling': {net: ('left', 2 + 2 * index) for index, net in enumerate(COOLING_NETS)},
     'amp_current': {'ACS_CS': ('left', 4)},
     # Universal I/O: what leaves the group of I/O sheets for the root
     'io': {
-        'IO_EXP_INT_N': ('left', 6), 'IO_ADC_DRDY_N': ('left', 8),
+        'IO_EXP_INT_N': ('left', 6), 'IO_ADC_DRDY_N': ('left', 8), 'IO_SW_FLT_N': ('left', 10),
         'IO_DAC_CS': ('left', 12), 'IO_ADC_CS': ('left', 14), 'IO_EXP_CS': ('left', 16),
         'AUX_IO5': ('left', 18), 'AUX_IO7': ('left', 20),
         'RS485_IRQ_N': ('right', 2), 'EXP_INT_N': ('right', 4), 'ESP_EN': ('right', 6),
@@ -645,7 +649,10 @@ SHEET_PINS = {
     'gpio_expander': {
         'PGN_15V': ('left', 2), 'AMBIENT_INT': ('left', 4), 'AMBIENT_CT': ('left', 6),
         'INA239_ALERT': ('left', 8), 'EXPANDER_CS': ('left', 10),
+        'PD_FAULT': ('left', 12), 'USB_5V_FLT_N': ('left', 14), 'PWR_ON_USB_N': ('left', 16),
+        'PG_3V3': ('left', 18),
         'PGP_15V': ('right', 2), 'IO_EXP_INT_N': ('right', 6), 'IO_ADC_DRDY_N': ('right', 8),
+        'IO_SW_FLT_N': ('right', 10),
     },
     'ldo_15v': {'PGN_15V': ('left', 2), 'PGP_15V': ('right', 2)},
     'expansion': {
@@ -670,13 +677,14 @@ LABEL_LINKED = {
     'system_current': ('INA239_CS',),
     'amp_current': ('ACS_CS',),
     'signal_gen': ('AD9833_FSYNC', 'AD5453_SYNC'),
-    'gpio_expander': ('EXPANDER_CS',),
+    'gpio_expander': ('EXPANDER_CS', 'PD_FAULT', 'USB_5V_FLT_N', 'PWR_ON_USB_N', 'PG_3V3'),
+    'rails_logic': ('PWR_ON_USB_N', 'PG_3V3'),
     'io': ('IO_DAC_CS', 'IO_ADC_CS', 'IO_EXP_CS', 'AUX_IO5', 'AUX_IO7'),
     'expansion': ('RS485_CS', 'EXP_CS_A', 'EXP_CS_B'),
     'aux_header': ('AUX_IO11', 'AUX_IO13'),
     'power_good': ('PG_15V_N', 'PG_15V'),
     'amp_control': ('PG_15V',),
-    'usb_pd': ('USB_VBUS', 'USB_CC1', 'USB_CC2'),
+    'usb_pd': ('USB_VBUS', 'USB_CC1', 'USB_CC2', 'PD_FAULT', 'USB_5V_FLT_N'),
     'power_button': ('PWR_INT', 'PWR_KILL'),
     'compressor_relay': ('COMP_RELAY_EN',),
     'indicators': ('STATUS_RGB',),
@@ -717,7 +725,7 @@ IO_BLOCKS = {
     'io_switches': (
         (118, 90),
         IO_SWITCH_LINES,
-        [f'IO{n}_{name}' for n in IO_CHANNELS_ON_PAGE for name in ('PIN', 'DIV')],
+        [f'IO{n}_{name}' for n in IO_CHANNELS_ON_PAGE for name in ('PIN', 'DIV')] + ['IO_SW_FLT_N'],
     ),
     **{
         f'io_ch{n}': (
@@ -750,7 +758,7 @@ IO_BLOCKS = {
 # Nets the Universal I/O page passes on to the root.
 IO_TO_ROOT = (
     'IO_EXP_INT_N', 'IO_EXP_CS', 'IO_DAC_CS', 'IO_ADC_CS', 'IO_ADC_DRDY_N',
-    'RS485_IRQ_N', 'EXP_INT_N', 'ESP_EN', 'AUX_IO5', 'AUX_IO7',
+    'RS485_IRQ_N', 'EXP_INT_N', 'ESP_EN', 'AUX_IO5', 'AUX_IO7', 'IO_SW_FLT_N',
 )
 NESTED_SHEETS = {stem: ('io', cell) for stem, (cell, _, _) in IO_BLOCKS.items()}
 for _stem, (_cell, _left, _right) in IO_BLOCKS.items():
@@ -857,6 +865,7 @@ def root_links(sh):
     link('PGP_15V', 'power_good', 'ldo_15v', 'gpio_expander', riser=right + 10)
     link('IO_EXP_INT_N', 'io', 'gpio_expander')
     link('IO_ADC_DRDY_N', 'io', 'gpio_expander')
+    link('IO_SW_FLT_N', 'io', 'gpio_expander')
     # expansion interrupts: read by the I/O port expanders next door
     link('RS485_IRQ_N', 'io', 'expansion')
     link('EXP_INT_N', 'io', 'expansion')
@@ -1859,7 +1868,15 @@ def build_rails_logic(sh):
     rail_symbol(sh, '+5V_OR', (64, rail))
     wire(sh, pin_cell(u3, '1'), (77, pin_cell(u3, '1')[1]), (77, rail))
     gnd_bus(sh, [pin_cell(u3, '3'), pin_cell(u3, '5')])
-    sh.nc(u3, '8')
+    # PG (open drain): down beside the feedback wire and out below it
+    good = pin_cell(u3, '8')
+    row = good[1] + 24
+    wire(sh, good, (good[0] + 2, good[1]), (good[0] + 2, row), (good[0] + 26, row),
+         (good[0] + 38, row))
+    net_label(sh, 'PG_3V3', (good[0] + 38, row), 0, to_parent=True)
+    with kicadgen.pinned_refs('R', 716):
+        vres(sh, '100k', good[0] + 26, row - 6)
+    rail_symbol(sh, '+3V3', (good[0] + 26, row - 6))
     sh.nc(u3, '4')
     cap(sh, '22uF/10V', '', '', pose=at(142, 76), fp=C1206)
     rail_symbol(sh, 'GND', (142, 79))
@@ -1959,7 +1976,15 @@ def usb_power_path(sh):
         if keeps_test_point('+5V_OR'):
             wire(sh, (150, out[1]), (156, out[1]))
             test_point(sh, '+5V_OR', (156, out[1]), rot=0)
-    sh.nc(mux, '8')
+    # ST (open drain): high while +5V feeds the output, low on USB_5V
+    status = pin_cell(mux, '8')
+    row = status[1] + 12
+    wire(sh, status, (status[0] + 4, status[1]), (status[0] + 4, row), (status[0] + 16, row),
+         (status[0] + 28, row))
+    net_label(sh, 'PWR_ON_USB_N', (status[0] + 28, row), 0, to_parent=True)
+    with kicadgen.pinned_refs('R', 715):
+        vres(sh, '100k', status[0] + 16, row - 6)
+    rail_symbol(sh, '+3V3', (status[0] + 16, row - 6))
     drop_ground(sh, pin_cell(mux, '1'), 2)
 
 
@@ -2005,7 +2030,7 @@ def usb_pd_controller(sh):
         'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.75x2.75mm',
     )
     gnd_bus(sh, [pin_cell(u, '19'), pin_cell(u, '22'), pin_cell(u, '25')])
-    for pin in ('17', '16', '4', '9', '7', '8', '20', '21'):
+    for pin in ('17', '16', '4', '7', '8', '20', '21'):
         sh.nc(u, pin)
     # VBUS_IN with its bypass, fed from the connector
     vbus = pin_cell(u, '18')
@@ -2098,6 +2123,23 @@ def usb_pd_controller(sh):
     indicator = led_row_end(sh, 'PD 12V (green)', led_at + 28, row)
     wire(sh, (led_at + 9, row), pin_cell(indicator, '2'))
     net_label(sh, 'PD_LED_A', (led_at + 11, row), 0)
+    # FAULT is high without a 12 V contract: red LED, and on to the expander
+    # through 1k (the pull-down is on the expander's sheet)
+    with kicadgen.pinned_refs('R', 711), kicadgen.pinned_refs('D', 122):
+        fault = pin_cell(u, '9')
+        fault_row = fault[1]
+        node, led_row = cx + 30, fault_row + 12
+        wire(sh, fault, (node, fault_row), (node + 5, fault_row))
+        net_label(sh, 'PD_FAULT_OUT', (fault[0] + 2, fault_row), 0)
+        hres(sh, '1k', node + 8, fault_row)
+        wire(sh, (node + 11, fault_row), (node + 16, fault_row))
+        net_label(sh, 'PD_FAULT', (node + 16, fault_row), 0, to_parent=True)
+        wire(sh, (node, fault_row), (node, led_row), (node + 3, led_row))
+        with kicadgen.pinned_refs('R', 713):  # R713 is the pull-down at the expander
+            hres(sh, '10k', node + 6, led_row)
+        indicator = led_row_end(sh, 'NO PD (red)', node + 28, led_row)
+        wire(sh, (node + 9, led_row), pin_cell(indicator, '2'))
+        net_label(sh, 'PD_FAULT_LED_A', (node + 11, led_row), 0)
     # 5 V guard between the connector and USB_5V
     gx, gy = cx + 70, cy + 52
     sh.note('5 V GUARD (TPS25200)', (gx - 30) * 1.27, (gy - 16) * 1.27, 1.8)
@@ -2125,7 +2167,12 @@ def usb_pd_controller(sh):
     wire(sh, ilim, (gx + 14, ilim[1]))
     vres(sh, '80.6k', gx + 14, ilim[1])
     drop_ground(sh, (gx + 14, ilim[1] + 6), 0)
-    sh.nc(guard, '3')
+    # FAULT (open drain, pulled up at the status expander): down past the ILIM
+    # resistor and out to the parent
+    fault = pin_cell(guard, '3')
+    wire(sh, fault, (fault[0] + 2, fault[1]), (fault[0] + 2, fault[1] + 10),
+         (gx + 32, fault[1] + 10))
+    net_label(sh, 'USB_5V_FLT_N', (gx + 32, fault[1] + 10), 0, to_parent=True)
     gnd_bus(sh, [pin_cell(guard, '5'), pin_cell(guard, '7')])
 
 
@@ -3288,7 +3335,7 @@ def build_system_current(sh):
     sh.note(
         'INA239 monitors the switched 12 V rail: 10 mOhm 4-terminal shunt (1 W at 10 A), '
         'SPI mode 1 on the main bus (CS from the decoder), +/-163.84 mV range (16.4 A). ALERT '
-        'drives its LED and MCP23S08 GP6.',
+        'drives its LED and the status expander.',
         20,
         15,
     )
@@ -3557,94 +3604,112 @@ def build_debug(sh):
         debug_rail_led(sh, net, ohms, label, column, row)
 
 
+# MCP23S17 pin -> net, in the symbol's order top to bottom. The first line carries
+# the pull-up and the last the pull-down that are drawn on this sheet.
+STATUS_INPUTS = (
+    ('17', 'USB_5V_FLT_N'), ('18', 'PGP_15V'), ('19', 'PGN_15V'), ('20', 'AMBIENT_INT'),
+    ('21', 'AMBIENT_CT'), ('22', 'IO_EXP_INT_N'), ('23', 'IO_ADC_DRDY_N'),
+    ('24', 'INA239_ALERT'), ('25', 'PWR_ON_USB_N'), ('26', 'PG_3V3'), ('27', 'IO_SW_FLT_N'),
+    ('4', 'PD_FAULT'),
+)
+STATUS_SPARE = ('28', '1', '2', '3')
+
+
 def build_gpio_expander(sh):
-    """Hand-laid: MCP23S08 SPI GPIO expander for the signals that have no ESP32
-    pin of their own: power-good flags and the INA239 alert. Runs
-    from +3V3, not a switched rail, so pulling a jumper does not take it down.
+    """Hand-laid: MCP23S17 SPI status expander for the fault, power-good and
+    interrupt signals that have no ESP32 pin of their own. Runs from +3V3, not a
+    switched rail, so pulling a jumper does not take it down.
     """
     sh.handwired = True
     sh.note(
-        'MCP23S08: SPI mode 0 slave on the main bus (CS from the decoder). SO releases '
-        'within 100 ns of CS rising (datasheet Fig. 2-6, parameter 14), so it '
-        'shares SPI_MISO without a buffer. A1/A0 low: opcodes 0x40 / 0x41.',
+        'MCP23S17: SPI mode 0 slave on the main bus, its own chip select from the decoder, so '
+        'the address pins sit low and IOCON.HAEN stays off. SO is high impedance while CS is '
+        'high, so it shares SPI_MISO without a buffer.',
         20,
         15,
     )
     sh.note(
-        'All pins power up as inputs. RESET, A1 and A0 must be biased (datasheet '
-        'Table 1-1). Exposed pad to VSS, in addition to pin 17. GP7 is spare; firmware enables '
-        'a weak pull-up on it.',
+        'All pins power up as inputs. Port A: GPA0 USB 5 V guard fault, GPA1-2 the +-15 V '
+        'power-goods, GPA3-4 ADT7320 INT / CT, GPA5 I/O expander interrupt, GPA6 I/O ADC data '
+        'ready, GPA7 INA239 alert.',
         20,
         21,
     )
     sh.note(
-        'The ADT7320 INT and CT outputs drive GP2 and GP3, the universal I/O expander '
-        'interrupt GP4 and the I/O ADC data-ready GP5.',
+        'Port B: GPB0 logic on USB power (TPS2116 ST), GPB1 3.3 V power-good, GPB2 I/O pull-up '
+        'switch fault flag, GPB7 USB PD fault (high: no 12 V contract). GPB3-6 are spare: '
+        'firmware enables their internal pull-ups.',
         20,
         27,
     )
+    cx, cy = 90, 90
     expander = place_ic(
         sh,
-        'cryocooler:MCP23S08',
-        'MCP23S08-E/ML',
-        80,
-        70,
-        'Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm',
+        'cryocooler:MCP23S17-E/ML',
+        'MCP23S17-E/ML',
+        cx,
+        cy,
+        'Package_DFN_QFN:QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm',
     )
-    vdd = pin_cell(expander, '18')
-    wire(sh, vdd, (vdd[0], vdd[1] - 6))
-    rail_symbol(sh, '+3V3', (vdd[0], vdd[1] - 6))
-    drop_ground(sh, pin_cell(expander, '17'), 2)
-    drop_ground(sh, pin_cell(expander, '21'), 2)
+    supply = pin_cell(expander, '5')
+    wire(sh, supply, (supply[0], supply[1] - 4))
+    rail_symbol(sh, '+3V3', (supply[0], supply[1] - 4))
+    gnd_bus(sh, [pin_cell(expander, '6'), pin_cell(expander, '29')])
     place_blocks(
         sh,
-        [('MCP23S08 DECOUPLING CAPACITOR', '+3V3', ('100nF',))],
+        [('MCP23S17 DECOUPLING CAPACITOR', '+3V3', ('100nF',))],
         30,
-        110,
+        136,
     )
     # the removed SC18IS604 and 74LVC1G125 capacitors keep their numbers free
     kicadgen.retire_refs('C', 2)
-    net_label(sh, 'EXPANDER_CS', spur(sh, expander, '5', 6), 0, to_parent=True)
-    # one {SPI} stub on the right; CS sits below the bus, so nothing crosses it
-    tip = pin_cell(expander, '19')
     spi_bus(
         sh,
         [
             (spur(sh, expander, pin, 2), net)
-            for pin, net in (('19', 'SPI_SCK'), ('20', 'SPI_MOSI'), ('1', 'SPI_MISO'))
+            for pin, net in (('8', 'SPI_SCK'), ('9', 'SPI_MOSI'), ('10', 'SPI_MISO'))
         ],
-        tip[0] + 14,
+        cx - 26,
         -1,
-        [(tip[0] + 14, tip[1] - 8), (tip[0] + 18, tip[1] - 8)],
+        [(cx - 26, cy - 30), (cx - 30, cy - 30)],
     )
-    # RESET held high on a short stub, in the column of the address straps
-    reset = spur(sh, expander, '4', 3)
+    net_label(sh, 'EXPANDER_CS', spur(sh, expander, '7', 6), 180, to_parent=True)
+    # RESET held high: its stub runs out past the chip-select label to a supply symbol
+    reset = spur(sh, expander, '14', 24)
     wire(sh, reset, (reset[0], reset[1] - 2))
     rail_symbol(sh, '+3V3', (reset[0], reset[1] - 2))
-    # A1 and A0 share one ground symbol
-    address_low, address_high = spur(sh, expander, '3', 3), spur(sh, expander, '2', 3)
-    wire(sh, address_low, address_high)
-    ground(sh, address_high)
-    sh.junctions.append(address_high)
-    for pin, net in (
-        ('9', 'PGP_15V'),
-        ('10', 'PGN_15V'),
-        ('11', 'AMBIENT_INT'),
-        ('12', 'AMBIENT_CT'),
-        ('13', 'IO_EXP_INT_N'),
-        ('14', 'IO_ADC_DRDY_N'),
-        ('15', 'INA239_ALERT'),
-    ):
-        net_label(sh, net, spur(sh, expander, pin, 6), 180, is_global=True)
-    sh.nc(expander, '16')
+    for pin in ('11', '12', '13'):
+        drop_ground(sh, spur(sh, expander, pin, 4), 2)
     if keeps_test_point('EXPANDER_INT'):
-        int_end = spur(sh, expander, '7', 8)
-        net_label(sh, 'EXPANDER_INT', int_end, 0)
+        int_end = spur(sh, expander, '16', 8)
+        net_label(sh, 'EXPANDER_INT', int_end, 180)
         wire(sh, int_end, (int_end[0], int_end[1] + 4))
         test_point(sh, 'EXPANDER_INT', (int_end[0], int_end[1] + 4), rot=180)
     else:
-        sh.nc(expander, '7')
+        sh.nc(expander, '16')
         kicadgen.retire_refs('TP', 1)
+    sh.nc(expander, '15')
+    # the guard fault is open drain: its pull-up stands above the top line
+    pin, net = STATUS_INPUTS[0]
+    tip = pin_cell(expander, pin)
+    wire(sh, tip, (tip[0] + 3, tip[1]), (tip[0] + 6, tip[1]))
+    net_label(sh, net, (tip[0] + 6, tip[1]), 0, is_global=True)
+    with kicadgen.pinned_refs('R', 714):
+        vres(sh, '100k', tip[0] + 3, tip[1] - 6)
+    rail_symbol(sh, '+3V3', (tip[0] + 3, tip[1] - 6))
+    for pin, net in STATUS_INPUTS[1:-1]:
+        net_label(sh, net, spur(sh, expander, pin, 6), 0, is_global=True)
+    for pin in STATUS_SPARE:
+        sh.nc(expander, pin)
+    # USB PD FAULT on the bottom line, pulled down so it reads low with the PD
+    # controller unpowered
+    pin, net = STATUS_INPUTS[-1]
+    tip = pin_cell(expander, pin)
+    wire(sh, tip, (tip[0] + 3, tip[1]), (tip[0] + 6, tip[1]))
+    net_label(sh, net, (tip[0] + 6, tip[1]), 0, is_global=True)
+    with kicadgen.pinned_refs('R', 712):
+        vres(sh, '100k', tip[0] + 3, tip[1])
+    drop_ground(sh, (tip[0] + 3, tip[1] + 6), 0)
     # the removed CS and RESET pull-ups, the bridge's other pull-ups and the
     # 74LVC1G125 keep their numbers free
     kicadgen.retire_refs('R', 5)
@@ -5169,7 +5234,8 @@ def build_io_switches(sh):
     sh.note(
         'Pull-up: TMUX7412F on +12 V joins the pin to 10k / +3V3 while PULLUP is high. Its '
         'source pins block in both directions and survive +-60 V, so a pin above 3.3 V '
-        'is not loaded while the switch is open. FF (fault flag) is not used.',
+        'is not loaded while the switch is open. FF goes low when a pin passes a supply by '
+        '0.7 V: read on the status expander.',
         20, 21,
     )
     with io_refs():
@@ -5220,7 +5286,14 @@ def build_io_switches(sh):
             wire(sh, rail, (rail[0], pin_cell(pull, '5')[1]))
             wire(sh, rail, (rail[0], rail[1] - 3))
             rail_symbol(sh, '+3V3', (rail[0], rail[1] - 3))
-            sh.nc(pull, '10')
+            # FF (open drain): 1k to +3V3 as the datasheet recommends, and out to
+            # the status expander
+            flag = spur(sh, pull, '10', 4)
+            with kicadgen.pinned_refs('R', 717):
+                hres(sh, '1k', flag[0] + 3, flag[1])
+            wire(sh, (flag[0] + 6, flag[1]), (rail[0], flag[1]), (rail[0], pin_cell(pull, '5')[1]))
+            wire(sh, flag, (flag[0], flag[1] + 4), (flag[0] + 10, flag[1] + 4))
+            io_label(sh, 'sw_flt', (flag[0] + 10, flag[1] + 4), 0)
             supply = pin_cell(pull, '11')
             wire(sh, supply, (supply[0], supply[1] - 4))
             rail_symbol(sh, '+12V', (supply[0], supply[1] - 4))

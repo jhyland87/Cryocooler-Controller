@@ -3365,7 +3365,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "77c5df6b-6c18-564a-961c-863f145bc1d6")
+		(uuid "fc9760d0-4707-556d-aa74-fd3007a6aecd")
 	)
 	(bus
 		(pts
@@ -3375,7 +3375,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "992cc434-4c78-5dab-aac9-70542cf1a066")
+		(uuid "5cfe95e7-ae4b-5dc6-8c10-5622b468c47f")
 	)
 	(bus_entry
 		(at 327.66 111.76)
@@ -3384,7 +3384,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "d7216e25-7d2c-5972-b243-c654e67f9e73")
+		(uuid "53e84c61-7755-5295-80d3-e21e8ca07a2c")
 	)
 	(bus_entry
 		(at 327.66 114.3)
@@ -3393,7 +3393,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "938ebb12-fad2-5cc2-a3b4-e0333720d9ef")
+		(uuid "08bd88e7-8888-58c7-8eb4-32101fe3009b")
 	)
 	(bus_entry
 		(at 327.66 116.84)
@@ -3402,7 +3402,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "295f85e1-e04c-57c8-b89d-c542179337f0")
+		(uuid "addcdc15-a4c0-54c9-ae18-852cb7cf6957")
 	)
 	(text "Isolated 5 V, ISOW7841 output (purple)"
 		(exclude_from_sim no)
@@ -3414,79 +3414,22 @@
 			)
 			(justify left top)
 		)
-		(uuid "0635fecf-cdea-506f-89a2-3504da18b33d")
+		(uuid "1d18102b-1a5a-579d-bf08-5a39f71c1842")
 	)
-	(text "ESP32-S3 DECOUPLING CAPACITORS"
+	(text "74HC154 DECOUPLING CAPACITOR"
 		(exclude_from_sim no)
-		(at 335.28 38.1 0)
+		(at 43.18 170.18 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "10471947-049a-52f5-b325-3b192e8164c3")
+		(uuid "337f395b-34f4-5ea8-b93a-aa7d21d84d90")
 	)
-	(text "USB-C PORT AND ESD PROTECTION"
+	(text "ESP32-S3-WROOM-2-N32R16V: 32 MB octal flash + 16 MB octal PSRAM (GPIO26-37 reserved by module)"
 		(exclude_from_sim no)
-		(at 342.9 68.58 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "21fc5a5a-e1c8-50b0-a2e4-bd83938ef610")
-	)
-	(text "Signals and grounds: default colour"
-		(exclude_from_sim no)
-		(at 30 50 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left top)
-		)
-		(uuid "2245c5e0-ac75-553e-a451-3450a3a4a166")
-	)
-	(text "RESET AND BOOT BUTTONS"
-		(exclude_from_sim no)
-		(at 195.58 71.12 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "2639ddbd-790e-58cf-8932-22d7ac7ed2b8")
-	)
-	(text "+15 V and +16.5 V analog rails (dark red)"
-		(exclude_from_sim no)
-		(at 30 41 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 130 0 0 1)
-			)
-			(justify left top)
-		)
-		(uuid "31010ad5-5e6b-57df-ba94-7aa3a3c21036")
-	)
-	(text "-15 V and -16.5 V analog rails (blue)"
-		(exclude_from_sim no)
-		(at 30 44 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 0 60 200 1)
-			)
-			(justify left top)
-		)
-		(uuid "3758bfaa-1449-51f9-b77e-3fb14dcc72b0")
-	)
-	(text "GPIO47 is 1.8 V on N32R16V."
-		(exclude_from_sim no)
-		(at 129.54 96.52 0)
+		(at 30 15 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -3494,28 +3437,6 @@
 			(justify left top)
 		)
 		(uuid "3758f839-e8fa-59c8-b596-384bf3115a16")
-	)
-	(text "GPIO map follows include/config/pin_config.h"
-		(exclude_from_sim no)
-		(at 30 21 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "395eb8a7-f204-59b1-805b-fb44af998043")
-	)
-	(text "GPIO3 pull-up and GPIO45 pull-down are strap defaults. 74HC154 exposed pad: floating (datasheet)."
-		(exclude_from_sim no)
-		(at 25.4 73.66 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "3d1756ab-2cf8-5eef-bcae-d848fe297e9d")
 	)
 	(text "3.3 V rails (orange)"
 		(exclude_from_sim no)
@@ -3527,63 +3448,29 @@
 			)
 			(justify left top)
 		)
-		(uuid "51173ef0-1d5b-5176-a9e6-5f942bf507ec")
+		(uuid "397c3c00-bd88-5d0f-bece-14b7a78c2830")
 	)
-	(text "SPI CHIP SELECT DECODER"
+	(text "RESET AND BOOT BUTTONS"
 		(exclude_from_sim no)
-		(at 25.4 63.5 0)
+		(at 195.58 71.12 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "550887ed-109e-5c5b-bada-ceeb868443b2")
+		(uuid "3ea2d846-6be3-5dcb-a97e-53a8e99efcbc")
 	)
-	(text "ESP32-S3-WROOM-2-N32R16V: 32 MB octal flash + 16 MB octal PSRAM (GPIO26-37 reserved by module)"
+	(text "Signals and grounds: default colour"
 		(exclude_from_sim no)
-		(at 30 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "578dde55-d115-5057-99c2-74cc50c809e2")
-	)
-	(text "ADDRESS BIT D BUFFER"
-		(exclude_from_sim no)
-		(at 129.54 91.44 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "636de0e9-956e-56e2-bc4d-cf050ff0ba40")
-	)
-	(text "74LV1T34GX: VIH 1.37 V at 3.3 V."
-		(exclude_from_sim no)
-		(at 129.54 101.6 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "76ced0c3-132a-5679-bd7c-49a9f3c3dc58")
-	)
-	(text "5 V rails and USB 5 V (red)"
-		(exclude_from_sim no)
-		(at 30 35 0)
+		(at 30 50 0)
 		(effects
 			(font
 				(size 1.5 1.5)
-				(color 200 0 0 1)
 			)
 			(justify left top)
 		)
-		(uuid "89d4972d-4094-5ae1-8f0a-8c8667fc0733")
+		(uuid "57f60d95-0df1-50fe-baaf-279ca794c395")
 	)
 	(text "12 V input and USB VBUS / PD (yellow)"
 		(exclude_from_sim no)
@@ -3595,29 +3482,74 @@
 			)
 			(justify left top)
 		)
-		(uuid "8bfbac89-9d82-5084-aed6-76712292e42c")
+		(uuid "5ec4d459-08a6-5cc4-8b92-542a8179db97")
 	)
-	(text "POWER WIRE COLOURS (ATX SUPPLY CODE)"
+	(text "GPIO map follows include/config/pin_config.h"
 		(exclude_from_sim no)
-		(at 30 28 0)
+		(at 30 21 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "8bfd33dc-507f-5bfe-8455-4fffa0f88c6b")
+		(uuid "76ced0c3-132a-5679-bd7c-49a9f3c3dc58")
 	)
-	(text "One output low at a time. E0 pull-up: all outputs high at reset."
+	(text "SPI CHIP SELECT DECODER"
 		(exclude_from_sim no)
-		(at 25.4 68.58 0)
+		(at 25.4 63.5 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "8eaac778-a34a-5e59-a969-860dc42f38cd")
+		(uuid "82a8ca24-7e10-50ad-b599-76eff7375390")
+	)
+	(text "ESP32-S3 DECOUPLING CAPACITORS"
+		(exclude_from_sim no)
+		(at 335.28 38.1 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "85f2b514-f371-58e0-bc9a-85bb76aeb3a5")
+	)
+	(text "5 V rails and USB 5 V (red)"
+		(exclude_from_sim no)
+		(at 30 35 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 200 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "89bccb38-36dd-50de-82fd-e5d1c1518de5")
+	)
+	(text "ADDRESS BIT D BUFFER"
+		(exclude_from_sim no)
+		(at 129.54 91.44 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "8c1de76d-3607-596c-b020-2c646f733d32")
+	)
+	(text "USB-C PORT AND ESD PROTECTION"
+		(exclude_from_sim no)
+		(at 342.9 68.58 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "91ec3ee9-580b-5ddc-bef3-57d6d5e32b0b")
 	)
 	(text "74LV1T34GX DECOUPLING CAPACITOR"
 		(exclude_from_sim no)
@@ -3628,176 +3560,244 @@
 			)
 			(justify left top)
 		)
-		(uuid "a944bbd4-cdfc-5343-bdcd-e77845edafae")
+		(uuid "a8d4e277-e041-57e9-a89b-c8db4caff739")
 	)
-	(text "74HC154 DECOUPLING CAPACITOR"
+	(text "POWER WIRE COLOURS (ATX SUPPLY CODE)"
 		(exclude_from_sim no)
-		(at 43.18 170.18 0)
+		(at 30 28 0)
 		(effects
 			(font
 				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "ac65dc62-ab8d-5255-a497-117dd152e984")
+		(uuid "a944bbd4-cdfc-5343-bdcd-e77845edafae")
 	)
-	(junction
-		(at 109.22 287.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "077bc0d9-aa9b-5fd6-97b3-5737345ac51f")
+	(text "+15 V and +16.5 V analog rails (dark red)"
+		(exclude_from_sim no)
+		(at 30 41 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 130 0 0 1)
+			)
+			(justify left top)
+		)
+		(uuid "afd4e9f5-bbd6-597d-9fe9-52c4313dc22f")
 	)
-	(junction
-		(at 342.9 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0e06b543-157e-5deb-98f3-329cbced834b")
+	(text "74LV1T34GX: VIH 1.37 V at 3.3 V."
+		(exclude_from_sim no)
+		(at 129.54 101.6 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "c1eddb06-a774-556f-b633-c636758e7fcb")
 	)
-	(junction
-		(at 111.76 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "13ecd161-90e7-51e0-bb19-8b3fab8a8504")
+	(text "-15 V and -16.5 V analog rails (blue)"
+		(exclude_from_sim no)
+		(at 30 44 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 0 60 200 1)
+			)
+			(justify left top)
+		)
+		(uuid "ca97a97d-6322-5e30-9f89-8179c474eb9e")
 	)
-	(junction
-		(at 111.76 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "22149585-14bc-507f-bb25-08a36d025eba")
+	(text "GPIO3 pull-up and GPIO45 pull-down are strap defaults. 74HC154 exposed pad: floating (datasheet)."
+		(exclude_from_sim no)
+		(at 25.4 73.66 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "caf545a8-0a08-5380-85b0-c09d2b313f72")
 	)
-	(junction
-		(at 182.88 287.02)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2577b83c-9933-51ba-ac8d-e0616418fe99")
+	(text "One output low at a time. E0 pull-up: all outputs high at reset."
+		(exclude_from_sim no)
+		(at 25.4 68.58 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "d35c908e-1d52-5581-8199-53958174fad9")
 	)
-	(junction
-		(at 342.9 48.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2f498772-d961-544c-b468-1222b6718b02")
-	)
-	(junction
-		(at 187.96 236.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5f2da1ca-5371-59f9-9603-8f969b99409c")
-	)
-	(junction
-		(at 223.52 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "75e4c0ac-7ac6-5553-874d-1571e20a7038")
-	)
-	(junction
-		(at 91.44 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7e25e7a0-a99a-523d-9081-a7e0e2d80812")
-	)
-	(junction
-		(at 378.46 104.14)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "899274b4-59b0-52e9-a834-300279dad529")
-	)
-	(junction
-		(at 200.66 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a0d518cb-705e-528f-97e8-82a8d95ae46d")
-	)
-	(junction
-		(at 210.82 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a127c119-0665-55bf-ba6f-272fbfbf0d15")
-	)
-	(junction
-		(at 365.76 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a927e7ad-41d2-5625-8672-6ae5a3c9acf2")
+	(text "GPIO47 is 1.8 V on N32R16V."
+		(exclude_from_sim no)
+		(at 129.54 96.52 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "ef4ac7cb-24ab-5127-a6bf-113404924cea")
 	)
 	(junction
 		(at 378.46 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ab3bf1c6-c9c2-5253-a762-989f91db98ba")
-	)
-	(junction
-		(at 269.24 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b08185c2-79e2-5162-8149-cdd81d8916ee")
-	)
-	(junction
-		(at 182.88 137.16)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b8b76bb4-43a9-5ae2-b8a7-7b81aa60f7ce")
-	)
-	(junction
-		(at 215.9 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cb90e905-5774-5daa-98ee-044b9ca8f2d9")
+		(uuid "0000f8be-8edd-53c7-9dd2-baf41b57f68d")
 	)
 	(junction
 		(at 220.98 88.9)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d332ae00-7ab8-5b77-9134-7c24612922af")
+		(uuid "077bc0d9-aa9b-5fd6-97b3-5737345ac51f")
+	)
+	(junction
+		(at 223.52 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09e012cc-551d-534c-b49e-663a4ad0a10f")
+	)
+	(junction
+		(at 378.46 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1db4f824-01c6-53e3-9ae6-9739a6303af3")
+	)
+	(junction
+		(at 269.24 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2577b83c-9933-51ba-ac8d-e0616418fe99")
 	)
 	(junction
 		(at 210.82 109.22)
 		(diameter 0)
 		(color 0 0 0 0)
+		(uuid "5f2da1ca-5371-59f9-9603-8f969b99409c")
+	)
+	(junction
+		(at 342.9 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "75e4c0ac-7ac6-5553-874d-1571e20a7038")
+	)
+	(junction
+		(at 111.76 104.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7e25e7a0-a99a-523d-9081-a7e0e2d80812")
+	)
+	(junction
+		(at 111.76 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "899274b4-59b0-52e9-a834-300279dad529")
+	)
+	(junction
+		(at 182.88 287.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a6689618-ea2f-5b90-9793-f0d43dcfdecf")
+	)
+	(junction
+		(at 342.9 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a927e7ad-41d2-5625-8672-6ae5a3c9acf2")
+	)
+	(junction
+		(at 200.66 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab3bf1c6-c9c2-5253-a762-989f91db98ba")
+	)
+	(junction
+		(at 182.88 137.16)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b2e4c738-e301-5587-bf84-a6977a419281")
+	)
+	(junction
+		(at 210.82 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b8b76bb4-43a9-5ae2-b8a7-7b81aa60f7ce")
+	)
+	(junction
+		(at 109.22 287.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb8663de-de8b-516f-b9a0-700a6b6cb861")
+	)
+	(junction
+		(at 187.96 236.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d254486a-5c67-5c2a-b0b5-6234c6c7362f")
+	)
+	(junction
+		(at 365.76 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "da8d957a-0964-552d-98cc-1833052f677a")
+	)
+	(junction
+		(at 91.44 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e046a60b-9daa-5ba8-b586-b9ffff0ed531")
+	)
+	(junction
+		(at 215.9 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
 		(uuid "f3a41885-21c2-5b43-9220-bbb2035c1423")
 	)
 	(no_connect
-		(at 55.88 147.32)
-		(uuid "0000f8be-8edd-53c7-9dd2-baf41b57f68d")
-	)
-	(no_connect
-		(at 297.18 162.56)
-		(uuid "09e012cc-551d-534c-b49e-663a4ad0a10f")
-	)
-	(no_connect
-		(at 383.54 121.92)
-		(uuid "1db4f824-01c6-53e3-9ae6-9739a6303af3")
-	)
-	(no_connect
 		(at 383.54 119.38)
-		(uuid "a6689618-ea2f-5b90-9793-f0d43dcfdecf")
+		(uuid "295f85e1-e04c-57c8-b89d-c542179337f0")
 	)
 	(no_connect
 		(at 73.66 160.02)
-		(uuid "ae779ac0-c641-5883-b57c-404833b9dc95")
-	)
-	(no_connect
-		(at 297.18 170.18)
-		(uuid "b2e4c738-e301-5587-bf84-a6977a419281")
-	)
-	(no_connect
-		(at 297.18 172.72)
-		(uuid "cb8663de-de8b-516f-b9a0-700a6b6cb861")
-	)
-	(no_connect
-		(at 55.88 149.86)
-		(uuid "d254486a-5c67-5c2a-b0b5-6234c6c7362f")
+		(uuid "40f01446-8c5c-55fc-b7bc-455ba973edf4")
 	)
 	(no_connect
 		(at 297.18 165.1)
-		(uuid "da8d957a-0964-552d-98cc-1833052f677a")
+		(uuid "77c5df6b-6c18-564a-961c-863f145bc1d6")
+	)
+	(no_connect
+		(at 55.88 147.32)
+		(uuid "86f965b0-af64-597b-bb6b-5ce5adf17bd0")
+	)
+	(no_connect
+		(at 297.18 172.72)
+		(uuid "938ebb12-fad2-5cc2-a3b4-e0333720d9ef")
+	)
+	(no_connect
+		(at 55.88 149.86)
+		(uuid "959da04f-0859-59cf-b302-6b225338fa2f")
 	)
 	(no_connect
 		(at 297.18 167.64)
-		(uuid "e046a60b-9daa-5ba8-b586-b9ffff0ed531")
+		(uuid "992cc434-4c78-5dab-aac9-70542cf1a066")
+	)
+	(no_connect
+		(at 297.18 162.56)
+		(uuid "ae779ac0-c641-5883-b57c-404833b9dc95")
+	)
+	(no_connect
+		(at 383.54 121.92)
+		(uuid "d53c6591-9176-5696-a863-e9b6d1ad65fd")
+	)
+	(no_connect
+		(at 297.18 170.18)
+		(uuid "d7216e25-7d2c-5972-b243-c654e67f9e73")
 	)
 	(wire
 		(pts
-			(xy 181.61 337.82) (xy 193.04 337.82)
+			(xy 101.6 330.2) (xy 119.38 330.2)
 		)
 		(stroke
 			(width 0)
@@ -3827,7 +3827,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 238.76) (xy 259.08 246.38)
+			(xy 182.88 137.16) (xy 182.88 139.7)
 		)
 		(stroke
 			(width 0)
@@ -3847,7 +3847,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 327.66) (xy 193.04 327.66)
+			(xy 170.18 325.12) (xy 193.04 325.12)
 		)
 		(stroke
 			(width 0)
@@ -3877,13 +3877,23 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 264.16) (xy 182.88 314.96)
+			(xy 381 81.28) (xy 381 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "0ce9b360-b74d-52db-8508-785b069f13d2")
+	)
+	(wire
+		(pts
+			(xy 250.19 170.18) (xy 250.19 233.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e06b543-157e-5deb-98f3-329cbced834b")
 	)
 	(wire
 		(pts
@@ -3897,7 +3907,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 317.5) (xy 119.38 317.5)
+			(xy 31.75 317.5) (xy 45.72 317.5)
 		)
 		(stroke
 			(width 0)
@@ -3907,7 +3917,7 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 345.44) (xy 45.72 345.44)
+			(xy 327.66 317.5) (xy 340.36 317.5)
 		)
 		(stroke
 			(width 0)
@@ -3924,6 +3934,16 @@
 			(type default)
 		)
 		(uuid "124a9c1a-d14d-57f8-8ce4-a9f89c268c68")
+	)
+	(wire
+		(pts
+			(xy 187.96 236.22) (xy 187.96 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13ecd161-90e7-51e0-bb19-8b3fab8a8504")
 	)
 	(wire
 		(pts
@@ -3947,7 +3967,7 @@
 	)
 	(wire
 		(pts
-			(xy 406.4 129.54) (xy 406.4 132.08)
+			(xy 269.24 85.09) (xy 269.24 88.9)
 		)
 		(stroke
 			(width 0)
@@ -3977,7 +3997,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 236.22) (xy 193.04 236.22)
+			(xy 102.87 236.22) (xy 119.38 236.22)
 		)
 		(stroke
 			(width 0)
@@ -3997,7 +4017,7 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 231.14) (xy 340.36 231.14)
+			(xy 243.84 320.04) (xy 266.7 320.04)
 		)
 		(stroke
 			(width 0)
@@ -4007,7 +4027,7 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 91.44) (xy 284.48 99.06)
+			(xy 259.08 238.76) (xy 266.7 238.76)
 		)
 		(stroke
 			(width 0)
@@ -4017,7 +4037,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 287.02) (xy 119.38 287.02)
+			(xy 181.61 337.82) (xy 193.04 337.82)
 		)
 		(stroke
 			(width 0)
@@ -4027,7 +4047,7 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 88.9) (xy 269.24 104.14)
+			(xy 400.05 241.3) (xy 414.02 241.3)
 		)
 		(stroke
 			(width 0)
@@ -4047,7 +4067,7 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 335.28) (xy 193.04 335.28)
+			(xy 254 327.66) (xy 266.7 327.66)
 		)
 		(stroke
 			(width 0)
@@ -4057,7 +4077,17 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 320.04) (xy 193.04 320.04)
+			(xy 109.22 261.62) (xy 109.22 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22149585-14bc-507f-bb25-08a36d025eba")
+	)
+	(wire
+		(pts
+			(xy 181.61 335.28) (xy 193.04 335.28)
 		)
 		(stroke
 			(width 0)
@@ -4067,7 +4097,7 @@
 	)
 	(wire
 		(pts
-			(xy 104.14 289.56) (xy 104.14 317.5)
+			(xy 68.58 160.02) (xy 68.58 162.56)
 		)
 		(stroke
 			(width 0)
@@ -4087,7 +4117,7 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 180.34) (xy 284.48 182.88)
+			(xy 325.12 238.76) (xy 340.36 238.76)
 		)
 		(stroke
 			(width 0)
@@ -4117,7 +4147,7 @@
 	)
 	(wire
 		(pts
-			(xy 381 81.28) (xy 381 91.44)
+			(xy 284.48 91.44) (xy 284.48 99.06)
 		)
 		(stroke
 			(width 0)
@@ -4147,6 +4177,16 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 111.76) (xy 101.6 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f498772-d961-544c-b468-1222b6718b02")
+	)
+	(wire
+		(pts
 			(xy 335.28 48.26) (xy 342.9 48.26)
 		)
 		(stroke
@@ -4157,7 +4197,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 88.9) (xy 71.12 93.98)
+			(xy 269.24 88.9) (xy 269.24 104.14)
 		)
 		(stroke
 			(width 0)
@@ -4187,7 +4227,7 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 170.18) (xy 250.19 233.68)
+			(xy 406.4 129.54) (xy 406.4 132.08)
 		)
 		(stroke
 			(width 0)
@@ -4197,7 +4237,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 287.02) (xy 340.36 287.02)
+			(xy 170.18 322.58) (xy 193.04 322.58)
 		)
 		(stroke
 			(width 0)
@@ -4247,7 +4287,7 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 116.84) (xy 347.98 121.92)
+			(xy 187.96 246.38) (xy 259.08 246.38)
 		)
 		(stroke
 			(width 0)
@@ -4277,7 +4317,7 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 238.76) (xy 325.12 259.08)
+			(xy 177.8 134.62) (xy 177.8 137.16)
 		)
 		(stroke
 			(width 0)
@@ -4287,7 +4327,7 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 93.98) (xy 347.98 96.52)
+			(xy 243.84 314.96) (xy 266.7 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4297,7 +4337,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 320.04) (xy 340.36 320.04)
+			(xy 170.18 287.02) (xy 182.88 287.02)
 		)
 		(stroke
 			(width 0)
@@ -4317,7 +4357,7 @@
 	)
 	(wire
 		(pts
-			(xy 378.46 109.22) (xy 378.46 111.76)
+			(xy 109.22 314.96) (xy 119.38 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4357,7 +4397,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 261.62) (xy 109.22 314.96)
+			(xy 71.12 88.9) (xy 71.12 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4367,7 +4407,7 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 238.76) (xy 340.36 238.76)
+			(xy 317.5 259.08) (xy 325.12 259.08)
 		)
 		(stroke
 			(width 0)
@@ -4377,7 +4417,7 @@
 	)
 	(wire
 		(pts
-			(xy 327.66 317.5) (xy 340.36 317.5)
+			(xy 243.84 317.5) (xy 266.7 317.5)
 		)
 		(stroke
 			(width 0)
@@ -4407,7 +4447,7 @@
 	)
 	(wire
 		(pts
-			(xy 368.3 106.68) (xy 368.3 109.22)
+			(xy 170.18 314.96) (xy 182.88 314.96)
 		)
 		(stroke
 			(width 0)
@@ -4447,7 +4487,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 332.74) (xy 193.04 332.74)
+			(xy 179.07 327.66) (xy 193.04 327.66)
 		)
 		(stroke
 			(width 0)
@@ -4457,7 +4497,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 259.08) (xy 119.38 259.08)
+			(xy 327.66 287.02) (xy 340.36 287.02)
 		)
 		(stroke
 			(width 0)
@@ -4467,7 +4507,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 314.96) (xy 182.88 314.96)
+			(xy 391.16 297.18) (xy 408.94 297.18)
 		)
 		(stroke
 			(width 0)
@@ -4477,7 +4517,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 160.02) (xy 68.58 162.56)
+			(xy 378.46 104.14) (xy 378.46 106.68)
 		)
 		(stroke
 			(width 0)
@@ -4507,7 +4547,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 325.12) (xy 119.38 325.12)
+			(xy 401.32 236.22) (xy 414.02 236.22)
 		)
 		(stroke
 			(width 0)
@@ -4527,7 +4567,7 @@
 	)
 	(wire
 		(pts
-			(xy 378.46 104.14) (xy 378.46 106.68)
+			(xy 402.59 243.84) (xy 414.02 243.84)
 		)
 		(stroke
 			(width 0)
@@ -4557,7 +4597,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 137.16) (xy 182.88 139.7)
+			(xy 347.98 116.84) (xy 347.98 121.92)
 		)
 		(stroke
 			(width 0)
@@ -4567,7 +4607,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 292.1) (xy 100.33 320.04)
+			(xy 180.34 114.3) (xy 180.34 119.38)
 		)
 		(stroke
 			(width 0)
@@ -4577,7 +4617,7 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 259.08) (xy 325.12 259.08)
+			(xy 464.82 287.02) (xy 482.6 287.02)
 		)
 		(stroke
 			(width 0)
@@ -4607,7 +4647,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 236.22) (xy 187.96 246.38)
+			(xy 182.88 134.62) (xy 182.88 137.16)
 		)
 		(stroke
 			(width 0)
@@ -4627,7 +4667,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 320.04) (xy 266.7 320.04)
+			(xy 109.22 287.02) (xy 119.38 287.02)
 		)
 		(stroke
 			(width 0)
@@ -4637,7 +4677,7 @@
 	)
 	(wire
 		(pts
-			(xy 328.93 292.1) (xy 340.36 292.1)
+			(xy 100.33 320.04) (xy 119.38 320.04)
 		)
 		(stroke
 			(width 0)
@@ -4657,7 +4697,7 @@
 	)
 	(wire
 		(pts
-			(xy 398.78 129.54) (xy 398.78 132.08)
+			(xy 284.48 180.34) (xy 284.48 182.88)
 		)
 		(stroke
 			(width 0)
@@ -4667,7 +4707,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 325.12) (xy 266.7 325.12)
+			(xy 102.87 325.12) (xy 119.38 325.12)
 		)
 		(stroke
 			(width 0)
@@ -4727,7 +4767,7 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 236.22) (xy 119.38 236.22)
+			(xy 35.56 345.44) (xy 45.72 345.44)
 		)
 		(stroke
 			(width 0)
@@ -4737,7 +4777,7 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 134.62) (xy 182.88 137.16)
+			(xy 347.98 93.98) (xy 347.98 96.52)
 		)
 		(stroke
 			(width 0)
@@ -4817,7 +4857,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 114.3) (xy 180.34 119.38)
+			(xy 378.46 109.22) (xy 378.46 111.76)
 		)
 		(stroke
 			(width 0)
@@ -4827,7 +4867,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 322.58) (xy 119.38 322.58)
+			(xy 179.07 330.2) (xy 193.04 330.2)
 		)
 		(stroke
 			(width 0)
@@ -4897,13 +4937,33 @@
 	)
 	(wire
 		(pts
-			(xy 31.75 317.5) (xy 45.72 317.5)
+			(xy 464.82 289.56) (xy 474.98 289.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "9fd546f1-ed47-5449-9168-39bc675490e8")
+	)
+	(wire
+		(pts
+			(xy 259.08 238.76) (xy 259.08 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0d518cb-705e-528f-97e8-82a8d95ae46d")
+	)
+	(wire
+		(pts
+			(xy 104.14 289.56) (xy 104.14 317.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a127c119-0665-55bf-ba6f-272fbfbf0d15")
 	)
 	(wire
 		(pts
@@ -4917,7 +4977,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 246.38) (xy 259.08 246.38)
+			(xy 402.59 231.14) (xy 414.02 231.14)
 		)
 		(stroke
 			(width 0)
@@ -4947,6 +5007,16 @@
 	)
 	(wire
 		(pts
+			(xy 325.12 238.76) (xy 325.12 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b08185c2-79e2-5162-8149-cdd81d8916ee")
+	)
+	(wire
+		(pts
 			(xy 190.5 124.46) (xy 215.9 124.46)
 		)
 		(stroke
@@ -4957,7 +5027,7 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 231.14) (xy 414.02 231.14)
+			(xy 327.66 320.04) (xy 340.36 320.04)
 		)
 		(stroke
 			(width 0)
@@ -4977,7 +5047,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 287.02) (xy 182.88 287.02)
+			(xy 96.52 322.58) (xy 119.38 322.58)
 		)
 		(stroke
 			(width 0)
@@ -5027,7 +5097,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 322.58) (xy 193.04 322.58)
+			(xy 101.6 332.74) (xy 119.38 332.74)
 		)
 		(stroke
 			(width 0)
@@ -5057,7 +5127,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 314.96) (xy 266.7 314.96)
+			(xy 330.2 231.14) (xy 340.36 231.14)
 		)
 		(stroke
 			(width 0)
@@ -5067,7 +5137,7 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 320.04) (xy 119.38 320.04)
+			(xy 109.22 335.28) (xy 119.38 335.28)
 		)
 		(stroke
 			(width 0)
@@ -5167,7 +5237,7 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 330.2) (xy 193.04 330.2)
+			(xy 106.68 327.66) (xy 119.38 327.66)
 		)
 		(stroke
 			(width 0)
@@ -5177,7 +5247,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 292.1) (xy 100.33 292.1)
+			(xy 254 322.58) (xy 266.7 322.58)
 		)
 		(stroke
 			(width 0)
@@ -5187,7 +5257,17 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 111.76) (xy 101.6 124.46)
+			(xy 182.88 264.16) (xy 182.88 314.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb90e905-5774-5daa-98ee-044b9ca8f2d9")
+	)
+	(wire
+		(pts
+			(xy 398.78 129.54) (xy 398.78 132.08)
 		)
 		(stroke
 			(width 0)
@@ -5217,7 +5297,7 @@
 	)
 	(wire
 		(pts
-			(xy 177.8 134.62) (xy 177.8 137.16)
+			(xy 368.3 106.68) (xy 368.3 109.22)
 		)
 		(stroke
 			(width 0)
@@ -5237,13 +5317,23 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 85.09) (xy 269.24 88.9)
+			(xy 400.05 238.76) (xy 414.02 238.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d2b235fa-8150-5df3-b2f8-5cee2d619f09")
+	)
+	(wire
+		(pts
+			(xy 100.33 292.1) (xy 100.33 320.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d332ae00-7ab8-5b77-9134-7c24612922af")
 	)
 	(wire
 		(pts
@@ -5257,7 +5347,7 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 241.3) (xy 414.02 241.3)
+			(xy 328.93 292.1) (xy 340.36 292.1)
 		)
 		(stroke
 			(width 0)
@@ -5277,7 +5367,7 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 314.96) (xy 119.38 314.96)
+			(xy 391.16 294.64) (xy 403.86 294.64)
 		)
 		(stroke
 			(width 0)
@@ -5297,7 +5387,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 317.5) (xy 266.7 317.5)
+			(xy 104.14 317.5) (xy 119.38 317.5)
 		)
 		(stroke
 			(width 0)
@@ -5317,7 +5407,7 @@
 	)
 	(wire
 		(pts
-			(xy 391.16 292.1) (xy 414.02 292.1)
+			(xy 170.18 320.04) (xy 193.04 320.04)
 		)
 		(stroke
 			(width 0)
@@ -5327,7 +5417,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 327.66) (xy 266.7 327.66)
+			(xy 254 325.12) (xy 266.7 325.12)
 		)
 		(stroke
 			(width 0)
@@ -5367,7 +5457,7 @@
 	)
 	(wire
 		(pts
-			(xy 254 322.58) (xy 266.7 322.58)
+			(xy 179.07 332.74) (xy 193.04 332.74)
 		)
 		(stroke
 			(width 0)
@@ -5417,7 +5507,7 @@
 	)
 	(wire
 		(pts
-			(xy 400.05 238.76) (xy 414.02 238.76)
+			(xy 96.52 292.1) (xy 100.33 292.1)
 		)
 		(stroke
 			(width 0)
@@ -5427,7 +5517,7 @@
 	)
 	(wire
 		(pts
-			(xy 401.32 236.22) (xy 414.02 236.22)
+			(xy 330.2 236.22) (xy 340.36 236.22)
 		)
 		(stroke
 			(width 0)
@@ -5497,7 +5587,7 @@
 	)
 	(wire
 		(pts
-			(xy 402.59 243.84) (xy 414.02 243.84)
+			(xy 391.16 292.1) (xy 414.02 292.1)
 		)
 		(stroke
 			(width 0)
@@ -5517,7 +5607,7 @@
 	)
 	(wire
 		(pts
-			(xy 256.54 236.22) (xy 266.7 236.22)
+			(xy 170.18 236.22) (xy 193.04 236.22)
 		)
 		(stroke
 			(width 0)
@@ -5557,7 +5647,7 @@
 	)
 	(wire
 		(pts
-			(xy 259.08 238.76) (xy 266.7 238.76)
+			(xy 109.22 259.08) (xy 119.38 259.08)
 		)
 		(stroke
 			(width 0)
@@ -5567,7 +5657,7 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 236.22) (xy 340.36 236.22)
+			(xy 256.54 236.22) (xy 266.7 236.22)
 		)
 		(stroke
 			(width 0)
@@ -5575,83 +5665,17 @@
 		)
 		(uuid "fe24ebf7-28ea-5104-8294-baf434011706")
 	)
-	(label "~{AD5453_SYNC}"
-		(at 102.87 236.22 0)
+	(label "AMP_REM_EN"
+		(at 251.46 233.68 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
 		(uuid "0168a81e-8f55-55e7-ad09-60c0362d12df")
-		(property "Description" "Chip select (SYNC, active low) for the AD5453 amplitude DAC, decoder Y1"
-			(at 102.87 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "USB_5V"
-		(at 351.79 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "05b93353-c780-597e-b570-320c9981bec0")
-		(property "Description" "Guarded USB 5 V from U126: feeds +5V_OR through U28 when +5V is absent, and the ESD clamp U2"
-			(at 351.79 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CS_ADDR_D"
-		(at 87.63 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "07695705-36a0-5de2-93fa-96ea95ef96b4")
-		(property "Description" "Chip-select decoder address bit D at 3.3 V, after the buffer U51"
-			(at 87.63 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{PWR_KILL}"
-		(at 255.27 162.56 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "08bd88e7-8888-58c7-8eb4-32101fe3009b")
-		(property "Description" "GPIO10 to LTC2954 KILL#: driven low to cut the board power"
-			(at 255.27 162.56 0)
+		(property "Description" "GPIO6: high turns the amplifier REM (remote on) line on"
+			(at 251.46 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5671,7 +5695,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0d82df3d-542a-5faf-8fed-db1c91692fa5")
+		(uuid "05b93353-c780-597e-b570-320c9981bec0")
 		(property "Description" "GPIO11 to the AUX header J40 pin 3 and the Qwiic header (SDA) through 100 R: UART, I2C SDA, 1-Wire, touch (T11) or GPIO"
 			(at 313.69 157.48 0)
 			(hide yes)
@@ -5685,17 +5709,83 @@
 			)
 		)
 	)
-	(label "~{AD9833_FSYNC}"
-		(at 101.6 233.68 0)
+	(label "~{IO_ADC_DRDY}"
+		(at 171.45 322.58 0)
 		(effects
 			(font
 				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "0635fecf-cdea-506f-89a2-3504da18b33d")
+		(property "Description" "ADS124S08 data ready, active low, read on status expander GPA6"
+			(at 171.45 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IMU_CS}"
+		(at 43.18 129.54 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "07695705-36a0-5de2-93fa-96ea95ef96b4")
+		(property "Description" "Chip select (active low) for the LSM6DSOX IMU on the cable, decoder Y7"
+			(at 43.18 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "FAN_TACH"
+		(at 313.69 127 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "0d82df3d-542a-5faf-8fed-db1c91692fa5")
+		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
+			(at 313.69 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "CS_ADDR_D"
+		(at 87.63 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
 		(uuid "0e8a520c-6e97-5e45-9a65-9facdf395cbb")
-		(property "Description" "Chip select (FSYNC, active low) for the AD9837 DDS, decoder Y0"
-			(at 101.6 233.68 0)
+		(property "Description" "Chip-select decoder address bit D at 3.3 V, after the buffer U51"
+			(at 87.63 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5707,523 +5797,17 @@
 			)
 		)
 	)
-	(label "ESP_EN"
-		(at 330.2 231.14 0)
+	(label "~{EXP_CS_B}"
+		(at 254 327.66 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
 		(uuid "0f505e46-2482-5681-a82c-b85a9bae4b2b")
-		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
-			(at 330.2 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "NTC_ADC"
-		(at 312.42 134.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0f9c4a11-3d4e-5f0e-b080-c05093200d71")
-		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
-			(at 312.42 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "PG_15V"
-		(at 109.22 259.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "138c55dd-0de9-52cf-a708-4fcba250e616")
-		(property "Description" "Both +-15 V rails good (AND of PGP_15V and PGN_15V), active high: gates the amplifier REM switch"
-			(at 109.22 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AUX_IO13"
-		(at 327.66 320.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "14b4f974-1491-5025-8bcc-9070f2795c59")
-		(property "Description" "GPIO13 to the AUX header J40 pin 4 and the Qwiic header (SCL) through 100 R: UART, I2C SCL, 1-Wire, touch (T13) or GPIO"
-			(at 327.66 320.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PG_15V"
-		(at 256.54 236.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1902b1fb-f365-53f3-9b56-edf9809159ec")
-		(property "Description" "Both +-15 V rails good (AND of PGP_15V and PGN_15V), active high: gates the amplifier REM switch"
-			(at 256.54 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AUX_IO5"
-		(at 312.42 152.4 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1b5f1aa4-d7cc-5745-9720-e0223d97b8ed")
-		(property "Description" "GPIO5: PWM gate and pulse input of universal I/O channel 1, MCU side of the two 1 k resistors"
-			(at 312.42 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "USB_CC2"
-		(at 370.84 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1b95c419-a169-5fe3-91c5-97bc5f64efe8")
-		(property "Description" "USB-C CC2 from J1 to the PD controller U125"
-			(at 370.84 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "COMP_RELAY_EN"
-		(at 320.04 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1ba84558-8fe2-5f1b-a142-ecc28f2510f5")
-		(property "Description" "GPIO16: high switches the compressor relay on"
-			(at 320.04 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "SIG_SINE"
-		(at 173.99 236.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1ddb72a3-082f-56df-8b33-c4dab89a54c1")
-		(property "Description" "Sine drive signal out to the amplifier input jack J9, amplitude set by the AD5453"
-			(at 173.99 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "USB_VBUS"
-		(at 360.68 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "253cb58a-bada-5d83-83a0-576931510e34")
-		(property "Description" "USB-C VBUS straight from the connector: 5 V from a host, 12 V after a PD contract"
-			(at 360.68 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "CAN_RX"
-		(at 330.2 236.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2a4082be-d560-5bad-98d4-0697ceed6852")
-		(property "Description" "CAN receive data from the transceiver U52 to the ESP32 (GPIO12)"
-			(at 330.2 236.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{ESP_BOOT}"
-		(at 195.58 109.22 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d0a9a05-35ff-52df-89e5-043058f78c68")
-		(property "Description" "ESP32 GPIO0 boot strap: held low at reset for USB download mode"
-			(at 195.58 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "CS_ADDR_B"
-		(at 102.87 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2d3297be-bf36-5833-822c-adbb3117938b")
-		(property "Description" "Chip-select decoder address bit B (GPIO44)"
-			(at 102.87 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "AUX_IO11"
-		(at 327.66 317.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2edd5d83-895e-5bef-ae0c-3682f8f12664")
-		(property "Description" "GPIO11 to the AUX header J40 pin 3 and the Qwiic header (SDA) through 100 R: UART, I2C SDA, 1-Wire, touch (T11) or GPIO"
-			(at 327.66 317.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AMP_REM_EN"
-		(at 251.46 233.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2efa414c-4f1c-566c-ae88-42f13b56bee6")
-		(property "Description" "GPIO6: high turns the amplifier REM (remote on) line on"
-			(at 251.46 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AUX_IO13"
-		(at 313.69 160.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2fe9bbaf-792a-56a4-b6d2-ee47f5e41bd3")
-		(property "Description" "GPIO13 to the AUX header J40 pin 4 and the Qwiic header (SCL) through 100 R: UART, I2C SCL, 1-Wire, touch (T13) or GPIO"
-			(at 313.69 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{CS_EN}"
-		(at 102.87 99.06 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "336a19f6-765b-5dcf-8577-c22dad8a39f9")
-		(property "Description" "Chip-select decoder enable, active low (GPIO8): high at reset, so no device is selected"
-			(at 102.87 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "FAN_PWM"
-		(at 402.59 231.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3c635630-3c96-532e-9471-3e53f6e084ab")
-		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
-			(at 402.59 231.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PD_12V"
-		(at 392.43 292.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3fc837f5-7845-5ac2-961b-558922f245cc")
-		(property "Description" "12 V from a PD charger behind Q105: feeds only the +5V buck, through D120"
-			(at 392.43 292.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{CS_EN}"
-		(at 256.54 134.62 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "40f01446-8c5c-55fc-b7bc-455ba973edf4")
-		(property "Description" "Chip-select decoder enable, active low (GPIO8): high at reset, so no device is selected"
-			(at 256.54 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{RS485_CS}"
-		(at 254 322.58 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "42031a22-e5fd-5cc7-9eb1-4b931e6323f8")
-		(property "Description" "Chip select (active low) for the SC16IS750 UART bridge, decoder Y11"
-			(at 254 322.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{AMBIENT_CS}"
-		(at 38.1 132.08 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "4289094d-cf0e-5fd2-92c6-6ab163325fe3")
-		(property "Description" "Chip select (active low) for the ADT7320 ambient sensor, decoder Y8"
-			(at 38.1 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IMU_INT1"
-		(at 33.02 264.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "48861f4a-d126-5bb0-964a-89d1312617eb")
-		(property "Description" "LSM6DSOX interrupt 1 from the IMU cable to GPIO2"
-			(at 33.02 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "NTC_ADC"
-		(at 402.59 243.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4db5a2cd-ebd3-5ad3-9ad0-44b4cbc319c1")
-		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
-			(at 402.59 243.84 0)
+		(property "Description" "Chip select B (active low) for the SPI expansion header, decoder Y13"
+			(at 254 327.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6243,9 +5827,405 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "53e84c61-7755-5295-80d3-e21e8ca07a2c")
+		(uuid "0f9c4a11-3d4e-5f0e-b080-c05093200d71")
 		(property "Description" "LTC2954 INT# to GPIO1: pulses low when the button asks for a shutdown"
 			(at 256.54 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{RS485_IRQ}"
+		(at 245.11 314.96 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "10471947-049a-52f5-b325-3b192e8164c3")
+		(property "Description" "SC16IS750 interrupt, open drain, active low, read on I/O expander 2 port A bit 7"
+			(at 245.11 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{PWR_ON_USB}"
+		(at 101.6 332.74 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "138c55dd-0de9-52cf-a708-4fcba250e616")
+		(property "Description" "TPS2116 ST to status expander GPB0, open drain: high while +5V feeds +5V_OR, low while USB_5V does (or in thermal shutdown)"
+			(at 101.6 332.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PD_FAULT"
+		(at 106.68 327.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "14b4f974-1491-5025-8bcc-9070f2795c59")
+		(property "Description" "CYPD3177 FAULT through R712 to status expander GPB7, active high, pulled down by R713"
+			(at 106.68 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PG_3V3"
+		(at 109.22 335.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1902b1fb-f365-53f3-9b56-edf9809159ec")
+		(property "Description" "TPS62822 PG to status expander GPB1, open drain: high while +3V3 is in range"
+			(at 109.22 335.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "FAN_PWM"
+		(at 312.42 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1b5f1aa4-d7cc-5745-9720-e0223d97b8ed")
+		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
+			(at 312.42 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "SPI_MISO"
+		(at 302.26 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1b95c419-a169-5fe3-91c5-97bc5f64efe8")
+		(property "Description" "Shared SPI bus data from the selected device to the ESP32 (GPIO40)"
+			(at 302.26 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "CS_ADDR_A"
+		(at 254 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1ba84558-8fe2-5f1b-a142-ecc28f2510f5")
+		(property "Description" "Chip-select decoder address bit A (GPIO3, strap pulled high)"
+			(at 254 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PUMP_TACH"
+		(at 400.05 238.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1ddb72a3-082f-56df-8b33-c4dab89a54c1")
+		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
+			(at 400.05 238.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "ESP_EN"
+		(at 245.11 320.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "21fc5a5a-e1c8-50b0-a2e4-bd83938ef610")
+		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
+			(at 245.11 320.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_SW_FLT}"
+		(at 171.45 325.12 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "2245c5e0-ac75-553e-a451-3450a3a4a166")
+		(property "Description" "TMUX7412F FF of the pull-up switch to status expander GPB2, open drain: low while a channel pin is 0.7 V past a supply"
+			(at 171.45 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "AUX_IO7"
+		(at 312.42 154.94 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "253cb58a-bada-5d83-83a0-576931510e34")
+		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
+			(at 312.42 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{EXP_INT}"
+		(at 245.11 317.5 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "2639ddbd-790e-58cf-8932-22d7ac7ed2b8")
+		(property "Description" "Expansion header interrupt line, active low, read on I/O expander 2 port B bit 7"
+			(at 245.11 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{EXP_CS_A}"
+		(at 254 325.12 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a4082be-d560-5bad-98d4-0697ceed6852")
+		(property "Description" "Chip select A (active low) for the SPI expansion header, decoder Y12"
+			(at 254 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "AUX_IO5"
+		(at 312.42 152.4 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2d0a9a05-35ff-52df-89e5-043058f78c68")
+		(property "Description" "GPIO5: PWM gate and pulse input of universal I/O channel 1, MCU side of the two 1 k resistors"
+			(at 312.42 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{EXPANDER_CS}"
+		(at 102.87 325.12 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "2edd5d83-895e-5bef-ae0c-3682f8f12664")
+		(property "Description" "Chip select (active low) for the MCP23S17 status expander, decoder Y3"
+			(at 102.87 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{AMBIENT_CS}"
+		(at 38.1 132.08 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "2efa414c-4f1c-566c-ae88-42f13b56bee6")
+		(property "Description" "Chip select (active low) for the ADT7320 ambient sensor, decoder Y8"
+			(at 38.1 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PUMP_TACH"
+		(at 314.96 129.54 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2fe9bbaf-792a-56a4-b6d2-ee47f5e41bd3")
+		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
+			(at 314.96 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "PGP_15V"
+		(at 171.45 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "31010ad5-5e6b-57df-ba94-7aa3a3c21036")
+		(property "Description" "+15 V power-good node: about 3.2 V when good, low when the regulator PGP pin pulls it down"
+			(at 171.45 314.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6265,7 +6245,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56302af4-dda1-59cf-aa10-1400c6406e8e")
+		(uuid "336a19f6-765b-5dcf-8577-c22dad8a39f9")
 		(property "Description" "Shared SPI bus data from the ESP32 to the devices (GPIO41)"
 			(at 302.26 114.3 0)
 			(hide yes)
@@ -6287,8 +6267,8 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5752ec20-9259-5cd4-b8e2-633d4d1530e8")
-		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on expander GP4"
+		(uuid "3758bfaa-1449-51f9-b77e-3fb14dcc72b0")
+		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on status expander GPA5"
 			(at 171.45 320.04 0)
 			(hide yes)
 			(show_name no)
@@ -6301,61 +6281,17 @@
 			)
 		)
 	)
-	(label "~{EXP_CS_A}"
-		(at 40.64 101.6 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "5a3e9a28-4082-5508-8446-ae3d2be3a65b")
-		(property "Description" "Chip select A (active low) for the SPI expansion header, decoder Y12"
-			(at 40.64 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CS_ADDR_C"
-		(at 125.73 109.22 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5ac881ae-a621-54ed-b356-d1e536b32867")
-		(property "Description" "Chip-select decoder address bit C (GPIO45, strap pulled low)"
-			(at 125.73 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IMU_INT2"
-		(at 255.27 154.94 0)
+	(label "NTC_ADC"
+		(at 402.59 243.84 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "5cfe95e7-ae4b-5dc6-8c10-5622b468c47f")
-		(property "Description" "LSM6DSOX interrupt 2 from the IMU cable to GPIO39"
-			(at 255.27 154.94 0)
+		(uuid "395eb8a7-f204-59b1-805b-fb44af998043")
+		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
+			(at 402.59 243.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6367,677 +6303,17 @@
 			)
 		)
 	)
-	(label "ESP_EN"
-		(at 269.24 85.09 0)
+	(label "AUX_IO11"
+		(at 327.66 317.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "61766a78-d8bc-546f-a882-e224d7e4ff22")
-		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
-			(at 269.24 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{INA239_CS}"
-		(at 39.37 121.92 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "6416ea51-21e6-5313-92f2-67a4d18f9e52")
-		(property "Description" "Chip select (active low) for the INA239 power monitor, decoder Y2"
-			(at 39.37 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PUMP_TACH"
-		(at 314.96 129.54 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "64dfed28-b0c2-5e4e-ad3a-d3649da49684")
-		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
-			(at 314.96 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{PWR_KILL}"
-		(at 254 264.16 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "690f4b9e-c389-593d-b67d-9ac8888cad46")
-		(property "Description" "GPIO10 to LTC2954 KILL#: driven low to cut the board power"
-			(at 254 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AUX_IO7"
-		(at 312.42 154.94 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6c2ad1c7-2c40-50b0-af09-f03136d55ceb")
-		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
-			(at 312.42 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "AUX_IO5"
-		(at 181.61 335.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c46cad2-90d9-51da-a93e-56c8bd69d15b")
-		(property "Description" "GPIO5: PWM gate and pulse input of universal I/O channel 1, MCU side of the two 1 k resistors"
-			(at 181.61 335.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CAN_TX"
-		(at 330.2 233.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6e889c9c-4971-57af-a4de-758a1ee28995")
-		(property "Description" "CAN transmit data from the ESP32 (GPIO17) to the transceiver U52"
-			(at 330.2 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{PG_15V}"
-		(at 182.88 261.62 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "710d73ac-e65b-5242-a0c8-bd0d1e242607")
-		(property "Description" "+-15 V power-good flag to GPIO43, active low: low when both rails are good"
-			(at 182.88 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "STATUS_RGB"
-		(at 316.23 144.78 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7283568c-e0b1-54d5-933d-84600a94738d")
-		(property "Description" "Data line to the WS2812B status LED (GPIO38, before the level shifter)"
-			(at 316.23 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{EXPANDER_CS}"
-		(at 36.83 109.22 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "760a2337-7dd3-5a12-9d08-74cf27a78b9c")
-		(property "Description" "Chip select (active low) for the MCP23S08 GPIO expander, decoder Y3"
-			(at 36.83 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_DAC_CS}"
-		(at 39.37 111.76 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "7c11cc57-271a-570b-825d-ffce374c3385")
-		(property "Description" "Chip select (active low) for the universal I/O DAC, decoder Y4"
-			(at 39.37 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{EXP_CS_A}"
-		(at 254 325.12 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "7cceaf16-8e27-5189-b905-1d61f880db7c")
-		(property "Description" "Chip select A (active low) for the SPI expansion header, decoder Y12"
-			(at 254 325.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "STATUS_RGB"
-		(at 398.78 261.62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7da73a6b-c4b5-5601-834e-f4ec66c2f1af")
-		(property "Description" "Data line to the WS2812B status LED (GPIO38, before the level shifter)"
-			(at 398.78 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "USB_CC2"
-		(at 328.93 292.1 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ffc8d2b-1755-5c06-a67c-ae5e4daf57c4")
-		(property "Description" "USB-C CC2 from J1 to the PD controller U125"
-			(at 328.93 292.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CS_ADDR_A"
-		(at 125.73 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "80364f9e-610d-552b-a1dd-50ca1a717ae3")
-		(property "Description" "Chip-select decoder address bit A (GPIO3, strap pulled high)"
-			(at 125.73 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{AMBIENT_INT}"
-		(at 105.41 317.5 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "803a622c-6be9-5337-bbda-f7fd3a40159b")
-		(property "Description" "ADT7320 INT output, open drain, active low, read on expander GP2"
-			(at 105.41 317.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_ADC_CS}"
-		(at 179.07 330.2 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "809aa7b4-d077-5721-bc90-6b8e8af9d6b5")
-		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
-			(at 179.07 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "SPI_MISO"
-		(at 302.26 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "833ed5be-b052-5e86-abde-f4a49158d61e")
-		(property "Description" "Shared SPI bus data from the selected device to the ESP32 (GPIO40)"
-			(at 302.26 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{AMBIENT_CT}"
-		(at 101.6 320.04 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "83a51bc6-22dd-5c02-9e73-0074bba50ed5")
-		(property "Description" "ADT7320 critical temperature output, open drain, active low, read on expander GP3"
-			(at 101.6 320.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{RS485_IRQ}"
-		(at 245.11 314.96 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "84854093-09d2-56e1-a4b5-d5a6656ae843")
-		(property "Description" "SC16IS750 interrupt, open drain, active low, read on I/O expander 2 port A bit 7"
-			(at 245.11 314.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "COMP_RELAY_EN"
-		(at 321.31 264.16 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "85a88911-db68-5d88-ba70-215bb2f43bde")
-		(property "Description" "GPIO16: high switches the compressor relay on"
-			(at 321.31 264.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IMU_CS}"
-		(at 43.18 129.54 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "8683569f-f90f-557d-b406-27b613d71ada")
-		(property "Description" "Chip select (active low) for the LSM6DSOX IMU on the cable, decoder Y7"
-			(at 43.18 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CS_ADDR_B"
-		(at 254 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "86f965b0-af64-597b-bb6b-5ce5adf17bd0")
-		(property "Description" "Chip-select decoder address bit B (GPIO44)"
-			(at 254 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CAN_RX"
-		(at 311.15 142.24 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8df4148e-00f8-58a0-99b4-ab81bc214057")
-		(property "Description" "CAN receive data from the transceiver U52 to the ESP32 (GPIO12)"
-			(at 311.15 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{IO_EXP_CS}"
-		(at 39.37 116.84 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "922717b4-2ffd-58b7-81f5-bee5a28c0db3")
-		(property "Description" "Chip select (active low) shared by the four universal I/O expanders, decoder Y10"
-			(at 39.37 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CS_ADDR_D_1V8"
-		(at 266.7 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "954887fb-7ca9-546e-9b0c-797f1f8758fe")
-		(property "Description" "Chip-select decoder address bit D from GPIO47 (1.8 V), before the buffer U51"
-			(at 266.7 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "CS_ADDR_C"
-		(at 254 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "959da04f-0859-59cf-b302-6b225338fa2f")
-		(property "Description" "Chip-select decoder address bit C (GPIO45, strap pulled low)"
-			(at 254 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "AUX_IO7"
-		(at 181.61 337.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "95d8fad6-c2fc-5dd0-b96a-b4ffd9910c99")
-		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
-			(at 181.61 337.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "CAN_TX"
-		(at 311.15 139.7 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9a4fa7da-b4fd-5642-9c98-8741fb54a94a")
-		(property "Description" "CAN transmit data from the ESP32 (GPIO17) to the transceiver U52"
-			(at 311.15 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{INA239_CS}"
-		(at 31.75 317.5 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "9f6e68a9-69bc-584d-88cd-5fecc1ea3bcc")
-		(property "Description" "Chip select (active low) for the INA239 power monitor, decoder Y2"
-			(at 31.75 317.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "SPI_SCK"
-		(at 302.26 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9f9c925e-b014-5b9c-bbd5-ccbb319e1f22")
-		(property "Description" "Shared SPI bus clock from the ESP32 (GPIO42)"
-			(at 302.26 116.84 0)
+		(uuid "3c635630-3c96-532e-9471-3e53f6e084ab")
+		(property "Description" "GPIO11 to the AUX header J40 pin 3 and the Qwiic header (SDA) through 100 R: UART, I2C SDA, 1-Wire, touch (T11) or GPIO"
+			(at 327.66 317.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7057,7 +6333,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9fba0647-b416-5ec0-80d2-5415b3c953b5")
+		(uuid "3d1756ab-2cf8-5eef-bcae-d848fe297e9d")
 		(property "Description" "Power button line to the LTC2954 PB pin, active low: SW3 or the display output on J15"
 			(at 326.39 238.76 0)
 			(hide yes)
@@ -7071,149 +6347,17 @@
 			)
 		)
 	)
-	(label "~{ACS_CS}"
-		(at 43.18 124.46 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "a0c5163d-ae9b-5b33-9000-e01e25f2ae28")
-		(property "Description" "Chip select (active low) for the ACS37800 current monitor, decoder Y5; also opens the two bus gates U41 / U42"
-			(at 43.18 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "DDS_SINE"
-		(at 173.99 233.68 0)
+	(label "FAN_PWM"
+		(at 402.59 231.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "a216ea2a-9773-5f8a-b598-81c5ad88e550")
-		(property "Description" "Sine output of the AD9837 DDS, before the gain stage"
-			(at 173.99 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_EXP_CS}"
-		(at 179.07 332.74 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "a4b62edf-a2fa-505b-878d-88562ec5a5c7")
-		(property "Description" "Chip select (active low) shared by the four universal I/O expanders, decoder Y10"
-			(at 179.07 332.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PUMP_TACH"
-		(at 400.05 238.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a5deee0e-e5e8-5303-a1f5-621b565cd4c6")
-		(property "Description" "Pump tach pulses to GPIO21 (2 per revolution)"
-			(at 400.05 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "FAN_TACH"
-		(at 313.69 127 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ad9d80ea-b1c5-50d1-9c19-b46746516cbb")
-		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
-			(at 313.69 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{PG_15V}"
-		(at 255.27 165.1 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "addcdc15-a4c0-54c9-ae18-852cb7cf6957")
-		(property "Description" "+-15 V power-good flag to GPIO43, active low: low when both rails are good"
-			(at 255.27 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "FLOW_TACH"
-		(at 400.05 241.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b1552fdd-5c50-586f-a543-5c08cb8e1e15")
-		(property "Description" "Coolant flow sensor pulses to GPIO18"
-			(at 400.05 241.3 0)
+		(uuid "3fc837f5-7845-5ac2-961b-558922f245cc")
+		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
+			(at 402.59 231.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7233,7 +6377,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b286046c-ff05-567b-80b6-fa7c3a477678")
+		(uuid "42031a22-e5fd-5cc7-9eb1-4b931e6323f8")
 		(property "Description" "Chip select (active low) for the ACS37800 current monitor, decoder Y5; also opens the two bus gates U41 / U42"
 			(at 35.56 345.44 0)
 			(hide yes)
@@ -7247,17 +6391,17 @@
 			)
 		)
 	)
-	(label "~{IMU_CS}"
-		(at 35.56 261.62 0)
+	(label "CS_ADDR_B"
+		(at 102.87 106.68 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "b2d075a8-838b-5e03-9da6-7c605824d6b5")
-		(property "Description" "Chip select (active low) for the LSM6DSOX IMU on the cable, decoder Y7"
-			(at 35.56 261.62 0)
+		(uuid "4289094d-cf0e-5fd2-92c6-6ab163325fe3")
+		(property "Description" "Chip-select decoder address bit B (GPIO44)"
+			(at 102.87 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7265,21 +6409,21 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 	)
-	(label "FAN_TACH"
-		(at 401.32 236.22 0)
+	(label "~{IO_EXP_CS}"
+		(at 39.37 116.84 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "b867d1a6-f7da-54e3-8a8b-ffd04aa33177")
-		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
-			(at 401.32 236.22 0)
+		(uuid "48861f4a-d126-5bb0-964a-89d1312617eb")
+		(property "Description" "Chip select (active low) shared by the four universal I/O expanders, decoder Y10"
+			(at 39.37 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7299,7 +6443,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b9020581-eafe-5d36-84d2-ca22f2e7433d")
+		(uuid "4db5a2cd-ebd3-5ad3-9ad0-44b4cbc319c1")
 		(property "Description" "USB-C VBUS straight from the connector: 5 V from a host, 12 V after a PD contract"
 			(at 327.66 287.02 0)
 			(hide yes)
@@ -7313,61 +6457,17 @@
 			)
 		)
 	)
-	(label "~{AD5453_SYNC}"
-		(at 36.83 142.24 0)
+	(label "~{AMBIENT_INT}"
+		(at 105.41 317.5 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "bbfca3ae-c235-59d6-a6d7-9fa70ed6e05e")
-		(property "Description" "Chip select (SYNC, active low) for the AD5453 amplitude DAC, decoder Y1"
-			(at 36.83 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "USB_CC1"
-		(at 370.84 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bebb87d5-9ca4-5ae0-b4ae-41df60ce9880")
-		(property "Description" "USB-C CC1 from J1 to the PD controller U125"
-			(at 370.84 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{IO_DAC_CS}"
-		(at 179.07 327.66 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "c9905b46-db25-5988-bb84-631eeb14715d")
-		(property "Description" "Chip select (active low) for the universal I/O DAC, decoder Y4"
-			(at 179.07 327.66 0)
+		(uuid "51173ef0-1d5b-5176-a9e6-5f942bf507ec")
+		(property "Description" "ADT7320 INT output, open drain, active low, read on status expander GPA3"
+			(at 105.41 317.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7387,7 +6487,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ca23630b-fa68-58fa-a2c5-e8817cbd17ac")
+		(uuid "550887ed-109e-5c5b-bada-ceeb868443b2")
 		(property "Description" "Guarded USB 5 V from U126: feeds +5V_OR through U28 when +5V is absent, and the ESD clamp U2"
 			(at 392.43 289.56 0)
 			(hide yes)
@@ -7401,17 +6501,523 @@
 			)
 		)
 	)
-	(label "~{EXP_CS_B}"
-		(at 40.64 104.14 0)
+	(label "NTC_ADC"
+		(at 312.42 134.62 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "56302af4-dda1-59cf-aa10-1400c6406e8e")
+		(property "Description" "Coolant NTC divider voltage to GPIO4 (ADC1)"
+			(at 312.42 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{PWR_KILL}"
+		(at 254 264.16 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "cad6bc8f-232a-5a5c-8d4f-c38afb498243")
-		(property "Description" "Chip select B (active low) for the SPI expansion header, decoder Y13"
-			(at 40.64 104.14 0)
+		(uuid "5752ec20-9259-5cd4-b8e2-633d4d1530e8")
+		(property "Description" "GPIO10 to LTC2954 KILL#: driven low to cut the board power"
+			(at 254 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "FLOW_TACH"
+		(at 400.05 241.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "578dde55-d115-5057-99c2-74cc50c809e2")
+		(property "Description" "Coolant flow sensor pulses to GPIO18"
+			(at 400.05 241.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{EXPANDER_CS}"
+		(at 36.83 109.22 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a3e9a28-4082-5508-8446-ae3d2be3a65b")
+		(property "Description" "Chip select (active low) for the MCP23S17 status expander, decoder Y3"
+			(at 36.83 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "ESP_EN"
+		(at 269.24 85.09 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5ac881ae-a621-54ed-b356-d1e536b32867")
+		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
+			(at 269.24 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "STATUS_RGB"
+		(at 316.23 144.78 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "61766a78-d8bc-546f-a882-e224d7e4ff22")
+		(property "Description" "Data line to the WS2812B status LED (GPIO38, before the level shifter)"
+			(at 316.23 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "SIG_SINE"
+		(at 173.99 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "636de0e9-956e-56e2-bc4d-cf050ff0ba40")
+		(property "Description" "Sine drive signal out to the amplifier input jack J9, amplitude set by the AD5453"
+			(at 173.99 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "USB_5V"
+		(at 351.79 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6416ea51-21e6-5313-92f2-67a4d18f9e52")
+		(property "Description" "Guarded USB 5 V from U126: feeds +5V_OR through U28 when +5V is absent, and the ESD clamp U2"
+			(at 351.79 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IMU_INT1"
+		(at 255.27 152.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64dfed28-b0c2-5e4e-ad3a-d3649da49684")
+		(property "Description" "LSM6DSOX interrupt 1 from the IMU cable to GPIO2"
+			(at 255.27 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_EXP_CS}"
+		(at 179.07 332.74 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "690f4b9e-c389-593d-b67d-9ac8888cad46")
+		(property "Description" "Chip select (active low) shared by the four universal I/O expanders, decoder Y10"
+			(at 179.07 332.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PUMP_PWM"
+		(at 313.69 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c2ad1c7-2c40-50b0-af09-f03136d55ceb")
+		(property "Description" "GPIO14: pump PWM to the open-drain driver (high = 0 % drive)"
+			(at 313.69 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{AMBIENT_CS}"
+		(at 30.48 289.56 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c46cad2-90d9-51da-a93e-56c8bd69d15b")
+		(property "Description" "Chip select (active low) for the ADT7320 ambient sensor, decoder Y8"
+			(at 30.48 289.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{RS485_CS}"
+		(at 254 322.58 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e889c9c-4971-57af-a4de-758a1ee28995")
+		(property "Description" "Chip select (active low) for the SC16IS750 UART bridge, decoder Y11"
+			(at 254 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{USB_5V_FLT}"
+		(at 101.6 330.2 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "710d73ac-e65b-5242-a0c8-bd0d1e242607")
+		(property "Description" "TPS25200 FAULT to status expander GPA0, open drain: low on overcurrent, overtemperature or an input above about 7.6 V"
+			(at 101.6 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "COMP_RELAY_EN"
+		(at 320.04 147.32 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7283568c-e0b1-54d5-933d-84600a94738d")
+		(property "Description" "GPIO16: high switches the compressor relay on"
+			(at 320.04 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "USB_CC1"
+		(at 370.84 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "760a2337-7dd3-5a12-9d08-74cf27a78b9c")
+		(property "Description" "USB-C CC1 from J1 to the PD controller U125"
+			(at 370.84 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "CAN_RX"
+		(at 311.15 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7b069904-d327-5f5b-82a3-4115bfcf43f5")
+		(property "Description" "CAN receive data from the transceiver U52 to the ESP32 (GPIO12)"
+			(at 311.15 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "CS_ADDR_C"
+		(at 125.73 109.22 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7c11cc57-271a-570b-825d-ffce374c3385")
+		(property "Description" "Chip-select decoder address bit C (GPIO45, strap pulled low)"
+			(at 125.73 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{AD9833_FSYNC}"
+		(at 101.6 233.68 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cceaf16-8e27-5189-b905-1d61f880db7c")
+		(property "Description" "Chip select (FSYNC, active low) for the AD9837 DDS, decoder Y0"
+			(at 101.6 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "AUX_IO7"
+		(at 181.61 337.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7da73a6b-c4b5-5601-834e-f4ec66c2f1af")
+		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
+			(at 181.61 337.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_DAC_CS}"
+		(at 179.07 327.66 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ffc8d2b-1755-5c06-a67c-ae5e4daf57c4")
+		(property "Description" "Chip select (active low) for the universal I/O DAC, decoder Y4"
+			(at 179.07 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "SPI_SCK"
+		(at 302.26 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "80364f9e-610d-552b-a1dd-50ca1a717ae3")
+		(property "Description" "Shared SPI bus clock from the ESP32 (GPIO42)"
+			(at 302.26 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "USB_CC2"
+		(at 328.93 292.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "803a622c-6be9-5337-bbda-f7fd3a40159b")
+		(property "Description" "USB-C CC2 from J1 to the PD controller U125"
+			(at 328.93 292.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IMU_INT1"
+		(at 33.02 264.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "809aa7b4-d077-5721-bc90-6b8e8af9d6b5")
+		(property "Description" "LSM6DSOX interrupt 1 from the IMU cable to GPIO2"
+			(at 33.02 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7431,7 +7037,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cfc1abb3-2f5c-520f-a851-fb77452cf95e")
+		(uuid "833ed5be-b052-5e86-abde-f4a49158d61e")
 		(property "Description" "Coolant flow sensor pulses to GPIO18"
 			(at 314.96 132.08 0)
 			(hide yes)
@@ -7445,17 +7051,61 @@
 			)
 		)
 	)
-	(label "~{EXP_CS_B}"
-		(at 254 327.66 0)
+	(label "PD_FAULT"
+		(at 403.86 294.64 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "83a51bc6-22dd-5c02-9e73-0074bba50ed5")
+		(property "Description" "CYPD3177 FAULT through R712 to status expander GPB7, active high, pulled down by R713"
+			(at 403.86 294.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "STATUS_RGB"
+		(at 398.78 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "d0a956ee-bf60-58dc-b552-65b6f3ba381b")
-		(property "Description" "Chip select B (active low) for the SPI expansion header, decoder Y13"
-			(at 254 327.66 0)
+		(uuid "84854093-09d2-56e1-a4b5-d5a6656ae843")
+		(property "Description" "Data line to the WS2812B status LED (GPIO38, before the level shifter)"
+			(at 398.78 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "AUX_IO5"
+		(at 181.61 335.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "85a88911-db68-5d88-ba70-215bb2f43bde")
+		(property "Description" "GPIO5: PWM gate and pulse input of universal I/O channel 1, MCU side of the two 1 k resistors"
+			(at 181.61 335.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7468,82 +7118,16 @@
 		)
 	)
 	(label "CS_ADDR_A"
-		(at 254 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d53c6591-9176-5696-a863-e9b6d1ad65fd")
-		(property "Description" "Chip-select decoder address bit A (GPIO3, strap pulled high)"
-			(at 254 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PGP_15V"
-		(at 171.45 314.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d7dbfda9-ce57-5027-a11f-77fa5a30a247")
-		(property "Description" "+15 V power-good node: about 3.2 V when good, low when the regulator PGP pin pulls it down"
-			(at 171.45 314.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{EXPANDER_CS}"
-		(at 102.87 325.12 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "d951ebfe-deac-5cac-96fb-098d58e1ac8b")
-		(property "Description" "Chip select (active low) for the MCP23S08 GPIO expander, decoder Y3"
-			(at 102.87 325.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "FAN_PWM"
-		(at 312.42 121.92 180)
+		(at 125.73 104.14 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "db8592c4-225e-5190-869e-c9ba9b84b38a")
-		(property "Description" "GPIO9: fan PWM to the open-drain driver (high = 0 % drive)"
-			(at 312.42 121.92 0)
+		(uuid "8683569f-f90f-557d-b406-27b613d71ada")
+		(property "Description" "Chip-select decoder address bit A (GPIO3, strap pulled high)"
+			(at 125.73 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7555,39 +7139,17 @@
 			)
 		)
 	)
-	(label "~{ADS1220_CS}"
-		(at 30.48 233.68 0)
+	(label "~{AMBIENT_CT}"
+		(at 101.6 320.04 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "de58c249-6f11-5714-94ed-eead87b6f5d2")
-		(property "Description" "Chip select (active low) for the ADS1220 cold head ADC, decoder Y6"
-			(at 30.48 233.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_ADC_CS}"
-		(at 39.37 114.3 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "dfb37924-3d07-57a1-ae93-bf0c50126bd9")
-		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
-			(at 39.37 114.3 0)
+		(uuid "89d4972d-4094-5ae1-8f0a-8c8667fc0733")
+		(property "Description" "ADT7320 critical temperature output, open drain, active low, read on status expander GPA4"
+			(at 101.6 320.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7607,9 +7169,97 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e04c1384-5ce7-5016-a6b0-f36ffe226ea6")
-		(property "Description" "INA239 ALERT output, open drain, active low: lights D6 and is read on expander GP6"
+		(uuid "8bfbac89-9d82-5084-aed6-76712292e42c")
+		(property "Description" "INA239 ALERT output, open drain, active low: lights D6 and is read on status expander GPA7"
 			(at 97.79 322.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PGN_15V"
+		(at 110.49 314.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8bfd33dc-507f-5bfe-8455-4fffa0f88c6b")
+		(property "Description" "-15 V power-good node: about 3.2 V when good, low when the regulator PGN pin or the guard Q42 pulls it down"
+			(at 110.49 314.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{PG_15V}"
+		(at 255.27 165.1 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "8df4148e-00f8-58a0-99b4-ab81bc214057")
+		(property "Description" "+-15 V power-good flag to GPIO43, active low: low when both rails are good"
+			(at 255.27 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PD_12V"
+		(at 392.43 292.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8eaac778-a34a-5e59-a969-860dc42f38cd")
+		(property "Description" "12 V from a PD charger behind Q105: feeds only the +5V buck, through D120"
+			(at 392.43 292.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{AD5453_SYNC}"
+		(at 36.83 142.24 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "922717b4-2ffd-58b7-81f5-bee5a28c0db3")
+		(property "Description" "Chip select (SYNC, active low) for the AD5453 amplitude DAC, decoder Y1"
+			(at 36.83 142.24 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7629,7 +7279,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e0b5694d-c830-5fe8-8a89-4be9fb366553")
+		(uuid "954887fb-7ca9-546e-9b0c-797f1f8758fe")
 		(property "Description" "Chip select (active low) for the ADS1220 cold head ADC, decoder Y6"
 			(at 38.1 127 0)
 			(hide yes)
@@ -7643,6 +7293,710 @@
 			)
 		)
 	)
+	(label "~{INA239_CS}"
+		(at 31.75 317.5 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "95d8fad6-c2fc-5dd0-b96a-b4ffd9910c99")
+		(property "Description" "Chip select (active low) for the INA239 power monitor, decoder Y2"
+			(at 31.75 317.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{PWR_KILL}"
+		(at 255.27 162.56 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "9a4fa7da-b4fd-5642-9c98-8741fb54a94a")
+		(property "Description" "GPIO10 to LTC2954 KILL#: driven low to cut the board power"
+			(at 255.27 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{EXP_CS_B}"
+		(at 40.64 104.14 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "9f6e68a9-69bc-584d-88cd-5fecc1ea3bcc")
+		(property "Description" "Chip select B (active low) for the SPI expansion header, decoder Y13"
+			(at 40.64 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "CAN_TX"
+		(at 311.15 139.7 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9f9c925e-b014-5b9c-bbd5-ccbb319e1f22")
+		(property "Description" "CAN transmit data from the ESP32 (GPIO17) to the transceiver U52"
+			(at 311.15 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "PUMP_PWM"
+		(at 401.32 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9fba0647-b416-5ec0-80d2-5415b3c953b5")
+		(property "Description" "GPIO14: pump PWM to the open-drain driver (high = 0 % drive)"
+			(at 401.32 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "USB_CC2"
+		(at 370.84 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a0c5163d-ae9b-5b33-9000-e01e25f2ae28")
+		(property "Description" "USB-C CC2 from J1 to the PD controller U125"
+			(at 370.84 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "FAN_TACH"
+		(at 401.32 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a216ea2a-9773-5f8a-b598-81c5ad88e550")
+		(property "Description" "Fan tach pulses to GPIO15 (2 per revolution)"
+			(at 401.32 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IMU_INT2"
+		(at 33.02 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4b62edf-a2fa-505b-878d-88562ec5a5c7")
+		(property "Description" "LSM6DSOX interrupt 2 from the IMU cable to GPIO39"
+			(at 33.02 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PG_15V"
+		(at 109.22 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a5deee0e-e5e8-5303-a1f5-621b565cd4c6")
+		(property "Description" "Both +-15 V rails good (AND of PGP_15V and PGN_15V), active high: gates the amplifier REM switch"
+			(at 109.22 259.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "DDS_SINE"
+		(at 173.99 233.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ac65dc62-ab8d-5255-a497-117dd152e984")
+		(property "Description" "Sine output of the AD9837 DDS, before the gain stage"
+			(at 173.99 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{CS_EN}"
+		(at 256.54 134.62 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad9d80ea-b1c5-50d1-9c19-b46746516cbb")
+		(property "Description" "Chip-select decoder enable, active low (GPIO8): high at reset, so no device is selected"
+			(at 256.54 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PG_15V"
+		(at 256.54 236.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1552fdd-5c50-586f-a543-5c08cb8e1e15")
+		(property "Description" "Both +-15 V rails good (AND of PGP_15V and PGN_15V), active high: gates the amplifier REM switch"
+			(at 256.54 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "CS_ADDR_D_1V8"
+		(at 266.7 124.46 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b286046c-ff05-567b-80b6-fa7c3a477678")
+		(property "Description" "Chip-select decoder address bit D from GPIO47 (1.8 V), before the buffer U51"
+			(at 266.7 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{IO_ADC_CS}"
+		(at 39.37 114.3 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2d075a8-838b-5e03-9da6-7c605824d6b5")
+		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
+			(at 39.37 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{PG_15V}"
+		(at 182.88 261.62 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "b867d1a6-f7da-54e3-8a8b-ffd04aa33177")
+		(property "Description" "+-15 V power-good flag to GPIO43, active low: low when both rails are good"
+			(at 182.88 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{PWR_ON_USB}"
+		(at 482.6 287.02 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "b9020581-eafe-5d36-84d2-ca22f2e7433d")
+		(property "Description" "TPS2116 ST to status expander GPB0, open drain: high while +5V feeds +5V_OR, low while USB_5V does (or in thermal shutdown)"
+			(at 482.6 287.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "USB_VBUS"
+		(at 360.68 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bbfca3ae-c235-59d6-a6d7-9fa70ed6e05e")
+		(property "Description" "USB-C VBUS straight from the connector: 5 V from a host, 12 V after a PD contract"
+			(at 360.68 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "AUX_IO13"
+		(at 313.69 160.02 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bebb87d5-9ca4-5ae0-b4ae-41df60ce9880")
+		(property "Description" "GPIO13 to the AUX header J40 pin 4 and the Qwiic header (SCL) through 100 R: UART, I2C SCL, 1-Wire, touch (T13) or GPIO"
+			(at 313.69 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{IMU_CS}"
+		(at 35.56 261.62 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9905b46-db25-5988-bb84-631eeb14715d")
+		(property "Description" "Chip select (active low) for the LSM6DSOX IMU on the cable, decoder Y7"
+			(at 35.56 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "ESP_EN"
+		(at 330.2 231.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca23630b-fa68-58fa-a2c5-e8817cbd17ac")
+		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
+			(at 330.2 231.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{ACS_CS}"
+		(at 43.18 124.46 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "cad6bc8f-232a-5a5c-8d4f-c38afb498243")
+		(property "Description" "Chip select (active low) for the ACS37800 current monitor, decoder Y5; also opens the two bus gates U41 / U42"
+			(at 43.18 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IMU_INT2"
+		(at 255.27 154.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cfc1abb3-2f5c-520f-a851-fb77452cf95e")
+		(property "Description" "LSM6DSOX interrupt 2 from the IMU cable to GPIO39"
+			(at 255.27 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{AD5453_SYNC}"
+		(at 102.87 236.22 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0a956ee-bf60-58dc-b552-65b6f3ba381b")
+		(property "Description" "Chip select (SYNC, active low) for the AD5453 amplitude DAC, decoder Y1"
+			(at 102.87 236.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{PWR_INT}"
+		(at 255.27 261.62 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "d7dbfda9-ce57-5027-a11f-77fa5a30a247")
+		(property "Description" "LTC2954 INT# to GPIO1: pulses low when the button asks for a shutdown"
+			(at 255.27 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{ADS1220_CS}"
+		(at 30.48 233.68 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "d951ebfe-deac-5cac-96fb-098d58e1ac8b")
+		(property "Description" "Chip select (active low) for the ADS1220 cold head ADC, decoder Y6"
+			(at 30.48 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "CS_ADDR_B"
+		(at 254 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "db8592c4-225e-5190-869e-c9ba9b84b38a")
+		(property "Description" "Chip-select decoder address bit B (GPIO44)"
+			(at 254 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_DAC_CS}"
+		(at 39.37 111.76 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "de58c249-6f11-5714-94ed-eead87b6f5d2")
+		(property "Description" "Chip select (active low) for the universal I/O DAC, decoder Y4"
+			(at 39.37 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{AD9833_FSYNC}"
+		(at 35.56 139.7 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfb37924-3d07-57a1-ae93-bf0c50126bd9")
+		(property "Description" "Chip select (FSYNC, active low) for the AD9837 DDS, decoder Y0"
+			(at 35.56 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{USB_5V_FLT}"
+		(at 408.94 297.18 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "e04c1384-5ce7-5016-a6b0-f36ffe226ea6")
+		(property "Description" "TPS25200 FAULT to status expander GPA0, open drain: low on overcurrent, overtemperature or an input above about 7.6 V"
+			(at 408.94 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{CS_EN}"
+		(at 102.87 99.06 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "e0b5694d-c830-5fe8-8a89-4be9fb366553")
+		(property "Description" "Chip-select decoder enable, active low (GPIO8): high at reset, so no device is selected"
+			(at 102.87 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{INA239_CS}"
+		(at 39.37 121.92 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "e11580ee-088d-5b21-aa2f-00f72984b070")
+		(property "Description" "Chip select (active low) for the INA239 power monitor, decoder Y2"
+			(at 39.37 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PG_3V3"
+		(at 474.98 289.56 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e4c3c7a0-8632-50f3-a148-25239fa393ed")
+		(property "Description" "TPS62822 PG to status expander GPB1, open drain: high while +3V3 is in range"
+			(at 474.98 289.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(label "~{RS485_CS}"
 		(at 40.64 99.06 0)
 		(effects
@@ -7651,7 +8005,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e11580ee-088d-5b21-aa2f-00f72984b070")
+		(uuid "e6556903-211d-5b8e-bc81-551316ecce18")
 		(property "Description" "Chip select (active low) for the SC16IS750 UART bridge, decoder Y11"
 			(at 40.64 99.06 0)
 			(hide yes)
@@ -7673,7 +8027,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "e4c3c7a0-8632-50f3-a148-25239fa393ed")
+		(uuid "e89dec30-34d4-500b-bcf5-181ca0940211")
 		(property "Description" "USB-C CC1 from J1 to the PD controller U125"
 			(at 328.93 289.56 0)
 			(hide yes)
@@ -7687,105 +8041,17 @@
 			)
 		)
 	)
-	(label "IMU_INT2"
-		(at 33.02 266.7 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e6556903-211d-5b8e-bc81-551316ecce18")
-		(property "Description" "LSM6DSOX interrupt 2 from the IMU cable to GPIO39"
-			(at 33.02 266.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PGN_15V"
-		(at 110.49 314.96 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e89dec30-34d4-500b-bcf5-181ca0940211")
-		(property "Description" "-15 V power-good node: about 3.2 V when good, low when the regulator PGN pin or the guard Q42 pulls it down"
-			(at 110.49 314.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{AD9833_FSYNC}"
-		(at 35.56 139.7 0)
+	(label "~{ESP_BOOT}"
+		(at 195.58 109.22 180)
 		(effects
 			(font
 				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "e950475d-89d8-5fe9-800f-04a495a68dce")
-		(property "Description" "Chip select (FSYNC, active low) for the AD9837 DDS, decoder Y0"
-			(at 35.56 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{AMBIENT_CS}"
-		(at 30.48 289.56 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "e9b9e3ac-3ed1-5836-b0bd-696c4fd4e23a")
-		(property "Description" "Chip select (active low) for the ADT7320 ambient sensor, decoder Y8"
-			(at 30.48 289.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PUMP_PWM"
-		(at 313.69 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "eee3947b-1b26-5a49-be13-0214791aa20d")
-		(property "Description" "GPIO14: pump PWM to the open-drain driver (high = 0 % drive)"
-			(at 313.69 124.46 0)
+		(uuid "e950475d-89d8-5fe9-800f-04a495a68dce")
+		(property "Description" "ESP32 GPIO0 boot strap: held low at reset for USB download mode"
+			(at 195.58 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7797,8 +8063,52 @@
 			)
 		)
 	)
-	(label "~{PWR_INT}"
-		(at 255.27 261.62 0)
+	(label "~{EXP_CS_A}"
+		(at 40.64 101.6 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9b9e3ac-3ed1-5836-b0bd-696c4fd4e23a")
+		(property "Description" "Chip select A (active low) for the SPI expansion header, decoder Y12"
+			(at 40.64 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "CS_ADDR_C"
+		(at 254 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eee3947b-1b26-5a49-be13-0214791aa20d")
+		(property "Description" "Chip-select decoder address bit C (GPIO45, strap pulled low)"
+			(at 254 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_ADC_CS}"
+		(at 179.07 330.2 0)
 		(effects
 			(font
 				(size 1.0 1.0)
@@ -7806,8 +8116,8 @@
 			(justify left bottom)
 		)
 		(uuid "f2f61253-ce6c-55cf-82d2-09e6127351b0")
-		(property "Description" "LTC2954 INT# to GPIO1: pulses low when the button asks for a shutdown"
-			(at 255.27 261.62 0)
+		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
+			(at 179.07 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7819,17 +8129,17 @@
 			)
 		)
 	)
-	(label "~{IO_ADC_DRDY}"
-		(at 171.45 322.58 0)
+	(label "COMP_RELAY_EN"
+		(at 321.31 264.16 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
 		(uuid "f3cf1dcf-c93d-5973-8471-378633cd6dbd")
-		(property "Description" "ADS124S08 data ready, active low, read on expander GP5"
-			(at 171.45 322.58 0)
+		(property "Description" "GPIO16: high switches the compressor relay on"
+			(at 321.31 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7841,8 +8151,8 @@
 			)
 		)
 	)
-	(label "PUMP_PWM"
-		(at 401.32 233.68 0)
+	(label "AUX_IO13"
+		(at 327.66 320.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7850,8 +8160,8 @@
 			(justify left bottom)
 		)
 		(uuid "f5fc5918-d29a-53a8-8f9a-bc163e74fa19")
-		(property "Description" "GPIO14: pump PWM to the open-drain driver (high = 0 % drive)"
-			(at 401.32 233.68 0)
+		(property "Description" "GPIO13 to the AUX header J40 pin 4 and the Qwiic header (SCL) through 100 R: UART, I2C SCL, 1-Wire, touch (T13) or GPIO"
+			(at 327.66 320.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7863,17 +8173,17 @@
 			)
 		)
 	)
-	(label "~{EXP_INT}"
-		(at 245.11 317.5 0)
+	(label "CAN_TX"
+		(at 330.2 233.68 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
 		(uuid "f9db5174-6a7a-5bb8-8bbd-d8e819e8136d")
-		(property "Description" "Expansion header interrupt line, active low, read on I/O expander 2 port B bit 7"
-			(at 245.11 317.5 0)
+		(property "Description" "CAN transmit data from the ESP32 (GPIO17) to the transceiver U52"
+			(at 330.2 233.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7885,8 +8195,8 @@
 			)
 		)
 	)
-	(label "ESP_EN"
-		(at 245.11 320.04 0)
+	(label "CAN_RX"
+		(at 330.2 236.22 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -7894,30 +8204,8 @@
 			(justify left bottom)
 		)
 		(uuid "fa13a755-84b9-5dae-ad8a-87133c79a2a3")
-		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
-			(at 245.11 320.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IMU_INT1"
-		(at 255.27 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc9760d0-4707-556d-aa74-fd3007a6aecd")
-		(property "Description" "LSM6DSOX interrupt 1 from the IMU cable to GPIO2"
-			(at 255.27 152.4 0)
+		(property "Description" "CAN receive data from the transceiver U52 to the ESP32 (GPIO12)"
+			(at 330.2 236.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7939,7 +8227,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7b069904-d327-5f5b-82a3-4115bfcf43f5")
+		(uuid "2d3297be-bf36-5833-822c-adbb3117938b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 335.28 129.54 0)
 			(hide yes)
@@ -8031,7 +8319,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cf6f31fd-533e-5776-93db-c1aaad9c7913")
+			(uuid "27db740f-3bca-590e-bfa8-d916df92d9a0")
 		)
 		(instances
 			(project "cryocooler"
@@ -8109,7 +8397,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a6ab7605-a5f3-5333-b62f-7216a0fa75fd")
+			(uuid "410b9957-f3a6-5faa-b55a-d0b9f5d5cc7b")
 		)
 		(instances
 			(project "cryocooler"
@@ -8198,10 +8486,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "35686ec0-798f-552b-8369-5aca577a0e47")
+			(uuid "b1eda446-ebd4-5d2a-bf97-d7cdfc59d078")
 		)
 		(pin "2"
-			(uuid "f234527c-c352-5cd0-bbfe-e4ae14e06e0b")
+			(uuid "355c3a3c-59cb-5e7a-b4fb-52894fd02214")
 		)
 		(instances
 			(project "cryocooler"
@@ -8278,7 +8566,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "aac24fd7-f667-5be8-88b7-7b0999ebf8bd")
+			(uuid "23849f3c-2c60-5bb4-b47d-e2191fc44c8f")
 		)
 		(instances
 			(project "cryocooler"
@@ -8367,10 +8655,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "59968bcf-7661-55a4-aa37-16ce99ea5d33")
+			(uuid "b53c4671-ad80-5e4a-92ad-602cb1ee13c4")
 		)
 		(pin "2"
-			(uuid "1da7780b-51b9-594a-b0ea-a6bd3c12ceee")
+			(uuid "df91aef5-a1c4-5116-828b-f826d40a1498")
 		)
 		(instances
 			(project "cryocooler"
@@ -8448,7 +8736,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8a2faee-ba2a-5715-8d8a-b5300a3d6786")
+			(uuid "35686ec0-798f-552b-8369-5aca577a0e47")
 		)
 		(instances
 			(project "cryocooler"
@@ -8535,10 +8823,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b53c4671-ad80-5e4a-92ad-602cb1ee13c4")
+			(uuid "42e4df6c-49db-5a64-95b6-1737a7c206b0")
 		)
 		(pin "2"
-			(uuid "df91aef5-a1c4-5116-828b-f826d40a1498")
+			(uuid "a0c4601f-d74f-5b6f-a489-42dae0d9af4e")
 		)
 		(instances
 			(project "cryocooler"
@@ -8616,7 +8904,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "7f61c209-5708-58e2-8b8b-c699c91cff72")
+			(uuid "513ac16a-f52d-548f-bf0f-8b553bbb1a0f")
 		)
 		(instances
 			(project "cryocooler"
@@ -8705,10 +8993,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "32c16c77-484e-5f4c-9518-3f093f9c1165")
+			(uuid "d95d8596-43fc-543c-82ac-07b3be7cc737")
 		)
 		(pin "2"
-			(uuid "603e9296-5945-58c6-85f3-10278e65b0f6")
+			(uuid "8a51f9ce-80fc-582a-9328-cc2141ab236c")
 		)
 		(instances
 			(project "cryocooler"
@@ -8786,7 +9074,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fc08617a-7e4e-5f7d-b151-cdf4b93c271f")
+			(uuid "677085e1-635c-581a-a906-257596f8377a")
 		)
 		(instances
 			(project "cryocooler"
@@ -8864,7 +9152,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b9686ccc-f7d1-5f94-aa9e-2caa1b80329a")
+			(uuid "cf6f31fd-533e-5776-93db-c1aaad9c7913")
 		)
 		(instances
 			(project "cryocooler"
@@ -8942,7 +9230,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d747ea49-1882-52f8-932b-7778baf07e37")
+			(uuid "87c15a5c-ce61-5b97-9583-4c5f12014287")
 		)
 		(instances
 			(project "cryocooler"
@@ -9031,10 +9319,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a88d7df6-e93d-515c-aa7e-206dde188889")
+			(uuid "b1bfbb94-8b82-5d47-9986-de41cc822395")
 		)
 		(pin "2"
-			(uuid "98b77d14-11f0-57a1-a3fc-69a7135010f4")
+			(uuid "bb952285-0ec7-55c2-a501-8cf24398689c")
 		)
 		(instances
 			(project "cryocooler"
@@ -9123,10 +9411,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6f986bc4-5267-58dd-b258-7afac8351e9e")
+			(uuid "fbbf2468-1194-580d-bf81-0bfedd5f8a21")
 		)
 		(pin "2"
-			(uuid "00990de4-8914-5bf4-9399-08bb5adc2b78")
+			(uuid "05f607c9-4ed8-5020-878b-8ed82dc18d95")
 		)
 		(instances
 			(project "cryocooler"
@@ -9203,7 +9491,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "694cad00-08f3-5af6-946c-6bab3bb35942")
+			(uuid "63c093ee-93cc-57d6-aca6-6b3d1b3a51d5")
 		)
 		(instances
 			(project "cryocooler"
@@ -9281,7 +9569,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb379ab1-045e-5410-a40d-2e7bcad88ecd")
+			(uuid "e687c9c3-173f-5244-9eaa-21be962a01af")
 		)
 		(instances
 			(project "cryocooler"
@@ -9368,10 +9656,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "39ba3484-bea7-5ef4-a185-b7aeefd2583e")
+			(uuid "97f3ab88-ba36-5c79-a6ee-41ecc088e1fc")
 		)
 		(pin "2"
-			(uuid "880960a2-f2e4-5cf9-8031-6d60ccdbd84d")
+			(uuid "b5b955b0-68f3-549b-b86a-76aa3fe012d1")
 		)
 		(instances
 			(project "cryocooler"
@@ -9449,7 +9737,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8fd95191-2d53-55b3-be70-9b05a4d45c2b")
+			(uuid "37a72874-f307-5c9a-bc31-98648e813598")
 		)
 		(instances
 			(project "cryocooler"
@@ -9526,7 +9814,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a1fe7d01-c6d2-50c7-b25b-0e33f5dddf92")
+			(uuid "e05f8c85-bfcd-56a9-905b-b34d34be2179")
 		)
 		(instances
 			(project "cryocooler"
@@ -9615,22 +9903,22 @@
 			)
 		)
 		(pin "4"
-			(uuid "48cda91c-a0b7-5a55-86b7-9dcd1f6a3f06")
+			(uuid "0f5658b6-cbfa-56f9-82e3-f8a1beb20924")
 		)
 		(pin "6"
-			(uuid "09f0ccd3-1c41-5fb5-ae14-482688911cd4")
+			(uuid "1d7f24c3-049f-5c51-8093-1d6daccdb8b7")
 		)
 		(pin "3"
-			(uuid "6a43c6f1-f669-571b-ad69-821328a75f60")
+			(uuid "cf55a652-3e0d-5831-9f0c-cf31239eea2a")
 		)
 		(pin "1"
-			(uuid "a1136814-9555-5b89-819d-8d5fbf41c978")
+			(uuid "ab162775-6e5b-5926-85a7-0278540b7cb5")
 		)
 		(pin "5"
-			(uuid "48dba59c-2ce4-58a0-871a-84890e5e2764")
+			(uuid "7e24241e-6c31-582e-951b-4723f8c3173a")
 		)
 		(pin "2"
-			(uuid "d2c6a73d-a879-5d97-b335-8f2756e248eb")
+			(uuid "fb379ab1-045e-5410-a40d-2e7bcad88ecd")
 		)
 		(instances
 			(project "cryocooler"
@@ -9720,19 +10008,19 @@
 			)
 		)
 		(pin "2"
-			(uuid "2c5b9f09-223f-51f5-863d-0f4dc4d0f838")
+			(uuid "76e9861d-83a4-5db6-95f7-018e7ec2ee3f")
 		)
 		(pin "4"
-			(uuid "4c1f5975-0d95-5d54-9c74-a0cfd3ce2f7b")
+			(uuid "a1887e27-6fc6-5186-9f3f-1091dd553682")
 		)
 		(pin "5"
-			(uuid "f58e35ce-582a-5071-8eec-c8b26a4ab3c8")
+			(uuid "71acb99f-f173-534c-8237-c7ad6851520d")
 		)
 		(pin "1"
-			(uuid "0bfac2b3-b3b1-5f58-95b0-79522b66b805")
+			(uuid "e38dd8b0-1207-526f-a40b-d9b081bfce15")
 		)
 		(pin "3"
-			(uuid "f7365a4a-e087-599e-9428-408baffe1ac3")
+			(uuid "ea388830-0e58-5fb5-9e6c-a40de069cd18")
 		)
 		(instances
 			(project "cryocooler"
@@ -9809,7 +10097,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "15882bf4-c156-596a-a39b-3e97c4d92e17")
+			(uuid "35124618-8d2e-55aa-a0ee-466324055811")
 		)
 		(instances
 			(project "cryocooler"
@@ -9887,7 +10175,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "cb97b005-8345-5332-977a-2169130b7b7d")
+			(uuid "c5f0b5de-d891-5573-ac7e-d39ff152037b")
 		)
 		(instances
 			(project "cryocooler"
@@ -9976,10 +10264,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "258d70e3-de62-5f8c-96a5-b7a1a6c1b2fd")
+			(uuid "48cda91c-a0b7-5a55-86b7-9dcd1f6a3f06")
 		)
 		(pin "2"
-			(uuid "95b71690-7289-57b9-a60a-595b3c77ee79")
+			(uuid "09f0ccd3-1c41-5fb5-ae14-482688911cd4")
 		)
 		(instances
 			(project "cryocooler"
@@ -10057,7 +10345,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0556f7ba-80fe-5401-9ab9-37d319a1e9ce")
+			(uuid "98b77d14-11f0-57a1-a3fc-69a7135010f4")
 		)
 		(instances
 			(project "cryocooler"
@@ -10146,127 +10434,127 @@
 			)
 		)
 		(pin "3"
-			(uuid "397c3c00-bd88-5d0f-bece-14b7a78c2830")
-		)
-		(pin "27"
-			(uuid "89bccb38-36dd-50de-82fd-e5d1c1518de5")
-		)
-		(pin "24"
-			(uuid "5ec4d459-08a6-5cc4-8b92-542a8179db97")
-		)
-		(pin "15"
-			(uuid "afd4e9f5-bbd6-597d-9fe9-52c4313dc22f")
-		)
-		(pin "36"
-			(uuid "ca97a97d-6322-5e30-9f89-8179c474eb9e")
-		)
-		(pin "26"
-			(uuid "1d18102b-1a5a-579d-bf08-5a39f71c1842")
-		)
-		(pin "12"
-			(uuid "57f60d95-0df1-50fe-baaf-279ca794c395")
-		)
-		(pin "38"
-			(uuid "85f2b514-f371-58e0-bc9a-85bb76aeb3a5")
-		)
-		(pin "32"
-			(uuid "3ea2d846-6be3-5dcb-a97e-53a8e99efcbc")
-		)
-		(pin "39"
-			(uuid "91ec3ee9-580b-5ddc-bef3-57d6d5e32b0b")
-		)
-		(pin "18"
-			(uuid "82a8ca24-7e10-50ad-b599-76eff7375390")
-		)
-		(pin "37"
-			(uuid "d35c908e-1d52-5581-8199-53958174fad9")
-		)
-		(pin "6"
-			(uuid "caf545a8-0a08-5380-85b0-c09d2b313f72")
-		)
-		(pin "13"
-			(uuid "337f395b-34f4-5ea8-b93a-aa7d21d84d90")
-		)
-		(pin "14"
-			(uuid "8c1de76d-3607-596c-b020-2c646f733d32")
-		)
-		(pin "33"
-			(uuid "ef4ac7cb-24ab-5127-a6bf-113404924cea")
-		)
-		(pin "34"
-			(uuid "c1eddb06-a774-556f-b633-c636758e7fcb")
-		)
-		(pin "35"
-			(uuid "a8d4e277-e041-57e9-a89b-c8db4caff739")
-		)
-		(pin "17"
 			(uuid "d573dca6-1239-5393-b48d-535a81ca3231")
 		)
-		(pin "22"
+		(pin "27"
 			(uuid "b90bf3e4-0035-59ac-8151-9b0af5cadc6b")
 		)
-		(pin "8"
+		(pin "24"
 			(uuid "13fcb6fb-cfe1-5f50-a845-ce3110825239")
 		)
-		(pin "23"
+		(pin "15"
 			(uuid "715f9b9e-bec7-508d-8e3e-980afba2ba0a")
 		)
-		(pin "11"
+		(pin "36"
 			(uuid "9b6e8676-d7d0-5c1b-bb76-118e2ae92e2f")
 		)
-		(pin "4"
+		(pin "26"
 			(uuid "1808b0aa-b546-5906-9be1-4c8157773027")
 		)
-		(pin "10"
+		(pin "12"
 			(uuid "ecaacb3d-696c-52e5-b267-366ce1b5f21e")
 		)
-		(pin "20"
+		(pin "38"
 			(uuid "a44e36d6-8907-592f-84f8-7626808a3731")
 		)
-		(pin "31"
+		(pin "32"
 			(uuid "ce3492cf-fa11-55c8-949d-2df4151d8f3f")
 		)
-		(pin "9"
+		(pin "39"
 			(uuid "908eab20-0e04-51d9-8462-eb77e96ea45c")
 		)
-		(pin "5"
+		(pin "18"
 			(uuid "adebaf74-5bce-5006-8f55-b82fd7f83029")
 		)
-		(pin "7"
+		(pin "37"
 			(uuid "b5b86453-839b-5550-9449-5e0fe262feb8")
 		)
-		(pin "19"
+		(pin "6"
 			(uuid "4674132d-6dc7-58e9-bad4-5468f7a5b3e0")
 		)
-		(pin "21"
+		(pin "13"
 			(uuid "6c95df3a-f027-51c6-b578-a23270a3b1de")
 		)
-		(pin "16"
+		(pin "14"
 			(uuid "bf436338-1de1-5aef-b54e-0b0f015fed50")
 		)
-		(pin "25"
+		(pin "33"
 			(uuid "1775dab2-f834-51fa-bd04-1a0b046bd1d4")
 		)
-		(pin "28"
+		(pin "34"
 			(uuid "fdfd28b2-4390-57d0-9f60-014b7f680dfb")
 		)
-		(pin "29"
+		(pin "35"
 			(uuid "f2c2419d-63da-5394-a0a6-f23b1d921f84")
 		)
-		(pin "30"
+		(pin "17"
 			(uuid "61a6652b-02e6-53e3-aa40-ebc458f830c0")
 		)
-		(pin "2"
+		(pin "22"
 			(uuid "2bf508b4-7268-57e3-8e65-c0a85359720d")
 		)
-		(pin "1"
+		(pin "8"
 			(uuid "333e85a7-8c11-534b-a90b-3be0fd4f0182")
 		)
-		(pin "40"
+		(pin "23"
 			(uuid "ece73d8b-edc1-544d-8492-4cb25dfa70b3")
 		)
-		(pin "41"
+		(pin "11"
 			(uuid "7b3359d4-b028-56de-a940-8aa9b802dd97")
+		)
+		(pin "4"
+			(uuid "0a4ab5c3-b4d8-5081-bb0a-7234b95fda71")
+		)
+		(pin "10"
+			(uuid "aac24fd7-f667-5be8-88b7-7b0999ebf8bd")
+		)
+		(pin "20"
+			(uuid "c8a2faee-ba2a-5715-8d8a-b5300a3d6786")
+		)
+		(pin "31"
+			(uuid "219f6a54-7109-5407-80f5-6ed219a3b465")
+		)
+		(pin "9"
+			(uuid "279311e4-05f6-5348-8ded-093865e38152")
+		)
+		(pin "5"
+			(uuid "59968bcf-7661-55a4-aa37-16ce99ea5d33")
+		)
+		(pin "7"
+			(uuid "1da7780b-51b9-594a-b0ea-a6bd3c12ceee")
+		)
+		(pin "19"
+			(uuid "e9a889e8-7937-54a5-99e0-d52840d89386")
+		)
+		(pin "21"
+			(uuid "258d70e3-de62-5f8c-96a5-b7a1a6c1b2fd")
+		)
+		(pin "16"
+			(uuid "95b71690-7289-57b9-a60a-595b3c77ee79")
+		)
+		(pin "25"
+			(uuid "83858e8f-8e7c-5ae8-9da6-19107639d9e2")
+		)
+		(pin "28"
+			(uuid "b2fc29d2-055a-5b95-b667-b57e98bdf191")
+		)
+		(pin "29"
+			(uuid "8fc93d41-ae24-5a99-b0b9-96fcd9935748")
+		)
+		(pin "30"
+			(uuid "a7272099-1c09-579e-ac86-cd9f1db9d5d6")
+		)
+		(pin "2"
+			(uuid "39ba3484-bea7-5ef4-a185-b7aeefd2583e")
+		)
+		(pin "1"
+			(uuid "880960a2-f2e4-5cf9-8031-6d60ccdbd84d")
+		)
+		(pin "40"
+			(uuid "a6ab7605-a5f3-5333-b62f-7216a0fa75fd")
+		)
+		(pin "41"
+			(uuid "32c16c77-484e-5f4c-9518-3f093f9c1165")
 		)
 		(instances
 			(project "cryocooler"
@@ -10344,7 +10632,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "56d11682-bf7c-50fd-ac3b-f5511e5907c2")
+			(uuid "7c1b75d1-24c4-5688-addf-bf83fa00f900")
 		)
 		(instances
 			(project "cryocooler"
@@ -10422,7 +10710,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d2660327-9ee7-5185-b366-cd7b1797ee8a")
+			(uuid "21e403cd-d6ac-5b1c-8f37-3de09d86e220")
 		)
 		(instances
 			(project "cryocooler"
@@ -10511,10 +10799,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "09ab38e1-239c-5240-995c-21077a29c6a6")
+			(uuid "5a1c2e98-a667-5fda-8bfa-c540ed4448a8")
 		)
 		(pin "2"
-			(uuid "607aaca0-5b53-5fa2-87a5-c95063e5300c")
+			(uuid "d747ea49-1882-52f8-932b-7778baf07e37")
 		)
 		(instances
 			(project "cryocooler"
@@ -10603,10 +10891,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "35124618-8d2e-55aa-a0ee-466324055811")
+			(uuid "a0aa7dfc-0ab8-51a4-9951-e1010e797b4f")
 		)
 		(pin "2"
-			(uuid "5a1c2e98-a667-5fda-8bfa-c540ed4448a8")
+			(uuid "1ba245de-f96e-517e-87e0-1ddd95ad8dfc")
 		)
 		(instances
 			(project "cryocooler"
@@ -10683,7 +10971,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "94b6ca0d-0cd6-5dba-a3ef-e4e9c5ea2ccd")
+			(uuid "f7365a4a-e087-599e-9428-408baffe1ac3")
 		)
 		(instances
 			(project "cryocooler"
@@ -10761,7 +11049,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "fb1532b4-c50d-5867-be17-1e15d3e0aa31")
+			(uuid "f202f55b-e849-5c76-8384-4f3ec4d0f557")
 		)
 		(instances
 			(project "cryocooler"
@@ -10850,10 +11138,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c6fd6b5-6335-5172-93dd-55f7780d5727")
+			(uuid "694cad00-08f3-5af6-946c-6bab3bb35942")
 		)
 		(pin "2"
-			(uuid "a6fcaae4-dc94-5559-aeb3-c13fcc6ca174")
+			(uuid "d2660327-9ee7-5185-b366-cd7b1797ee8a")
 		)
 		(instances
 			(project "cryocooler"
@@ -10931,7 +11219,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "513ac16a-f52d-548f-bf0f-8b553bbb1a0f")
+			(uuid "6c7b0676-7e98-5a6e-8095-85632b720b53")
 		)
 		(instances
 			(project "cryocooler"
@@ -11008,7 +11296,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0e539a70-0d15-51ce-91e3-a00b66f246b0")
+			(uuid "a88d7df6-e93d-515c-aa7e-206dde188889")
 		)
 		(instances
 			(project "cryocooler"
@@ -11086,7 +11374,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e9a889e8-7937-54a5-99e0-d52840d89386")
+			(uuid "fb1532b4-c50d-5867-be17-1e15d3e0aa31")
 		)
 		(instances
 			(project "cryocooler"
@@ -11175,10 +11463,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0495751c-0323-56c9-a290-53e44ff613e0")
+			(uuid "f58e35ce-582a-5071-8eec-c8b26a4ab3c8")
 		)
 		(pin "2"
-			(uuid "718aafad-5d67-5593-a05e-dc67f2c3f569")
+			(uuid "0bfac2b3-b3b1-5f58-95b0-79522b66b805")
 		)
 		(instances
 			(project "cryocooler"
@@ -11268,55 +11556,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "97f3ab88-ba36-5c79-a6ee-41ecc088e1fc")
+			(uuid "7af9a5e6-c1a4-5dc8-a949-4f97f525f735")
 		)
 		(pin "A4"
-			(uuid "b5b955b0-68f3-549b-b86a-76aa3fe012d1")
+			(uuid "c82e3867-37b3-5bff-980a-9c3492c1c9e8")
 		)
 		(pin "A5"
-			(uuid "410b9957-f3a6-5faa-b55a-d0b9f5d5cc7b")
+			(uuid "56d11682-bf7c-50fd-ac3b-f5511e5907c2")
 		)
 		(pin "A6"
-			(uuid "d95d8596-43fc-543c-82ac-07b3be7cc737")
+			(uuid "fc08617a-7e4e-5f7d-b151-cdf4b93c271f")
 		)
 		(pin "A7"
-			(uuid "8a51f9ce-80fc-582a-9328-cc2141ab236c")
+			(uuid "378adc24-0fce-5942-871c-58954aef95b3")
 		)
 		(pin "A8"
-			(uuid "c05e5bc5-684d-51c1-8724-4143f8675e6b")
+			(uuid "cb97b005-8345-5332-977a-2169130b7b7d")
 		)
 		(pin "A9"
-			(uuid "b1eda446-ebd4-5d2a-bf97-d7cdfc59d078")
+			(uuid "8dfbc6d5-afdd-5bbc-aa7b-c2f47a4d78ea")
 		)
 		(pin "A12"
-			(uuid "355c3a3c-59cb-5e7a-b4fb-52894fd02214")
+			(uuid "2c6978cd-5b6f-593d-9b27-02e707d4d508")
 		)
 		(pin "B1"
-			(uuid "37a72874-f307-5c9a-bc31-98648e813598")
+			(uuid "cba3d9b2-871c-53e4-bf9e-2afc7921d145")
 		)
 		(pin "B4"
-			(uuid "42e4df6c-49db-5a64-95b6-1737a7c206b0")
+			(uuid "a07b9a4c-44de-5f32-9b6d-60867e53f39b")
 		)
 		(pin "B5"
-			(uuid "a0c4601f-d74f-5b6f-a489-42dae0d9af4e")
+			(uuid "6a7a75fb-a6df-5351-8722-3d5a8565cbae")
 		)
 		(pin "B6"
-			(uuid "f202f55b-e849-5c76-8384-4f3ec4d0f557")
+			(uuid "9dbca4b7-0731-5df1-8d50-2f87481c812e")
 		)
 		(pin "B7"
-			(uuid "0f5658b6-cbfa-56f9-82e3-f8a1beb20924")
+			(uuid "e5fceae6-7b19-523f-af9d-aa8ecde54a77")
 		)
 		(pin "B8"
-			(uuid "1d7f24c3-049f-5c51-8093-1d6daccdb8b7")
+			(uuid "55439a77-0fef-56ef-a5d5-196bf0a9332e")
 		)
 		(pin "B9"
-			(uuid "cf55a652-3e0d-5831-9f0c-cf31239eea2a")
+			(uuid "b3f2daf5-af49-50bb-a886-c022f0432333")
 		)
 		(pin "B12"
-			(uuid "ab162775-6e5b-5926-85a7-0278540b7cb5")
+			(uuid "11b2fc81-bf18-5d4f-aeb9-8cb0490fdaf6")
 		)
 		(pin "SH"
-			(uuid "7e24241e-6c31-582e-951b-4723f8c3173a")
+			(uuid "8ba2437a-f4dd-53e8-9fc6-92b275d33b64")
 		)
 		(instances
 			(project "cryocooler"
@@ -11405,79 +11693,79 @@
 			)
 		)
 		(pin "13"
-			(uuid "8dfbc6d5-afdd-5bbc-aa7b-c2f47a4d78ea")
-		)
-		(pin "14"
-			(uuid "2c6978cd-5b6f-593d-9b27-02e707d4d508")
-		)
-		(pin "15"
-			(uuid "cba3d9b2-871c-53e4-bf9e-2afc7921d145")
-		)
-		(pin "4"
-			(uuid "a07b9a4c-44de-5f32-9b6d-60867e53f39b")
-		)
-		(pin "5"
-			(uuid "6a7a75fb-a6df-5351-8722-3d5a8565cbae")
-		)
-		(pin "10"
-			(uuid "9dbca4b7-0731-5df1-8d50-2f87481c812e")
-		)
-		(pin "11"
-			(uuid "e5fceae6-7b19-523f-af9d-aa8ecde54a77")
-		)
-		(pin "3"
-			(uuid "55439a77-0fef-56ef-a5d5-196bf0a9332e")
-		)
-		(pin "6"
-			(uuid "b3f2daf5-af49-50bb-a886-c022f0432333")
-		)
-		(pin "7"
-			(uuid "11b2fc81-bf18-5d4f-aeb9-8cb0490fdaf6")
-		)
-		(pin "8"
-			(uuid "8ba2437a-f4dd-53e8-9fc6-92b275d33b64")
-		)
-		(pin "9"
-			(uuid "e687c9c3-173f-5244-9eaa-21be962a01af")
-		)
-		(pin "1"
-			(uuid "4ea87a8b-e5ff-5e99-b351-286a144cd2d9")
-		)
-		(pin "2"
-			(uuid "b1508220-2d89-573a-ae13-c217ca5f8745")
-		)
-		(pin "16"
-			(uuid "7c1b75d1-24c4-5688-addf-bf83fa00f900")
-		)
-		(pin "17"
-			(uuid "677085e1-635c-581a-a906-257596f8377a")
-		)
-		(pin "18"
-			(uuid "5007bbdc-09bc-549d-a6d0-341f6618a774")
-		)
-		(pin "23"
-			(uuid "c5f0b5de-d891-5573-ac7e-d39ff152037b")
-		)
-		(pin "22"
 			(uuid "ec8b165f-f549-5731-9bbb-70e187f87c5c")
 		)
-		(pin "21"
+		(pin "14"
 			(uuid "c84b2de0-7aa3-5f0a-8e17-672bd49d021f")
 		)
-		(pin "20"
+		(pin "15"
 			(uuid "0d0b7b8e-17bf-5381-bb86-2c5cb1c66fdd")
 		)
-		(pin "19"
+		(pin "4"
 			(uuid "77144585-882d-58cf-8295-43d1150f23ff")
 		)
-		(pin "24"
+		(pin "5"
 			(uuid "469a8661-f929-5a69-a476-36c2742e6e20")
 		)
-		(pin "12"
+		(pin "10"
 			(uuid "3e846109-a2ec-50f8-9e4e-5ca2ad63ee36")
 		)
-		(pin "25"
+		(pin "11"
 			(uuid "8f23549e-8f56-5c20-a961-b64d7af0d7f9")
+		)
+		(pin "3"
+			(uuid "0495751c-0323-56c9-a290-53e44ff613e0")
+		)
+		(pin "6"
+			(uuid "718aafad-5d67-5593-a05e-dc67f2c3f569")
+		)
+		(pin "7"
+			(uuid "94b6ca0d-0cd6-5dba-a3ef-e4e9c5ea2ccd")
+		)
+		(pin "8"
+			(uuid "7c6fd6b5-6335-5172-93dd-55f7780d5727")
+		)
+		(pin "9"
+			(uuid "a6fcaae4-dc94-5559-aeb3-c13fcc6ca174")
+		)
+		(pin "1"
+			(uuid "15882bf4-c156-596a-a39b-3e97c4d92e17")
+		)
+		(pin "2"
+			(uuid "09ab38e1-239c-5240-995c-21077a29c6a6")
+		)
+		(pin "16"
+			(uuid "607aaca0-5b53-5fa2-87a5-c95063e5300c")
+		)
+		(pin "17"
+			(uuid "b9686ccc-f7d1-5f94-aa9e-2caa1b80329a")
+		)
+		(pin "18"
+			(uuid "7f61c209-5708-58e2-8b8b-c699c91cff72")
+		)
+		(pin "23"
+			(uuid "0e539a70-0d15-51ce-91e3-a00b66f246b0")
+		)
+		(pin "22"
+			(uuid "0556f7ba-80fe-5401-9ab9-37d319a1e9ce")
+		)
+		(pin "21"
+			(uuid "a1fe7d01-c6d2-50c7-b25b-0e33f5dddf92")
+		)
+		(pin "20"
+			(uuid "d04cfd25-b0bb-5e22-8599-fbe487b4040d")
+		)
+		(pin "19"
+			(uuid "6f986bc4-5267-58dd-b258-7afac8351e9e")
+		)
+		(pin "24"
+			(uuid "00990de4-8914-5bf4-9399-08bb5adc2b78")
+		)
+		(pin "12"
+			(uuid "2c5b9f09-223f-51f5-863d-0f4dc4d0f838")
+		)
+		(pin "25"
+			(uuid "4c1f5975-0d95-5d54-9c74-a0cfd3ce2f7b")
 		)
 		(instances
 			(project "cryocooler"
@@ -11555,7 +11843,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a7272099-1c09-579e-ac86-cd9f1db9d5d6")
+			(uuid "d2c6a73d-a879-5d97-b335-8f2756e248eb")
 		)
 		(instances
 			(project "cryocooler"
@@ -11644,10 +11932,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7af9a5e6-c1a4-5dc8-a949-4f97f525f735")
+			(uuid "4ea87a8b-e5ff-5e99-b351-286a144cd2d9")
 		)
 		(pin "2"
-			(uuid "c82e3867-37b3-5bff-980a-9c3492c1c9e8")
+			(uuid "b1508220-2d89-573a-ae13-c217ca5f8745")
 		)
 		(instances
 			(project "cryocooler"
@@ -11724,7 +12012,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a4ab5c3-b4d8-5081-bb0a-7234b95fda71")
+			(uuid "603e9296-5945-58c6-85f3-10278e65b0f6")
 		)
 		(instances
 			(project "cryocooler"
@@ -11813,10 +12101,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b2fc29d2-055a-5b95-b667-b57e98bdf191")
+			(uuid "a1136814-9555-5b89-819d-8d5fbf41c978")
 		)
 		(pin "2"
-			(uuid "8fc93d41-ae24-5a99-b0b9-96fcd9935748")
+			(uuid "48dba59c-2ce4-58a0-871a-84890e5e2764")
 		)
 		(instances
 			(project "cryocooler"
@@ -11894,7 +12182,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d04cfd25-b0bb-5e22-8599-fbe487b4040d")
+			(uuid "1c108d19-d50c-5bda-b08f-b972e605c4f4")
 		)
 		(instances
 			(project "cryocooler"
@@ -11983,10 +12271,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "219f6a54-7109-5407-80f5-6ed219a3b465")
+			(uuid "f234527c-c352-5cd0-bbfe-e4ae14e06e0b")
 		)
 		(pin "2"
-			(uuid "279311e4-05f6-5348-8ded-093865e38152")
+			(uuid "8fd95191-2d53-55b3-be70-9b05a4d45c2b")
 		)
 		(instances
 			(project "cryocooler"
@@ -12063,7 +12351,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "83858e8f-8e7c-5ae8-9da6-19107639d9e2")
+			(uuid "6a43c6f1-f669-571b-ad69-821328a75f60")
 		)
 		(instances
 			(project "cryocooler"
@@ -12141,7 +12429,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "378adc24-0fce-5942-871c-58954aef95b3")
+			(uuid "5007bbdc-09bc-549d-a6d0-341f6618a774")
 		)
 		(instances
 			(project "cryocooler"
@@ -12218,7 +12506,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "23849f3c-2c60-5bb4-b47d-e2191fc44c8f")
+			(uuid "c05e5bc5-684d-51c1-8724-4143f8675e6b")
 		)
 		(instances
 			(project "cryocooler"
@@ -12495,6 +12783,16 @@
 				(justify left)
 			)
 		)
+		(pin "~{IO_SW_FLT}" output
+			(at 193.04 325.12 180)
+			(uuid "1edec067-e087-5b6e-823f-655a2dc9dfda")
+			(effects
+				(font
+					(size 1.0 1.0)
+				)
+				(justify left)
+			)
+		)
 		(pin "~{IO_DAC_CS}" input
 			(at 193.04 327.66 180)
 			(uuid "913c4d98-afaf-5e67-b624-7fb4a53a05b6")
@@ -12639,6 +12937,26 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "~{PWR_ON_USB}" output
+			(at 464.82 287.02 0)
+			(uuid "9482bea0-8c62-5c5a-8482-c56e05859e52")
+			(effects
+				(font
+					(size 1.0 1.0)
+				)
+				(justify right)
+			)
+		)
+		(pin "PG_3V3" output
+			(at 464.82 289.56 0)
+			(uuid "da42583a-c576-5fae-83b7-d63b98f4c667")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -13341,7 +13659,7 @@
 	)
 	(sheet
 		(at 119.38 312.42)
-		(size 50.8 17.78)
+		(size 50.8 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -13367,7 +13685,7 @@
 			)
 		)
 		(property "Sheetfile" "sheets/gpio_expander.kicad_sch"
-			(at 119.38 330.8 0)
+			(at 119.38 338.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13427,6 +13745,46 @@
 				(justify left)
 			)
 		)
+		(pin "PD_FAULT" input
+			(at 119.38 327.66 180)
+			(uuid "56e19d31-cdc9-5f45-8002-287393ddaeb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{USB_5V_FLT}" input
+			(at 119.38 330.2 180)
+			(uuid "cc2fcc78-a529-5733-87f2-1837ae1a4f09")
+			(effects
+				(font
+					(size 1.0 1.0)
+				)
+				(justify left)
+			)
+		)
+		(pin "~{PWR_ON_USB}" input
+			(at 119.38 332.74 180)
+			(uuid "84ee15bb-aeee-57ac-b70b-1703beefefe4")
+			(effects
+				(font
+					(size 1.0 1.0)
+				)
+				(justify left)
+			)
+		)
+		(pin "PG_3V3" input
+			(at 119.38 335.28 180)
+			(uuid "588e00ed-1925-5d8f-94a0-a0b5465beae0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "PGP_15V" input
 			(at 170.18 314.96 0)
 			(uuid "cebdc6a8-eed6-5e00-a7b4-b2ff5949d7e2")
@@ -13450,6 +13808,16 @@
 		(pin "~{IO_ADC_DRDY}" input
 			(at 170.18 322.58 0)
 			(uuid "d9eb9ce7-d377-5294-a579-23c92604ed01")
+			(effects
+				(font
+					(size 1.0 1.0)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{IO_SW_FLT}" input
+			(at 170.18 325.12 0)
+			(uuid "f48cb3fb-789b-5f98-a663-59cfb1aa2d10")
 			(effects
 				(font
 					(size 1.0 1.0)
@@ -13903,7 +14271,7 @@
 	)
 	(sheet
 		(at 340.36 284.48)
-		(size 50.8 12.7)
+		(size 50.8 15.24)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -13929,7 +14297,7 @@
 			)
 		)
 		(property "Sheetfile" "sheets/usb_pd.kicad_sch"
-			(at 340.36 297.78 0)
+			(at 340.36 300.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13985,6 +14353,26 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "PD_FAULT" output
+			(at 391.16 294.64 0)
+			(uuid "91272f31-0e09-516e-8521-1ee91467c092")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{USB_5V_FLT}" output
+			(at 391.16 297.18 0)
+			(uuid "98486268-de47-5fc2-ba8e-e9574f9e3f1e")
+			(effects
+				(font
+					(size 1.0 1.0)
 				)
 				(justify right)
 			)

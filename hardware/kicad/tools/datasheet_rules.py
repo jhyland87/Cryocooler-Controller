@@ -310,25 +310,40 @@ RULES = [
     ('between', '1k', ('ADS1220IRVAR', '4'), ('NET', 'RTD_1')),
     ('net', 'ADS1220IRVAR', '7', 'RTD_4'),
     ('res', 'ADS1220IRVAR', '7', '3.9k', 'GND'),
-    # MCP23S08 (Microchip DS20001919F, QFN-20): supply on the unswitched rail,
-    # exposed pad and VSS on GND, RESET and address pins biased (Table 1-1),
-    # SO on the shared MISO, power-good, alert and touch flags in, backlight out
-    ('net', 'MCP23S08-E/ML', '18', '+3V3'),
-    ('net', 'MCP23S08-E/ML', '17', 'GND'),
-    ('net', 'MCP23S08-E/ML', '21', 'GND'),
-    ('net', 'MCP23S08-E/ML', '2', 'GND'),
-    ('net', 'MCP23S08-E/ML', '3', 'GND'),
-    ('net', 'MCP23S08-E/ML', '1', 'SPI_MISO'),
-    ('net', 'MCP23S08-E/ML', '19', 'SPI_SCK'),
-    ('net', 'MCP23S08-E/ML', '20', 'SPI_MOSI'),
-    ('net', 'MCP23S08-E/ML', '5', 'EXPANDER_CS'),
-    ('net', 'MCP23S08-E/ML', '4', '+3V3'),
-    ('net', 'MCP23S08-E/ML', '9', 'PGP_15V'),
-    ('net', 'MCP23S08-E/ML', '10', 'PGN_15V'),
-    ('net', 'MCP23S08-E/ML', '13', 'IO_EXP_INT_N'),
-    ('net', 'MCP23S08-E/ML', '15', 'INA239_ALERT'),
-    ('nc', 'MCP23S08-E/ML', '16'),
-    ('net', 'MCP23S08-E/ML', '14', 'IO_ADC_DRDY_N'),
+    # U25, the MCP23S17 status expander (Microchip DS20001952C, QFN): supply on the
+    # unswitched rail, its own chip select so A2-A0 sit low, RESET high, INT unused
+    ('net', 'REF=U25', '5', '+3V3'),
+    ('net', 'REF=U25', '6', 'GND'),
+    ('net', 'REF=U25', '29', 'GND'),
+    ('net', 'REF=U25', '7', 'EXPANDER_CS'),
+    ('net', 'REF=U25', '8', 'SPI_SCK'),
+    ('net', 'REF=U25', '9', 'SPI_MOSI'),
+    ('net', 'REF=U25', '10', 'SPI_MISO'),
+    ('net', 'REF=U25', '14', '+3V3'),
+    *(('net', 'REF=U25', pin, 'GND') for pin in ('11', '12', '13')),
+    *(('nc', 'REF=U25', pin) for pin in ('15', '16', '28', '1', '2', '3')),
+    ('net', 'REF=U25', '17', 'USB_5V_FLT_N'),
+    ('net', 'REF=U25', '18', 'PGP_15V'),
+    ('net', 'REF=U25', '19', 'PGN_15V'),
+    ('net', 'REF=U25', '20', 'AMBIENT_INT'),
+    ('net', 'REF=U25', '21', 'AMBIENT_CT'),
+    ('net', 'REF=U25', '22', 'IO_EXP_INT_N'),
+    ('net', 'REF=U25', '23', 'IO_ADC_DRDY_N'),
+    ('net', 'REF=U25', '24', 'INA239_ALERT'),
+    ('net', 'REF=U25', '25', 'PWR_ON_USB_N'),
+    ('net', 'REF=U25', '26', 'PG_3V3'),
+    ('net', 'REF=U25', '27', 'IO_SW_FLT_N'),
+    ('net', 'REF=U25', '4', 'PD_FAULT'),
+    # open-drain status outputs and their pull-ups (TI SLVSCJ0F 7.3.4, SLVSEH8 7.4,
+    # SLVSDV6C 8.3.3, SCDS404B 9.3.3: FF pull-up 1k to 1.8-5.5 V)
+    ('net', 'TPS25200DRVR', '3', 'USB_5V_FLT_N'),
+    ('res', 'TPS25200DRVR', '3', '100k', '+3V3'),
+    ('net', 'TPS2116DRLR', '8', 'PWR_ON_USB_N'),
+    ('res', 'TPS2116DRLR', '8', '100k', '+3V3'),
+    ('net', 'TPS62822DLCR', '8', 'PG_3V3'),
+    ('res', 'TPS62822DLCR', '8', '100k', '+3V3'),
+    ('net', 'REF=U106', '10', 'IO_SW_FLT_N'),
+    ('res', 'REF=U106', '10', '1k', '+3V3'),
     # -15 V guard: an unpowered LT3094 cannot pull PGN low, so the midpoint of two
     # 470k between the rails turns this FET on when -15 V is missing
     ('net', 'BSS138W', '3', 'PGN_15V'),
@@ -359,7 +374,6 @@ RULES = [
     ('net', 'TPS62822DLCR', '3', 'GND'),
     ('net', 'TPS62822DLCR', '5', 'GND'),
     ('nc', 'TPS62822DLCR', '4'),
-    ('nc', 'TPS62822DLCR', '8'),
     ('between', 'SRP4020TA-R47M', ('TPS62822DLCR', '6'), ('NET', '+3V3')),
     ('res', 'TPS62822DLCR', '2', '453k', '+3V3'),
     ('res', 'TPS62822DLCR', '2', '100k', 'GND'),
@@ -372,7 +386,6 @@ RULES = [
     ('net', 'TPS2116DRLR', '2', '+5V_OR'),
     ('net', 'TPS2116DRLR', '7', '+5V_OR'),
     ('net', 'TPS2116DRLR', '1', 'GND'),
-    ('nc', 'TPS2116DRLR', '8'),
     ('res', 'TPS2116DRLR', '4', '33k', '+5V'),
     ('res', 'TPS2116DRLR', '4', '10k', 'GND'),
     ('net', 'AD9837BCPZ', '2', '+3V3_SG'),
@@ -486,8 +499,6 @@ RULES = [
     ('net', 'ADT7320UCPZ', '10', 'AMBIENT_CT'),
     ('res', 'ADT7320UCPZ', '9', '10k', '+3V3'),
     ('res', 'ADT7320UCPZ', '10', '10k', '+3V3'),
-    ('net', 'MCP23S08-E/ML', '11', 'AMBIENT_INT'),
-    ('net', 'MCP23S08-E/ML', '12', 'AMBIENT_CT'),
     ('net', 'ESP32-S3-WROOM-2-N32R16V', '15', 'CS_ADDR_A'),
     ('net', 'ESP32-S3-WROOM-2-N32R16V', '36', 'CS_ADDR_B'),
     ('net', 'ESP32-S3-WROOM-2-N32R16V', '26', 'CS_ADDR_C'),
@@ -645,21 +656,22 @@ RULES = [
     *(('between', '100k', ('NET', f'IO{n}_PIN'), ('NET', f'IO{n}_ADC')) for n in range(1, 5)),
     *(('between', '20k', ('NET', f'IO{n}_ADC'), ('NET', f'IO{n}_DIV')) for n in range(1, 5)),
     # MCP23S17 (Microchip DS20001952C, QFN): 5 VDD, 6 VSS, 7 CS, 8 SCK, 9 SI, 10 SO,
-    # 11-13 A0-A2, 14 RESET, 15 INTB, 16 INTA. A2 low on every device (errata DS80311A)
-    ('net', 'MCP23S17-E/ML', '5', ('+3V3',)),
-    ('net', 'MCP23S17-E/ML', '6', ('GND',)),
-    ('net', 'MCP23S17-E/ML', '29', ('GND',)),
-    ('net', 'MCP23S17-E/ML', '7', ('IO_EXP_CS',)),
-    ('net', 'MCP23S17-E/ML', '8', ('SPI_SCK',)),
-    ('net', 'MCP23S17-E/ML', '9', ('SPI_MOSI',)),
-    ('net', 'MCP23S17-E/ML', '10', ('SPI_MISO',)),
-    ('net', 'MCP23S17-E/ML', '14', ('ESP_EN',)),
-    ('net', 'MCP23S17-E/ML', '13', ('GND',)),
-    ('net', 'MCP23S17-E/ML', '11', ('GND', '+3V3')),
-    ('net', 'MCP23S17-E/ML', '12', ('GND', '+3V3')),
-    ('net', 'MCP23S17-E/ML', '16', ('IO_EXP_INT_N',)),
-    ('net', 'MCP23S17-E/ML', '15', ('IO_EXP_INT_N',)),
-    ('res', 'MCP23S17-E/ML', '16', '10k', '+3V3'),
+    # 11-13 A0-A2, 14 RESET, 15 INTB, 16 INTA. A2 low on every device (errata DS80311A).
+    # These are the two universal I/O expanders; the status expander U25 has its own rules
+    ('net', 'REF=U107,U108', '5', ('+3V3',)),
+    ('net', 'REF=U107,U108', '6', ('GND',)),
+    ('net', 'REF=U107,U108', '29', ('GND',)),
+    ('net', 'REF=U107,U108', '7', ('IO_EXP_CS',)),
+    ('net', 'REF=U107,U108', '8', ('SPI_SCK',)),
+    ('net', 'REF=U107,U108', '9', ('SPI_MOSI',)),
+    ('net', 'REF=U107,U108', '10', ('SPI_MISO',)),
+    ('net', 'REF=U107,U108', '14', ('ESP_EN',)),
+    ('net', 'REF=U107,U108', '13', ('GND',)),
+    ('net', 'REF=U107,U108', '11', ('GND', '+3V3')),
+    ('net', 'REF=U107,U108', '12', ('GND', '+3V3')),
+    ('net', 'REF=U107,U108', '16', ('IO_EXP_INT_N',)),
+    ('net', 'REF=U107,U108', '15', ('IO_EXP_INT_N',)),
+    ('res', 'REF=U107,U108', '16', '10k', '+3V3'),
     # TMUX1111 (TI, RSV): 1 S1, 3 GND, 4 S4, 5 D4, 6 SEL4, 7 SEL3, 8 D3, 9 S3, 11 VDD,
     # 12 S2, 13 D2, 14 SEL2, 15 SEL1, 16 D1; closed while SEL is low
     ('net', 'TMUX1111RSVR', '11', ('+5V_IO',)),
@@ -778,7 +790,12 @@ RULES = [
     ('net', 'CYPD3177-24LQXQ', '25', 'GND'),
     ('net', 'CYPD3177-24LQXQ', '11', 'PD_12V'),
     ('net', 'CYPD3177-24LQXQ', '6', 'GND'),
-    *(('nc', 'CYPD3177-24LQXQ', pin) for pin in ('4', '7', '8', '9', '16', '17', '20', '21')),
+    *(('nc', 'CYPD3177-24LQXQ', pin) for pin in ('4', '7', '8', '16', '17', '20', '21')),
+    # FAULT (pin 9, high without a contract in range): LED, and GP7 through 1k with a pull-down
+    ('net', 'CYPD3177-24LQXQ', '9', 'PD_FAULT_OUT'),
+    ('res', 'CYPD3177-24LQXQ', '9', '1k', 'PD_FAULT'),
+    ('res', 'CYPD3177-24LQXQ', '9', '10k', 'PD_FAULT_LED_A'),
+    ('between', '100k', ('NET', 'PD_FAULT'), ('NET', 'GND')),
     ('between', '100nF', ('NET', 'USB_VBUS'), ('NET', 'GND')),
     ('caps', 'PD_VDDD', '1uF', 1, 'GND'),
     ('caps', 'PD_VDDD', '100nF', 2, 'GND'),
@@ -807,7 +824,6 @@ RULES = [
     ('net', 'TPS25200DRVR', '1', 'USB_5V'),
     ('net', 'TPS25200DRVR', '5', 'GND'),
     ('net', 'TPS25200DRVR', '7', 'GND'),
-    ('nc', 'TPS25200DRVR', '3'),
     ('res', 'TPS25200DRVR', '4', '470k', 'USB_VBUS'),
     ('res', 'TPS25200DRVR', '2', '80.6k', 'GND'),
     ('between', '1uF/50V', ('NET', 'USB_VBUS'), ('NET', 'GND')),
@@ -890,7 +906,11 @@ def run(path, rules=RULES):
             check(found >= count, f'{count} x {cap_value} between {net} and '
                   f'{other} (found {found})')
             continue
-        refs = refs_by_value.get(value)
+        if value.startswith('REF='):
+            # 'REF=U107,U108': the listed parts, for a value used in more than one role
+            refs = [ref for ref in value[4:].split(',') if ref in value_of]
+        else:
+            refs = refs_by_value.get(value)
         if kind == 'part':
             # one part of this value has every listed pin on its net
             found = any(

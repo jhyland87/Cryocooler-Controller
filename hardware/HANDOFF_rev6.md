@@ -64,6 +64,58 @@ On top of the user's hand track tidy (kept: 8,293 of 8,603 track and via items u
   Moving the two nets was studied and dropped too: `ESP_BOOT` (U1.27 to SW2) must cross the In2 runs at
   y 17-21.6, so it needs F under U32, and `CS_ADDR_D_1V8` (U1.24 to U51.2) has no free path round U32.
   A clean fanout needs a placement change (U51 west of U32, or U32 turned), not a local re-route.
+- **Gain trim on the front (user request: calibration parts on the front):** R92 (1206 / Bourns 3313J land,
+  U5A gain) moved to the front at (181.9, 33.4) and R35 to (176.0, 37.6), one-off `tools/rev6_trim_front.py`.
+  The U5A output now reaches R39 round the north of R92 on F; label `R92 GAIN` added. DRC at baseline.
+- **CYPD3177 FAULT (2026-12-29, uncommitted, NOT finished):** schematic done and reviewed: FAULT (pin 9) drives the
+  red `NO PD` LED D123 through R714 (10k), and goes through R712 (1k) as `PD_FAULT` to MCP23S08 GP7 with pull-down
+  R713 (100k, on the expander sheet). ERC 0, 675 / 675 rules, 533 parts / 403 nets. Board: D123 + R714 are the tenth
+  row of the indicator column (y 27.2) and `PD_FAULT_OUT` is routed U125 to R714 (4 vias; the via at (105.75, 48.3)
+  sits between R702's pads because pin 9 has no other exit). **Open: 3 unconnected.** U25 pin 16 (GP7) cannot be
+  reached: the `INA239_ALERT` diagonal and a 0.3 mm `+3V3` track run straight under it on B, and F has `+3V3` there
+  too. R712 / R713 sit on the back at (92.25, 24.5) / (93.75, 23.5) unrouted. Waiting for the user to choose: rework
+  that corner, use U107 GPA1 instead, add a status expander, or drop the ESP32 input. One-off:
+  `tools/rev6_pd_fault_board.py`. Never run `octilinear.py` on the whole board (it re-shorts VSW / U11 EN), and
+  `route_legs.py` starts on B under an SMD pad, so add the pad's via by hand.
+- **Status expander (decided 2026-12-29, not drawn yet):** the user wants a status expander that reads PD FAULT plus
+  four unread outputs: U126 TPS25200 `FAULT` (pin 3), U28 TPS2116 `ST` (pin 8), U16 TPS62822 `PG` (pin 8) and U106
+  TMUX7412F `FF` (pin 10). Open: MCP23S17 beside U25, one MCP23S17 replacing U25, or a second MCP23S08. Datasheet
+  facts (TI SLVSCJ0F, SLVSDV6C, SCDS404B, read 2026-12-29), all open drain and active low, all need a pull-up:
+  TPS25200 FAULT = overcurrent (5-12 ms deglitch), overtemperature or VIN above about 7.6 V, not in clamp mode, 7 V
+  max, 300k shown in the application figure; TPS62822 PG low = not good, 1 mA max sink so 3.3k or more (100k in the
+  example), and high impedance with VIN under 0.7 V, so it reads "good" when the buck is unpowered; TMUX7412F FF =
+  any S pin beyond a supply by 0.7 V, 1k pull-up recommended, 6 V max, no SF pins in the RRP package, no deglitch
+  (response about 0.1-0.2 us, recovery about 1 us) so a polled input can miss a short event. TPS2116 ST: high when
+  VIN1 feeds the output, low on VIN2 or in thermal shutdown (pull-up needed). Not stated in any of the three: the
+  pin's state with the part unpowered.
+- **PAUSED HERE (2026-12-29, WIP commit, not pushed): status expander swap, schematic done, board NOT started.**
+  The user chose one MCP23S17 for every status input and to remove the MCP23S08.
+  - *Schematic (generated, checks pass, reviewer NOT yet run):* U25 is now an MCP23S17-E/ML (QFN-28 6 x 6) on its
+    own select `EXPANDER_CS`, A2-A0 low, RESET to +3V3, INTA/INTB unused. Pins (`STATUS_INPUTS` in
+    `gen_schematic.py`): GPA0 `USB_5V_FLT_N` (U126 FAULT, pull-up R715 100k on the expander sheet), GPA1 `PGP_15V`,
+    GPA2 `PGN_15V`, GPA3 `AMBIENT_INT`, GPA4 `AMBIENT_CT`, GPA5 `IO_EXP_INT_N`, GPA6 `IO_ADC_DRDY_N`, GPA7
+    `INA239_ALERT`, GPB0 `PWR_ON_USB_N` (U28 ST, R716 100k on Rails 5V 3V3), GPB1 `PG_3V3` (U16 PG, R717 100k,
+    same sheet), GPB2 `IO_SW_FLT_N` (U106 FF, R718 1k on IO Range and Pull-up, leaves the I/O page for the root),
+    GPB3-6 spare, GPB7 `PD_FAULT` (R712 1k series, R713 100k pull-down). The pin order is free to change for
+    routing, except that the pulled-up net is drawn on the top line and `PD_FAULT` on the bottom one.
+    ERC 0, 691 / 691 rules (rules can now name parts by reference: `REF=U25`), 537 parts / 407 nets, structure
+    check at baseline, `compare_netlists` differences are only the expander swap and the four new nets.
+  - *Still to do on the schematic:* run the `schematic-reviewer` on gpio_expander, rails_logic, usb_pd,
+    io_switches, io and the root; look at the RESET stub (24 cells long to clear the chip-select label).
+  - *Board (untouched by the swap):* still has the MCP23S08 footprint at (90, 20) on the back, so parity will
+    show U25's value and footprint, R715-R718 missing and the new nets. R712 / R713 are placed at (92.25, 24.5) /
+    (93.75, 23.5) unrouted; 3 unconnected remain from the FAULT work. Plan: study placement first (a 7.3 mm
+    courtyard; the five new sources are at U125 (108, 49), U126 (104, 70), U28 (51, 33), U16 (55, 45), U106
+    (132, 34)), show the user the spot, then swap the footprint and re-route the seven existing inputs, SPI and
+    the five new nets. Snapshot the board signature before ripping anything.
+  - *Not done:* BOM / CPL, renders, README sheet table, DESIGN_REVIEW, `pin_config.h` expander map (firmware has
+    only an MCP23S08 driver, `src/gpio_expander.cpp`), dashboard. The MCP23S08 symbol, its BOM line and model
+    entry are now unused: list them for the user before deleting.
+  - *Generator note:* every `gen_schematic.py` run rewrites `cryocooler.kicad_pro` (colour format and the user's 56
+    net-class patterns); restore it from git afterwards (`git checkout -- hardware/kicad/cryocooler.kicad_pro`
+    once this WIP commit exists).
+- **U125 3D model:** the user's `CYPD3177-24LQXQ.STEP` (rotation -90 about x) is in `LOCAL_STEP_MODELS`; the stock
+  QFN model is removed from U125.
 - BOM, CPL, renders and `cryocooler-schematic.pdf` regenerated. No Gerbers, no board ID stamp.
 
 Open: `gen_schematic.py` drops 56 of the user's net-class patterns from `cryocooler.kicad_pro` on every

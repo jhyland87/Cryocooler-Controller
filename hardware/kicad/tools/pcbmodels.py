@@ -315,6 +315,8 @@ LOCAL_STEP_MODELS = {
     # Vendor STEP files the user added for rev 6 (2026-11-18). Most are Y-up, so they
     # turn -90 about x; poses checked on the renders
     '74HC154BQ': ('74HC154BQ,118.STEP', (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0)),
+    # Infineon STEP the user added and posed for U125 (2026-12-29)
+    'CYPD3177-24LQXQ': ('CYPD3177-24LQXQ.STEP', (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0)),
     'ADT7320UCPZ': ('ADT7320UCPZ.STEP', (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0)),
     'DAC60508ZRTER': ('DAC60508ZRTER.STEP', (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0)),
     'ADS124S08IRHBR': ('ADS124S08IRHBR.STEP', (0.0, 0.0, 0.0), (-90.0, 0.0, 0.0)),

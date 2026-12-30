@@ -17,7 +17,7 @@ ACTIVE_LOW = (
     # interrupts, alerts and fault flags
     'AMBIENT_INT', 'AMBIENT_CT', 'INA239_ALERT', 'PWR_INT', 'RS485_IRQ_N',
     'IO_EXP_INT_N', 'EXP_INT_N', 'IO_ADC_DRDY_N', 'PREC_EXC_FLT_N',
-    'IO_OUT_FLT_A_N', 'PG_15V_N',
+    'IO_OUT_FLT_A_N', 'PG_15V_N', 'USB_5V_FLT_N', 'PWR_ON_USB_N', 'IO_SW_FLT_N',
     *(f'IO{n}_SENS_FLT_N' for n in range(1, 5)),
     # buttons, resets, enables and control
     'PWR_BTN', 'DISP_PWR_BTN', 'PWR_KILL', 'DISP_RESET', 'ESP_BOOT',

@@ -36,8 +36,8 @@ DESCRIPTIONS = {
     'C306': 'Decoupling capacitor for the address bit D buffer U51 (+3V3)',
     # ── ambient temperature ──────────────────────────────────────────────
     'U50': 'Ambient temperature sensor (16-bit, SPI mode 3) on the shared bus',
-    'R511': 'Pull-up resistor for the ADT7320 INT output (open drain) to expander GP2',
-    'R512': 'Pull-up resistor for the ADT7320 CT output (open drain) to expander GP3',
+    'R511': 'Pull-up resistor for the ADT7320 INT output (open drain) to status expander GPA3',
+    'R512': 'Pull-up resistor for the ADT7320 CT output (open drain) to status expander GPA4',
     'C305': 'Decoupling capacitor for the ambient temperature sensor U50 (+3V3)',
     # ── amplifier remote control ─────────────────────────────────────────
     'J8': 'Amplifier remote (REM) output: 12 V turns the audio amplifier on',
@@ -137,9 +137,9 @@ DESCRIPTIONS = {
             'LTC2954 PB pin)',
     'C307': 'Decoupling capacitor for the CAN transceiver U52 (+3V3)',
     # ── GPIO expander ────────────────────────────────────────────────────
-    'U25': 'SPI GPIO expander: reads the +-15 V power-good flags, the INA239 alert '
-           'and the ambient sensor interrupts',
-    'C35': 'Decoupling capacitor for the GPIO expander U25 (+3V3)',
+    'U25': 'SPI status expander (16 inputs): reads the power-good and fault flags, the '
+           'INA239 alert and the sensor and I/O interrupts that have no ESP32 pin',
+    'C35': 'Decoupling capacitor for the status expander U25 (+3V3)',
     # ── IMU ──────────────────────────────────────────────────────────────
     'J14': 'IMU cable header: SPI, chip select, two interrupts and 3.3 V to the '
            'LSM6DSOX on the cryocooler',
@@ -315,6 +315,17 @@ DESCRIPTIONS = {
     # ── logic-alive indicator ────────────────────────────────────────────
     'D122': '+3V3 logic rail indicator LED (green)',
     'R711': 'Current-limit resistor for the +3V3 LED D122 (about 40 uA)',
+    # ── USB PD fault flag ───────────────────────────────────────
+    'D123': 'USB PD "no 12 V contract" indicator LED (red), driven by the CYPD3177 FAULT output',
+    'R712': 'Series resistor from the CYPD3177 FAULT output to status expander GPB7 (PD_FAULT)',
+    'R713': 'Pull-down on PD_FAULT: reads low when the CYPD3177 is unpowered (no USB)',
+    'R714': 'Current-limit resistor for the NO PD LED D123 (about 150 uA)',
+    # ── status expander pull-ups ───────────────────────────────────
+    'R715': 'Pull-up for the open-drain FAULT output of the 5 V guard U126 (USB_5V_FLT)',
+    'R716': 'Pull-up for the open-drain ST output of the power mux U28 (PWR_ON_USB)',
+    'R717': 'Pull-up for the open-drain PG output of the 3.3 V buck U16 (PG_3V3)',
+    'R718': 'Pull-up for the open-drain FF output of the pull-up switch U106 (IO_SW_FLT), '
+            '1k as its datasheet recommends',
     'C87': 'Feed-forward capacitor across the upper +3V3 feedback resistor R94',
     # ── signal generator ─────────────────────────────────────────────────
     'U3': '16 MHz oscillator: master clock for the AD9837 DDS',
@@ -416,7 +427,7 @@ NET_DESCRIPTIONS = {
     'AD5453_SYNC': 'Chip select (SYNC, active low) for the AD5453 amplitude DAC, '
                    'decoder Y1',
     'INA239_CS': 'Chip select (active low) for the INA239 power monitor, decoder Y2',
-    'EXPANDER_CS': 'Chip select (active low) for the MCP23S08 GPIO expander, '
+    'EXPANDER_CS': 'Chip select (active low) for the MCP23S17 status expander, '
                    'decoder Y3',
     'ACS_CS': 'Chip select (active low) for the ACS37800 current monitor, decoder '
               'Y5; also opens the two bus gates U41 / U42',
@@ -442,6 +453,16 @@ NET_DESCRIPTIONS = {
     'PD_VDDD': '3.3 V from the CYPD3177 internal regulator, for its straps and pull-ups only',
     'PD_VCCD': '1.8 V core supply from the CYPD3177 internal regulator',
     'PD_LED_A': 'Anode of the PD 12 V indicator LED D121',
+    'PD_FAULT_OUT': 'CYPD3177 FAULT output (pin 9): high when the source gives no 12 V contract or '
+                    'VBUS is 20 % out of range',
+    'PD_FAULT': 'CYPD3177 FAULT through R712 to status expander GPB7, active high, pulled '
+                'down by R713',
+    'USB_5V_FLT_N': 'TPS25200 FAULT to status expander GPA0, open drain: low on overcurrent, '
+                    'overtemperature or an input above about 7.6 V',
+    'PWR_ON_USB_N': 'TPS2116 ST to status expander GPB0, open drain: high while +5V feeds '
+                    '+5V_OR, low while USB_5V does (or in thermal shutdown)',
+    'PG_3V3': 'TPS62822 PG to status expander GPB1, open drain: high while +3V3 is in range',
+    'PD_FAULT_LED_A': 'Anode of the NO PD indicator LED D123',
     '+5V_BUCK_IN': 'Input of the 5 V buck U15: the higher of +12V and PD_12V, after the OR '
                    'diodes',
     '+3V3_LED_A': 'Anode of the +3V3 indicator LED D122',
@@ -499,11 +520,11 @@ NET_DESCRIPTIONS = {
              'header J42 and the 120 R terminator',
     # monitors and sensors
     'INA239_ALERT': 'INA239 ALERT output, open drain, active low: lights D6 and is '
-                    'read on expander GP6',
+                    'read on status expander GPA7',
     'ALERT_LED_A': 'Anode of the INA239 ALERT LED D6, fed from +3V3 through R81',
-    'AMBIENT_INT': 'ADT7320 INT output, open drain, active low, read on expander GP2',
+    'AMBIENT_INT': 'ADT7320 INT output, open drain, active low, read on status expander GPA3',
     'AMBIENT_CT': 'ADT7320 critical temperature output, open drain, active low, '
-                  'read on expander GP3',
+                  'read on status expander GPA4',
     'IMU_INT1': 'LSM6DSOX interrupt 1 from the IMU cable to GPIO2',
     'IMU_INT2': 'LSM6DSOX interrupt 2 from the IMU cable to GPIO39',
     'RTD_1': 'PT1000 lead 1 (J10 pin 1): excitation current from the ADS1220',
@@ -735,9 +756,11 @@ IO_NET_ROLES = {
                             'decoder Y9'),
     'exp_cs': ('IO_EXP_CS', 'Chip select (active low) shared by the four universal I/O '
                             'expanders, decoder Y10'),
-    'adc_drdy': ('IO_ADC_DRDY_N', 'ADS124S08 data ready, active low, read on expander GP5'),
+    'adc_drdy': ('IO_ADC_DRDY_N', 'ADS124S08 data ready, active low, read on status expander GPA6'),
+    'sw_flt': ('IO_SW_FLT_N', 'TMUX7412F FF of the pull-up switch to status expander GPB2, '
+                              'open drain: low while a channel pin is 0.7 V past a supply'),
     'exp_int': ('IO_EXP_INT_N', 'Interrupt of the four universal I/O expanders, open '
-                                'drain, active low, read on expander GP4'),
+                                'drain, active low, read on status expander GPA5'),
     'logic': ('IO{n}_LOGIC', 'Channel {n} pin behind 1 M, clamped to +3V3: input of the '
                              'pulse buffer'),
     'buf': ('IO{n}_BUF', 'Channel {n} pulse buffer output, ahead of its 1 k to the ESP32 pin'),

@@ -10,31 +10,9 @@
 		(company "Cryocooler Controller")
 	)
 	(lib_symbols)
-	(text "Columns that stand next to each other are wired. A net between columns that are not neighbours carries the same net label at both ends."
+	(text "CONTROL"
 		(exclude_from_sim no)
-		(at 20 21 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "1dc98e51-fafd-5488-aa73-d15b881beefc")
-	)
-	(text "Universal I/O: four configurable channels (IO Channel 1 to 4) with their DAC and ADC, output drivers, range and pull-up switches and port expanders, plus the precision and pressure ports."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "3a39c7c1-ecf2-5563-ba39-33970cc3424d")
-	)
-	(text "CHANNELS"
-		(exclude_from_sim no)
-		(at 261.62 35.56 0)
+		(at 40.64 35.56 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -52,7 +30,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "653ced75-56cd-50b1-9e8b-9685a3465e71")
+		(uuid "4697d2eb-0eb9-5057-84b6-bc179bff72d4")
 	)
 	(text "RANGE"
 		(exclude_from_sim no)
@@ -63,7 +41,29 @@
 			)
 			(justify left top)
 		)
+		(uuid "653ced75-56cd-50b1-9e8b-9685a3465e71")
+	)
+	(text "Columns that stand next to each other are wired. A net between columns that are not neighbours carries the same net label at both ends."
+		(exclude_from_sim no)
+		(at 20 21 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
 		(uuid "68955b22-7886-555b-bb4c-9b5380f61c0a")
+	)
+	(text "CHANNELS"
+		(exclude_from_sim no)
+		(at 261.62 35.56 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "9477f930-ac2e-5c16-8021-d219627ceaba")
 	)
 	(text "CONVERSION"
 		(exclude_from_sim no)
@@ -74,11 +74,11 @@
 			)
 			(justify left top)
 		)
-		(uuid "9477f930-ac2e-5c16-8021-d219627ceaba")
+		(uuid "9a86d8c1-2de7-5b96-be21-e35a3efc373d")
 	)
-	(text "CONTROL"
+	(text "Universal I/O: four configurable channels (IO Channel 1 to 4) with their DAC and ADC, output drivers, range and pull-up switches and port expanders, plus the precision and pressure ports."
 		(exclude_from_sim no)
-		(at 40.64 35.56 0)
+		(at 20 15 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -89,7 +89,7 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 66.04) (xy 337.82 66.04)
+			(xy 223.52 66.04) (xy 261.62 66.04)
 		)
 		(stroke
 			(width 0)
@@ -99,7 +99,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 99.06) (xy 111.76 99.06)
+			(xy 454.66 96.52) (xy 490.22 96.52)
 		)
 		(stroke
 			(width 0)
@@ -109,7 +109,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 73.66) (xy 111.76 73.66)
+			(xy 541.02 71.12) (xy 543.56 71.12)
 		)
 		(stroke
 			(width 0)
@@ -119,7 +119,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 68.58) (xy 106.68 68.58)
+			(xy 541.02 66.04) (xy 543.56 66.04)
 		)
 		(stroke
 			(width 0)
@@ -129,7 +129,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 137.16) (xy 261.62 137.16)
+			(xy 200.66 137.16) (xy 203.2 137.16)
 		)
 		(stroke
 			(width 0)
@@ -139,7 +139,7 @@
 	)
 	(wire
 		(pts
-			(xy 421.64 152.4) (xy 459.74 152.4)
+			(xy 363.22 152.4) (xy 370.84 152.4)
 		)
 		(stroke
 			(width 0)
@@ -149,7 +149,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 127) (xy 231.14 137.16)
+			(xy 231.14 104.14) (xy 231.14 124.46)
 		)
 		(stroke
 			(width 0)
@@ -159,7 +159,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 68.58) (xy 261.62 68.58)
+			(xy 91.44 68.58) (xy 106.68 68.58)
 		)
 		(stroke
 			(width 0)
@@ -169,7 +169,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 177.8) (xy 261.62 177.8)
+			(xy 241.3 147.32) (xy 261.62 147.32)
 		)
 		(stroke
 			(width 0)
@@ -179,7 +179,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 81.28) (xy 370.84 81.28)
+			(xy 91.44 81.28) (xy 111.76 81.28)
 		)
 		(stroke
 			(width 0)
@@ -209,7 +209,7 @@
 	)
 	(wire
 		(pts
-			(xy 134.62 101.6) (xy 134.62 116.84)
+			(xy 132.08 104.14) (xy 132.08 119.38)
 		)
 		(stroke
 			(width 0)
@@ -219,7 +219,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 55.88) (xy 111.76 55.88)
+			(xy 38.1 55.88) (xy 40.64 55.88)
 		)
 		(stroke
 			(width 0)
@@ -229,7 +229,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 96.52) (xy 107.95 96.52)
+			(xy 452.12 93.98) (xy 490.22 93.98)
 		)
 		(stroke
 			(width 0)
@@ -259,7 +259,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 53.34) (xy 107.95 53.34)
+			(xy 38.1 53.34) (xy 40.64 53.34)
 		)
 		(stroke
 			(width 0)
@@ -269,7 +269,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 106.68) (xy 129.54 121.92)
+			(xy 127 109.22) (xy 127 124.46)
 		)
 		(stroke
 			(width 0)
@@ -279,7 +279,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 78.74) (xy 107.95 78.74)
+			(xy 478.79 76.2) (xy 490.22 76.2)
 		)
 		(stroke
 			(width 0)
@@ -289,7 +289,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 66.04) (xy 490.22 66.04)
+			(xy 312.42 66.04) (xy 337.82 66.04)
 		)
 		(stroke
 			(width 0)
@@ -309,7 +309,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 134.62) (xy 223.52 175.26)
+			(xy 223.52 66.04) (xy 223.52 116.84)
 		)
 		(stroke
 			(width 0)
@@ -339,7 +339,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 83.82) (xy 337.82 101.6)
+			(xy 337.82 66.04) (xy 337.82 81.28)
 		)
 		(stroke
 			(width 0)
@@ -349,7 +349,7 @@
 	)
 	(wire
 		(pts
-			(xy 457.2 99.06) (xy 490.22 99.06)
+			(xy 355.6 99.06) (xy 370.84 99.06)
 		)
 		(stroke
 			(width 0)
@@ -369,7 +369,7 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 99.06) (xy 370.84 99.06)
+			(xy 91.44 99.06) (xy 111.76 99.06)
 		)
 		(stroke
 			(width 0)
@@ -399,7 +399,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 71.12) (xy 261.62 71.12)
+			(xy 91.44 71.12) (xy 107.95 71.12)
 		)
 		(stroke
 			(width 0)
@@ -409,7 +409,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 66.04) (xy 337.82 81.28)
+			(xy 231.14 127) (xy 231.14 137.16)
 		)
 		(stroke
 			(width 0)
@@ -419,7 +419,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 68.58) (xy 490.22 68.58)
+			(xy 312.42 68.58) (xy 323.85 68.58)
 		)
 		(stroke
 			(width 0)
@@ -429,7 +429,7 @@
 	)
 	(wire
 		(pts
-			(xy 541.02 71.12) (xy 543.56 71.12)
+			(xy 478.79 71.12) (xy 490.22 71.12)
 		)
 		(stroke
 			(width 0)
@@ -449,7 +449,7 @@
 	)
 	(wire
 		(pts
-			(xy 444.5 86.36) (xy 444.5 121.92)
+			(xy 337.82 83.82) (xy 337.82 101.6)
 		)
 		(stroke
 			(width 0)
@@ -459,7 +459,7 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 76.2) (xy 261.62 76.2)
+			(xy 91.44 76.2) (xy 106.68 76.2)
 		)
 		(stroke
 			(width 0)
@@ -469,7 +469,7 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 71.12) (xy 323.85 71.12)
+			(xy 243.84 71.12) (xy 261.62 71.12)
 		)
 		(stroke
 			(width 0)
@@ -479,7 +479,7 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 116.84) (xy 119.38 132.08)
+			(xy 116.84 119.38) (xy 116.84 134.62)
 		)
 		(stroke
 			(width 0)
@@ -489,7 +489,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 58.42) (xy 109.22 58.42)
+			(xy 38.1 58.42) (xy 40.64 58.42)
 		)
 		(stroke
 			(width 0)
@@ -509,7 +509,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 83.82) (xy 106.68 83.82)
+			(xy 421.64 81.28) (xy 490.22 81.28)
 		)
 		(stroke
 			(width 0)
@@ -519,7 +519,7 @@
 	)
 	(wire
 		(pts
-			(xy 359.41 91.44) (xy 370.84 91.44)
+			(xy 91.44 91.44) (xy 106.68 91.44)
 		)
 		(stroke
 			(width 0)
@@ -529,7 +529,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 119.38) (xy 116.84 134.62)
+			(xy 241.3 182.88) (xy 261.62 182.88)
 		)
 		(stroke
 			(width 0)
@@ -539,7 +539,7 @@
 	)
 	(wire
 		(pts
-			(xy 454.66 96.52) (xy 454.66 132.08)
+			(xy 452.12 93.98) (xy 452.12 129.54)
 		)
 		(stroke
 			(width 0)
@@ -559,7 +559,7 @@
 	)
 	(wire
 		(pts
-			(xy 359.41 86.36) (xy 370.84 86.36)
+			(xy 91.44 86.36) (xy 106.68 86.36)
 		)
 		(stroke
 			(width 0)
@@ -569,7 +569,7 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 137.16) (xy 323.85 137.16)
+			(xy 231.14 137.16) (xy 261.62 137.16)
 		)
 		(stroke
 			(width 0)
@@ -579,7 +579,7 @@
 	)
 	(wire
 		(pts
-			(xy 124.46 111.76) (xy 124.46 127)
+			(xy 121.92 114.3) (xy 121.92 129.54)
 		)
 		(stroke
 			(width 0)
@@ -629,7 +629,7 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 93.98) (xy 452.12 129.54)
+			(xy 449.58 91.44) (xy 449.58 127)
 		)
 		(stroke
 			(width 0)
@@ -649,7 +649,7 @@
 	)
 	(wire
 		(pts
-			(xy 462.28 104.14) (xy 462.28 154.94)
+			(xy 459.74 101.6) (xy 459.74 152.4)
 		)
 		(stroke
 			(width 0)
@@ -669,7 +669,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 129.54) (xy 228.6 139.7)
+			(xy 228.6 101.6) (xy 228.6 121.92)
 		)
 		(stroke
 			(width 0)
@@ -679,7 +679,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 142.24) (xy 261.62 142.24)
+			(xy 478.79 78.74) (xy 490.22 78.74)
 		)
 		(stroke
 			(width 0)
@@ -689,7 +689,7 @@
 	)
 	(wire
 		(pts
-			(xy 449.58 91.44) (xy 449.58 127)
+			(xy 447.04 88.9) (xy 447.04 124.46)
 		)
 		(stroke
 			(width 0)
@@ -699,7 +699,7 @@
 	)
 	(wire
 		(pts
-			(xy 541.02 66.04) (xy 543.56 66.04)
+			(xy 478.79 66.04) (xy 490.22 66.04)
 		)
 		(stroke
 			(width 0)
@@ -729,7 +729,7 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 152.4) (xy 370.84 152.4)
+			(xy 457.2 99.06) (xy 490.22 99.06)
 		)
 		(stroke
 			(width 0)
@@ -739,7 +739,7 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 68.58) (xy 323.85 68.58)
+			(xy 226.06 68.58) (xy 261.62 68.58)
 		)
 		(stroke
 			(width 0)
@@ -749,7 +749,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 86.36) (xy 106.68 86.36)
+			(xy 421.64 83.82) (xy 490.22 83.82)
 		)
 		(stroke
 			(width 0)
@@ -759,7 +759,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 76.2) (xy 106.68 76.2)
+			(xy 478.79 73.66) (xy 490.22 73.66)
 		)
 		(stroke
 			(width 0)
@@ -769,7 +769,7 @@
 	)
 	(wire
 		(pts
-			(xy 132.08 104.14) (xy 132.08 119.38)
+			(xy 129.54 106.68) (xy 129.54 121.92)
 		)
 		(stroke
 			(width 0)
@@ -789,7 +789,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 68.58) (xy 226.06 119.38)
+			(xy 223.52 134.62) (xy 223.52 175.26)
 		)
 		(stroke
 			(width 0)
@@ -799,7 +799,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 53.34) (xy 40.64 53.34)
+			(xy 91.44 50.8) (xy 106.68 50.8)
 		)
 		(stroke
 			(width 0)
@@ -819,7 +819,7 @@
 	)
 	(wire
 		(pts
-			(xy 355.6 96.52) (xy 370.84 96.52)
+			(xy 91.44 96.52) (xy 107.95 96.52)
 		)
 		(stroke
 			(width 0)
@@ -829,7 +829,7 @@
 	)
 	(wire
 		(pts
-			(xy 449.58 91.44) (xy 490.22 91.44)
+			(xy 359.41 91.44) (xy 370.84 91.44)
 		)
 		(stroke
 			(width 0)
@@ -839,7 +839,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 66.04) (xy 261.62 66.04)
+			(xy 91.44 66.04) (xy 111.76 66.04)
 		)
 		(stroke
 			(width 0)
@@ -849,7 +849,7 @@
 	)
 	(wire
 		(pts
-			(xy 421.64 81.28) (xy 490.22 81.28)
+			(xy 337.82 81.28) (xy 370.84 81.28)
 		)
 		(stroke
 			(width 0)
@@ -859,7 +859,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 63.5) (xy 107.95 63.5)
+			(xy 91.44 60.96) (xy 106.68 60.96)
 		)
 		(stroke
 			(width 0)
@@ -869,7 +869,7 @@
 	)
 	(wire
 		(pts
-			(xy 459.74 101.6) (xy 459.74 152.4)
+			(xy 457.2 99.06) (xy 457.2 134.62)
 		)
 		(stroke
 			(width 0)
@@ -879,7 +879,7 @@
 	)
 	(wire
 		(pts
-			(xy 447.04 88.9) (xy 447.04 124.46)
+			(xy 444.5 86.36) (xy 444.5 121.92)
 		)
 		(stroke
 			(width 0)
@@ -889,7 +889,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 58.42) (xy 40.64 58.42)
+			(xy 91.44 55.88) (xy 111.76 55.88)
 		)
 		(stroke
 			(width 0)
@@ -909,7 +909,7 @@
 	)
 	(wire
 		(pts
-			(xy 444.5 86.36) (xy 490.22 86.36)
+			(xy 359.41 86.36) (xy 370.84 86.36)
 		)
 		(stroke
 			(width 0)
@@ -919,7 +919,7 @@
 	)
 	(wire
 		(pts
-			(xy 228.6 101.6) (xy 228.6 121.92)
+			(xy 226.06 132.08) (xy 226.06 172.72)
 		)
 		(stroke
 			(width 0)
@@ -929,7 +929,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 147.32) (xy 261.62 147.32)
+			(xy 245.11 144.78) (xy 261.62 144.78)
 		)
 		(stroke
 			(width 0)
@@ -949,7 +949,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 114.3) (xy 121.92 129.54)
+			(xy 119.38 116.84) (xy 119.38 132.08)
 		)
 		(stroke
 			(width 0)
@@ -959,7 +959,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 182.88) (xy 261.62 182.88)
+			(xy 245.11 180.34) (xy 261.62 180.34)
 		)
 		(stroke
 			(width 0)
@@ -969,7 +969,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 78.74) (xy 490.22 78.74)
+			(xy 241.3 78.74) (xy 261.62 78.74)
 		)
 		(stroke
 			(width 0)
@@ -979,7 +979,7 @@
 	)
 	(wire
 		(pts
-			(xy 421.64 154.94) (xy 462.28 154.94)
+			(xy 421.64 152.4) (xy 459.74 152.4)
 		)
 		(stroke
 			(width 0)
@@ -1009,7 +1009,7 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 144.78) (xy 261.62 144.78)
+			(xy 246.38 142.24) (xy 261.62 142.24)
 		)
 		(stroke
 			(width 0)
@@ -1019,7 +1019,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 132.08) (xy 226.06 172.72)
+			(xy 226.06 68.58) (xy 226.06 119.38)
 		)
 		(stroke
 			(width 0)
@@ -1059,7 +1059,7 @@
 	)
 	(wire
 		(pts
-			(xy 454.66 96.52) (xy 490.22 96.52)
+			(xy 355.6 96.52) (xy 370.84 96.52)
 		)
 		(stroke
 			(width 0)
@@ -1079,7 +1079,7 @@
 	)
 	(wire
 		(pts
-			(xy 241.3 78.74) (xy 261.62 78.74)
+			(xy 91.44 78.74) (xy 107.95 78.74)
 		)
 		(stroke
 			(width 0)
@@ -1089,7 +1089,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 60.96) (xy 106.68 60.96)
+			(xy 91.44 58.42) (xy 109.22 58.42)
 		)
 		(stroke
 			(width 0)
@@ -1099,7 +1099,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 71.12) (xy 107.95 71.12)
+			(xy 91.44 63.5) (xy 107.95 63.5)
 		)
 		(stroke
 			(width 0)
@@ -1109,7 +1109,7 @@
 	)
 	(wire
 		(pts
-			(xy 312.42 73.66) (xy 314.96 73.66)
+			(xy 246.38 73.66) (xy 261.62 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1129,7 +1129,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 73.66) (xy 490.22 73.66)
+			(xy 312.42 73.66) (xy 314.96 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1149,7 +1149,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 104.14) (xy 231.14 124.46)
+			(xy 228.6 129.54) (xy 228.6 139.7)
 		)
 		(stroke
 			(width 0)
@@ -1159,7 +1159,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 91.44) (xy 106.68 91.44)
+			(xy 447.04 88.9) (xy 490.22 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1169,7 +1169,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 88.9) (xy 106.68 88.9)
+			(xy 444.5 86.36) (xy 490.22 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1179,7 +1179,7 @@
 	)
 	(wire
 		(pts
-			(xy 452.12 93.98) (xy 490.22 93.98)
+			(xy 359.41 93.98) (xy 370.84 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1189,7 +1189,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 109.22) (xy 127 124.46)
+			(xy 124.46 111.76) (xy 124.46 127)
 		)
 		(stroke
 			(width 0)
@@ -1199,7 +1199,7 @@
 	)
 	(wire
 		(pts
-			(xy 447.04 88.9) (xy 490.22 88.9)
+			(xy 359.41 88.9) (xy 370.84 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1209,7 +1209,7 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 83.82) (xy 370.84 83.82)
+			(xy 91.44 83.82) (xy 106.68 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1229,7 +1229,7 @@
 	)
 	(wire
 		(pts
-			(xy 421.64 83.82) (xy 490.22 83.82)
+			(xy 337.82 83.82) (xy 370.84 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1249,7 +1249,7 @@
 	)
 	(wire
 		(pts
-			(xy 359.41 88.9) (xy 370.84 88.9)
+			(xy 91.44 88.9) (xy 106.68 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1289,7 +1289,7 @@
 	)
 	(wire
 		(pts
-			(xy 457.2 99.06) (xy 457.2 134.62)
+			(xy 454.66 96.52) (xy 454.66 132.08)
 		)
 		(stroke
 			(width 0)
@@ -1299,7 +1299,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 71.12) (xy 490.22 71.12)
+			(xy 312.42 71.12) (xy 323.85 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1309,7 +1309,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 73.66) (xy 261.62 73.66)
+			(xy 91.44 73.66) (xy 111.76 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1359,7 +1359,7 @@
 	)
 	(wire
 		(pts
-			(xy 359.41 93.98) (xy 370.84 93.98)
+			(xy 91.44 93.98) (xy 111.76 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1379,7 +1379,7 @@
 	)
 	(wire
 		(pts
-			(xy 363.22 127) (xy 363.22 152.4)
+			(xy 462.28 104.14) (xy 462.28 154.94)
 		)
 		(stroke
 			(width 0)
@@ -1399,7 +1399,17 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 180.34) (xy 261.62 180.34)
+			(xy 363.22 127) (xy 363.22 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cea62e0f-5b2a-5f46-b20d-2271fe2a7917")
+	)
+	(wire
+		(pts
+			(xy 246.38 177.8) (xy 261.62 177.8)
 		)
 		(stroke
 			(width 0)
@@ -1409,7 +1419,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 93.98) (xy 111.76 93.98)
+			(xy 449.58 91.44) (xy 490.22 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1439,7 +1449,7 @@
 	)
 	(wire
 		(pts
-			(xy 478.79 76.2) (xy 490.22 76.2)
+			(xy 245.11 76.2) (xy 261.62 76.2)
 		)
 		(stroke
 			(width 0)
@@ -1449,7 +1459,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 66.04) (xy 111.76 66.04)
+			(xy 312.42 137.16) (xy 323.85 137.16)
 		)
 		(stroke
 			(width 0)
@@ -1459,7 +1469,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 50.8) (xy 40.64 50.8)
+			(xy 91.44 48.26) (xy 109.22 48.26)
 		)
 		(stroke
 			(width 0)
@@ -1479,7 +1489,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 81.28) (xy 111.76 81.28)
+			(xy 541.02 68.58) (xy 543.56 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1499,7 +1509,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 50.8) (xy 106.68 50.8)
+			(xy 38.1 50.8) (xy 40.64 50.8)
 		)
 		(stroke
 			(width 0)
@@ -1509,7 +1519,7 @@
 	)
 	(wire
 		(pts
-			(xy 541.02 68.58) (xy 543.56 68.58)
+			(xy 478.79 68.58) (xy 490.22 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1529,7 +1539,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 48.26) (xy 40.64 48.26)
+			(xy 421.64 154.94) (xy 462.28 154.94)
 		)
 		(stroke
 			(width 0)
@@ -1549,7 +1559,7 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 55.88) (xy 40.64 55.88)
+			(xy 91.44 53.34) (xy 107.95 53.34)
 		)
 		(stroke
 			(width 0)
@@ -1569,7 +1579,7 @@
 	)
 	(wire
 		(pts
-			(xy 91.44 48.26) (xy 109.22 48.26)
+			(xy 38.1 48.26) (xy 40.64 48.26)
 		)
 		(stroke
 			(width 0)
@@ -1579,7 +1589,7 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 66.04) (xy 223.52 116.84)
+			(xy 134.62 101.6) (xy 134.62 116.84)
 		)
 		(stroke
 			(width 0)
@@ -1597,17 +1607,17 @@
 		)
 		(uuid "fff29ebb-bf7b-5e01-9e8c-0ec7930e94aa")
 	)
-	(label "IO1_SENS_EN"
-		(at 245.11 76.2 0)
+	(label "~{IO1_BUF_OE}"
+		(at 243.84 71.12 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
 		(uuid "0203f9c9-9b88-51c4-abde-8f591d5a3c66")
-		(property "Description" "Expander output, high turns on the channel 1 sensor supply; pulled low"
-			(at 245.11 76.2 0)
+		(property "Description" "Expander output, low enables the channel 1 input buffer to the ESP32 pin; pulled high"
+			(at 243.84 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1619,8 +1629,8 @@
 			)
 		)
 	)
-	(label "IO4_DIV"
-		(at 201.93 134.62 0)
+	(label "IO4_PIN"
+		(at 201.93 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1628,206 +1638,8 @@
 			(justify left bottom)
 		)
 		(uuid "024a3c15-ea0f-5d2b-91ef-1638d0cd9509")
-		(property "Description" "Bottom of the channel 4 20k divider leg, to the range switch"
-			(at 201.93 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_SENS_EN"
-		(at 107.95 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "07011aec-70d4-58a4-9718-bbcc4d5605ee")
-		(property "Description" "Expander output, high turns on the channel 4 sensor supply; pulled low"
-			(at 107.95 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "PREC_EXC_EN"
-		(at 354.33 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "073b0de2-da73-556b-be62-bda5de0bda9c")
-		(property "Description" "I/O expander 3 port A bit 7, high turns the precision port excitation on; pulled low"
-			(at 354.33 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_OUT_FLT_A}"
-		(at 111.76 93.98 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "0fa346cc-09a7-580f-8e49-c29db54f3b92")
-		(property "Description" "Output switch fault flag of channels 1-4 (group A): low while a pin is forced past the rails, open drain, to the expander"
-			(at 111.76 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{IO2_BUF_OE}"
-		(at 243.84 106.68 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "10d5169b-c3df-5b7f-83dd-0d7c3798bf55")
-		(property "Description" "Expander output, low enables the channel 2 input buffer to the ESP32 pin; pulled high"
-			(at 243.84 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_OUT_EN"
-		(at 355.6 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "13f597a2-8a02-5a44-946c-c910bd4e7459")
-		(property "Description" "Expander output, high closes the channel 4 output switch; pulled low"
-			(at 355.6 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO1_BUF_OE}"
-		(at 109.22 48.26 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "1a34c20c-5adf-5c21-bf92-ccb9412567b2")
-		(property "Description" "Expander output, low enables the channel 1 input buffer to the ESP32 pin; pulled high"
-			(at 109.22 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_ADC"
-		(at 478.79 71.12 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1d3d909a-934b-5313-ac94-75fe93160479")
-		(property "Description" "Channel 2 pin after the 100k series resistor, to the ADC input"
-			(at 478.79 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO2_SENS_FLT}"
-		(at 111.76 66.04 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "25d6a4e2-cfc2-5256-90e7-f3ca51e40150")
-		(property "Description" "Channel 2 sensor supply fault flag, open drain, active low, to the expander"
-			(at 111.76 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_OUT_EN"
-		(at 355.6 99.06 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "25e589fb-55c0-5ea2-996e-81f00613f8b2")
-		(property "Description" "Expander output, high closes the channel 2 output switch; pulled low"
-			(at 355.6 99.06 0)
+		(property "Description" "I/O channel 4 signal pin (connector pin 2): 0-12 V in or out"
+			(at 201.93 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1847,7 +1659,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2fd1e8fe-174e-5c8d-a29f-810736f4c373")
+		(uuid "07011aec-70d4-58a4-9718-bbcc4d5605ee")
 		(property "Description" "Expander output, high switches in the channel 4 120 R loop burden; pulled low"
 			(at 106.68 76.2 0)
 			(hide yes)
@@ -1861,105 +1673,17 @@
 			)
 		)
 	)
-	(label "IO3_DIRECT"
-		(at 92.71 111.76 0)
+	(label "IO4_OUT_EN"
+		(at 355.6 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "322810b7-f2c9-5917-a2e0-8857b51c6568")
-		(property "Description" "Expander output, high opens the channel 3 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
-			(at 92.71 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PRESS1_ADC"
-		(at 422.91 152.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3802ce1c-7ece-5e94-b855-0512ffa4a4ac")
-		(property "Description" "Pressure port 1 signal, filtered, to the ADC"
-			(at 422.91 152.4 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_DIV"
-		(at 201.93 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "39c8fa29-e7a2-509e-b5bb-b596b66bdb48")
-		(property "Description" "Bottom of the channel 3 20k divider leg, to the range switch"
-			(at 201.93 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_BURDEN"
-		(at 106.68 50.8 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3d5e9dc9-9bd3-5940-b0b8-dc7d69a7b074")
-		(property "Description" "Expander output, high switches in the channel 1 120 R loop burden; pulled low"
-			(at 106.68 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_SENS_EN"
-		(at 245.11 111.76 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3dfe78ae-41c3-5b31-8506-565ae3d3f1d4")
-		(property "Description" "Expander output, high turns on the channel 2 sensor supply; pulled low"
-			(at 245.11 111.76 0)
+		(uuid "073b0de2-da73-556b-be62-bda5de0bda9c")
+		(property "Description" "Expander output, high closes the channel 4 output switch; pulled low"
+			(at 355.6 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1979,7 +1703,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3edf412d-3632-5673-b75d-1776e8a4fc57")
+		(uuid "0fa346cc-09a7-580f-8e49-c29db54f3b92")
 		(property "Description" "Expander output, high closes the channel 4 output switch; pulled low"
 			(at 106.68 91.44 0)
 			(hide yes)
@@ -1993,908 +1717,6 @@
 			)
 		)
 	)
-	(label "~{IO4_SENS_FLT}"
-		(at 111.76 81.28 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "41067efe-e6ef-5a6f-b6b6-a7bf9a0e3e5d")
-		(property "Description" "Channel 4 sensor supply fault flag, open drain, active low, to the expander"
-			(at 111.76 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO1_OUT_EN"
-		(at 355.6 96.52 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4128a58e-9bf3-52a5-8093-21ffa3b2afd6")
-		(property "Description" "Expander output, high closes the channel 1 output switch; pulled low"
-			(at 355.6 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_DIV"
-		(at 201.93 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4298c627-9ec6-520c-8406-653614297537")
-		(property "Description" "Bottom of the channel 2 20k divider leg, to the range switch"
-			(at 201.93 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_DAC"
-		(at 422.91 81.28 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4416c94c-9890-560d-8b28-3db4bd62f068")
-		(property "Description" "DAC output 3: 0-2.5 V level for the channel 3 output driver (pin voltage / 4.83)"
-			(at 422.91 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_LEVEL"
-		(at 313.69 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "45b156ae-7458-572c-8bf4-73bd50088a93")
-		(property "Description" "Channel 1 output level after the GPIO gate, to its driver"
-			(at 313.69 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_DAC"
-		(at 422.91 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4646d3c0-b615-5ff2-857e-35bb9f7d49c9")
-		(property "Description" "DAC output 4: 0-2.5 V level for the channel 4 output driver (pin voltage / 4.83)"
-			(at 422.91 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_A_N"
-		(at 422.91 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "499c097a-ea22-5a98-8a85-8d0e50bb08b6")
-		(property "Description" "Precision port A IN-, filtered, to the ADC"
-			(at 422.91 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_EXC_EN"
-		(at 107.95 96.52 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4c6afe74-7b2d-596a-b5bd-59a35059f1c7")
-		(property "Description" "I/O expander 3 port A bit 7, high turns the precision port excitation on; pulled low"
-			(at 107.95 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{IO2_SENS_FLT}"
-		(at 241.3 114.3 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "4cc4a69e-a124-57f5-b11e-f59fe6b594b5")
-		(property "Description" "Channel 2 sensor supply fault flag, open drain, active low, to the expander"
-			(at 241.3 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_ADC"
-		(at 323.85 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "520bbf2d-dce9-51e5-b5d6-861f362c1b4e")
-		(property "Description" "Channel 1 pin after the 100k series resistor, to the ADC input"
-			(at 323.85 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{PREC_EXC_FLT}"
-		(at 111.76 99.06 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "58637457-fe8a-5cf8-bcd4-86c1a138935a")
-		(property "Description" "Excitation switch fault flag, open drain, active low, read on I/O expander 3 port B bit 7"
-			(at 111.76 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{IO2_BUF_OE}"
-		(at 109.22 58.42 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "5faf80e5-7ec0-56f9-9bba-524eba3df3a2")
-		(property "Description" "Expander output, low enables the channel 2 input buffer to the ESP32 pin; pulled high"
-			(at 109.22 58.42 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO4_PIN"
-		(at 359.41 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "64a96a9f-865e-5fb9-95d3-099187e2c078")
-		(property "Description" "I/O channel 4 signal pin (connector pin 2): 0-12 V in or out"
-			(at 359.41 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_BURDEN"
-		(at 106.68 60.96 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6a6f0dd9-b294-565b-999d-cb43c03a7ea6")
-		(property "Description" "Expander output, high switches in the channel 2 120 R loop burden; pulled low"
-			(at 106.68 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO1_ADC"
-		(at 478.79 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6aa66637-64d6-5f6f-af1e-f29be1b92a9b")
-		(property "Description" "Channel 1 pin after the 100k series resistor, to the ADC input"
-			(at 478.79 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_PIN"
-		(at 359.41 86.36 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6cc118a4-d0dc-56d8-a950-b433929b4585")
-		(property "Description" "I/O channel 1 signal pin (connector pin 2): 0-12 V in or out"
-			(at 359.41 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_PIN"
-		(at 201.93 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6d55d3bb-f980-52aa-a59d-c52bf4d9c8be")
-		(property "Description" "I/O channel 3 signal pin (connector pin 2): 0-12 V in or out"
-			(at 201.93 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_A_P"
-		(at 422.91 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6f7337a5-d8ab-5aa1-99d6-4e218e7ec8a8")
-		(property "Description" "Precision port A IN+, filtered, to the ADC"
-			(at 422.91 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO_OUT_FLT_A}"
-		(at 350.52 106.68 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "761b272a-e066-5036-853f-c70c908560fc")
-		(property "Description" "Output switch fault flag of channels 1-4 (group A): low while a pin is forced past the rails, open drain, to the expander"
-			(at 350.52 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_B_N"
-		(at 422.91 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "771438e0-d29e-5a6c-8b0f-ad3d48ba87fc")
-		(property "Description" "Precision port B IN-, filtered, to the ADC"
-			(at 422.91 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO4_SENS_FLT}"
-		(at 241.3 182.88 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "79c6a7c9-356e-5384-a3f3-e084df4bdc81")
-		(property "Description" "Channel 4 sensor supply fault flag, open drain, active low, to the expander"
-			(at 241.3 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_PIN"
-		(at 359.41 91.44 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7c5175ab-f6a3-5dff-b7d0-bf6f40d85c13")
-		(property "Description" "I/O channel 3 signal pin (connector pin 2): 0-12 V in or out"
-			(at 359.41 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_OUT_EN"
-		(at 106.68 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7c7c5d9e-6c7e-5e3b-902d-1129d60bd23b")
-		(property "Description" "Expander output, high closes the channel 2 output switch; pulled low"
-			(at 106.68 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_PIN"
-		(at 201.93 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7f593c95-2b69-5767-b033-98fd47acfed1")
-		(property "Description" "I/O channel 2 signal pin (connector pin 2): 0-12 V in or out"
-			(at 201.93 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_DIRECT"
-		(at 92.71 106.68 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8249c489-eaec-58d3-b3f7-1153025e03ab")
-		(property "Description" "Expander output, high opens the channel 2 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
-			(at 92.71 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_OUT_EN"
-		(at 106.68 83.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8b2bb16f-371e-51d9-a2aa-70f18be3b076")
-		(property "Description" "Expander output, high closes the channel 1 output switch; pulled low"
-			(at 106.68 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO4_PULLUP"
-		(at 92.71 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8d411c9c-553c-544c-823d-ab522e7b09f3")
-		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 4 pin; pulled low"
-			(at 92.71 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_LEVEL"
-		(at 313.69 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8dca5566-e1c5-521e-a6a5-52aee96f0c44")
-		(property "Description" "Channel 2 output level after the GPIO gate, to its driver"
-			(at 313.69 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_ADC"
-		(at 478.79 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9187d3b7-5e10-53d2-96d2-36edbc427c74")
-		(property "Description" "Channel 4 pin after the 100k series resistor, to the ADC input"
-			(at 478.79 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_REFP"
-		(at 422.91 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "938ca8b1-3f7c-51de-818d-cdb783058c5a")
-		(property "Description" "Excitation voltage to ADC REFP0 (ratiometric reference)"
-			(at 422.91 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_PULLUP"
-		(at 92.71 104.14 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9503804a-4505-5c0b-8320-e066f51d2e98")
-		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 1 pin; pulled low"
-			(at 92.71 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_DAC"
-		(at 323.85 106.68 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "956f196f-9a66-5632-9395-1c0e495e1666")
-		(property "Description" "DAC output 2: 0-2.5 V level for the channel 2 output driver (pin voltage / 4.83)"
-			(at 323.85 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO3_ADC"
-		(at 323.85 137.16 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a14e4d26-4d13-52d4-a947-e730ac53f2e5")
-		(property "Description" "Channel 3 pin after the 100k series resistor, to the ADC input"
-			(at 323.85 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_DAC"
-		(at 478.79 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a1effd61-e0c4-54e5-9425-a807b4bd2744")
-		(property "Description" "DAC output 2: 0-2.5 V level for the channel 2 output driver (pin voltage / 4.83)"
-			(at 478.79 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_B_P"
-		(at 422.91 127 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ab7ccbed-0ae5-50d6-b24d-b5efdca7f49d")
-		(property "Description" "Precision port B IN+, filtered, to the ADC"
-			(at 422.91 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO1_SENS_FLT}"
-		(at 241.3 78.74 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "afe18ac6-1ea6-529b-8362-3b96ba7564e1")
-		(property "Description" "Channel 1 sensor supply fault flag, open drain, active low, to the expander"
-			(at 241.3 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_PIN"
-		(at 201.93 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b02f452b-ab37-5d67-9d11-b5292518b821")
-		(property "Description" "I/O channel 1 signal pin (connector pin 2): 0-12 V in or out"
-			(at 201.93 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_REFN"
-		(at 422.91 134.62 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b30dc3c8-8330-5c89-b33f-de77b3135ec0")
-		(property "Description" "Excitation ground to ADC REFN0"
-			(at 422.91 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "PREC_EXC"
-		(at 363.22 149.86 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b5030681-8b02-5529-8b72-94a828a0db12")
-		(property "Description" "Switched 5 V excitation for the precision and pressure ports (pin 1)"
-			(at 363.22 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_SENS_EN"
-		(at 107.95 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b773f714-b084-597f-a0fb-0d438bad2cca")
-		(property "Description" "Expander output, high turns on the channel 3 sensor supply; pulled low"
-			(at 107.95 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "~{PREC_EXC_FLT}"
-		(at 350.52 124.46 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "b7ec884a-6b5b-53a5-bcde-352f82abf848")
-		(property "Description" "Excitation switch fault flag, open drain, active low, read on I/O expander 3 port B bit 7"
-			(at 350.52 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(label "IO1_DAC"
 		(at 323.85 71.12 180)
 		(effects
@@ -2903,7 +1725,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ba3a519a-cbed-52c8-a535-e33adc6b94d0")
+		(uuid "10d5169b-c3df-5b7f-83dd-0d7c3798bf55")
 		(property "Description" "DAC output 1: 0-2.5 V level for the channel 1 output driver (pin voltage / 4.83)"
 			(at 323.85 71.12 0)
 			(hide yes)
@@ -2917,17 +1739,39 @@
 			)
 		)
 	)
-	(label "IO4_BURDEN"
-		(at 246.38 177.8 0)
+	(label "IO2_OUT_EN"
+		(at 355.6 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "ba7cd932-0c24-5ff2-ac02-b0f9a320b55c")
-		(property "Description" "Expander output, high switches in the channel 4 120 R loop burden; pulled low"
-			(at 246.38 177.8 0)
+		(uuid "13f597a2-8a02-5a44-946c-c910bd4e7459")
+		(property "Description" "Expander output, high closes the channel 2 output switch; pulled low"
+			(at 355.6 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_ADC"
+		(at 478.79 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d3d909a-934b-5313-ac94-75fe93160479")
+		(property "Description" "Channel 1 pin after the 100k series resistor, to the ADC input"
+			(at 478.79 66.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2947,7 +1791,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bf469523-a5d4-5ee3-bbb5-6c4f5912f502")
+		(uuid "25d6a4e2-cfc2-5256-90e7-f3ca51e40150")
 		(property "Description" "Expander output, high turns on the channel 2 sensor supply; pulled low"
 			(at 107.95 63.5 0)
 			(hide yes)
@@ -2961,6 +1805,798 @@
 			)
 		)
 	)
+	(label "IO4_PIN"
+		(at 359.41 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "25e589fb-55c0-5ea2-996e-81f00613f8b2")
+		(property "Description" "I/O channel 4 signal pin (connector pin 2): 0-12 V in or out"
+			(at 359.41 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_ADC"
+		(at 478.79 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f69931a-4ee3-59ad-b468-27ac1af905c4")
+		(property "Description" "Channel 4 pin after the 100k series resistor, to the ADC input"
+			(at 478.79 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO3_SENS_FLT}"
+		(at 111.76 73.66 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "2fd1e8fe-174e-5c8d-a29f-810736f4c373")
+		(property "Description" "Channel 3 sensor supply fault flag, open drain, active low, to the expander"
+			(at 111.76 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_PULLUP"
+		(at 92.71 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "322810b7-f2c9-5917-a2e0-8857b51c6568")
+		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 2 pin; pulled low"
+			(at 92.71 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_REFN"
+		(at 422.91 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3802ce1c-7ece-5e94-b855-0512ffa4a4ac")
+		(property "Description" "Excitation ground to ADC REFN0"
+			(at 422.91 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_PIN"
+		(at 201.93 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "39c8fa29-e7a2-509e-b5bb-b596b66bdb48")
+		(property "Description" "I/O channel 3 signal pin (connector pin 2): 0-12 V in or out"
+			(at 201.93 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO1_BUF_OE}"
+		(at 109.22 48.26 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "3d5e9dc9-9bd3-5940-b0b8-dc7d69a7b074")
+		(property "Description" "Expander output, low enables the channel 1 input buffer to the ESP32 pin; pulled high"
+			(at 109.22 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{IO2_BUF_OE}"
+		(at 243.84 106.68 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "3dfe78ae-41c3-5b31-8506-565ae3d3f1d4")
+		(property "Description" "Expander output, low enables the channel 2 input buffer to the ESP32 pin; pulled high"
+			(at 243.84 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_OUT_EN"
+		(at 106.68 88.9 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3edf412d-3632-5673-b75d-1776e8a4fc57")
+		(property "Description" "Expander output, high closes the channel 3 output switch; pulled low"
+			(at 106.68 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO4_SENS_EN"
+		(at 107.95 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "41067efe-e6ef-5a6f-b6b6-a7bf9a0e3e5d")
+		(property "Description" "Expander output, high turns on the channel 4 sensor supply; pulled low"
+			(at 107.95 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO3_PIN"
+		(at 359.41 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4128a58e-9bf3-52a5-8093-21ffa3b2afd6")
+		(property "Description" "I/O channel 3 signal pin (connector pin 2): 0-12 V in or out"
+			(at 359.41 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_PIN"
+		(at 201.93 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4298c627-9ec6-520c-8406-653614297537")
+		(property "Description" "I/O channel 2 signal pin (connector pin 2): 0-12 V in or out"
+			(at 201.93 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_LEVEL"
+		(at 313.69 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4416c94c-9890-560d-8b28-3db4bd62f068")
+		(property "Description" "Channel 2 output level after the GPIO gate, to its driver"
+			(at 313.69 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_DIV"
+		(at 201.93 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "45b156ae-7458-572c-8bf4-73bd50088a93")
+		(property "Description" "Bottom of the channel 4 20k divider leg, to the range switch"
+			(at 201.93 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_DAC"
+		(at 422.91 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4646d3c0-b615-5ff2-857e-35bb9f7d49c9")
+		(property "Description" "DAC output 3: 0-2.5 V level for the channel 3 output driver (pin voltage / 4.83)"
+			(at 422.91 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_A_P"
+		(at 422.91 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "499c097a-ea22-5a98-8a85-8d0e50bb08b6")
+		(property "Description" "Precision port A IN+, filtered, to the ADC"
+			(at 422.91 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO_OUT_FLT_A}"
+		(at 111.76 93.98 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "4c6afe74-7b2d-596a-b5bd-59a35059f1c7")
+		(property "Description" "Output switch fault flag of channels 1-4 (group A): low while a pin is forced past the rails, open drain, to the expander"
+			(at 111.76 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_BURDEN"
+		(at 246.38 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4cc4a69e-a124-57f5-b11e-f59fe6b594b5")
+		(property "Description" "Expander output, high switches in the channel 2 120 R loop burden; pulled low"
+			(at 246.38 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_EXC"
+		(at 363.22 149.86 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "50ec58d7-c07b-5ad2-be7a-c6a1da1494d4")
+		(property "Description" "Switched 5 V excitation for the precision and pressure ports (pin 1)"
+			(at 363.22 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_SENS_EN"
+		(at 245.11 76.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "520bbf2d-dce9-51e5-b5d6-861f362c1b4e")
+		(property "Description" "Expander output, high turns on the channel 1 sensor supply; pulled low"
+			(at 245.11 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_ADC"
+		(at 323.85 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "560e1174-5d05-5da9-8ffe-435b163e4efd")
+		(property "Description" "Channel 2 pin after the 100k series resistor, to the ADC input"
+			(at 323.85 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "PREC_EXC_EN"
+		(at 107.95 96.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "58637457-fe8a-5cf8-bcd4-86c1a138935a")
+		(property "Description" "I/O expander 3 port A bit 7, high turns the precision port excitation on; pulled low"
+			(at 107.95 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{IO1_SENS_FLT}"
+		(at 111.76 55.88 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "5faf80e5-7ec0-56f9-9bba-524eba3df3a2")
+		(property "Description" "Channel 1 sensor supply fault flag, open drain, active low, to the expander"
+			(at 111.76 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_PIN"
+		(at 359.41 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "64a96a9f-865e-5fb9-95d3-099187e2c078")
+		(property "Description" "I/O channel 2 signal pin (connector pin 2): 0-12 V in or out"
+			(at 359.41 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO2_BUF_OE}"
+		(at 109.22 58.42 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right bottom)
+		)
+		(uuid "6a6f0dd9-b294-565b-999d-cb43c03a7ea6")
+		(property "Description" "Expander output, low enables the channel 2 input buffer to the ESP32 pin; pulled high"
+			(at 109.22 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "PREC_EXC_EN"
+		(at 354.33 121.92 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6aa66637-64d6-5f6f-af1e-f29be1b92a9b")
+		(property "Description" "I/O expander 3 port A bit 7, high turns the precision port excitation on; pulled low"
+			(at 354.33 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO4_SENS_FLT}"
+		(at 241.3 182.88 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "6cc118a4-d0dc-56d8-a950-b433929b4585")
+		(property "Description" "Channel 4 sensor supply fault flag, open drain, active low, to the expander"
+			(at 241.3 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_DIV"
+		(at 201.93 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6d55d3bb-f980-52aa-a59d-c52bf4d9c8be")
+		(property "Description" "Bottom of the channel 2 20k divider leg, to the range switch"
+			(at 201.93 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_DAC"
+		(at 422.91 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6f7337a5-d8ab-5aa1-99d6-4e218e7ec8a8")
+		(property "Description" "DAC output 4: 0-2.5 V level for the channel 4 output driver (pin voltage / 4.83)"
+			(at 422.91 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_OUT_EN"
+		(at 355.6 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "761b272a-e066-5036-853f-c70c908560fc")
+		(property "Description" "Expander output, high closes the channel 3 output switch; pulled low"
+			(at 355.6 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_B_P"
+		(at 422.91 127 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "771438e0-d29e-5a6c-8b0f-ad3d48ba87fc")
+		(property "Description" "Precision port B IN+, filtered, to the ADC"
+			(at 422.91 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_BURDEN"
+		(at 246.38 177.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "79c6a7c9-356e-5384-a3f3-e084df4bdc81")
+		(property "Description" "Expander output, high switches in the channel 4 120 R loop burden; pulled low"
+			(at 246.38 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_PIN"
+		(at 359.41 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7c5175ab-f6a3-5dff-b7d0-bf6f40d85c13")
+		(property "Description" "I/O channel 1 signal pin (connector pin 2): 0-12 V in or out"
+			(at 359.41 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_OUT_EN"
+		(at 106.68 83.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7c7c5d9e-6c7e-5e3b-902d-1129d60bd23b")
+		(property "Description" "Expander output, high closes the channel 1 output switch; pulled low"
+			(at 106.68 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO1_DIV"
+		(at 201.93 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7f593c95-2b69-5767-b033-98fd47acfed1")
+		(property "Description" "Bottom of the channel 1 20k divider leg, to the range switch"
+			(at 201.93 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_PULLUP"
+		(at 92.71 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8249c489-eaec-58d3-b3f7-1153025e03ab")
+		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 1 pin; pulled low"
+			(at 92.71 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(label "IO3_ADC"
 		(at 478.79 76.2 0)
 		(effects
@@ -2969,7 +2605,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c275d296-f197-5c4e-be0d-1743b9dfd42e")
+		(uuid "872ea988-5ff9-5de5-bce3-8e26fb59f847")
 		(property "Description" "Channel 3 pin after the 100k series resistor, to the ADC input"
 			(at 478.79 76.2 0)
 			(hide yes)
@@ -2983,39 +2619,17 @@
 			)
 		)
 	)
-	(label "~{IO3_SENS_FLT}"
-		(at 241.3 147.32 0)
+	(label "~{IO4_SENS_FLT}"
+		(at 111.76 81.28 180)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left bottom)
-		)
-		(uuid "c4e65e47-9c18-5223-978b-4bbabb4d419f")
-		(property "Description" "Channel 3 sensor supply fault flag, open drain, active low, to the expander"
-			(at 241.3 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_ADC"
-		(at 323.85 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
 			(justify right bottom)
 		)
-		(uuid "c5d223fb-427d-59a7-8871-718b50813f36")
-		(property "Description" "Channel 4 pin after the 100k series resistor, to the ADC input"
-			(at 323.85 172.72 0)
+		(uuid "8b2bb16f-371e-51d9-a2aa-70f18be3b076")
+		(property "Description" "Channel 4 sensor supply fault flag, open drain, active low, to the expander"
+			(at 111.76 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3027,17 +2641,259 @@
 			)
 		)
 	)
-	(label "~{IO1_BUF_OE}"
-		(at 243.84 71.12 0)
+	(label "IO4_DIRECT"
+		(at 92.71 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d411c9c-553c-544c-823d-ab522e7b09f3")
+		(property "Description" "Expander output, high opens the channel 4 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
+			(at 92.71 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_LEVEL"
+		(at 313.69 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8dca5566-e1c5-521e-a6a5-52aee96f0c44")
+		(property "Description" "Channel 1 output level after the GPIO gate, to its driver"
+			(at 313.69 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_DAC"
+		(at 478.79 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9187d3b7-5e10-53d2-96d2-36edbc427c74")
+		(property "Description" "DAC output 2: 0-2.5 V level for the channel 2 output driver (pin voltage / 4.83)"
+			(at 478.79 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_B_N"
+		(at 422.91 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "938ca8b1-3f7c-51de-818d-cdb783058c5a")
+		(property "Description" "Precision port B IN-, filtered, to the ADC"
+			(at 422.91 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_DIRECT"
+		(at 92.71 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9503804a-4505-5c0b-8320-e066f51d2e98")
+		(property "Description" "Expander output, high opens the channel 1 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
+			(at 92.71 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO2_SENS_FLT}"
+		(at 241.3 114.3 0)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "c83721b0-96d7-570f-a1c2-ef1589570367")
-		(property "Description" "Expander output, low enables the channel 1 input buffer to the ESP32 pin; pulled high"
-			(at 243.84 71.12 0)
+		(uuid "956f196f-9a66-5632-9395-1c0e495e1666")
+		(property "Description" "Channel 2 sensor supply fault flag, open drain, active low, to the expander"
+			(at 241.3 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_SENS_EN"
+		(at 245.11 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a14e4d26-4d13-52d4-a947-e730ac53f2e5")
+		(property "Description" "Expander output, high turns on the channel 3 sensor supply; pulled low"
+			(at 245.11 144.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_DAC"
+		(at 478.79 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1effd61-e0c4-54e5-9425-a807b4bd2744")
+		(property "Description" "DAC output 1: 0-2.5 V level for the channel 1 output driver (pin voltage / 4.83)"
+			(at 478.79 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_A_N"
+		(at 422.91 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab7ccbed-0ae5-50d6-b24d-b5efdca7f49d")
+		(property "Description" "Precision port A IN-, filtered, to the ADC"
+			(at 422.91 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_BURDEN"
+		(at 246.38 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afe18ac6-1ea6-529b-8362-3b96ba7564e1")
+		(property "Description" "Expander output, high switches in the channel 1 120 R loop burden; pulled low"
+			(at 246.38 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_PULLUP"
+		(at 92.71 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b02f452b-ab37-5d67-9d11-b5292518b821")
+		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 4 pin; pulled low"
+			(at 92.71 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "PREC_REFP"
+		(at 422.91 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b30dc3c8-8330-5c89-b33f-de77b3135ec0")
+		(property "Description" "Excitation voltage to ADC REFP0 (ratiometric reference)"
+			(at 422.91 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3057,7 +2913,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cd0d2c5d-d8c4-5a73-9524-2ede99adb9c0")
+		(uuid "b5030681-8b02-5529-8b72-94a828a0db12")
 		(property "Description" "Pressure port 2 signal, filtered, to the ADC"
 			(at 422.91 154.94 0)
 			(hide yes)
@@ -3079,7 +2935,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cd68f340-aeb3-54ca-a1cd-c277c1486930")
+		(uuid "b773f714-b084-597f-a0fb-0d438bad2cca")
 		(property "Description" "Expander output, high switches in the channel 3 120 R loop burden; pulled low"
 			(at 106.68 68.58 0)
 			(hide yes)
@@ -3093,17 +2949,17 @@
 			)
 		)
 	)
-	(label "IO1_DAC"
-		(at 478.79 68.58 0)
+	(label "~{IO_OUT_FLT_A}"
+		(at 350.52 106.68 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
-		(uuid "cd72c0ce-cbe8-52a3-94bb-a0cc919bd83a")
-		(property "Description" "DAC output 1: 0-2.5 V level for the channel 1 output driver (pin voltage / 4.83)"
-			(at 478.79 68.58 0)
+		(uuid "b7ec884a-6b5b-53a5-bcde-352f82abf848")
+		(property "Description" "Output switch fault flag of channels 1-4 (group A): low while a pin is forced past the rails, open drain, to the expander"
+			(at 350.52 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3115,17 +2971,83 @@
 			)
 		)
 	)
-	(label "IO1_DIRECT"
-		(at 92.71 101.6 0)
+	(label "~{IO1_SENS_FLT}"
+		(at 241.3 78.74 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba3a519a-cbed-52c8-a535-e33adc6b94d0")
+		(property "Description" "Channel 1 sensor supply fault flag, open drain, active low, to the expander"
+			(at 241.3 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "~{IO3_SENS_FLT}"
+		(at 241.3 147.32 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba7cd932-0c24-5ff2-ac02-b0f9a320b55c")
+		(property "Description" "Channel 3 sensor supply fault flag, open drain, active low, to the expander"
+			(at 241.3 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_BURDEN"
+		(at 106.68 60.96 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bf469523-a5d4-5ee3-bbb5-6c4f5912f502")
+		(property "Description" "Expander output, high switches in the channel 2 120 R loop burden; pulled low"
+			(at 106.68 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_ADC"
+		(at 478.79 71.12 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "cea62e0f-5b2a-5f46-b20d-2271fe2a7917")
-		(property "Description" "Expander output, high opens the channel 1 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
-			(at 92.71 101.6 0)
+		(uuid "c275d296-f197-5c4e-be0d-1743b9dfd42e")
+		(property "Description" "Channel 2 pin after the 100k series resistor, to the ADC input"
+			(at 478.79 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3145,317 +3067,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cf633850-a13e-5ec4-85c2-489a4edfdec7")
+		(uuid "c4e65e47-9c18-5223-978b-4bbabb4d419f")
 		(property "Description" "Expander output, high switches in the channel 3 120 R loop burden; pulled low"
 			(at 246.38 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_PIN"
-		(at 201.93 132.08 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d8de8564-d3f7-5ec1-b155-bf6735502ada")
-		(property "Description" "I/O channel 4 signal pin (connector pin 2): 0-12 V in or out"
-			(at 201.93 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO4_DIRECT"
-		(at 92.71 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dbd10075-2260-546a-88ef-745e908ada46")
-		(property "Description" "Expander output, high opens the channel 4 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
-			(at 92.71 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_PULLUP"
-		(at 92.71 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc7cee64-2d21-54d0-a465-8f5954a34266")
-		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 2 pin; pulled low"
-			(at 92.71 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_OUT_EN"
-		(at 355.6 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dccb66d4-5421-5316-80f3-5f46c3dcb356")
-		(property "Description" "Expander output, high closes the channel 3 output switch; pulled low"
-			(at 355.6 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO2_BURDEN"
-		(at 246.38 109.22 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e1ab618e-ce4c-5000-bd9e-73ef984284a0")
-		(property "Description" "Expander output, high switches in the channel 2 120 R loop burden; pulled low"
-			(at 246.38 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO1_SENS_FLT}"
-		(at 111.76 55.88 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "e35c8999-b881-50d9-8e3f-9687447db1fd")
-		(property "Description" "Channel 1 sensor supply fault flag, open drain, active low, to the expander"
-			(at 111.76 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO3_OUT_EN"
-		(at 106.68 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e4db0c2a-7c60-50b4-893c-01a7027e54bb")
-		(property "Description" "Expander output, high closes the channel 3 output switch; pulled low"
-			(at 106.68 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO1_DIV"
-		(at 201.93 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e88e34db-32c5-596c-b379-373d7e57c369")
-		(property "Description" "Bottom of the channel 1 20k divider leg, to the range switch"
-			(at 201.93 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO3_PULLUP"
-		(at 92.71 114.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "edcbb52b-fc2a-5323-a347-d5d2d22f00bf")
-		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 3 pin; pulled low"
-			(at 92.71 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "IO1_SENS_EN"
-		(at 107.95 53.34 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f09b901d-8df5-5a38-828b-de7ff02e03a3")
-		(property "Description" "Expander output, high turns on the channel 1 sensor supply; pulled low"
-			(at 107.95 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_ADC"
-		(at 323.85 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f0df7a5e-0632-5846-a2c9-02b80809cec2")
-		(property "Description" "Channel 2 pin after the 100k series resistor, to the ADC input"
-			(at 323.85 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO2_PIN"
-		(at 359.41 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f30df747-550e-50a9-86ea-48a17a049430")
-		(property "Description" "I/O channel 2 signal pin (connector pin 2): 0-12 V in or out"
-			(at 359.41 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(label "~{IO3_SENS_FLT}"
-		(at 111.76 73.66 180)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify right bottom)
-		)
-		(uuid "f6076bfb-c06d-5487-8386-e343b0f0444e")
-		(property "Description" "Channel 3 sensor supply fault flag, open drain, active low, to the expander"
-			(at 111.76 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(label "IO1_BURDEN"
-		(at 246.38 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f937f8c5-09d0-54d9-a59a-03b5bb3a6e0d")
-		(property "Description" "Expander output, high switches in the channel 1 120 R loop burden; pulled low"
-			(at 246.38 73.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3475,7 +3089,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fb0946b7-4f1b-5805-8982-b878996ad4ae")
+		(uuid "c5d223fb-427d-59a7-8871-718b50813f36")
 		(property "Description" "Expander output, high turns on the channel 4 sensor supply; pulled low"
 			(at 245.11 180.34 0)
 			(hide yes)
@@ -3489,40 +3103,17 @@
 			)
 		)
 	)
-	(label "IO3_SENS_EN"
-		(at 245.11 144.78 0)
+	(label "~{PREC_EXC_FLT}"
+		(at 111.76 99.06 180)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.0 1.0)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "fbd8d64d-34b1-5b89-a51b-32526b1e05f0")
-		(property "Description" "Expander output, high turns on the channel 3 sensor supply; pulled low"
-			(at 245.11 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "ESP_EN"
-		(shape bidirectional)
-		(at 38.1 58.42 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "162e4509-4e7d-5f85-97de-89d3966facd6")
-		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
-			(at 38.1 58.42 0)
+		(uuid "c83721b0-96d7-570f-a1c2-ef1589570367")
+		(property "Description" "Excitation switch fault flag, open drain, active low, read on I/O expander 3 port B bit 7"
+			(at 111.76 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3534,18 +3125,17 @@
 			)
 		)
 	)
-	(hierarchical_label "~{IO_ADC_CS}"
-		(shape input)
-		(at 543.56 68.58 0)
+	(label "PRESS1_ADC"
+		(at 422.91 152.4 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "2f69931a-4ee3-59ad-b468-27ac1af905c4")
-		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
-			(at 543.56 68.58 0)
+		(uuid "cd0d2c5d-d8c4-5a73-9524-2ede99adb9c0")
+		(property "Description" "Pressure port 1 signal, filtered, to the ADC"
+			(at 422.91 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3557,18 +3147,39 @@
 			)
 		)
 	)
-	(hierarchical_label "~{IO_ADC_DRDY}"
-		(shape output)
-		(at 543.56 71.12 0)
+	(label "~{IO2_SENS_FLT}"
+		(at 111.76 66.04 180)
 		(effects
 			(font
 				(size 1.0 1.0)
 			)
-			(justify left)
+			(justify right bottom)
 		)
-		(uuid "345a2d8d-95ff-5ef6-b9af-a8f64bc4dd71")
-		(property "Description" "ADS124S08 data ready, active low, read on expander GP5"
-			(at 543.56 71.12 0)
+		(uuid "cd68f340-aeb3-54ca-a1cd-c277c1486930")
+		(property "Description" "Channel 2 sensor supply fault flag, open drain, active low, to the expander"
+			(at 111.76 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "~{PREC_EXC_FLT}"
+		(at 350.52 124.46 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd72c0ce-cbe8-52a3-94bb-a0cc919bd83a")
+		(property "Description" "Excitation switch fault flag, open drain, active low, read on I/O expander 3 port B bit 7"
+			(at 350.52 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3580,18 +3191,325 @@
 			)
 		)
 	)
-	(hierarchical_label "~{IO_EXP_INT}"
-		(shape output)
-		(at 38.1 48.26 180)
+	(label "IO2_DAC"
+		(at 323.85 106.68 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify right bottom)
 		)
-		(uuid "50ec58d7-c07b-5ad2-be7a-c6a1da1494d4")
-		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on expander GP4"
-			(at 38.1 48.26 0)
+		(uuid "cf633850-a13e-5ec4-85c2-489a4edfdec7")
+		(property "Description" "DAC output 2: 0-2.5 V level for the channel 2 output driver (pin voltage / 4.83)"
+			(at 323.85 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO3_DIV"
+		(at 201.93 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8de8564-d3f7-5ec1-b155-bf6735502ada")
+		(property "Description" "Bottom of the channel 3 20k divider leg, to the range switch"
+			(at 201.93 129.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_ADC"
+		(at 323.85 68.58 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d99b5de1-9963-572d-a21e-f2f9bf1a7e65")
+		(property "Description" "Channel 1 pin after the 100k series resistor, to the ADC input"
+			(at 323.85 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO3_PULLUP"
+		(at 92.71 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dbd10075-2260-546a-88ef-745e908ada46")
+		(property "Description" "Expander output, high connects 10k to +3V3 on the channel 3 pin; pulled low"
+			(at 92.71 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO2_DIRECT"
+		(at 92.71 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc7cee64-2d21-54d0-a465-8f5954a34266")
+		(property "Description" "Expander output, high opens the channel 2 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
+			(at 92.71 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_OUT_EN"
+		(at 355.6 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dccb66d4-5421-5316-80f3-5f46c3dcb356")
+		(property "Description" "Expander output, high closes the channel 1 output switch; pulled low"
+			(at 355.6 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_SENS_EN"
+		(at 107.95 53.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e35c8999-b881-50d9-8e3f-9687447db1fd")
+		(property "Description" "Expander output, high turns on the channel 1 sensor supply; pulled low"
+			(at 107.95 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_OUT_EN"
+		(at 106.68 86.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e4db0c2a-7c60-50b4-893c-01a7027e54bb")
+		(property "Description" "Expander output, high closes the channel 2 output switch; pulled low"
+			(at 106.68 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO1_PIN"
+		(at 201.93 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e88e34db-32c5-596c-b379-373d7e57c369")
+		(property "Description" "I/O channel 1 signal pin (connector pin 2): 0-12 V in or out"
+			(at 201.93 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO3_DIRECT"
+		(at 92.71 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "edcbb52b-fc2a-5323-a347-d5d2d22f00bf")
+		(property "Description" "Expander output, high opens the channel 3 divider leg (direct 0-2.5 V range); pulled low = 0-15 V range"
+			(at 92.71 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO1_BURDEN"
+		(at 106.68 50.8 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f09b901d-8df5-5a38-828b-de7ff02e03a3")
+		(property "Description" "Expander output, high switches in the channel 1 120 R loop burden; pulled low"
+			(at 106.68 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO2_SENS_EN"
+		(at 245.11 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f0df7a5e-0632-5846-a2c9-02b80809cec2")
+		(property "Description" "Expander output, high turns on the channel 2 sensor supply; pulled low"
+			(at 245.11 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(label "IO4_ADC"
+		(at 323.85 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f30df747-550e-50a9-86ea-48a17a049430")
+		(property "Description" "Channel 4 pin after the 100k series resistor, to the ADC input"
+			(at 323.85 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO3_SENS_EN"
+		(at 107.95 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f6076bfb-c06d-5487-8386-e343b0f0444e")
+		(property "Description" "Expander output, high turns on the channel 3 sensor supply; pulled low"
+			(at 107.95 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(label "IO3_ADC"
+		(at 323.85 137.16 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fb0946b7-4f1b-5805-8982-b878996ad4ae")
+		(property "Description" "Channel 3 pin after the 100k series resistor, to the ADC input"
+			(at 323.85 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3612,7 +3530,7 @@
 			)
 			(justify right)
 		)
-		(uuid "515cdc4e-59ef-5b8a-be0c-761d140912bb")
+		(uuid "162e4509-4e7d-5f85-97de-89d3966facd6")
 		(property "Description" "Expansion header interrupt line, active low, read on I/O expander 2 port B bit 7"
 			(at 38.1 55.88 0)
 			(hide yes)
@@ -3626,18 +3544,41 @@
 			)
 		)
 	)
-	(hierarchical_label "AUX_IO7"
+	(hierarchical_label "ESP_EN"
 		(shape bidirectional)
-		(at 314.96 109.22 0)
+		(at 38.1 58.42 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify right)
+		)
+		(uuid "1a34c20c-5adf-5c21-bf92-ccb9412567b2")
+		(property "Description" "ESP32 enable / reset, active low: RESET button, power-on RC delay and the display reset line (J15)"
+			(at 38.1 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(hierarchical_label "~{IO_ADC_DRDY}"
+		(shape output)
+		(at 543.56 71.12 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
 			(justify left)
 		)
-		(uuid "560e1174-5d05-5da9-8ffe-435b163e4efd")
-		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
-			(at 314.96 109.22 0)
+		(uuid "1dc98e51-fafd-5488-aa73-d15b881beefc")
+		(property "Description" "ADS124S08 data ready, active low, read on status expander GPA6"
+			(at 543.56 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3658,9 +3599,32 @@
 			)
 			(justify left)
 		)
-		(uuid "872ea988-5ff9-5de5-bce3-8e26fb59f847")
+		(uuid "345a2d8d-95ff-5ef6-b9af-a8f64bc4dd71")
 		(property "Description" "Chip select (active low) for the universal I/O DAC, decoder Y4"
 			(at 543.56 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "~{IO_ADC_CS}"
+		(shape input)
+		(at 543.56 68.58 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left)
+		)
+		(uuid "3a39c7c1-ecf2-5563-ba39-33970cc3424d")
+		(property "Description" "Chip select (active low) for the universal I/O ADC, decoder Y9"
+			(at 543.56 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3681,7 +3645,7 @@
 			)
 			(justify right)
 		)
-		(uuid "8a781513-c12c-58ba-a750-00d8f74d53c3")
+		(uuid "515cdc4e-59ef-5b8a-be0c-761d140912bb")
 		(property "Description" "SC16IS750 interrupt, open drain, active low, read on I/O expander 2 port A bit 7"
 			(at 38.1 53.34 0)
 			(hide yes)
@@ -3704,9 +3668,32 @@
 			)
 			(justify right)
 		)
-		(uuid "c1b82885-98b5-58be-86c8-27bf104c08ca")
+		(uuid "8a781513-c12c-58ba-a750-00d8f74d53c3")
 		(property "Description" "Chip select (active low) shared by the four universal I/O expanders, decoder Y10"
 			(at 38.1 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(hierarchical_label "~{IO_EXP_INT}"
+		(shape output)
+		(at 38.1 48.26 180)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify right)
+		)
+		(uuid "c1b82885-98b5-58be-86c8-27bf104c08ca")
+		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on status expander GPA5"
+			(at 38.1 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3727,7 +3714,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d99b5de1-9963-572d-a21e-f2f9bf1a7e65")
+		(uuid "e1ab618e-ce4c-5000-bd9e-73ef984284a0")
 		(property "Description" "GPIO5: PWM gate and pulse input of universal I/O channel 1, MCU side of the two 1 k resistors"
 			(at 314.96 73.66 0)
 			(hide yes)
@@ -3741,9 +3728,55 @@
 			)
 		)
 	)
+	(hierarchical_label "~{IO_SW_FLT}"
+		(shape output)
+		(at 203.2 137.16 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left)
+		)
+		(uuid "f937f8c5-09d0-54d9-a59a-03b5bb3a6e0d")
+		(property "Description" "TMUX7412F FF of the pull-up switch to status expander GPB2, open drain: low while a channel pin is 0.7 V past a supply"
+			(at 203.2 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "AUX_IO7"
+		(shape bidirectional)
+		(at 314.96 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fbd8d64d-34b1-5b89-a51b-32526b1e05f0")
+		(property "Description" "GPIO7: PWM gate and pulse input of universal I/O channel 2, MCU side of the two 1 k resistors"
+			(at 314.96 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(sheet
 		(at 149.86 114.3)
-		(size 50.8 22.86)
+		(size 50.8 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3769,7 +3802,7 @@
 			)
 		)
 		(property "Sheetfile" "io_switches.kicad_sch"
-			(at 149.86 137.76 0)
+			(at 149.86 140.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3935,6 +3968,16 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "~{IO_SW_FLT}" output
+			(at 200.66 137.16 0)
+			(uuid "74864f92-aa19-5f53-b721-ea258b0dd2bf")
+			(effects
+				(font
+					(size 1.0 1.0)
 				)
 				(justify right)
 			)
