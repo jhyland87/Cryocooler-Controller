@@ -1,19 +1,34 @@
 # Touch display
 
 The Phoenix 2.4" display in the housing lid (ST7789V, 320 x 240) and its TSC2046
-touch controller share the main SPI bus. `src/modules/display.cpp` draws the
-screens; the hardware-free parts (touch calibration maths, slider value, chart
-history and scaling) are in `include/display_ui.h` and tested in
-`test/test_native/test_display_ui.cpp`.
+touch controller share the main SPI bus. The code is in `src/display/`, apart from
+the sensor and actuator modules in `src/modules/`; it is still a normal module
+(`display::Module`, registered in `src/main.cpp`). The hardware-free parts (touch
+calibration maths, slider value, chart history and scaling) are in
+`include/display/display_ui.h` and tested in `test/test_native/test_display_ui.cpp`.
+
+| File | Holds |
+|------|-------|
+| `display.cpp` | `init()` / `service()`, the page table, the draw scheduler, the navigation bar |
+| `page_home.cpp`, `page_trends.cpp`, `page_system.cpp`, `page_imu.cpp`, `page_control.cpp`, `page_console.cpp` | One page each |
+| `panel.cpp` | The panel, the text canvas and text cells |
+| `header.cpp` | The header drawn on every page |
+| `charts.cpp` | The scrolling charts used by the Trends and IMU pages |
+| `touch.cpp` | Touch reading, calibration, and passing touches to the page |
+| `display_internal.h` | What those files share; private to the folder |
+
+Each page file exports one `PageDef` (tab label, draw steps, optional touch and
+timing hooks). To add a page, write a `page_*.cpp`, declare its `PageDef` in
+`display_internal.h`, and add it to `Page` and to `PAGES` in `display.cpp`.
 
 ![The display pages](display-pages.png)
 
-*Host render of the drawing code with made-up readings (Home, Trend, Sys, IMU,
-Ctrl, Ctrl waiting for a confirming tap), not a photo of the panel.*
+*Host render of the drawing code with made-up readings (Home, Plot, Sys, IMU,
+Ctrl, Log), not a photo of the panel.*
 
 ## Pages
 
-A bar at the bottom switches between five pages. The header is on every page:
+A bar at the bottom switches between six pages. The header is on every page:
 the FSM state (coloured by state), WiFi signal bars, the IP address (or
 `WiFi off` / `WiFi not connected`), RSSI and uptime. The network name is never
 shown.
@@ -21,10 +36,11 @@ shown.
 | Page | Shows |
 |------|-------|
 | HOME | Cold-head temperature (C and K), cooldown progress to the setpoint, cooling rate, run time, a gauge of the commanded drive level, measured output V / A / W. The fault reasons appear here in the Fault state. |
-| TREND | Scrolling charts of cold-head temperature and output power. One sample every 2 s, 304 columns, so about 10 minutes. A missing reading is a gap. |
+| PLOT | Scrolling charts of cold-head temperature and output power. One sample every 2 s, 304 columns, so about 10 minutes. A missing reading is a gap. |
 | SYS | Coolant temperature and flow, fan and pump speed, supply voltage and power, drive frequency, back-EMF, +/-15 V rail flags, free heap. |
-| IMU | Bubble level from roll and pitch, acceleration bars and values for X / Y / Z, roll / pitch / yaw, motor frequency, die temperature, overstroke tap count, and a 1-minute chart of the acceleration magnitude (one sample every 200 ms). Shows `IMU not found` and `--` when the IMU is absent. |
+| IMU | The overstroke interrupt (the IMU's tap detector on INT1): a box that turns red and reads `TRIGGERED` for 3 s after each new interrupt, and the count since boot. Below it, a 1-minute chart of the acceleration magnitude (one sample every 200 ms). Shows `IMU NOT FOUND` and `--` when the IMU is absent. |
 | CTRL | START, STOP, OFF, CLEAR FAULT, REBOOT, SHUT DOWN, the drive slider and AUTO. |
+| LOG | The newest lines of the firmware log (the same 64-line buffer the web console shows): 17 rows of 52 characters, newest at the bottom, long lines wrapped. Errors are red, warnings amber, `[OK]` replies green. No scrolling and no input. |
 
 A missing reading (NaN) is shown as `--`, never as 0.
 
@@ -58,6 +74,12 @@ unknown, so no control reacts: the first touch starts the calibration instead.
 Tap the three crosses; a tap needs about 0.1 s of contact. It gives up after 30 s
 without a touch and keeps the previous calibration. `run touch calibration`
 starts it again from the console.
+
+There is also a hidden gesture on the panel itself: ten taps on empty screen
+within 5 seconds start the calibration. A tap on a tab, a button or the slider
+starts the count again, so normal use can't trigger it. It relies on the stored
+calibration to tell empty screen from a control, so if the calibration is far
+enough off that taps land on controls, use the console command.
 
 `TOUCH_PRESSURE_MIN` in `display.cpp` is the touch threshold
 (Z1 + 4095 - Z2). Raise it if the screen reacts without a touch, lower it if a

@@ -280,7 +280,7 @@ Keeps the last 6 h of 33 measured telemetry channels, plus the FSM state, in a r
 
 ### display
 
-Touch dashboard on the 2.4" lid display (ST7789V, 320 x 240, TSC2046 touch), with five pages picked from the bar at the bottom: **Home** (cold-head temperature, cooldown progress, drive gauge, V / A / W), **Trends** (10-minute charts of temperature and power), **System** (coolant, fan, pump, supply, rails), **IMU** (level, acceleration, angles, vibration chart) and **Control** (START / STOP / OFF, clear fault, reboot, shut down and a drive slider). The header shows the FSM state and the WiFi link (signal bars, IP address, RSSI). The Control page runs the same console commands as the serial port (`start`, `stop`, `off`, `clear fault`, `reboot`, `shutdown`, `set vout <n>%`, `set vout auto`). The first touch on an uncalibrated panel starts the touch calibration. Details: [`docs/display.md`](docs/display.md).
+Touch dashboard on the 2.4" lid display (ST7789V, 320 x 240, TSC2046 touch), with six pages picked from the bar at the bottom: **Home** (cold-head temperature, cooldown progress, drive gauge, V / A / W), **Trends** (10-minute charts of temperature and power), **System** (coolant, fan, pump, supply, rails), **IMU** (overstroke interrupt and count, vibration chart) **Control** (START / STOP / OFF, clear fault, reboot, shut down and a drive slider) and **Log** (the tail of the console log). The code is in `src/display/`, one file per page. The header shows the FSM state and the WiFi link (signal bars, IP address, RSSI). The Control page runs the same console commands as the serial port (`start`, `stop`, `off`, `clear fault`, `reboot`, `shutdown`, `set vout <n>%`, `set vout auto`). The first touch on an uncalibrated panel starts the touch calibration. Ten quick taps on empty screen start it again. Details: [`docs/display.md`](docs/display.md).
 
 ---
 
@@ -294,7 +294,7 @@ HTTP OTA firmware update endpoint. `GET /ota` serves an upload form; `POST /ota`
 
 Non-blocking USB serial command handler. `service()` feeds each byte to the line editor. `processLine()` dispatches one line; the serial console and ESP-NOW call it, as do the unit tests with a stub `Print`.
 
-The dashboard can send commands too: the Console view has an input line (Enter sends, up and down arrows recall earlier lines until the page reloads, and the input takes focus again after a reconnect), and panel title bars carry small buttons: Start / Stop / Off on Cooldown and Clear fault on Fault History (Overview), Reinit on Health and Shutdown / Reboot on System Resources (System view). Start, Off, Shutdown and Reboot ask for a second click. The input suggests matching commands as you type (Tab completes, a click picks one, Escape or a click elsewhere hides the list, and the `autocomplete on` chip in the console header turns it off); the list comes from the board at `GET /api/commands`, which leaves out the serial-only commands. Each line goes to the board as a WebSocket text frame, is queued, and runs on the loop task through `processWebLine()`; the reply shows in the console log. Anyone who can open the dashboard can send them, so set a dashboard password on a shared network. The commands that ask for a secret or a confirmation on the next line (`set wifi network`, `set dashboard password`, `set ota password`, `run ota update`) and `show wifi networks` stay on the USB serial console, and a web line is refused while the serial console has such a prompt open.
+The dashboard can send commands too: the Console view has an input line (Enter sends, up and down arrows recall earlier lines until the page reloads, and the input takes focus again after a reconnect; a sent line shows as `sending …` at the bottom of the log until the next log line arrives), and panel title bars carry small buttons: Start / Stop / Off on Cooldown and Clear fault on Fault History (Overview), Reinit on Health and Shutdown / Reboot on System Resources (System view). Start, Off, Shutdown and Reboot ask for a second click. The input suggests matching commands as you type (Tab completes, a click picks one, Escape or a click elsewhere hides the list, and the `autocomplete on` chip in the console header turns it off); the list comes from the board at `GET /api/commands`, which leaves out the serial-only commands. Each line goes to the board as a WebSocket text frame, is queued, and runs on the loop task through `processWebLine()`; the reply shows in the console log. Anyone who can open the dashboard can send them, so set a dashboard password on a shared network. The commands that ask for a secret or a confirmation on the next line (`set wifi network`, `set dashboard password`, `set ota password`, `run ota update`) and `show wifi networks` stay on the USB serial console, and a web line is refused while the serial console has such a prompt open.
 
 Commands are verb-first (`<verb> <item> [value]`), with single spaces between words. The USB serial console has line editing, history (up arrow) and Tab completion of the verb via the [embedded-cli](https://github.com/funbiscuit/embedded-cli) library, and runs a command on Enter, so the serial monitor must send a line ending. Over the serial console `help` lists the verbs and a bare verb (such as `show`) lists its items.
 
@@ -612,6 +612,10 @@ over the USB serial console only and saved in NVS flash.
 | Dashboard | none (open) | `set dashboard password` | the dashboard page, `/api/*` and the `/ws` WebSocket (telemetry and console commands) | login page and session cookie |
 | OTA | `cryocooler123` | `set ota password` | `/ota` (the upload page and the upload itself) | HTTP digest, user `admin` |
 
+- **The OTA password is currently switched off:** `OTA_REQUIRE_PASSWORD` in
+  `include/config/config.h` is `false`, so `/ota` takes an upload from anyone on the
+  network with no login. Set it to `true` and rebuild to require the OTA password
+  again. `show passwords` says which it is.
 - Each command asks for the password on the next line. That line is never echoed
   or logged. Passwords are 8-32 characters with no spaces.
 - At the prompt, `none` removes the dashboard password and `default` restores the
@@ -638,6 +642,8 @@ board. A correct login gets a session cookie.
   (`dashboard/src/utils/mockTelemetry.ts`) instead of connecting to a board.
 
 **OTA.** `curl --digest -u admin ...`, or `OTA_PASSWORD=... bash scripts/ota-update.sh`.
+While `OTA_REQUIRE_PASSWORD` is `false` no login is checked: plain `curl -F ...` works,
+and the script takes any value for `OTA_PASSWORD`.
 
 **Limits.** The connection is plain HTTP. Neither password crosses the network,
 but the session cookie does, on every request: someone who can capture traffic on

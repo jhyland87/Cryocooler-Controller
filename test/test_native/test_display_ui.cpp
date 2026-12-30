@@ -113,6 +113,41 @@ void test_ui_chart_row_clamps(void) {
     TEST_ASSERT_EQUAL_INT16(35, display_ui::chartRowAbove(50.0f, 0.0f, 100.0f, 70));
 }
 
+void test_ui_tap_counter_completes_on_last_tap(void) {
+    display_ui::TapCounter taps;
+    for (uint32_t tapIndex = 0; tapIndex < 9; ++tapIndex) {
+        TEST_ASSERT_FALSE(taps.tap(1000 + tapIndex * 300, 10, 5000));
+    }
+    TEST_ASSERT_TRUE(taps.tap(1000 + 9 * 300, 10, 5000));
+    // starts over afterwards
+    TEST_ASSERT_FALSE(taps.tap(4000, 10, 5000));
+}
+
+void test_ui_tap_counter_restarts_after_window(void) {
+    display_ui::TapCounter taps;
+    for (uint32_t tapIndex = 0; tapIndex < 9; ++tapIndex) {
+        TEST_ASSERT_FALSE(taps.tap(tapIndex * 300, 10, 5000));
+    }
+    // too late: this tap becomes the first of a new run
+    TEST_ASSERT_FALSE(taps.tap(5001, 10, 5000));
+    TEST_ASSERT_EQUAL_UINT8(1, taps.count);
+}
+
+void test_ui_tap_counter_reset_forgets_taps(void) {
+    display_ui::TapCounter taps;
+    for (uint32_t tapIndex = 0; tapIndex < 9; ++tapIndex) { taps.tap(tapIndex * 100, 10, 5000); }
+    taps.reset();
+    TEST_ASSERT_FALSE(taps.tap(1000, 10, 5000));
+}
+
+void test_ui_wrapped_row_count(void) {
+    TEST_ASSERT_EQUAL_UINT8(1, display_ui::wrappedRowCount(0, 52));
+    TEST_ASSERT_EQUAL_UINT8(1, display_ui::wrappedRowCount(52, 52));
+    TEST_ASSERT_EQUAL_UINT8(2, display_ui::wrappedRowCount(53, 52));
+    TEST_ASSERT_EQUAL_UINT8(3, display_ui::wrappedRowCount(127, 52));
+    TEST_ASSERT_EQUAL_UINT8(0, display_ui::wrappedRowCount(10, 0));
+}
+
 void run_display_ui_tests(void) {
     RUN_TEST(test_ui_rect_contains_edges);
     RUN_TEST(test_ui_calibration_maps_targets_back);
@@ -123,4 +158,8 @@ void run_display_ui_tests(void) {
     RUN_TEST(test_ui_ring_range_skips_missing_readings);
     RUN_TEST(test_ui_widen_range_keeps_centre);
     RUN_TEST(test_ui_chart_row_clamps);
+    RUN_TEST(test_ui_tap_counter_completes_on_last_tap);
+    RUN_TEST(test_ui_tap_counter_restarts_after_window);
+    RUN_TEST(test_ui_tap_counter_reset_forgets_taps);
+    RUN_TEST(test_ui_wrapped_row_count);
 }

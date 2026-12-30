@@ -109,6 +109,44 @@ inline uint8_t sliderPercent(int16_t touchXPx, int16_t trackXPx, int16_t trackWi
 }
 
 /**
+ * Rows a line takes when wrapped.
+ * @param length   Characters in the line.
+ * @param columns  Characters that fit on a row.
+ * @return At least 1, so an empty line still takes a row; 0 if @p columns is 0.
+ */
+inline uint8_t wrappedRowCount(size_t length, uint8_t columns) {
+    if (columns == 0) { return 0; }
+    if (length == 0) { return 1; }
+    return static_cast<uint8_t>((length + columns - 1) / columns);
+}
+
+/** @brief Counts quick taps in a row, for a hidden gesture. */
+struct TapCounter {
+    uint8_t  count      = 0;
+    uint32_t firstTapMs = 0;
+
+    /** Forgets the taps counted so far. */
+    void reset() { count = 0; }
+
+    /**
+     * Counts one tap.
+     * @param nowMs     Time of the tap.
+     * @param required  Taps that complete the gesture.
+     * @param windowMs  Time allowed from the first tap to the last.
+     * @return true on the tap that completes the gesture; the count then starts over.
+     */
+    bool tap(uint32_t nowMs, uint8_t required, uint32_t windowMs) {
+        if (count == 0 || static_cast<uint32_t>(nowMs - firstTapMs) > windowMs) {
+            count      = 0;
+            firstTapMs = nowMs;
+        }
+        if (++count < required) { return false; }
+        count = 0;
+        return true;
+    }
+};
+
+/**
  * @brief Fixed-size history for a chart; the oldest sample drops off when full.
  *
  * A NaN sample marks a missing reading and is drawn as a gap.
