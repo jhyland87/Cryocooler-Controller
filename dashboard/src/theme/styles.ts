@@ -1,3 +1,4 @@
+import { alpha } from '@mui/material/styles';
 import type { SxProps, Theme } from '@mui/material/styles';
 import { colors } from './theme';
 
@@ -694,6 +695,17 @@ export const consoleMessage = (color: string): SxProps<Theme> => ({
   minWidth: 0,
 });
 
+/** A sent command the log has not answered yet. */
+export const consolePending: SxProps<Theme> = {
+  color: colors.terminal.muted,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  fontStyle: 'italic',
+  wordBreak: 'break-word',
+  whiteSpace: 'pre-wrap',
+  minWidth: 0,
+};
+
 export const consoleClearIcon: SxProps<Theme> = {
   fontSize: '0.75rem',
   lineHeight: 1,
@@ -1210,9 +1222,23 @@ export const eventTime: SxProps<Theme> = {
   flexShrink: 0,
 };
 
+/** Dims the content while the link is down; laid over it so nothing moves. */
+export const connectionOverlay: SxProps<Theme> = {
+  position: 'absolute',
+  inset: 0,
+  zIndex: 10,
+  display: 'flex',
+  alignItems: 'flex-start',
+  justifyContent: 'center',
+  p: 2,
+  backgroundColor: (theme) => alpha(theme.palette.background.default, 0.6),
+  // the views stay scrollable underneath
+  pointerEvents: 'none',
+};
+
 export const connectionAlert: SxProps<Theme> = {
-  borderRadius: 0,
-  flexShrink: 0,
+  boxShadow: 4,
+  maxWidth: 520,
 };
 
 export const sparkEmpty = (height: number): SxProps<Theme> => ({

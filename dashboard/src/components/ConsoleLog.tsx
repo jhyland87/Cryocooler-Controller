@@ -25,6 +25,9 @@ const AUTOCOMPLETE_KEY = 'console-autocomplete';
 /** Most suggestions listed at once. */
 const SUGGESTIONS_MAX = 8;
 
+/** A sent command stops showing as pending after this long with no new log line. */
+const PENDING_TIMEOUT_MS = 10_000;
+
 /** Sent commands, oldest first. Kept here so they outlast a change of view. */
 const sentCommands: string[] = [];
 
@@ -93,6 +96,11 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
   /** Suggestion Tab will complete; reset whenever the text changes. */
   const [selected, setSelected] = useState(0);
 
+  /** Commands sent but not yet answered in the log, oldest first. */
+  const [pending, setPending] = useState<string[]>([]);
+  /** Newest log entry when the oldest pending command was sent. */
+  const lastEntryRef = useRef<LogEntry | undefined>(undefined);
+
   const [autocomplete, setAutocomplete] = useState(readAutocomplete);
   /** Set by Escape; typing again brings the list back. */
   const [dismissed, setDismissed] = useState(false);
@@ -144,9 +152,23 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
     if (sentCommands[sentCommands.length - 1] !== line) sentCommands.push(line);
     if (sentCommands.length > COMMAND_HISTORY_MAX) sentCommands.shift();
     sentIndexRef.current = sentCommands.length;
+    if (pending.length === 0) lastEntryRef.current = entries[entries.length - 1];
+    setPending([...pending, line]);
     editCommand('');
     setAutoScroll(true);
-  }, [command, onSend, editCommand]);
+  }, [command, onSend, editCommand, entries, pending]);
+
+  // The board doesn't echo the command, so the first new log line counts as its
+  // answer. A dropped link or a long silence clears the pending lines too.
+  useEffect(() => {
+    if (pending.length === 0) return undefined;
+    if (!connected || entries[entries.length - 1] !== lastEntryRef.current) {
+      setPending([]);
+      return undefined;
+    }
+    const timer = setTimeout(() => setPending([]), PENDING_TIMEOUT_MS);
+    return () => clearTimeout(timer);
+  }, [pending, entries, connected]);
 
   const handleKeyDown = useCallback((ev: KeyboardEvent) => {
     if (ev.key === 'Enter') {
@@ -188,7 +210,7 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
     if (autoScroll && scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [entries, autoScroll]);
+  }, [entries, pending, autoScroll]);
 
   const handleScroll = useCallback(() => {
     if (!scrollRef.current) return;
@@ -259,7 +281,7 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
 
       {/* ── Terminal body ────────────────────────────────────────────────── */}
       <Box ref={scrollRef} onScroll={handleScroll} sx={sx.consoleTerminal(fill)}>
-        {entries.length === 0 ? (
+        {entries.length === 0 && pending.length === 0 ? (
           <Typography sx={sx.consoleEmpty}>
             Waiting for log entries…
           </Typography>
@@ -278,6 +300,12 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
             </Box>
           ))
         )}
+        {pending.map((line, i) => (
+          <Box key={`pending-${i}`} sx={sx.consoleEntryRow}>
+            <Typography component="span" sx={sx.consoleTimestamp}>sending</Typography>
+            <Typography component="span" sx={sx.consolePending}>{line}…</Typography>
+          </Box>
+        ))}
       </Box>
 
       <Box sx={sx.consoleInputArea}>

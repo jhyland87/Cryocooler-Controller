@@ -158,9 +158,11 @@ export function App() {
 
           <Box sx={sx.contentColumn}>
             {!loading && status === 'disconnected' && (
-              <Alert severity="error" sx={sx.connectionAlert}>
-                Connection lost. Reconnecting; readings show N/A until data returns.
-              </Alert>
+              <Box sx={sx.connectionOverlay} role="status">
+                <Alert severity="error" sx={sx.connectionAlert}>
+                  Connection lost. Reconnecting; readings show N/A until data returns.
+                </Alert>
+              </Box>
             )}
 
             {/* Keyed by view so each one starts scrolled to the top. */}
