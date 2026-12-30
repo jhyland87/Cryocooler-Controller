@@ -40,7 +40,7 @@ shown.
 | SYS | Coolant temperature and flow, fan and pump speed, supply voltage and power, drive frequency, back-EMF, +/-15 V rail flags, free heap. |
 | IMU | The overstroke interrupt (the IMU's tap detector on INT1): a box that turns red and reads `TRIGGERED` for 3 s after each new interrupt, and the count since boot. Below it, a 1-minute chart of the acceleration magnitude (one sample every 200 ms). Shows `IMU NOT FOUND` and `--` when the IMU is absent. |
 | CTRL | START, STOP, OFF, CLEAR FAULT, REBOOT, SHUT DOWN, the drive slider and AUTO. |
-| LOG | The newest lines of the firmware log (the same 64-line buffer the web console shows): 17 rows of 52 characters, newest at the bottom, long lines wrapped. Errors are red, warnings amber, `[OK]` replies green. No scrolling and no input. |
+| LOG | The newest lines of the firmware log (the same 64-line buffer the web console shows): 17 rows of 52 characters, newest at the bottom, long lines wrapped. Errors are red, warnings amber, `[OK]` replies green, received commands blue. No scrolling and no input. |
 
 A missing reading (NaN) is shown as `--`, never as 0.
 

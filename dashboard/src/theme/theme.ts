@@ -17,6 +17,8 @@ export interface TerminalPalette {
   error: string;
   warn: string;
   ok: string;
+  /** A command the board received. */
+  command: string;
   thumb: string;
   skeleton: string;
 }
@@ -47,7 +49,7 @@ export const theme = createTheme({
         chart: LIGHT_CHART,
         terminal: {
           bg: '#eef3f8', text: '#2f3747', muted: '#6e7781', error: '#c93c37',
-          warn: '#8a6100', ok: '#11735c', thumb: '#b9c3cf', skeleton: '#dbe3ec',
+          warn: '#8a6100', ok: '#11735c', command: '#0b62a8', thumb: '#b9c3cf', skeleton: '#dbe3ec',
         },
       },
     },
@@ -61,7 +63,7 @@ export const theme = createTheme({
         chart: DARK_CHART,
         terminal: {
           bg: '#0d1117', text: '#a9b1d6', muted: '#6b7380', error: '#f47067',
-          warn: '#e2b714', ok: '#57c7a9', thumb: '#30363d', skeleton: '#161b22',
+          warn: '#e2b714', ok: '#57c7a9', command: '#79b8ff', thumb: '#30363d', skeleton: '#161b22',
         },
       },
     },

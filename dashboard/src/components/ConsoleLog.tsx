@@ -67,7 +67,9 @@ function formatTime(entry: LogEntry): string {
 
 function lineColor(text: string): string {
   const t = text.toLowerCase();
-  if (t.includes('failed') || t.includes(' error') || t.includes('fault') || t.includes('halting') || t.includes('power lost')) {
+  // Checked first: the echoed command may itself hold a word like "fault".
+  if (t.includes('[commands] received >')) return colors.terminal.command;
+  if (t.includes('[err]') || t.includes('failed') || t.includes(' error') || t.includes('fault') || t.includes('halting') || t.includes('power lost')) {
     return colors.terminal.error;
   }
   if (t.includes('warn') || t.includes('timeout') || t.includes('retry') || t.includes('power good: no')) {

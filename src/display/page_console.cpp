@@ -34,6 +34,8 @@ static bool containsWord(const char* text, const char* word) {
 
 /** Colour by what the line says, as the web console does. */
 static uint16_t lineColour(const char* text) {
+    // checked first: the echoed command may itself hold a word like "fault"
+    if (containsWord(text, "[commands] received >")) { return COLOUR_ACCENT; }
     if (containsWord(text, "[err]") || containsWord(text, "error") || containsWord(text, "fail") ||
         containsWord(text, "fault")) {
         return COLOUR_RED;
