@@ -57,9 +57,13 @@
 // Login for the dashboard and OTA pages (HTTP digest). The user name is fixed;
 // the passwords are set from the serial console and saved in flash
 // ('set dashboard password', 'set ota password'). The dashboard is open until a
-// password is set. OTA always needs one and starts at this default: change it.
+// password is set. OTA starts at this default: change it.
 #define WEB_AUTH_USERNAME     "admin"
 #define OTA_DEFAULT_PASSWORD  "cryocooler123"
+
+// false: /ota takes uploads with no login, so anyone on the network can flash
+// the board. For bench work only; set true before the board goes on a shared network.
+#define OTA_REQUIRE_PASSWORD  false
 
 // How long a "Remember me" dashboard login lasts.
 #define DASHBOARD_REMEMBER_DAYS  30

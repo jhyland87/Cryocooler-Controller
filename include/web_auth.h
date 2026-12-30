@@ -3,8 +3,9 @@
  * @brief Passwords for the dashboard and for OTA updates, stored in NVS flash.
  *
  * Set from the serial console only (`set dashboard password`, `set ota password`).
- * The dashboard has no password until one is set; OTA always has one and starts
- * at OTA_DEFAULT_PASSWORD. NVS is not encrypted, so both are plaintext in flash.
+ * The dashboard has no password until one is set; OTA has one and starts at
+ * OTA_DEFAULT_PASSWORD, unless OTA_REQUIRE_PASSWORD is false, which opens /ota to
+ * everyone. NVS is not encrypted, so both are plaintext in flash.
  *
  * Dashboard: a login page issues a session cookie. "Remember me" saves a hash of
  * the session in flash for DASHBOARD_REMEMBER_DAYS; otherwise it lasts until
@@ -106,7 +107,7 @@ bool allowOta(AsyncWebServerRequest* request);
 /**
  * Check an OTA request without answering it (for the upload chunk handler).
  * @param request The incoming request.
- * @return true if it carries the OTA login.
+ * @return true if it carries the OTA login, or OTA_REQUIRE_PASSWORD is false.
  */
 bool isOtaAuthorized(AsyncWebServerRequest* request);
 

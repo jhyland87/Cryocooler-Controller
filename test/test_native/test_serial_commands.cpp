@@ -736,7 +736,9 @@ void test_sc_password_status_never_prints_a_password() {
     Print p;
     serial_commands::processLine("show passwords", p);
     TEST_ASSERT_TRUE(p.contains("Dashboard password: set"));
-    TEST_ASSERT_TRUE(p.contains("OTA password: default"));
+    // the OTA line follows the build switch
+    TEST_ASSERT_TRUE(p.contains(OTA_REQUIRE_PASSWORD ? "OTA password: default"
+                                                     : "OTA password: NOT REQUIRED"));
     TEST_ASSERT_FALSE(p.contains("s3cret-dash"));
     TEST_ASSERT_FALSE(p.contains(OTA_DEFAULT_PASSWORD));
 }

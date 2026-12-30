@@ -441,6 +441,7 @@ bool allowDashboard(AsyncWebServerRequest* request, Route route) {
 }
 
 bool isOtaAuthorized(AsyncWebServerRequest* request) {
+    if (!OTA_REQUIRE_PASSWORD) { return true; }
     return hasLogin(request, sOtaPassword);
 }
 

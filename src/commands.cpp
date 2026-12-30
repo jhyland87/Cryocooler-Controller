@@ -476,8 +476,12 @@ static void handleDashboardLogout(const char* /*args*/, Print& out) {
 static void handlePasswordStatus(const char* /*args*/, Print& out) {
     out.println(web_auth::hasDashboardPassword() ? F("[OK] Dashboard password: set")
                                                  : F("[OK] Dashboard password: none (open)"));
-    out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default - change it with 'set ota password'")
-                                                 : F("     OTA password: set"));
+    if (!OTA_REQUIRE_PASSWORD) {
+        out.println(F("     OTA password: NOT REQUIRED (OTA_REQUIRE_PASSWORD is false) - anyone on the network can flash"));
+    } else {
+        out.println(web_auth::isOtaPasswordDefault() ? F("     OTA password: default - change it with 'set ota password'")
+                                                     : F("     OTA password: set"));
+    }
     out.println(F("     User name for both: " WEB_AUTH_USERNAME));
 }
 
