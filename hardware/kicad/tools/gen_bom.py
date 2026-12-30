@@ -504,9 +504,6 @@ PARTS = {
         'Texas Instruments', 'OPA188AIDBVR', 'IC OPAMP ZERO-DRIFT 1CIRC SOT23-5',
         'design', 'OPA188AIDBVT is the 250-piece reel. Digi-Key offers OPA180 '
         'parts as substitutes: they are different parts, do not take them'),
-    ('MCP23S08-E/ML', 'QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm'): (
-        'Microchip', 'MCP23S08-E/ML', 'IC I/O EXPANDER SPI 8B 20QFN', 'suggested',
-        'stock not checked; MCP23S08T-E/ML is the reel'),
     ('SRL05P7', 'MCC_DFN1510-6_1.5x1.0mm_P0.5mm'): (
         'Micro Commercial Components', 'SRL05P7-TP', 'TVS DIODE 5VWM 17VC DFN1510-6',
         'design', 'USB ESD clamp; JLCPCB C3713451'),

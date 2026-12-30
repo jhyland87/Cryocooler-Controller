@@ -635,3 +635,41 @@ Schematic only; the board is not updated. Sheet `usb_pd` ("USB Power Input").
 * Footprints: the CYPD3177 datasheet gives a package outline only (body, pitch and 2.75 mm pad match KiCad's QFN-24). KiCad's WSON-6 pads (0.375 x 0.4 mm, 1.775 mm apart) differ from TI's DRV0006A example (0.45 x 0.3 mm, 1.95 mm apart).
 * Nothing bench tested.
 * Board: the new parts are unplaced; nets `USB_5V`, `USB_CC1`, `USB_CC2`, `+5V_BUCK_IN` and `PD_12V` need renaming or routing, R23 / R24 need removing, and `USB_VBUS` moved to the `Power12V` net class.
+
+## Status expander (rev 6) (2026-12-29)
+
+U25 changes from an MCP23S08 (QFN-20, 8 pins) to an MCP23S17-E/ML (QFN-28 6 x 6, 16 pins). On the board it sits on the back at (86.5, 12.0) mm, rotated 90 degrees.
+
+**Why.** One chip for every status input, and more signals were wanted than the 8 pins could take. It is the same part as U107 / U108, so there is no new footprint or BOM line. This reverses no part the user chose: the MCP23S08 came from the design tooling, and the user asked for the swap.
+
+**Connections.** Same chip select (decoder Y3, `EXPANDER_CS`), SPI mode 0 on the main bus, unswitched +3V3, A0-A2 grounded (IOCON.HAEN off), RESET tied to +3V3, INTA / INTB not connected. All used pins are inputs. Datasheet: Microchip DS20001952C.
+
+**Pin map.** The order follows the board: each side of the chip faces the nets it reads.
+
+| Pin | Net | Pin | Net |
+|---|---|---|---|
+| GPA0 | `USB_5V_FLT_N` | GPB0 | `AMBIENT_CT` (ADT7320 CT) |
+| GPA1 | `PG_3V3` | GPB1 | `IO_EXP_INT_N` |
+| GPA2 | `PWR_ON_USB_N` | GPB2 | `IO_ADC_DRDY_N` (ADS124S08) |
+| GPA3 | spare | GPB3 | `INA239_ALERT` |
+| GPA4 | `PD_FAULT` (active high) | GPB4 | spare |
+| GPA5 | `PGP_15V` | GPB5 | spare |
+| GPA6 | `PGN_15V` | GPB6 | spare |
+| GPA7 | `AMBIENT_INT` (ADT7320 INT) | GPB7 | spare |
+
+Firmware should enable the internal pull-ups on GPB4-GPB7.
+
+**New status sources.**
+* `USB_5V_FLT_N`: TPS25200 (SLVSCJ0) U126 FAULT, pin 3, open drain, active low; R715 100k to +3V3. Low on overcurrent, overtemperature, or USB input above about 7.6 V.
+* `PG_3V3`: TPS62822 (SLVSDV6) U16 PG, pin 8, open drain, 1 mA max sink; R717 100k to +3V3. High while +3V3 is in range.
+* `PWR_ON_USB_N`: TPS2116 (SLVSEH8) U28 ST, pin 8, open drain, high when VIN1 feeds; R716 100k to +3V3. Low while the logic runs from USB instead of the +5V rail.
+* `PD_FAULT`: CYPD3177 (Infineon EZ-PD BCR datasheet) U125 FAULT, pin 9, a driven output, through R712 1k with R713 100k to GND. High when there is no 12 V PD contract, which includes any plain 5 V port (the source cannot give the requested voltage or current, or VBUS is 20 % out of range). It also drives the red "NO PD" LED D123 through R714 10k.
+
+**Dropped input.** The fault flag FF of the I/O pull-up switch U106 (TMUX7412F pin 10) was a sixth candidate. Its pad cannot be escaped on the routed board, and the flag is fast and unlatched, so a polled expander could miss it. It stays unconnected, as before.
+
+**Drawing fault found and fixed.** On the Rails 5V 3V3 sheet the new PG wire shared a column with the feedback wire, which shorted U16 PG to FB in the schematic. The schematic reviewer found it. The datasheet rules had not caught it.
+
+**Not verified.**
+* Nothing bench tested.
+* The TI datasheets do not state the pin state of the three status outputs (TPS25200, TPS62822, TPS2116) with their part unpowered.
+* The firmware has no MCP23S17 driver for U25 yet (only the MCP23S08 one, `src/gpio_expander.cpp`).

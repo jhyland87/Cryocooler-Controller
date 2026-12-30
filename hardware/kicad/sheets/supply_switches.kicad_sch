@@ -735,28 +735,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Each Keystone 5110 0603 jumper sits in series with one load supply: remove it to power that part off. A part left unpowered can still be fed through its signal pins, so disconnect the cable too when you need it fully dead."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "2c2fa136-ba15-5e64-9adb-29548197b2c1")
-	)
-	(text "UNIVERSAL I/O ANALOG +5V (ADC, RANGE SWITCHES, EXCITATION)"
-		(exclude_from_sim no)
-		(at 45.72 218.44 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "3a228031-c452-5c30-8eff-710ab2a70847")
-	)
 	(text "SIGNAL GEN +3V3"
 		(exclude_from_sim no)
 		(at 45.72 43.18 0)
@@ -766,29 +744,18 @@
 			)
 			(justify left top)
 		)
-		(uuid "57069331-b0b1-588e-82a0-3f62296199b2")
+		(uuid "2c2fa136-ba15-5e64-9adb-29548197b2c1")
 	)
-	(text "COLD HEAD +3V3 (ADS1220 RTD ADC)"
+	(text "Each Keystone 5110 0603 jumper sits in series with one load supply: remove it to power that part off. A part left unpowered can still be fed through its signal pins, so disconnect the cable too when you need it fully dead."
 		(exclude_from_sim no)
-		(at 45.72 182.88 0)
+		(at 20 15 0)
 		(effects
 			(font
-				(size 1.6 1.6)
+				(size 1.8 1.8)
 			)
 			(justify left top)
 		)
-		(uuid "6d070286-7f24-5b17-a804-df51bc46f36f")
-	)
-	(text "WATER COOLING +3V3 (FAN, PUMP, FLOW, NTC)"
-		(exclude_from_sim no)
-		(at 45.72 149.86 0)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "823a18a2-a367-5ba7-939e-c58d73bf2f5d")
+		(uuid "38aafaf0-bb84-5ebc-b49d-3dad308c1332")
 	)
 	(text "+-15V RAILS ENABLE (+5V IN)"
 		(exclude_from_sim no)
@@ -799,7 +766,29 @@
 			)
 			(justify left top)
 		)
-		(uuid "b95d56f5-0201-5d1d-958d-7660f02aae26")
+		(uuid "57069331-b0b1-588e-82a0-3f62296199b2")
+	)
+	(text "UNIVERSAL I/O ANALOG +5V (ADC, RANGE SWITCHES, EXCITATION)"
+		(exclude_from_sim no)
+		(at 45.72 218.44 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "6d070286-7f24-5b17-a804-df51bc46f36f")
+	)
+	(text "COLD HEAD +3V3 (ADS1220 RTD ADC)"
+		(exclude_from_sim no)
+		(at 45.72 182.88 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "823a18a2-a367-5ba7-939e-c58d73bf2f5d")
 	)
 	(text "ISOLATED SUPPLY +3V3 IN (ISOW7841)"
 		(exclude_from_sim no)
@@ -810,47 +799,18 @@
 			)
 			(justify left top)
 		)
+		(uuid "b95d56f5-0201-5d1d-958d-7660f02aae26")
+	)
+	(text "WATER COOLING +3V3 (FAN, PUMP, FLOW, NTC)"
+		(exclude_from_sim no)
+		(at 45.72 149.86 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
 		(uuid "e3fd6824-2f9d-5c21-95b9-bf0fe98488c6")
-	)
-	(wire
-		(pts
-			(xy 67.31 193.04) (xy 71.12 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09301da8-7e3f-5807-8747-d1b67ca309dd")
-	)
-	(wire
-		(pts
-			(xy 63.5 228.6) (xy 67.31 228.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1274375d-92a5-5409-b753-25bb596cd220")
-	)
-	(wire
-		(pts
-			(xy 63.5 50.8) (xy 67.31 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "16d3fc13-2c5e-58fb-bcfb-7dcfa688f455")
-	)
-	(wire
-		(pts
-			(xy 63.5 193.04) (xy 67.31 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f68f3ba-7366-517e-bfdc-691e9539a083")
 	)
 	(wire
 		(pts
@@ -860,17 +820,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "28434c56-ff3b-5e6a-87e5-dce37c41ea20")
-	)
-	(wire
-		(pts
-			(xy 67.31 121.92) (xy 71.12 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3440b926-83e7-5843-a0c2-a8fb0214b46e")
+		(uuid "09301da8-7e3f-5807-8747-d1b67ca309dd")
 	)
 	(wire
 		(pts
@@ -880,97 +830,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "38aafaf0-bb84-5ebc-b49d-3dad308c1332")
-	)
-	(wire
-		(pts
-			(xy 48.26 86.36) (xy 53.34 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "777a2441-91f2-514d-a05c-9c41e3f95052")
-	)
-	(wire
-		(pts
-			(xy 63.5 121.92) (xy 67.31 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7cc585f6-86dc-5f91-8995-7616182c3261")
-	)
-	(wire
-		(pts
-			(xy 48.26 50.8) (xy 53.34 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81c0a79b-9676-5910-be7b-443f30da418d")
-	)
-	(wire
-		(pts
-			(xy 48.26 121.92) (xy 53.34 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8bb511fc-e6a0-5d3f-87dc-c9281226ac02")
-	)
-	(wire
-		(pts
-			(xy 40.64 193.04) (xy 45.72 193.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a46341f0-4730-5eba-9b31-02d57ded9ef6")
-	)
-	(wire
-		(pts
-			(xy 48.26 157.48) (xy 53.34 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf317fc8-8fe5-54fc-9822-691be2d10647")
-	)
-	(wire
-		(pts
-			(xy 63.5 157.48) (xy 67.31 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c2beb403-6e48-5465-9dd4-55f05059b724")
-	)
-	(wire
-		(pts
-			(xy 67.31 86.36) (xy 71.12 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4287745-9453-510d-b5c3-25f908eb991f")
-	)
-	(wire
-		(pts
-			(xy 67.31 157.48) (xy 71.12 157.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d8ad7cd4-87d0-5338-aa35-68b079999284")
+		(uuid "1274375d-92a5-5409-b753-25bb596cd220")
 	)
 	(wire
 		(pts
@@ -980,11 +840,151 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8494071-066c-5f18-9fe1-ed7b35d9c0e9")
+		(uuid "16d3fc13-2c5e-58fb-bcfb-7dcfa688f455")
+	)
+	(wire
+		(pts
+			(xy 67.31 193.04) (xy 71.12 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f68f3ba-7366-517e-bfdc-691e9539a083")
+	)
+	(wire
+		(pts
+			(xy 63.5 228.6) (xy 67.31 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28434c56-ff3b-5e6a-87e5-dce37c41ea20")
+	)
+	(wire
+		(pts
+			(xy 48.26 157.48) (xy 53.34 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3440b926-83e7-5843-a0c2-a8fb0214b46e")
+	)
+	(wire
+		(pts
+			(xy 48.26 50.8) (xy 53.34 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56e7f521-e77f-52e1-8dc8-8ffc1329ff39")
 	)
 	(wire
 		(pts
 			(xy 63.5 86.36) (xy 67.31 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "777a2441-91f2-514d-a05c-9c41e3f95052")
+	)
+	(wire
+		(pts
+			(xy 67.31 121.92) (xy 71.12 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cc585f6-86dc-5f91-8995-7616182c3261")
+	)
+	(wire
+		(pts
+			(xy 63.5 50.8) (xy 67.31 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81c0a79b-9676-5910-be7b-443f30da418d")
+	)
+	(wire
+		(pts
+			(xy 63.5 121.92) (xy 67.31 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bb511fc-e6a0-5d3f-87dc-c9281226ac02")
+	)
+	(wire
+		(pts
+			(xy 63.5 193.04) (xy 67.31 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a46341f0-4730-5eba-9b31-02d57ded9ef6")
+	)
+	(wire
+		(pts
+			(xy 63.5 157.48) (xy 67.31 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf317fc8-8fe5-54fc-9822-691be2d10647")
+	)
+	(wire
+		(pts
+			(xy 67.31 157.48) (xy 71.12 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2beb403-6e48-5465-9dd4-55f05059b724")
+	)
+	(wire
+		(pts
+			(xy 48.26 121.92) (xy 53.34 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4287745-9453-510d-b5c3-25f908eb991f")
+	)
+	(wire
+		(pts
+			(xy 40.64 193.04) (xy 45.72 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8ad7cd4-87d0-5338-aa35-68b079999284")
+	)
+	(wire
+		(pts
+			(xy 48.26 86.36) (xy 53.34 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8494071-066c-5f18-9fe1-ed7b35d9c0e9")
+	)
+	(wire
+		(pts
+			(xy 67.31 86.36) (xy 71.12 86.36)
 		)
 		(stroke
 			(width 0)
@@ -1070,10 +1070,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ffa9584f-364c-50ee-bf2c-0c9d4798ac01")
+			(uuid "a2d6012d-7844-5d05-b50b-74f12248a33f")
 		)
 		(pin "2"
-			(uuid "03743ad5-3bab-529c-b6e1-661cdc287e0e")
+			(uuid "ffa9584f-364c-50ee-bf2c-0c9d4798ac01")
 		)
 		(instances
 			(project "cryocooler"
@@ -1162,10 +1162,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a5f661d1-7847-550c-84da-3618fcf65803")
+			(uuid "8ed4114c-7374-57f4-aaac-45158051990b")
 		)
 		(pin "2"
-			(uuid "fcaad8a9-7786-524e-98e6-d0b018e42411")
+			(uuid "a5f661d1-7847-550c-84da-3618fcf65803")
 		)
 		(instances
 			(project "cryocooler"
@@ -1242,7 +1242,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "9b1347b1-dd4f-539b-8f4a-8669262c0780")
+			(uuid "13ca89c8-7697-5794-8692-5139febcf90d")
 		)
 		(instances
 			(project "cryocooler"
@@ -1320,7 +1320,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "78af3b8f-1b11-5120-ac7b-35fa609040ac")
+			(uuid "4da17408-f732-52f9-87fb-d841c03afacc")
 		)
 		(instances
 			(project "cryocooler"
@@ -1397,7 +1397,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0488fc58-e8b9-5a43-8de5-5ed4fede0819")
+			(uuid "b6bb728d-ccb4-5f27-8484-d5e46ce64c4d")
 		)
 		(instances
 			(project "cryocooler"
@@ -1475,7 +1475,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "da63a614-db1e-562c-a7c3-95af4cf0f7f5")
+			(uuid "7a49e0d8-3db1-52cf-b5ea-cae1f3f26030")
 		)
 		(instances
 			(project "cryocooler"
@@ -1552,7 +1552,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "63da3e98-803c-5450-8b64-8ef212e57ccd")
+			(uuid "4e183a83-688f-547c-b584-0a1aeb67cf78")
 		)
 		(instances
 			(project "cryocooler"
@@ -1629,7 +1629,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ed4114c-7374-57f4-aaac-45158051990b")
+			(uuid "b78f452e-8b09-53e2-a4a1-84ea979bcfbe")
 		)
 		(instances
 			(project "cryocooler"
@@ -1706,7 +1706,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4da17408-f732-52f9-87fb-d841c03afacc")
+			(uuid "bc577d9f-b345-51e7-bc19-d84275acb12f")
 		)
 		(instances
 			(project "cryocooler"
@@ -1783,7 +1783,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f3ec3df3-871d-5cd3-b840-bdef4c02f746")
+			(uuid "1991c561-ae1d-597b-9c2c-06d3ae18b372")
 		)
 		(instances
 			(project "cryocooler"
@@ -1872,10 +1872,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b00fba10-e168-528d-ad88-0fc2db650762")
+			(uuid "3a228031-c452-5c30-8eff-710ab2a70847")
 		)
 		(pin "2"
-			(uuid "bc577d9f-b345-51e7-bc19-d84275acb12f")
+			(uuid "b00fba10-e168-528d-ad88-0fc2db650762")
 		)
 		(instances
 			(project "cryocooler"
@@ -1953,7 +1953,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "93d6b06b-bd39-50c6-9dcc-ebf7a9e6d003")
+			(uuid "79c5f5a4-b348-582f-a14e-549194c54039")
 		)
 		(instances
 			(project "cryocooler"
@@ -2031,7 +2031,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1991c561-ae1d-597b-9c2c-06d3ae18b372")
+			(uuid "44414fdf-2068-5511-a39b-ed82e2d077fa")
 		)
 		(instances
 			(project "cryocooler"
@@ -2109,7 +2109,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b78f452e-8b09-53e2-a4a1-84ea979bcfbe")
+			(uuid "0488fc58-e8b9-5a43-8de5-5ed4fede0819")
 		)
 		(instances
 			(project "cryocooler"
@@ -2198,10 +2198,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fa3f2896-41f5-507f-ad12-411555f2794e")
+			(uuid "f3ec3df3-871d-5cd3-b840-bdef4c02f746")
 		)
 		(pin "2"
-			(uuid "026fa614-c59b-5dfc-b0ab-da9244734bd7")
+			(uuid "fa3f2896-41f5-507f-ad12-411555f2794e")
 		)
 		(instances
 			(project "cryocooler"
@@ -2278,7 +2278,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "45303012-494e-5a42-9c84-aba2192843ff")
+			(uuid "026fa614-c59b-5dfc-b0ab-da9244734bd7")
 		)
 		(instances
 			(project "cryocooler"
@@ -2367,10 +2367,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4189baa6-7bc1-5973-b824-bbe01b7c42ee")
+			(uuid "fcaad8a9-7786-524e-98e6-d0b018e42411")
 		)
 		(pin "2"
-			(uuid "79c5f5a4-b348-582f-a14e-549194c54039")
+			(uuid "4189baa6-7bc1-5973-b824-bbe01b7c42ee")
 		)
 		(instances
 			(project "cryocooler"
@@ -2459,10 +2459,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1d7741a-92ff-5fcb-b330-1692b0b68079")
+			(uuid "63da3e98-803c-5450-8b64-8ef212e57ccd")
 		)
 		(pin "2"
-			(uuid "bad1fe0d-b49c-5fbb-b39f-014ac931a31a")
+			(uuid "f1d7741a-92ff-5fcb-b330-1692b0b68079")
 		)
 		(instances
 			(project "cryocooler"
@@ -2539,7 +2539,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "44414fdf-2068-5511-a39b-ed82e2d077fa")
+			(uuid "03743ad5-3bab-529c-b6e1-661cdc287e0e")
 		)
 		(instances
 			(project "cryocooler"
@@ -2616,7 +2616,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3876ce4-a6cf-58c4-b767-78da74babcda")
+			(uuid "5e3f2be8-bb19-5794-a4aa-4bc705c9ed6d")
 		)
 		(instances
 			(project "cryocooler"
@@ -2694,7 +2694,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "13ca89c8-7697-5794-8692-5139febcf90d")
+			(uuid "da63a614-db1e-562c-a7c3-95af4cf0f7f5")
 		)
 		(instances
 			(project "cryocooler"
@@ -2783,10 +2783,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6fda416d-fe91-5cfc-9967-15358361c00b")
+			(uuid "bad1fe0d-b49c-5fbb-b39f-014ac931a31a")
 		)
 		(pin "2"
-			(uuid "7a49e0d8-3db1-52cf-b5ea-cae1f3f26030")
+			(uuid "6fda416d-fe91-5cfc-9967-15358361c00b")
 		)
 		(instances
 			(project "cryocooler"
@@ -2864,7 +2864,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e3f2be8-bb19-5794-a4aa-4bc705c9ed6d")
+			(uuid "45303012-494e-5a42-9c84-aba2192843ff")
 		)
 		(instances
 			(project "cryocooler"
@@ -2941,7 +2941,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2d6012d-7844-5d05-b50b-74f12248a33f")
+			(uuid "78af3b8f-1b11-5120-ac7b-35fa609040ac")
 		)
 		(instances
 			(project "cryocooler"
@@ -3030,10 +3030,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b69ad483-9d9d-5003-b41c-96d07139c84b")
+			(uuid "e3876ce4-a6cf-58c4-b767-78da74babcda")
 		)
 		(pin "2"
-			(uuid "b6bb728d-ccb4-5f27-8484-d5e46ce64c4d")
+			(uuid "b69ad483-9d9d-5003-b41c-96d07139c84b")
 		)
 		(instances
 			(project "cryocooler"
@@ -3111,7 +3111,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "4e183a83-688f-547c-b584-0a1aeb67cf78")
+			(uuid "93d6b06b-bd39-50c6-9dcc-ebf7a9e6d003")
 		)
 		(instances
 			(project "cryocooler"

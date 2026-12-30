@@ -25,7 +25,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,SMBJ16A,Littelfuse,TVS DIODE 16VWM 26VC DO214AA,D1,SMBJ16A,D_SMB,design,unidirectional
 5,APGB0607G22R23C,Kingbright,LED GREEN/RED BICOLOR 0.65X0.65MM SMD,D2 D3 D7 D11 D12,APGB0607G22R23C,LED_Kingbright_APGB0607,design,two-state indicators; independent dies
 4,DFLS240-7,Diodes Incorporated,DIODE SCHOTTKY 40V 2A POWERDI123,D4 D5 D119 D120,DFLS240,D_PowerDI-123,design,
-1,APHHS1005SURCK,Kingbright,LED RED (630 NM) CLEAR 0402 SMD,D6,APHHS1005SURCK,LED_Kingbright_APHHS1005,design,"D6 INA239 ALERT, about 0.9 mA (1.5k on 3.3 V); Vf 1.95 V typ at 20 mA"
+2,APHHS1005SURCK,Kingbright,LED RED (630 NM) CLEAR 0402 SMD,D6 D123,APHHS1005SURCK,LED_Kingbright_APHHS1005,design,"D6 INA239 ALERT, about 0.9 mA (1.5k on 3.3 V); Vf 1.95 V typ at 20 mA"
 3,APHHS1005LZGCK-V,Kingbright,LED GREEN (525 NM) CLEAR 0402 SMD,D10 D121 D122,APHHS1005LZGCK-V,LED_Kingbright_APHHS1005,design,"D10 isolated 5 V rail (50k on 5 V, dimmed); Vf 2.65 V typ at 2 mA; InGaN, 450 V HBM"
 1,4684,Adafruit,LED RGB NEOPIXEL NANO WS2812B-2020 2 X 2 MM (10 pack),D13,WS2812B-2020,LED_WS2812B-2020_PLCC4_2.0x2.0mm,design,Adafruit listed the 10 pack out of stock on 2026-11-06; the 100 pack is Adafruit 6428. Check JLCPCB/LCSC for a WS2812B-2020 if you assemble there
 4,1N4148W-7-F,Diodes Incorporated,DIODE GEN PURP 75V 150MA SOD123,D14 D100 D109 D112,1N4148W,D_SOD-123,design,
@@ -64,15 +64,15 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 6,BSS138W-7-F,Diodes Incorporated,MOSFET N-CH 50V 200MA SOT323,Q22-Q24 Q42 Q51 Q52,BSS138,SOT-323_SC-70,suggested,"power-good stage: same pinout as the SOT-23 BSS138 (1 gate, 2 source, 3 drain); -15 V power good guard"
 1,BSS138DW-7-F,Diodes Incorporated,MOSFET 2N-CH 50V 200MA SOT363,Q61,BSS138DW,SOT-363_SC-70-6,design,fan and pump PWM drivers in one package
 5,CSD17381F4,Texas Instruments,MOSFET N-CH 30V 3.1A 3PICOSTAR,Q100-Q104,CSD17381F4,Texas_FemtoFET_F4_1.0x0.6mm,design,loop burden switches of the universal I/O channels
-38,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R13 R15-R21 R501 R511 R512 R515 R612-R616 R625 R634 R640 R641 R648 R658 R661 R671 R674 R681 R689 R707,10k,R_0402_1005Metric,suggested,
-36,RC0402FR-07100KL,Yageo,RES 100K OHM 1% 1/16W 0402,R25-R31 R34 R402 R404 R514 R608-R611 R617-R624 R637 R639 R649 R650 R660 R662 R663 R673 R675 R676 R683 R684 R691,100k,R_0402_1005Metric,suggested,
+39,RC0402FR-0710KL,Yageo,RES 10K OHM 1% 1/16W 0402,R1 R2 R6-R13 R15-R21 R501 R511 R512 R515 R612-R616 R625 R634 R640 R641 R648 R658 R661 R671 R674 R681 R689 R707 R714,10k,R_0402_1005Metric,suggested,
+40,RC0402FR-07100KL,Yageo,RES 100K OHM 1% 1/16W 0402,R25-R31 R34 R402 R404 R514 R608-R611 R617-R624 R637 R639 R649 R650 R660 R662 R663 R673 R675 R676 R683 R684 R691 R713 R715-R717,100k,R_0402_1005Metric,suggested,
 1,RC0402FR-0747KL,Yageo,RES 47K OHM 1% 1/16W 0402,R35,47k,R_0402_1005Metric,suggested,
 1,RC0402FR-073K3L,Yageo,RES 3.3K OHM 1% 1/16W 0402,R36,3.3k,R_0402_1005Metric,suggested,
 4,RC0402FR-0750KL,Yageo,RES 50K OHM 1% 1/16W 0402,R38 R83 R84 R401,50k,R_0402_1005Metric,suggested,
 1,RC0402FR-07220RL,Yageo,RES 220 OHM 1% 1/16W 0402,R39,220,R_0402_1005Metric,suggested,
 9,RC0402FR-07100RL,Yageo,RES 100 OHM 1% 1/16W 0402,R40 R517 R518 R643-R646 R692 R694,100,R_0402_1005Metric,suggested,
 4,RC0402FR-074K7L,Yageo,RES 4.7K OHM 1% 1/16W 0402,R43-R45 R702,4.7k,R_0402_1005Metric,suggested,
-17,RC0402FR-071KL,Yageo,RES 1K OHM 1% 1/16W 0402,R48-R55 R628 R629 R647 R654 R655 R667 R668 R701 R705,1k,R_0402_1005Metric,suggested,
+18,RC0402FR-071KL,Yageo,RES 1K OHM 1% 1/16W 0402,R48-R55 R628 R629 R647 R654 R655 R667 R668 R701 R705 R712,1k,R_0402_1005Metric,suggested,
 3,RC0402FR-07220KL,Yageo,RES 220K OHM 1% 1/16W 0402,R56-R58,220k,R_0402_1005Metric,suggested,
 1,RC0402FR-0782KL,Yageo,RES 82K OHM 1% 1/16W 0402,R59,82k,R_0402_1005Metric,suggested,
 2,RC0402FR-0715KL,Yageo,RES 15K OHM 1% 1/16W 0402,R60 R61,15k,R_0402_1005Metric,suggested,
@@ -134,7 +134,7 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 1,LT3094HDD#TRPBF,Analog Devices,IC REG LINEAR NEG ADJ 500MA 12DFN,U22,LT3094HDD,DFN-12-1EP_3x3mm_P0.45mm_EP1.65x2.38mm,design,"-15 V regulator, replaces half of the LT3097; exposed pad is IN (-16.5 V), not ground. Mouser showed 304 in stock on 2026-11-15"
 1,INA239AIDGSR,Texas Instruments,IC CURRENT/POWER MONITOR 10VSSOP,U23,INA239AIDGSR,TSSOP-10_3x3mm_P0.5mm,design,
 1,"74AHCT1G125GM,115",Nexperia,IC BUF NON-INVERT 5.5V 6XSON,U24,74AHCT1G125GM,Nexperia_XSON-6_SOT886_1.0x1.45mm_P0.5mm,design,5 V level shifter for the WS2812B
-1,MCP23S08-E/ML,Microchip,IC I/O EXPANDER SPI 8B 20QFN,U25,MCP23S08-E/ML,QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm,suggested,stock not checked; MCP23S08T-E/ML is the reel
+3,MCP23S17-E/ML,Microchip,IC I/O EXPANDER SPI 16B 28QFN,U25 U107 U108,MCP23S17-E/ML,QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm,design,universal I/O mode bits and fault flags; four on one chip select
 1,TPS2116DRLR,Texas Instruments,IC POWER MUX 2 INPUT 2.5A SOT583-8,U28,TPS2116DRLR,SOT-583-8,design,+5V / USB_5V priority mux into +5V_OR
 1,"74HC154BQ,118",Nexperia,IC DECODER/DEMUX 1X4:16 24DHVQFN,U32,74HC154BQ,Nexperia_SOT815-1_DHVQFN-24-1EP_3.5x5.5mm_P0.5mm,design,decodes the 16 shared SPI bus chip selects; exposed pad floating
 2,SP3422-04UTG,Littelfuse,TVS DIODE 5VWM 4CH 5UDFN,U33 U35,SP3422-04UTG,Littelfuse_DFN-5_1.0x0.6mm_P0.35mm,design,"ESD clamps on tach lines, NTC and J10"
@@ -149,7 +149,6 @@ Quantity,Manufacturer Part Number,Manufacturer,Description,Customer Reference,Va
 2,TSB582IQ2T,STMicroelectronics,IC OPAMP GP 2 CIRCUIT 8DFN,U102 U103,TSB582IQ2T,DFN-8-1EP_3x3mm_P0.65mm_EP1.55x2.4mm,design,"universal I/O output drivers, four duals for eight channels (150 mA min output). Mouser showed 798 in stock on 2026-11-16 (1,462 of the automotive TSB582IYQ2T)"
 2,TMUX7412FRRPR,Texas Instruments,IC SWITCH SPST X4 FAULT PROT 16WQFN,U104 U106,TMUX7412FRRPR,Texas_RUM0016A_WQFN-16-1EP_4x4mm_P0.65mm_EP2.6x2.6mm,design,"universal I/O pull-up and output switches (4 needed); 32 at Mouser on 2026-11-15, 0 at Digi-Key"
 1,TMUX1111RSVR,Texas Instruments,IC SWITCH SPST X4 16UQFN,U105,TMUX1111RSVR,UQFN-16_1.8x2.6mm_P0.4mm,design,universal I/O range switches (divider legs)
-2,MCP23S17-E/ML,Microchip,IC I/O EXPANDER SPI 16B 28QFN,U107 U108,MCP23S17-E/ML,QFN-28-1EP_6x6mm_P0.65mm_EP4.25x4.25mm,design,universal I/O mode bits and fault flags; four on one chip select
 5,TPS26625DRCR,Texas Instruments,IC EFUSE 60V 880MA 10VSON,U109 U117 U120-U122,TPS26625DRCR,Texas_DRC0010J,design,"universal I/O sensor supply switches, auto-retry"
 1,"SC16IS750IBS,128",NXP,IC UART SPI/I2C 64B FIFO 24HVQFN,U110,SC16IS750IBS,HVQFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,design,"RS-485 port UART; Mouser showed 8,243 in stock on 2026-11-15"
 1,THVD2410DRBR,Texas Instruments,IC TRANSCEIVER RS485 HALF 8VSON,U111,THVD2410DRBR,VSON-8-1EP_3x3mm_P0.65mm_EP1.65x2.4mm,design,RS-485 port; +-70 V bus fault protection

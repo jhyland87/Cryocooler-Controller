@@ -513,11 +513,6 @@ PASSED_BETWEEN_SHEETS = {
     'USB_5V_FLT_N': {'usb_pd.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
     'PWR_ON_USB_N': {'rails_logic.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
     'PG_3V3': {'rails_logic.kicad_sch': 'output', 'gpio_expander.kicad_sch': 'input'},
-    'IO_SW_FLT_N': {
-        'io.kicad_sch': 'output',
-        'io_switches.kicad_sch': 'output',
-        'gpio_expander.kicad_sch': 'input',
-    },
     'SIG_SINE': {
         'signal_gen.kicad_sch': 'output',
         'amp_control.kicad_sch': 'input',

@@ -559,45 +559,6 @@ SYMBOLS = [
         bottom=[('2', 'GND', 'power_in'), ('9', 'EP', 'passive')],
         keywords='can transceiver',
     ),
-    symbol(
-        'MCP23S08',
-        'U',
-        'Microchip 8-bit I/O expander, SPI (modes 0,0 and 1,1), 10 MHz at '
-        '2.7-5.5 V, QFN-20 4 x 4 mm with exposed pad',
-        'https://ww1.microchip.com/downloads/en/DeviceDoc/MCP23008-MCP23S08-Data-Sheet-20001919F.pdf',
-        'Package_DFN_QFN:QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm',
-        # inputs on the left; the SPI pins together on the right, facing the
-        # bus, then INT and the strapped RESET / address pins
-        left=[
-            ('9', 'GP0', 'bidirectional'),
-            ('10', 'GP1', 'bidirectional'),
-            ('11', 'GP2', 'bidirectional'),
-            ('12', 'GP3', 'bidirectional'),
-            ('13', 'GP4', 'bidirectional'),
-            ('14', 'GP5', 'bidirectional'),
-            ('15', 'GP6', 'bidirectional'),
-            ('16', 'GP7', 'bidirectional'),
-        ],
-        right=[
-            ('19', 'SCK', 'input'),
-            ('20', 'SI', 'input'),
-            ('1', 'SO', 'tri_state'),
-            ('5', '~{CS}', 'input'),
-            None,
-            ('7', 'INT', 'output'),
-            # room above RESET for its supply symbol
-            None,
-            None,
-            None,
-            ('4', '~{RESET}', 'input'),
-            None,
-            ('3', 'A0', 'input'),
-            ('2', 'A1', 'input'),
-        ],
-        top=[('18', 'VDD', 'power_in')],
-        bottom=[('17', 'VSS', 'power_in'), ('21', 'EP', 'passive')],
-        keywords='spi gpio expander',
-    ),
     # SRL05P7 (MCC DFN1510-6): same pin functions as the USBLC6-2SC6, with
     # 1-6 and 3-4 joined inside, so it reuses the stock symbol
     from_stock(

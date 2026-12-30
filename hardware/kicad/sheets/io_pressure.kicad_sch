@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "96e5e915-d9bf-5c3e-93a5-c1e40f9ed000")
+	(uuid "21c696a3-3eca-5235-b006-ecf9e75f0589")
 	(paper "A3")
 	(title_block
 		(title "IO Pressure Ports")
@@ -909,9 +909,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Two ports for 3-wire pressure transmitters with a 0.5-4.5 V output on a 5 V supply (port 1: 100 psi ahead of the nitrogen membrane, port 2: 30 psi in the dewar). Pin 1 is the switched 5 V excitation shared with the precision ports."
+	(text "The ADC reads each signal against REFP0 / REFN0, which is that same excitation, so the reading does not move with the 5 V rail. PGA bypassed. With nothing plugged in the 100k pull-down gives 0 V, below the 0.5 V a working sensor sends."
 		(exclude_from_sim no)
-		(at 20 15 0)
+		(at 20 21 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -919,17 +919,6 @@
 			(justify left top)
 		)
 		(uuid "061d3c46-0e95-570f-b987-0c719fa04f73")
-	)
-	(text "PRESSURE PORT 1 (100 PSI)"
-		(exclude_from_sim no)
-		(at 25.4 58.42 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "0da96928-bd14-5ff4-bb51-4864895ef89b")
 	)
 	(text "PRESSURE PORT 2 (30 PSI)"
 		(exclude_from_sim no)
@@ -940,11 +929,22 @@
 			)
 			(justify left top)
 		)
-		(uuid "a7edc2d4-d27d-507b-9dc3-c93ea56b1fe6")
+		(uuid "0da96928-bd14-5ff4-bb51-4864895ef89b")
 	)
-	(text "The ADC reads each signal against REFP0 / REFN0, which is that same excitation, so the reading does not move with the 5 V rail. PGA bypassed. With nothing plugged in the 100k pull-down gives 0 V, below the 0.5 V a working sensor sends."
+	(text "Two ports for 3-wire pressure transmitters with a 0.5-4.5 V output on a 5 V supply (port 1: 100 psi ahead of the nitrogen membrane, port 2: 30 psi in the dewar). Pin 1 is the switched 5 V excitation shared with the precision ports."
 		(exclude_from_sim no)
-		(at 20 21 0)
+		(at 20 15 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "ad149547-23bc-5c23-9a58-b343ed15f58b")
+	)
+	(text "PRESSURE PORT 1 (100 PSI)"
+		(exclude_from_sim no)
+		(at 25.4 58.42 0)
 		(effects
 			(font
 				(size 1.8 1.8)
@@ -954,108 +954,48 @@
 		(uuid "b1e0d2c0-de19-5911-aa2c-42c4bf97c7f1")
 	)
 	(junction
-		(at 114.3 81.28)
+		(at 114.3 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "38fb9d60-59d0-5c6d-bdaf-0b6222a778f7")
 	)
 	(junction
-		(at 175.26 172.72)
+		(at 114.3 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4bd13e68-827f-53e3-9b78-d5b74c0d4cc7")
 	)
 	(junction
-		(at 160.02 81.28)
+		(at 175.26 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4d6dd460-d287-5374-9324-c742d969cc56")
 	)
 	(junction
-		(at 175.26 81.28)
+		(at 160.02 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "579760f3-8e8f-5950-93f6-05e0b647a537")
 	)
 	(junction
-		(at 160.02 172.72)
+		(at 175.26 172.72)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "64592d3b-9e69-5d22-bb07-60dfb2c98f7a")
 	)
 	(junction
-		(at 114.3 172.72)
+		(at 160.02 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "df88bd72-bb57-5a3c-acf3-14442365e180")
-	)
-	(no_connect
-		(at 68.58 86.36)
-		(uuid "41f2610b-5f74-5a5e-bf97-6519f2096310")
+		(uuid "9a4a5e62-1eb4-5752-8fe6-01f63a6c2257")
 	)
 	(no_connect
 		(at 68.58 177.8)
-		(uuid "77d75ced-9f74-5837-b618-48ec8febad34")
+		(uuid "41f2610b-5f74-5a5e-bf97-6519f2096310")
 	)
-	(wire
-		(pts
-			(xy 71.12 83.82) (xy 71.12 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0855531f-2cdc-5e31-ae22-03a4de9cfb49")
-	)
-	(wire
-		(pts
-			(xy 175.26 172.72) (xy 185.42 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d04e832-1534-5251-bf2f-c49af2b6cda4")
-	)
-	(wire
-		(pts
-			(xy 156.21 172.72) (xy 160.02 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2681679d-bc29-57c9-85c6-ee3f566b0ead")
-	)
-	(wire
-		(pts
-			(xy 114.3 149.86) (xy 114.3 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33fac203-3084-52b2-9a60-fde37b2e0ed6")
-	)
-	(wire
-		(pts
-			(xy 175.26 180.34) (xy 175.26 182.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "341f762e-987f-5480-a8b3-2d7b8ecb288e")
-	)
-	(wire
-		(pts
-			(xy 175.26 81.28) (xy 185.42 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "34ab4b2f-811c-5f9e-8bc2-8bf1f4551279")
+	(no_connect
+		(at 68.58 86.36)
+		(uuid "df88bd72-bb57-5a3c-acf3-14442365e180")
 	)
 	(wire
 		(pts
@@ -1065,97 +1005,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "356127c8-211d-587b-9a97-a4b5e03133f6")
-	)
-	(wire
-		(pts
-			(xy 68.58 78.74) (xy 96.52 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "42c0b889-1796-50ab-9094-796357cb9348")
-	)
-	(wire
-		(pts
-			(xy 68.58 83.82) (xy 71.12 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44eaa43d-d26c-5411-8134-9683c29d0b78")
-	)
-	(wire
-		(pts
-			(xy 127 68.58) (xy 127 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4795dafe-0fbc-5ff7-9a11-24a67786806a")
-	)
-	(wire
-		(pts
-			(xy 68.58 81.28) (xy 73.66 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50d4c823-80be-5283-adc4-6f5072777026")
-	)
-	(wire
-		(pts
-			(xy 160.02 88.9) (xy 160.02 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67d6a3e6-d846-5aba-aaea-445cee4ba862")
-	)
-	(wire
-		(pts
-			(xy 114.3 58.42) (xy 114.3 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "739a57bd-37b4-542e-adf4-d8879c153fe8")
-	)
-	(wire
-		(pts
-			(xy 114.3 149.86) (xy 119.38 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85f76ec2-8021-5173-84a4-c80e5eb5bb35")
-	)
-	(wire
-		(pts
-			(xy 68.58 170.18) (xy 96.52 170.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8b67629d-bb4c-596b-8310-8f431dfd3b7f")
-	)
-	(wire
-		(pts
-			(xy 175.26 88.9) (xy 175.26 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9123a825-e779-5d56-b532-7b00601aa67a")
+		(uuid "0855531f-2cdc-5e31-ae22-03a4de9cfb49")
 	)
 	(wire
 		(pts
@@ -1165,67 +1015,77 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "98328bdd-f898-5604-860a-61c4f88ee085")
+		(uuid "1d04e832-1534-5251-bf2f-c49af2b6cda4")
 	)
 	(wire
 		(pts
-			(xy 160.02 180.34) (xy 160.02 182.88)
+			(xy 68.58 78.74) (xy 96.52 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "985f9502-184d-5a22-b964-76df8a587e66")
+		(uuid "1db59a48-815d-5115-8475-fb27d6b6cd8c")
 	)
 	(wire
 		(pts
-			(xy 127 160.02) (xy 127 162.56)
+			(xy 160.02 172.72) (xy 175.26 172.72)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9a4a5e62-1eb4-5752-8fe6-01f63a6c2257")
+		(uuid "2681679d-bc29-57c9-85c6-ee3f566b0ead")
 	)
 	(wire
 		(pts
-			(xy 68.58 172.72) (xy 73.66 172.72)
+			(xy 127 68.58) (xy 127 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a61cee9b-bd47-5909-b8de-30e9ae71fd99")
+		(uuid "33fac203-3084-52b2-9a60-fde37b2e0ed6")
 	)
 	(wire
 		(pts
-			(xy 156.21 81.28) (xy 160.02 81.28)
+			(xy 114.3 58.42) (xy 114.3 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "aa3ae507-8b5e-5275-839a-031e295c13ca")
+		(uuid "341f762e-987f-5480-a8b3-2d7b8ecb288e")
 	)
 	(wire
 		(pts
-			(xy 73.66 172.72) (xy 148.59 172.72)
+			(xy 68.58 83.82) (xy 71.12 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b850acb9-a6b5-5440-94a9-74485f3e13d2")
+		(uuid "34ab4b2f-811c-5f9e-8bc2-8bf1f4551279")
 	)
 	(wire
 		(pts
-			(xy 160.02 81.28) (xy 175.26 81.28)
+			(xy 160.02 88.9) (xy 160.02 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d5f1f113-9aa6-5d12-82d2-0ac9d6aafc23")
+		(uuid "356127c8-211d-587b-9a97-a4b5e03133f6")
+	)
+	(wire
+		(pts
+			(xy 68.58 81.28) (xy 148.59 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42c0b889-1796-50ab-9094-796357cb9348")
 	)
 	(wire
 		(pts
@@ -1235,11 +1095,131 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "44eaa43d-d26c-5411-8134-9683c29d0b78")
+	)
+	(wire
+		(pts
+			(xy 127 160.02) (xy 127 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4795dafe-0fbc-5ff7-9a11-24a67786806a")
+	)
+	(wire
+		(pts
+			(xy 160.02 180.34) (xy 160.02 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67d6a3e6-d846-5aba-aaea-445cee4ba862")
+	)
+	(wire
+		(pts
+			(xy 114.3 149.86) (xy 114.3 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "739a57bd-37b4-542e-adf4-d8879c153fe8")
+	)
+	(wire
+		(pts
+			(xy 71.12 83.82) (xy 71.12 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85f76ec2-8021-5173-84a4-c80e5eb5bb35")
+	)
+	(wire
+		(pts
+			(xy 68.58 172.72) (xy 148.59 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b67629d-bb4c-596b-8310-8f431dfd3b7f")
+	)
+	(wire
+		(pts
+			(xy 175.26 180.34) (xy 175.26 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9123a825-e779-5d56-b532-7b00601aa67a")
+	)
+	(wire
+		(pts
+			(xy 114.3 149.86) (xy 119.38 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98328bdd-f898-5604-860a-61c4f88ee085")
+	)
+	(wire
+		(pts
+			(xy 175.26 88.9) (xy 175.26 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "985f9502-184d-5a22-b964-76df8a587e66")
+	)
+	(wire
+		(pts
+			(xy 160.02 81.28) (xy 175.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa3ae507-8b5e-5275-839a-031e295c13ca")
+	)
+	(wire
+		(pts
+			(xy 156.21 172.72) (xy 160.02 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b850acb9-a6b5-5440-94a9-74485f3e13d2")
+	)
+	(wire
+		(pts
+			(xy 175.26 81.28) (xy 185.42 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5f1f113-9aa6-5d12-82d2-0ac9d6aafc23")
+	)
+	(wire
+		(pts
+			(xy 68.58 170.18) (xy 96.52 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "d6c11d68-cc92-59cb-92ce-aff9ef8c632a")
 	)
 	(wire
 		(pts
-			(xy 73.66 81.28) (xy 148.59 81.28)
+			(xy 156.21 81.28) (xy 160.02 81.28)
 		)
 		(stroke
 			(width 0)
@@ -1249,7 +1229,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 172.72) (xy 175.26 172.72)
+			(xy 175.26 172.72) (xy 185.42 172.72)
 		)
 		(stroke
 			(width 0)
@@ -1265,7 +1245,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0ce32f96-307c-5a79-8dca-ede2b9b2b7b7")
+		(uuid "092ab963-9f87-52fb-af28-a72a1329ec05")
 		(property "Description" "Pressure port 1 signal at the connector (pin 2)"
 			(at 73.66 81.28 0)
 			(hide yes)
@@ -1287,32 +1267,9 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "150ea761-13af-5d4f-a9ed-b3fc1c843b55")
+		(uuid "d5458d66-7f2e-5598-b1bf-b48c41d9fbeb")
 		(property "Description" "Pressure port 2 signal at the connector (pin 2)"
 			(at 73.66 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "PREC_EXC"
-		(shape passive)
-		(at 96.52 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "092ab963-9f87-52fb-af28-a72a1329ec05")
-		(property "Description" "Switched 5 V excitation for the precision and pressure ports (pin 1)"
-			(at 96.52 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1333,7 +1290,7 @@
 			)
 			(justify left)
 		)
-		(uuid "97fe845f-a33d-5556-a59e-62866c27035d")
+		(uuid "0ce32f96-307c-5a79-8dca-ede2b9b2b7b7")
 		(property "Description" "Pressure port 1 signal, filtered, to the ADC"
 			(at 185.42 81.28 0)
 			(hide yes)
@@ -1356,9 +1313,32 @@
 			)
 			(justify left)
 		)
-		(uuid "ad149547-23bc-5c23-9a58-b343ed15f58b")
+		(uuid "150ea761-13af-5d4f-a9ed-b3fc1c843b55")
 		(property "Description" "Pressure port 2 signal, filtered, to the ADC"
 			(at 185.42 172.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "PREC_EXC"
+		(shape passive)
+		(at 96.52 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "77d75ced-9f74-5837-b618-48ec8febad34")
+		(property "Description" "Switched 5 V excitation for the precision and pressure ports (pin 1)"
+			(at 96.52 78.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1379,7 +1359,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d5458d66-7f2e-5598-b1bf-b48c41d9fbeb")
+		(uuid "97fe845f-a33d-5556-a59e-62866c27035d")
 		(property "Description" "Switched 5 V excitation for the precision and pressure ports (pin 1)"
 			(at 96.52 170.18 0)
 			(hide yes)
@@ -1394,40 +1374,18 @@
 		)
 	)
 	(symbol
-		(lib_id "cryocooler:TVS1800DRV")
-		(at 127 152.4 0)
+		(lib_id "power:GND")
+		(at 127 162.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "11c45ddd-fb8c-5214-a96f-653413fbc2a0")
-		(property "Reference" "D108"
-			(at 119.38 142.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TVS1800DRVR"
-			(at 119.38 144.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
-			(at 127 152.4 0)
+		(property "Reference" "#PWR406"
+			(at 127 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1437,8 +1395,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tvs1800.pdf"
-			(at 127 152.4 0)
+		(property "Value" "GND"
+			(at 127 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1448,8 +1406,8 @@
 				)
 			)
 		)
-		(property "Description" "Surge clamp on the pressure port 2 signal at the connector"
-			(at 127 152.4 0)
+		(property "Footprint" ""
+			(at 127 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1459,8 +1417,8 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=TVS1800DRVR"
-			(at 127 152.4 0)
+		(property "Datasheet" ""
+			(at 127 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1470,71 +1428,42 @@
 				)
 			)
 		)
-		(pin "4"
-			(uuid "5a2a97a1-0513-5a7e-8f53-f4a9182d9a36")
-		)
-		(pin "5"
-			(uuid "364989c3-4015-5599-9112-75b59c3cee8d")
-		)
-		(pin "6"
-			(uuid "58366d72-3450-5ffe-b6e9-4d3befb4b260")
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 127 162.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
-			(uuid "02674766-2689-5548-9a95-d6683cfa36fa")
-		)
-		(pin "2"
-			(uuid "51f80993-8f1d-5561-aded-113ec39d82c6")
-		)
-		(pin "3"
-			(uuid "736ed8e4-8bd0-52cc-8bcc-9ce260410421")
-		)
-		(pin "7"
 			(uuid "08fdcadd-bb52-517f-8ffa-818b15994092")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "D108")
+					(reference "#PWR406")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "cryocooler:TVS1800DRV")
-		(at 127 60.96 0)
+		(lib_id "power:GND")
+		(at 127 71.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3709c91c-995b-5798-a657-74601485e80e")
-		(property "Reference" "D107"
-			(at 119.38 50.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TVS1800DRVR"
-			(at 119.38 52.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
-			(at 127 60.96 0)
+		(property "Reference" "#PWR402"
+			(at 127 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1544,8 +1473,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tvs1800.pdf"
-			(at 127 60.96 0)
+		(property "Value" "GND"
+			(at 127 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1555,8 +1484,8 @@
 				)
 			)
 		)
-		(property "Description" "Surge clamp on the pressure port 1 signal at the connector"
-			(at 127 60.96 0)
+		(property "Footprint" ""
+			(at 127 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1566,8 +1495,8 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=TVS1800DRVR"
-			(at 127 60.96 0)
+		(property "Datasheet" ""
+			(at 127 71.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1577,71 +1506,42 @@
 				)
 			)
 		)
-		(pin "4"
-			(uuid "0432e7aa-aeba-5fba-9aba-ec6c7191d77a")
-		)
-		(pin "5"
-			(uuid "667092cb-f111-5465-8b30-b45c8198be75")
-		)
-		(pin "6"
-			(uuid "e95414b3-359c-521a-8655-a2f67d901495")
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 127 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
 		)
 		(pin "1"
-			(uuid "c30ffe1f-f770-58c5-b7bf-fdc312529da8")
-		)
-		(pin "2"
-			(uuid "13964f00-64e5-54cc-91c9-8e00daebb169")
-		)
-		(pin "3"
-			(uuid "a6bec716-7459-5202-aa60-8c2353cc2991")
-		)
-		(pin "7"
 			(uuid "122d202f-cc35-5bb5-adfa-cce8269f3d4d")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "D107")
+					(reference "#PWR402")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 175.26 85.09 0)
+		(lib_id "power:GND")
+		(at 175.26 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3d5bef49-d00c-5492-9572-e77422494e0b")
-		(property "Reference" "C432"
-			(at 179.492 84.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10nF"
-			(at 179.492 86.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 175.26 85.09 0)
+		(property "Reference" "#PWR401"
+			(at 175.26 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1651,8 +1551,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL05B103KB5NNNC"
-			(at 175.26 85.09 0)
+		(property "Value" "GND"
+			(at 175.26 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1662,8 +1562,8 @@
 				)
 			)
 		)
-		(property "Description" "Filter capacitor to ground at the pressure port 1 ADC input"
-			(at 175.26 85.09 0)
+		(property "Footprint" ""
+			(at 175.26 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1673,8 +1573,19 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL05B103KB5NNNC"
-			(at 175.26 85.09 0)
+		(property "Datasheet" ""
+			(at 175.26 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 175.26 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1685,55 +1596,30 @@
 			)
 		)
 		(pin "1"
-			(uuid "70fc1f4f-725a-559b-9cba-b2ee755d2fef")
-		)
-		(pin "2"
 			(uuid "2417b5e7-5559-5a8a-a8b5-ad25f625a3b3")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "C432")
+					(reference "#PWR401")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R_US")
-		(at 160.02 85.09 0)
+		(lib_id "power:GND")
+		(at 160.02 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5902f520-61c8-51ec-a35b-8a44f5cf2f0e")
-		(property "Reference" "R637"
-			(at 163.02 84.04 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100k"
-			(at 163.02 86.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 160.02 85.09 0)
+		(property "Reference" "#PWR400"
+			(at 160.02 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1743,8 +1629,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
-			(at 160.02 85.09 0)
+		(property "Value" "GND"
+			(at 160.02 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1754,8 +1640,8 @@
 				)
 			)
 		)
-		(property "Description" "Pull-down resistor on the pressure port 1 signal: an unplugged sensor reads 0 V"
-			(at 160.02 85.09 0)
+		(property "Footprint" ""
+			(at 160.02 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1765,8 +1651,19 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
-			(at 160.02 85.09 0)
+		(property "Datasheet" ""
+			(at 160.02 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 160.02 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1777,15 +1674,90 @@
 			)
 		)
 		(pin "1"
-			(uuid "14061ae4-6819-571f-b3a9-5ebcb75896dc")
-		)
-		(pin "2"
 			(uuid "62dcd210-909c-57d9-8241-ea5733c811f3")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "R637")
+					(reference "#PWR400")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 160.02 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e95aeb7-48df-5ca5-893d-27534a4b662e")
+		(property "Reference" "#PWR404"
+			(at 160.02 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 160.02 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e52dbd82-91a6-5521-81c7-0eb9e31c7c23")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "#PWR404")
 					(unit 1)
 				)
 			)
@@ -1801,7 +1773,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5e95aeb7-48df-5ca5-893d-27534a4b662e")
+		(uuid "6d3d987e-83e1-59e7-822a-de4a6d9a60dd")
 		(property "Reference" "R639"
 			(at 163.02 175.48 0)
 			(show_name no)
@@ -1869,10 +1841,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f33272b9-e309-536b-99ff-2218d6cb0440")
+			(uuid "e3979af4-963d-5bb6-9c3d-e8ab7e492633")
 		)
 		(pin "2"
-			(uuid "e52dbd82-91a6-5521-81c7-0eb9e31c7c23")
+			(uuid "f33272b9-e309-536b-99ff-2218d6cb0440")
 		)
 		(instances
 			(project "cryocooler"
@@ -1893,7 +1865,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6d3d987e-83e1-59e7-822a-de4a6d9a60dd")
+		(uuid "76a3445f-6a90-5bc2-b081-512ef7301895")
 		(property "Reference" "R638"
 			(at 152.4 166.604 270)
 			(show_name no)
@@ -1959,10 +1931,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d230aee1-1707-5d3e-91c5-82685db144a0")
+			(uuid "07647d63-99ca-56a1-9274-83dc8dab3021")
 		)
 		(pin "2"
-			(uuid "e3979af4-963d-5bb6-9c3d-e8ab7e492633")
+			(uuid "d230aee1-1707-5d3e-91c5-82685db144a0")
 		)
 		(instances
 			(project "cryocooler"
@@ -1974,96 +1946,40 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 71.12 177.8 0)
+		(lib_id "Device:C")
+		(at 175.26 85.09 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "76a3445f-6a90-5bc2-b081-512ef7301895")
-		(property "Reference" "#PWR403"
-			(at 71.12 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 71.12 177.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "07647d63-99ca-56a1-9274-83dc8dab3021")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR403")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 160.02 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
+		(in_bom yes)
+		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7ba1a17a-29ff-5f0e-8c42-13187a6d707a")
-		(property "Reference" "#PWR400"
-			(at 160.02 91.44 0)
+		(property "Reference" "C432"
+			(at 179.492 84.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10nF"
+			(at 179.492 86.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2073,8 +1989,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 160.02 91.44 0)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=CL05B103KB5NNNC"
+			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2084,8 +2000,8 @@
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 160.02 91.44 0)
+		(property "Description" "Filter capacitor to ground at the pressure port 1 ADC input"
+			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2095,19 +2011,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 160.02 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 160.02 91.44 0)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=CL05B103KB5NNNC"
+			(at 175.26 85.09 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2120,10 +2025,91 @@
 		(pin "1"
 			(uuid "31f7a7fa-98e9-5c94-994d-a2f68050c0ff")
 		)
+		(pin "2"
+			(uuid "70fc1f4f-725a-559b-9cba-b2ee755d2fef")
+		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR400")
+					(reference "C432")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 86.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7bd98a95-0b75-52f8-9995-9a6e6e02ebdd")
+		(property "Reference" "#PWR399"
+			(at 71.12 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 71.12 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1284c99-e22d-578c-b4db-c496e329c898")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "#PWR399")
 					(unit 1)
 				)
 			)
@@ -2140,7 +2126,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7bd98a95-0b75-52f8-9995-9a6e6e02ebdd")
+		(uuid "96e5e915-d9bf-5c3e-93a5-c1e40f9ed000")
 		(property "Reference" "J32"
 			(at 62.23 72.37 0)
 			(show_name no)
@@ -2208,16 +2194,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6e97a5e-1e09-57e5-a82e-9735a2c81f72")
+			(uuid "a7edc2d4-d27d-507b-9dc3-c93ea56b1fe6")
 		)
 		(pin "2"
-			(uuid "b97908f9-a0cf-5e3e-bcc4-dd34e642d145")
+			(uuid "d6e97a5e-1e09-57e5-a82e-9735a2c81f72")
 		)
 		(pin "3"
-			(uuid "3e0fa1ce-0807-54b9-9add-57deaa96beb8")
+			(uuid "b97908f9-a0cf-5e3e-bcc4-dd34e642d145")
 		)
 		(pin "4"
-			(uuid "f1284c99-e22d-578c-b4db-c496e329c898")
+			(uuid "3e0fa1ce-0807-54b9-9add-57deaa96beb8")
 		)
 		(instances
 			(project "cryocooler"
@@ -2229,242 +2215,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 175.26 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "aaa776d6-fe69-54a9-ad70-ed2e7156b5ad")
-		(property "Reference" "#PWR405"
-			(at 175.26 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 175.26 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 175.26 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 175.26 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b7a2ad92-f708-5998-8f91-7884617878df")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR405")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 160.02 182.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "af45d35a-e68b-57b5-b3db-1ad2e3180229")
-		(property "Reference" "#PWR404"
-			(at 160.02 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 160.02 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 160.02 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 160.02 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 160.02 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a7931d61-9b80-5a45-9c5f-1401dbb1a83e")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR404")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 175.26 91.44 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bea127cb-6b36-512e-9df3-f1a3aaeb4188")
-		(property "Reference" "#PWR401"
-			(at 175.26 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 175.26 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 175.26 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 175.26 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 175.26 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5c15c117-4c02-52c8-bd8a-6acdf3f1db3a")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R_US")
-		(at 152.4 81.28 90)
+		(lib_id "cryocooler:TVS1800DRV")
+		(at 127 152.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2472,29 +2224,31 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cfbb6817-0ebb-50da-aaa8-5fd68d5fe916")
-		(property "Reference" "R636"
-			(at 152.4 75.164 270)
+		(uuid "aaa776d6-fe69-54a9-ad70-ed2e7156b5ad")
+		(property "Reference" "D108"
+			(at 119.38 142.22 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "2.2k"
-			(at 152.4 77.264 270)
+		(property "Value" "TVS1800DRVR"
+			(at 119.38 144.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 152.4 81.28 0)
+		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2504,8 +2258,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L"
-			(at 152.4 81.28 0)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tvs1800.pdf"
+			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2515,8 +2269,8 @@
 				)
 			)
 		)
-		(property "Description" "Series resistor from the pressure port 1 signal to its ADC pin: limits the current into the ADC if the pin is taken above 5 V"
-			(at 152.4 81.28 0)
+		(property "Description" "Surge clamp on the pressure port 2 signal at the connector"
+			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2526,8 +2280,8 @@
 				)
 			)
 		)
-		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L"
-			(at 152.4 81.28 0)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=TVS1800DRVR"
+			(at 127 152.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2536,251 +2290,32 @@
 					(size 1.27 1.27)
 				)
 			)
+		)
+		(pin "4"
+			(uuid "b7a2ad92-f708-5998-8f91-7884617878df")
+		)
+		(pin "5"
+			(uuid "5a2a97a1-0513-5a7e-8f53-f4a9182d9a36")
+		)
+		(pin "6"
+			(uuid "364989c3-4015-5599-9112-75b59c3cee8d")
 		)
 		(pin "1"
-			(uuid "32eead35-c7eb-52b3-9646-9b0eb4dd00e3")
+			(uuid "58366d72-3450-5ffe-b6e9-4d3befb4b260")
 		)
 		(pin "2"
-			(uuid "a08bc46e-9abb-5d90-921f-47795192986d")
+			(uuid "02674766-2689-5548-9a95-d6683cfa36fa")
+		)
+		(pin "3"
+			(uuid "51f80993-8f1d-5561-aded-113ec39d82c6")
+		)
+		(pin "7"
+			(uuid "736ed8e4-8bd0-52cc-8bcc-9ce260410421")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "R636")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 127 71.12 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d9dba240-2b67-5be5-9b12-e50ed20085f4")
-		(property "Reference" "#PWR402"
-			(at 127 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 127 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 127 71.12 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "abc39c97-db04-5869-8a21-92101e0d4338")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR402")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 71.12 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e5cbcba7-e281-5953-b9c9-cb840d7a3d8e")
-		(property "Reference" "#PWR399"
-			(at 71.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 71.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 71.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 71.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 71.12 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4a3d91b6-4f31-5058-8fc2-67e254905dd5")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR399")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 127 162.56 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e6bd4611-d6cd-5ea8-ade7-a8083b857748")
-		(property "Reference" "#PWR406"
-			(at 127 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 127 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 127 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6ed051c5-4948-5393-8ce2-ddc4ffba8d24")
-		)
-		(instances
-			(project "cryocooler"
-				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
-					(reference "#PWR406")
+					(reference "D108")
 					(unit 1)
 				)
 			)
@@ -2796,7 +2331,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "eefacad5-3d37-58c5-9e09-a3746b3a09c4")
+		(uuid "af45d35a-e68b-57b5-b3db-1ad2e3180229")
 		(property "Reference" "C433"
 			(at 179.492 175.48 0)
 			(show_name no)
@@ -2864,15 +2399,214 @@
 			)
 		)
 		(pin "1"
-			(uuid "5746e260-11a0-5f40-9502-08d81c518dd6")
+			(uuid "a7931d61-9b80-5a45-9c5f-1401dbb1a83e")
 		)
 		(pin "2"
-			(uuid "0e6c9c21-daf5-561e-b4ab-f487f1ed4d36")
+			(uuid "5746e260-11a0-5f40-9502-08d81c518dd6")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
 					(reference "C433")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "cryocooler:TVS1800DRV")
+		(at 127 60.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bea127cb-6b36-512e-9df3-f1a3aaeb4188")
+		(property "Reference" "D107"
+			(at 119.38 50.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TVS1800DRVR"
+			(at 119.38 52.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
+			(at 127 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tvs1800.pdf"
+			(at 127 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Surge clamp on the pressure port 1 signal at the connector"
+			(at 127 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=TVS1800DRVR"
+			(at 127 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "5c15c117-4c02-52c8-bd8a-6acdf3f1db3a")
+		)
+		(pin "5"
+			(uuid "0432e7aa-aeba-5fba-9aba-ec6c7191d77a")
+		)
+		(pin "6"
+			(uuid "667092cb-f111-5465-8b30-b45c8198be75")
+		)
+		(pin "1"
+			(uuid "e95414b3-359c-521a-8655-a2f67d901495")
+		)
+		(pin "2"
+			(uuid "c30ffe1f-f770-58c5-b7bf-fdc312529da8")
+		)
+		(pin "3"
+			(uuid "13964f00-64e5-54cc-91c9-8e00daebb169")
+		)
+		(pin "7"
+			(uuid "a6bec716-7459-5202-aa60-8c2353cc2991")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "D107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 160.02 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cfbb6817-0ebb-50da-aaa8-5fd68d5fe916")
+		(property "Reference" "R637"
+			(at 163.02 84.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100k"
+			(at 163.02 86.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 160.02 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
+			(at 160.02 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Pull-down resistor on the pressure port 1 signal: an unplugged sensor reads 0 V"
+			(at 160.02 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
+			(at 160.02 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a08bc46e-9abb-5d90-921f-47795192986d")
+		)
+		(pin "2"
+			(uuid "14061ae4-6819-571f-b3a9-5ebcb75896dc")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "R637")
 					(unit 1)
 				)
 			)
@@ -2889,7 +2623,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f52aefaf-f662-5a88-8c54-6310c3f8f423")
+		(uuid "d9dba240-2b67-5be5-9b12-e50ed20085f4")
 		(property "Reference" "J33"
 			(at 62.23 163.81 0)
 			(show_name no)
@@ -2957,21 +2691,267 @@
 			)
 		)
 		(pin "1"
-			(uuid "d5948eb4-a76f-5b85-8d2a-adfd5302847c")
+			(uuid "abc39c97-db04-5869-8a21-92101e0d4338")
 		)
 		(pin "2"
-			(uuid "7ad1340e-61ee-585f-9023-df1c22687c13")
+			(uuid "d5948eb4-a76f-5b85-8d2a-adfd5302847c")
 		)
 		(pin "3"
-			(uuid "3d2e7418-c02a-51f4-af4c-b376589fdc7c")
+			(uuid "7ad1340e-61ee-585f-9023-df1c22687c13")
 		)
 		(pin "4"
-			(uuid "e6dc825c-7c78-5d0f-a762-afd2710b5047")
+			(uuid "3d2e7418-c02a-51f4-af4c-b376589fdc7c")
 		)
 		(instances
 			(project "cryocooler"
 				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
 					(reference "J33")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 152.4 81.28 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e5cbcba7-e281-5953-b9c9-cb840d7a3d8e")
+		(property "Reference" "R636"
+			(at 152.4 75.164 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 152.4 77.264 270)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 152.4 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L"
+			(at 152.4 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Series resistor from the pressure port 1 signal to its ADC pin: limits the current into the ADC if the pin is taken above 5 V"
+			(at 152.4 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-072K2L"
+			(at 152.4 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4a3d91b6-4f31-5058-8fc2-67e254905dd5")
+		)
+		(pin "2"
+			(uuid "32eead35-c7eb-52b3-9646-9b0eb4dd00e3")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "R636")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 175.26 182.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eefacad5-3d37-58c5-9e09-a3746b3a09c4")
+		(property "Reference" "#PWR405"
+			(at 175.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 175.26 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0e6c9c21-daf5-561e-b4ab-f487f1ed4d36")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "#PWR405")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 71.12 177.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f52aefaf-f662-5a88-8c54-6310c3f8f423")
+		(property "Reference" "#PWR403"
+			(at 71.12 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 71.12 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 71.12 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 71.12 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e6dc825c-7c78-5d0f-a762-afd2710b5047")
+		)
+		(instances
+			(project "cryocooler"
+				(path "/8aa5b67b-a486-4448-878d-4d9f2d51f462/37163d22-8b44-5a6a-8b70-07bfde5068c0/9f26a4d0-db15-56c2-82f9-df94d69edd52"
+					(reference "#PWR403")
 					(unit 1)
 				)
 			)

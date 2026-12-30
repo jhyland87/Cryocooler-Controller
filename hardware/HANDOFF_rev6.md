@@ -88,7 +88,7 @@ On top of the user's hand track tidy (kept: 8,293 of 8,603 track and via items u
   (response about 0.1-0.2 us, recovery about 1 us) so a polled input can miss a short event. TPS2116 ST: high when
   VIN1 feeds the output, low on VIN2 or in thermal shutdown (pull-up needed). Not stated in any of the three: the
   pin's state with the part unpowered.
-- **PAUSED HERE (2026-12-29, WIP commit, not pushed): status expander swap, schematic done, board NOT started.**
+- **Status expander swap (2026-12-29; started as WIP commit 3c7cdd4, finished the same day, see the entries below).**
   The user chose one MCP23S17 for every status input and to remove the MCP23S08.
   - *Schematic (generated, checks pass, reviewer NOT yet run):* U25 is now an MCP23S17-E/ML (QFN-28 6 x 6) on its
     own select `EXPANDER_CS`, A2-A0 low, RESET to +3V3, INTA/INTB unused. Pins (`STATUS_INPUTS` in
@@ -100,7 +100,34 @@ On top of the user's hand track tidy (kept: 8,293 of 8,603 track and via items u
     routing, except that the pulled-up net is drawn on the top line and `PD_FAULT` on the bottom one.
     ERC 0, 691 / 691 rules (rules can now name parts by reference: `REF=U25`), 537 parts / 407 nets, structure
     check at baseline, `compare_netlists` differences are only the expander swap and the four new nets.
-  - *Still to do on the schematic:* run the `schematic-reviewer` on gpio_expander, rails_logic, usb_pd,
+  - *Resumed 2026-12-29, reviewer run:* it found U16 PG shorted to FB (both wires in column 97 on Rails 5V 3V3; the rules did not catch it). Fixed in the generator (PG in its own column), R718 redrawn upright on the FF line, notes corrected; ERC 0, 691 / 691, 537 parts / 408 nets. Uncommitted. Left as is: U25's reference text position.
+  - *Placement study (read-only):* free 7.3 mm spots on the back, scored by total distance to the 16 nets: (86.5, 12.0) 333 mm, nothing under it; (86.5, 18.0) 267 mm, 2 signal + 2 GND vias to move; (109.5, 40.0) 311 mm, one track to move. Picture shown to the user; waiting for their pick and for KiCad to be closed.
+  - *Board swap done (2026-12-29, uncommitted):* U25 is the MCP23S17 on the back at (86.5, 12.0), rotation 90, so its
+    east side faces the seven existing inputs and its south-west corner the SPI vias. The pin order changed to suit
+    (schematic regenerated; this replaces the order listed above): GPA0 `USB_5V_FLT_N`, GPA1 `PG_3V3`, GPA2
+    `PWR_ON_USB_N`, GPA3 `IO_SW_FLT_N`, GPA4 `PD_FAULT`, GPA5-6 `PGP_15V` / `PGN_15V`, GPA7 `AMBIENT_INT`, GPB0
+    `AMBIENT_CT`, GPB1 `IO_EXP_INT_N`, GPB2 `IO_ADC_DRDY_N`, GPB3 `INA239_ALERT`, GPB4-7 spare.
+    `tools/rev6_status_expander_board.py` places the parts and draws the local copper by hand (east bundle, SPI
+    columns, CS, C35, RESET, two ground vias in the centre pad); `rev6_status_expander_labels.py` moves five labels.
+    Removed: the old chip's stubs, GND via (90, 20), and the +3V3 back-layer link (90.4, 15.05)-(94.0, 11.85) with
+    its via, which crossed the fan-out; +3V3 still checks connected. Long nets by `route_legs.py` (VIA_COST 600),
+    then `tidy_tracks.py`: `PWR_ON_USB` 4 vias, `PG_3V3` 3, `USB_5V_FLT` 6, `PD_FAULT_OUT` 10 in all (5 new: an
+    inner-layer run west along y 7.3 to a way-point at (78.5, 7.3)). Lessons: the antenna keep-out (x 82-96.5,
+    y 0-6.75) leaves a 1.6 mm strip north of the chip; the +3V3 web at (86-97, 18-27) hangs on small inner-layer
+    pour fragments, and a route with vias through it disconnects U25 pin 5 (check `+3V3` in the DRC unconnected
+    list after routing there); a new front track isolated C462's ground pad, fixed with a ground via at
+    (107.6, 68.5). DRC: 0 errors, parity 55 (baseline). Schematic: ERC 0, 691 / 691, 537 parts / 408 nets.
+  - *`IO_SW_FLT_N` dropped (user, 2026-12-29):* U106 pin 10 (131.94, 33.67) is boxed in by the vias of pins 9 and 11
+    and the router failed even for 3 mm, so the net, R718 and its escape via are removed from the schematic and the
+    board; U106 FF is a no-connect again and U25 GPA3 is spare. Final state: schematic ERC 0, 690 / 690 rules, 536
+    parts / 409 nets; board DRC 0 errors, 0 unconnected, parity 55, 6 `silk_edge_clearance` + 4 `silk_over_copper`
+    (the baseline). BOM, CPL, the seven renders and `cryocooler-schematic.pdf` regenerated; README (both),
+    DESIGN_REVIEW and `pin_config.h` (`STATUS_EXPANDER_PIN_*`, board only) updated. No Gerbers, no board ID stamp.
+  - *Still open after the swap:* firmware has no MCP23S17 driver for U25 (`src/gpio_expander.cpp` is MCP23S08
+    only), so nothing reads the status inputs yet; R712, R713, R715-R717 have no label; nothing bench tested.
+    The unused MCP23S08 symbol, BOM line and model entry were deleted on the user's OK; its STEP file
+    `QFN20_4x4MC_MCH.step` is kept.
+  - *Still to do on the schematic (superseded by the two entries above):* run the `schematic-reviewer` on gpio_expander, rails_logic, usb_pd,
     io_switches, io and the root; look at the RESET stub (24 cells long to clear the chip-select label).
   - *Board (untouched by the swap):* still has the MCP23S08 footprint at (90, 20) on the back, so parity will
     show U25's value and footprint, R715-R718 missing and the new nets. R712 / R713 are placed at (92.25, 24.5) /

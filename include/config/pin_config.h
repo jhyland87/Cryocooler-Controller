@@ -234,6 +234,22 @@
 #define EXPANDER_PIN_IO_EXP_INT      4   // input: MCP23S17 interrupts (open drain, active LOW)
 #define EXPANDER_PIN_IO_ADC_DRDY     5   // input: ADS124S08 DRDY (active LOW)
 
+// Rev 6 status expander: U25 is an MCP23S17 (not an MCP23S08) on the same chip
+// select, all inputs. Board only so far: gpio_expander.cpp drives an MCP23S08
+// and does not read these. Bits 0-7 are port A, 8-15 port B.
+#define STATUS_EXPANDER_PIN_USB_5V_FLT     0   // TPS25200 FAULT (active LOW)
+#define STATUS_EXPANDER_PIN_PG_3V3         1   // TPS62822 PG (HIGH = +3V3 in range)
+#define STATUS_EXPANDER_PIN_PWR_ON_USB     2   // TPS2116 ST (LOW = logic on USB power)
+#define STATUS_EXPANDER_PIN_PD_FAULT       4   // CYPD3177 FAULT (HIGH = no 12 V contract)
+#define STATUS_EXPANDER_PIN_PGP_15V        5   // +15 V regulator power good
+#define STATUS_EXPANDER_PIN_PGN_15V        6   // -15 V regulator power good
+#define STATUS_EXPANDER_PIN_AMBIENT_INT    7   // ADT7320 INT (active LOW)
+#define STATUS_EXPANDER_PIN_AMBIENT_CT     8   // ADT7320 CT (active LOW)
+#define STATUS_EXPANDER_PIN_IO_EXP_INT     9   // universal I/O expander interrupts (active LOW)
+#define STATUS_EXPANDER_PIN_IO_ADC_DRDY    10  // ADS124S08 DRDY (active LOW)
+#define STATUS_EXPANDER_PIN_INA239_ALERT   11  // INA239 ALERT (active LOW)
+// Bit 3 and bits 12-15 are spare: enable their internal pull-ups.
+
 // =============================================================================
 
 

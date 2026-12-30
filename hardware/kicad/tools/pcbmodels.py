@@ -505,13 +505,6 @@ LOCAL_STEP_MODELS = {
         (0.0, 0.0, 0.35),
         (-90.0, 0.0, 0.0),
     ),
-    # QFN20_4x4MC_MCH.step (Microchip MCP23S08-E/ML, via the user's library download)
-    # is Z-up: leads at z 0, pin 1 dot at x -1.6, y +1, matching the footprint's pin 1
-    'QFN-20-1EP_4x4mm_P0.5mm_EP2.7x2.7mm': (
-        'QFN20_4x4MC_MCH.step',
-        (0.0, 0.0, 0.0),
-        (0.0, 0.0, 0.0),
-    ),
     # Rev 3 parts, models from the user's library downloads. The TI assemblies and ADI files
     # import Z-up and centred. AOS, ECS and onsemi files are Y-up and centred. Bourns' SRP4020TA files are off-origin and upside down: centred at x 5.882, y 7.75, marking at z -2.1, contacts at z -0.2, so they flip 180 degrees.
     'Texas_RVA_VQFN-16-1EP_3.5x3.5mm_P0.5mm_EP2.14x2.14mm': (

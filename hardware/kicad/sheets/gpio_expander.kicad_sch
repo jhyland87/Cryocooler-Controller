@@ -1223,25 +1223,104 @@
 			(embedded_fonts no)
 		)
 	)
-	(bus
-		(pts
-			(xy 76.2 76.2) (xy 81.28 76.2)
+	(text "All pins power up as inputs. Port A: GPA0 USB 5 V guard fault, GPA1 3.3 V power-good, GPA2 logic on USB power (TPS2116 ST), GPA4 USB PD fault (high: no 12 V contract), GPA5-6 the +-15 V power-goods, GPA7 ADT7320 INT."
+		(exclude_from_sim no)
+		(at 20 21 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "604ac480-0d38-5957-b91e-a0e0814fe163")
+		(uuid "121ab4fe-b0c4-5e1a-a0d4-d50ab944795b")
 	)
-	(bus
-		(pts
-			(xy 81.28 76.2) (xy 81.28 91.44)
+	(text "Port B: GPB0 ADT7320 CT, GPB1 I/O expander interrupt, GPB2 I/O ADC data ready, GPB3 INA239 alert. GPA3 and GPB4-7 are spare: firmware enables their internal pull-ups. The order follows the board: each side of the chip faces the nets it reads."
+		(exclude_from_sim no)
+		(at 20 27 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
 		)
+		(uuid "44903d2b-9543-5840-993c-e1818da600b8")
+	)
+	(text "MCP23S17 DECOUPLING CAPACITOR"
+		(exclude_from_sim no)
+		(at 38.1 162.56 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "dac13cbc-d6d9-571f-943b-d09e8e80e031")
+	)
+	(text "MCP23S17: SPI mode 0 slave on the main bus, its own chip select from the decoder, so the address pins sit low and IOCON.HAEN stays off. SO is high impedance while CS is high, so it shares SPI_MISO without a buffer."
+		(exclude_from_sim no)
+		(at 20 15 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "f790c80e-8a28-5243-ad38-747a5f940cc2")
+	)
+	(junction
+		(at 116.84 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "753b23ac-3484-54d7-9b9a-449424b207a7")
+	)
+	(junction
+		(at 160.02 99.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9ed63722-b503-58ed-b668-c8186d7f104b")
+	)
+	(junction
+		(at 133.35 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b128d23e-1c7d-51bc-b955-e04a37a87c90")
+	)
+	(no_connect
+		(at 99.06 132.08)
+		(uuid "0ba46072-fd11-50e6-91b8-2c9619c06d7b")
+	)
+	(no_connect
+		(at 129.54 124.46)
+		(uuid "3c884c95-a64d-5ab9-8629-79907c8bcb37")
+	)
+	(no_connect
+		(at 129.54 127)
+		(uuid "4ecdbdf9-776d-5b10-9293-262d613d3b2e")
+	)
+	(no_connect
+		(at 129.54 96.52)
+		(uuid "5ce30b65-a283-5085-a803-fd0292108048")
+	)
+	(no_connect
+		(at 99.06 134.62)
+		(uuid "86bdb1dd-e2c6-5fe2-aeb2-9f1f71b91014")
+	)
+	(no_connect
+		(at 129.54 121.92)
+		(uuid "940fb460-fa58-52cb-b3fa-023b19474e6a")
+	)
+	(no_connect
+		(at 129.54 119.38)
+		(uuid "b3b63a06-6d58-52dc-9002-b7f1e83c01c3")
+	)
+	(bus_entry
+		(at 83.82 93.98)
+		(size -2.54 -2.54)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "61720554-f9e2-597c-ba05-fdc7472f5115")
+		(uuid "6c003179-e90e-5443-8462-55343963fa49")
 	)
 	(bus_entry
 		(at 83.82 88.9)
@@ -1261,111 +1340,6 @@
 		)
 		(uuid "a4a20eb2-81b4-5e25-ac33-f9c41d96817f")
 	)
-	(bus_entry
-		(at 83.82 93.98)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6c003179-e90e-5443-8462-55343963fa49")
-	)
-	(text "MCP23S17: SPI mode 0 slave on the main bus, its own chip select from the decoder, so the address pins sit low and IOCON.HAEN stays off. SO is high impedance while CS is high, so it shares SPI_MISO without a buffer."
-		(exclude_from_sim no)
-		(at 20 15 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "121ab4fe-b0c4-5e1a-a0d4-d50ab944795b")
-	)
-	(text "All pins power up as inputs. Port A: GPA0 USB 5 V guard fault, GPA1-2 the +-15 V power-goods, GPA3-4 ADT7320 INT / CT, GPA5 I/O expander interrupt, GPA6 I/O ADC data ready, GPA7 INA239 alert."
-		(exclude_from_sim no)
-		(at 20 21 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "44903d2b-9543-5840-993c-e1818da600b8")
-	)
-	(text "MCP23S17 DECOUPLING CAPACITOR"
-		(exclude_from_sim no)
-		(at 38.1 162.56 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "7ef6d602-ee7e-536e-9e05-98d01bccd685")
-	)
-	(text "Port B: GPB0 logic on USB power (TPS2116 ST), GPB1 3.3 V power-good, GPB2 I/O pull-up switch fault flag, GPB7 USB PD fault (high: no 12 V contract). GPB3-6 are spare: firmware enables their internal pull-ups."
-		(exclude_from_sim no)
-		(at 20 27 0)
-		(effects
-			(font
-				(size 1.8 1.8)
-			)
-			(justify left top)
-		)
-		(uuid "dac13cbc-d6d9-571f-943b-d09e8e80e031")
-	)
-	(junction
-		(at 133.35 127)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0ba46072-fd11-50e6-91b8-2c9619c06d7b")
-	)
-	(junction
-		(at 133.35 88.9)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9ed63722-b503-58ed-b668-c8186d7f104b")
-	)
-	(junction
-		(at 116.84 147.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b128d23e-1c7d-51bc-b955-e04a37a87c90")
-	)
-	(no_connect
-		(at 129.54 121.92)
-		(uuid "3c884c95-a64d-5ab9-8629-79907c8bcb37")
-	)
-	(no_connect
-		(at 129.54 124.46)
-		(uuid "4ecdbdf9-776d-5b10-9293-262d613d3b2e")
-	)
-	(no_connect
-		(at 99.06 134.62)
-		(uuid "5ce30b65-a283-5085-a803-fd0292108048")
-	)
-	(no_connect
-		(at 99.06 132.08)
-		(uuid "86bdb1dd-e2c6-5fe2-aeb2-9f1f71b91014")
-	)
-	(no_connect
-		(at 129.54 119.38)
-		(uuid "940fb460-fa58-52cb-b3fa-023b19474e6a")
-	)
-	(no_connect
-		(at 129.54 116.84)
-		(uuid "b3b63a06-6d58-52dc-9002-b7f1e83c01c3")
-	)
-	(wire
-		(pts
-			(xy 96.52 91.44) (xy 99.06 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "022a5f89-1066-525d-a048-e709cf981a66")
-	)
 	(wire
 		(pts
 			(xy 133.35 88.9) (xy 137.16 88.9)
@@ -1378,7 +1352,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 101.6) (xy 137.16 101.6)
+			(xy 93.98 124.46) (xy 99.06 124.46)
 		)
 		(stroke
 			(width 0)
@@ -1388,7 +1362,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 99.06) (xy 99.06 99.06)
+			(xy 129.54 99.06) (xy 160.02 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1398,7 +1372,7 @@
 	)
 	(wire
 		(pts
-			(xy 68.58 96.52) (xy 68.58 99.06)
+			(xy 93.98 109.22) (xy 93.98 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1428,7 +1402,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 109.22) (xy 93.98 111.76)
+			(xy 93.98 116.84) (xy 93.98 119.38)
 		)
 		(stroke
 			(width 0)
@@ -1448,7 +1422,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 127) (xy 133.35 127)
+			(xy 129.54 114.3) (xy 137.16 114.3)
 		)
 		(stroke
 			(width 0)
@@ -1458,17 +1432,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 93.98) (xy 99.06 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c92a6a8-7929-5c8b-931b-3fa9469f9deb")
-	)
-	(wire
-		(pts
-			(xy 114.3 78.74) (xy 114.3 83.82)
+			(xy 111.76 144.78) (xy 111.76 147.32)
 		)
 		(stroke
 			(width 0)
@@ -1478,7 +1442,7 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 127) (xy 137.16 127)
+			(xy 114.3 78.74) (xy 114.3 83.82)
 		)
 		(stroke
 			(width 0)
@@ -1486,9 +1450,29 @@
 		)
 		(uuid "5eed9249-eedc-5c79-a942-67c83e82c100")
 	)
+	(bus
+		(pts
+			(xy 76.2 76.2) (xy 81.28 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "604ac480-0d38-5957-b91e-a0e0814fe163")
+	)
+	(bus
+		(pts
+			(xy 81.28 76.2) (xy 81.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61720554-f9e2-597c-ba05-fdc7472f5115")
+	)
 	(wire
 		(pts
-			(xy 83.82 93.98) (xy 96.52 93.98)
+			(xy 83.82 93.98) (xy 99.06 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1498,17 +1482,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 124.46) (xy 93.98 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "753b23ac-3484-54d7-9b9a-449424b207a7")
-	)
-	(wire
-		(pts
-			(xy 93.98 124.46) (xy 99.06 124.46)
+			(xy 129.54 116.84) (xy 137.16 116.84)
 		)
 		(stroke
 			(width 0)
@@ -1518,17 +1492,7 @@
 	)
 	(wire
 		(pts
-			(xy 96.52 88.9) (xy 99.06 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0ab37f4-0985-5c00-83c0-6eb29898c67a")
-	)
-	(wire
-		(pts
-			(xy 83.82 91.44) (xy 96.52 91.44)
+			(xy 83.82 91.44) (xy 99.06 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1538,7 +1502,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 116.84) (xy 93.98 119.38)
+			(xy 93.98 124.46) (xy 93.98 127)
 		)
 		(stroke
 			(width 0)
@@ -1548,7 +1512,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 104.14) (xy 137.16 104.14)
+			(xy 129.54 101.6) (xy 137.16 101.6)
 		)
 		(stroke
 			(width 0)
@@ -1558,7 +1522,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 144.78) (xy 111.76 147.32)
+			(xy 116.84 144.78) (xy 116.84 147.32)
 		)
 		(stroke
 			(width 0)
@@ -1578,7 +1542,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 96.52) (xy 137.16 96.52)
+			(xy 68.58 99.06) (xy 99.06 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1638,7 +1602,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 88.9) (xy 96.52 88.9)
+			(xy 83.82 88.9) (xy 99.06 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1658,7 +1622,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 114.3) (xy 137.16 114.3)
+			(xy 129.54 111.76) (xy 137.16 111.76)
 		)
 		(stroke
 			(width 0)
@@ -1668,7 +1632,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 144.78) (xy 116.84 147.32)
+			(xy 116.84 147.32) (xy 116.84 149.86)
 		)
 		(stroke
 			(width 0)
@@ -1678,7 +1642,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 99.06) (xy 137.16 99.06)
+			(xy 160.02 99.06) (xy 163.83 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1688,7 +1652,7 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 147.32) (xy 116.84 149.86)
+			(xy 68.58 96.52) (xy 68.58 99.06)
 		)
 		(stroke
 			(width 0)
@@ -1698,7 +1662,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 106.68) (xy 137.16 106.68)
+			(xy 129.54 104.14) (xy 137.16 104.14)
 		)
 		(stroke
 			(width 0)
@@ -1708,7 +1672,7 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 111.76) (xy 137.16 111.76)
+			(xy 129.54 106.68) (xy 137.16 106.68)
 		)
 		(stroke
 			(width 0)
@@ -1818,18 +1782,18 @@
 			)
 		)
 	)
-	(hierarchical_label "~{INA239_ALERT}"
+	(hierarchical_label "~{IO_EXP_INT}"
 		(shape input)
-		(at 137.16 106.68 0)
+		(at 137.16 111.76 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left)
 		)
 		(uuid "0681c156-629c-5803-a2c9-3fbd3ba519d6")
-		(property "Description" "INA239 ALERT output, open drain, active low: lights D6 and is read on status expander GPA7"
-			(at 137.16 106.68 0)
+		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on status expander GPB1"
+			(at 137.16 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1841,18 +1805,18 @@
 			)
 		)
 	)
-	(hierarchical_label "PG_3V3"
+	(hierarchical_label "~{INA239_ALERT}"
 		(shape input)
-		(at 137.16 111.76 0)
+		(at 137.16 116.84 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1 1)
 			)
 			(justify left)
 		)
 		(uuid "3e844e1d-e4be-5010-8c54-c8dffa28dbba")
-		(property "Description" "TPS62822 PG to status expander GPB1, open drain: high while +3V3 is in range"
-			(at 137.16 111.76 0)
+		(property "Description" "INA239 ALERT output, open drain, active low: lights D6 and is read on status expander GPB3"
+			(at 137.16 116.84 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1869,7 +1833,7 @@
 		(at 137.16 88.9 0)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify left)
 		)
@@ -1887,110 +1851,18 @@
 			)
 		)
 	)
-	(hierarchical_label "~{AMBIENT_INT}"
-		(shape input)
-		(at 137.16 96.52 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "4a829f74-1b7e-51db-840e-663b572aa379")
-		(property "Description" "ADT7320 INT output, open drain, active low, read on status expander GPA3"
-			(at 137.16 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "~{AMBIENT_CT}"
-		(shape input)
-		(at 137.16 99.06 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "5cff544b-fc63-5733-85d8-700649955534")
-		(property "Description" "ADT7320 critical temperature output, open drain, active low, read on status expander GPA4"
-			(at 137.16 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "~{IO_SW_FLT}"
-		(shape input)
-		(at 137.16 114.3 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "7122106c-d182-5d13-98eb-7a172c654c2e")
-		(property "Description" "TMUX7412F FF of the pull-up switch to status expander GPB2, open drain: low while a channel pin is 0.7 V past a supply"
-			(at 137.16 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "~{IO_EXP_INT}"
-		(shape input)
-		(at 137.16 101.6 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "83f8d62e-cc9f-58c5-8049-82ebe4b12b28")
-		(property "Description" "Interrupt of the four universal I/O expanders, open drain, active low, read on status expander GPA5"
-			(at 137.16 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(hierarchical_label "PGP_15V"
 		(shape input)
-		(at 137.16 91.44 0)
+		(at 137.16 101.6 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "87abd916-394b-531b-8a18-6bbd0c7390a1")
+		(uuid "4a829f74-1b7e-51db-840e-663b572aa379")
 		(property "Description" "+15 V power-good node: about 3.2 V when good, low when the regulator PGP pin pulls it down"
-			(at 137.16 91.44 0)
+			(at 137.16 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2004,61 +1876,15 @@
 	)
 	(hierarchical_label "PGN_15V"
 		(shape input)
-		(at 137.16 93.98 0)
+		(at 137.16 104.14 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "88529410-6d25-5833-b831-71fbde7d2eb4")
+		(uuid "5cff544b-fc63-5733-85d8-700649955534")
 		(property "Description" "-15 V power-good node: about 3.2 V when good, low when the regulator PGN pin or the guard Q42 pulls it down"
-			(at 137.16 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "~{PWR_ON_USB}"
-		(shape input)
-		(at 137.16 109.22 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "96ee81a5-dfa2-5bc9-9f67-01d6b46c6c4d")
-		(property "Description" "TPS2116 ST to status expander GPB0, open drain: high while +5V feeds +5V_OR, low while USB_5V does (or in thermal shutdown)"
-			(at 137.16 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(hierarchical_label "~{IO_ADC_DRDY}"
-		(shape input)
-		(at 137.16 104.14 0)
-		(effects
-			(font
-				(size 1.0 1.0)
-			)
-			(justify left)
-		)
-		(uuid "9d7bdc09-9d6d-53ed-ba2a-04635e76b685")
-		(property "Description" "ADS124S08 data ready, active low, read on status expander GPA6"
 			(at 137.16 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -2073,16 +1899,131 @@
 	)
 	(hierarchical_label "PD_FAULT"
 		(shape input)
-		(at 137.16 127 0)
+		(at 163.83 99.06 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "f790c80e-8a28-5243-ad38-747a5f940cc2")
-		(property "Description" "CYPD3177 FAULT through R712 to status expander GPB7, active high, pulled down by R713"
-			(at 137.16 127 0)
+		(uuid "7122106c-d182-5d13-98eb-7a172c654c2e")
+		(property "Description" "CYPD3177 FAULT through R712 to status expander GPA4, active high, pulled down by R713"
+			(at 163.83 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "~{AMBIENT_INT}"
+		(shape input)
+		(at 137.16 106.68 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "83f8d62e-cc9f-58c5-8049-82ebe4b12b28")
+		(property "Description" "ADT7320 INT output, open drain, active low, read on status expander GPA7"
+			(at 137.16 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "PG_3V3"
+		(shape input)
+		(at 137.16 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "87abd916-394b-531b-8a18-6bbd0c7390a1")
+		(property "Description" "TPS62822 PG to status expander GPA1, open drain: high while +3V3 is in range"
+			(at 137.16 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "~{PWR_ON_USB}"
+		(shape input)
+		(at 137.16 93.98 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "88529410-6d25-5833-b831-71fbde7d2eb4")
+		(property "Description" "TPS2116 ST to status expander GPA2, open drain: high while +5V feeds +5V_OR, low while USB_5V does (or in thermal shutdown)"
+			(at 137.16 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "~{IO_ADC_DRDY}"
+		(shape input)
+		(at 137.16 114.3 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "96ee81a5-dfa2-5bc9-9f67-01d6b46c6c4d")
+		(property "Description" "ADS124S08 data ready, active low, read on status expander GPB2"
+			(at 137.16 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(hierarchical_label "~{AMBIENT_CT}"
+		(shape input)
+		(at 137.16 109.22 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "9d7bdc09-9d6d-53ed-ba2a-04635e76b685")
+		(property "Description" "ADT7320 critical temperature output, open drain, active low, read on status expander GPB0"
+			(at 137.16 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2099,7 +2040,7 @@
 		(at 91.44 96.52 180)
 		(effects
 			(font
-				(size 1.0 1.0)
+				(size 1 1)
 			)
 			(justify right)
 		)
@@ -2119,7 +2060,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 133.35 134.62 0)
+		(at 160.02 106.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2129,7 +2070,7 @@
 		(dnp no)
 		(uuid "01107ba3-6db1-5423-a1c2-cc570dddeca4")
 		(property "Reference" "#PWR265"
-			(at 133.35 134.62 0)
+			(at 160.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2140,7 +2081,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 133.35 134.62 0)
+			(at 160.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2151,7 +2092,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 133.35 134.62 0)
+			(at 160.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2162,7 +2103,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 133.35 134.62 0)
+			(at 160.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2173,7 +2114,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 133.35 134.62 0)
+			(at 160.02 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2184,7 +2125,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "26df65a6-441f-508f-b029-08d5bc6c9c1c")
+			(uuid "94eaecb8-8831-561b-af50-2cb59b676e02")
 		)
 		(instances
 			(project "cryocooler"
@@ -2261,7 +2202,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "913d8795-17ef-510b-bc4a-0a593ffd50d0")
+			(uuid "0eb12b61-f2d0-5024-b6f4-657d9eed1aa9")
 		)
 		(instances
 			(project "cryocooler"
@@ -2327,7 +2268,7 @@
 				)
 			)
 		)
-		(property "Description" "SPI status expander (16 inputs): reads the power-good and fault flags, the INA239 alert and the sensor and I/O interrupts that have no ESP32 pin"
+		(property "Description" "SPI status expander (11 inputs used, 5 spare): reads the power-good and fault flags, the INA239 alert and the sensor and I/O interrupts that have no ESP32 pin"
 			(at 114.3 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -2350,91 +2291,91 @@
 			)
 		)
 		(pin "8"
-			(uuid "b0c81b6a-275c-5627-b5fb-6e3187747e01")
+			(uuid "7ef6d602-ee7e-536e-9e05-98d01bccd685")
 		)
 		(pin "9"
-			(uuid "c753be0e-6b13-5e99-9222-d64920112a7d")
+			(uuid "b0c81b6a-275c-5627-b5fb-6e3187747e01")
 		)
 		(pin "10"
-			(uuid "06641c88-c85a-5bfe-a4c4-671c7da737fb")
+			(uuid "c753be0e-6b13-5e99-9222-d64920112a7d")
 		)
 		(pin "7"
-			(uuid "3f84f9f5-0d59-56d3-bdf6-d0e18d1560b3")
+			(uuid "06641c88-c85a-5bfe-a4c4-671c7da737fb")
 		)
 		(pin "14"
-			(uuid "ca52d963-ee66-5e34-aab2-2af6f6b45921")
+			(uuid "3f84f9f5-0d59-56d3-bdf6-d0e18d1560b3")
 		)
 		(pin "11"
-			(uuid "30aebefd-142b-5116-a186-692b794fbd56")
+			(uuid "ca52d963-ee66-5e34-aab2-2af6f6b45921")
 		)
 		(pin "12"
-			(uuid "e66cb9b9-3a34-533a-910d-a13f16de0a31")
+			(uuid "30aebefd-142b-5116-a186-692b794fbd56")
 		)
 		(pin "13"
-			(uuid "d5f0db19-93fc-5031-b407-645c698d1f76")
+			(uuid "e66cb9b9-3a34-533a-910d-a13f16de0a31")
 		)
 		(pin "16"
-			(uuid "e302e599-5831-530d-8096-ef425acb7fce")
+			(uuid "d5f0db19-93fc-5031-b407-645c698d1f76")
 		)
 		(pin "15"
-			(uuid "184aa380-f841-5a13-8dcb-a3228294a48e")
+			(uuid "e302e599-5831-530d-8096-ef425acb7fce")
 		)
 		(pin "17"
-			(uuid "cd2e9f0d-aaa1-50a3-afa5-617793b46921")
+			(uuid "184aa380-f841-5a13-8dcb-a3228294a48e")
 		)
 		(pin "18"
-			(uuid "e3a6c2c2-57f1-5541-bccf-6756e427dd7b")
+			(uuid "cd2e9f0d-aaa1-50a3-afa5-617793b46921")
 		)
 		(pin "19"
-			(uuid "36c9ddd6-24f8-5480-aca6-6d3e6c171059")
+			(uuid "e3a6c2c2-57f1-5541-bccf-6756e427dd7b")
 		)
 		(pin "20"
-			(uuid "d07fb21b-3863-5b55-96a2-bec24140638f")
+			(uuid "36c9ddd6-24f8-5480-aca6-6d3e6c171059")
 		)
 		(pin "21"
-			(uuid "0f089a51-5e5e-5496-9015-e5b0d6423fd1")
+			(uuid "d07fb21b-3863-5b55-96a2-bec24140638f")
 		)
 		(pin "22"
-			(uuid "d0ec052e-6f05-5fa2-b4d8-3503a60b885b")
+			(uuid "0f089a51-5e5e-5496-9015-e5b0d6423fd1")
 		)
 		(pin "23"
-			(uuid "082240f7-dc93-5529-a9f8-ea413de4b814")
+			(uuid "d0ec052e-6f05-5fa2-b4d8-3503a60b885b")
 		)
 		(pin "24"
-			(uuid "9b3fce3f-7136-592f-8e2d-183e38ded409")
+			(uuid "082240f7-dc93-5529-a9f8-ea413de4b814")
 		)
 		(pin "25"
-			(uuid "a0ee6536-7dd9-564e-960a-1c37508523f6")
+			(uuid "9b3fce3f-7136-592f-8e2d-183e38ded409")
 		)
 		(pin "26"
-			(uuid "d3632767-6c3a-51ce-8e9d-086985ea68ea")
+			(uuid "a0ee6536-7dd9-564e-960a-1c37508523f6")
 		)
 		(pin "27"
-			(uuid "d0377efe-03c5-5e6a-9a4b-4eee4389aea4")
+			(uuid "d3632767-6c3a-51ce-8e9d-086985ea68ea")
 		)
 		(pin "28"
-			(uuid "81a06785-c667-5acf-8987-28e0c8ebe787")
+			(uuid "d0377efe-03c5-5e6a-9a4b-4eee4389aea4")
 		)
 		(pin "1"
-			(uuid "ddd34d15-ab07-5276-9983-b74a062a7f12")
+			(uuid "81a06785-c667-5acf-8987-28e0c8ebe787")
 		)
 		(pin "2"
-			(uuid "e5692d32-7bb9-55a6-8cbe-1f4e436b3cf1")
+			(uuid "ddd34d15-ab07-5276-9983-b74a062a7f12")
 		)
 		(pin "3"
-			(uuid "80725844-ace1-57d9-8f95-33794c2d0d64")
+			(uuid "e5692d32-7bb9-55a6-8cbe-1f4e436b3cf1")
 		)
 		(pin "4"
-			(uuid "2b57164e-9d73-5166-a3d8-169bbe1e1540")
+			(uuid "80725844-ace1-57d9-8f95-33794c2d0d64")
 		)
 		(pin "5"
-			(uuid "119998de-c812-55b9-b023-bce2b8da447f")
+			(uuid "2b57164e-9d73-5166-a3d8-169bbe1e1540")
 		)
 		(pin "6"
-			(uuid "09d1baff-d946-5205-8740-2c3e82556b9a")
+			(uuid "119998de-c812-55b9-b023-bce2b8da447f")
 		)
 		(pin "29"
-			(uuid "44375332-6ce2-55b9-9e27-17d398f5974d")
+			(uuid "09d1baff-d946-5205-8740-2c3e82556b9a")
 		)
 		(instances
 			(project "cryocooler"
@@ -2512,7 +2453,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "eec628bb-8055-5a5d-a099-ecc3e170945e")
+			(uuid "f9784f73-9217-57de-b5cf-83beaf4ce155")
 		)
 		(instances
 			(project "cryocooler"
@@ -2525,7 +2466,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_US")
-		(at 133.35 130.81 0)
+		(at 160.02 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2535,7 +2476,7 @@
 		(dnp no)
 		(uuid "3751d7b3-4b53-50fe-80bc-53ff3b5a07fe")
 		(property "Reference" "R713"
-			(at 136.566 129.76 0)
+			(at 163.236 101.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2546,7 +2487,7 @@
 			)
 		)
 		(property "Value" "100k"
-			(at 136.566 131.86 0)
+			(at 163.236 103.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2557,7 +2498,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 133.35 130.81 0)
+			(at 160.02 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2568,7 +2509,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
-			(at 133.35 130.81 0)
+			(at 160.02 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2579,7 +2520,7 @@
 			)
 		)
 		(property "Description" "Pull-down on PD_FAULT: reads low when the CYPD3177 is unpowered (no USB)"
-			(at 133.35 130.81 0)
+			(at 160.02 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2590,7 +2531,7 @@
 			)
 		)
 		(property "Product" "https://www.digikey.com/en/products/result?keywords=RC0402FR-07100KL"
-			(at 133.35 130.81 0)
+			(at 160.02 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2601,10 +2542,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "c284c128-c94d-5624-949d-77fbe1ab12c2")
+			(uuid "0a103588-2979-5c1c-82ef-41cef94883d4")
 		)
 		(pin "2"
-			(uuid "94eaecb8-8831-561b-af50-2cb59b676e02")
+			(uuid "c284c128-c94d-5624-949d-77fbe1ab12c2")
 		)
 		(instances
 			(project "cryocooler"
@@ -2681,7 +2622,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6d6130e9-ac37-513b-b91c-06eb4e3428fb")
+			(uuid "b930942c-65e0-5fa6-a45c-df872c9c1691")
 		)
 		(instances
 			(project "cryocooler"
@@ -2758,7 +2699,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "22f7c600-2ada-5fcb-9414-8e42e88da6b2")
+			(uuid "44375332-6ce2-55b9-9e27-17d398f5974d")
 		)
 		(instances
 			(project "cryocooler"
@@ -2836,7 +2777,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "888d4c58-a926-5030-87a6-99d9b037af73")
+			(uuid "913d8795-17ef-510b-bc4a-0a593ffd50d0")
 		)
 		(instances
 			(project "cryocooler"
@@ -2914,7 +2855,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "12cb3b46-e61f-5a13-b9ca-fc0d5bc872e6")
+			(uuid "eec628bb-8055-5a5d-a099-ecc3e170945e")
 		)
 		(instances
 			(project "cryocooler"
@@ -3003,10 +2944,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "e2c8f32d-3569-594b-a797-65cddb6d4892")
+			(uuid "888d4c58-a926-5030-87a6-99d9b037af73")
 		)
 		(pin "2"
-			(uuid "b930942c-65e0-5fa6-a45c-df872c9c1691")
+			(uuid "e2c8f32d-3569-594b-a797-65cddb6d4892")
 		)
 		(instances
 			(project "cryocooler"
@@ -3084,7 +3025,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9784f73-9217-57de-b5cf-83beaf4ce155")
+			(uuid "6d6130e9-ac37-513b-b91c-06eb4e3428fb")
 		)
 		(instances
 			(project "cryocooler"
@@ -3161,7 +3102,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0a103588-2979-5c1c-82ef-41cef94883d4")
+			(uuid "db4e6956-d0ee-58a3-9fe7-f24b1b062723")
 		)
 		(instances
 			(project "cryocooler"
@@ -3250,10 +3191,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "dabf15e9-95fc-534c-befd-c8cce1c6484b")
+			(uuid "12cb3b46-e61f-5a13-b9ca-fc0d5bc872e6")
 		)
 		(pin "2"
-			(uuid "db4e6956-d0ee-58a3-9fe7-f24b1b062723")
+			(uuid "dabf15e9-95fc-534c-befd-c8cce1c6484b")
 		)
 		(instances
 			(project "cryocooler"
@@ -3331,7 +3272,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "0eb12b61-f2d0-5024-b6f4-657d9eed1aa9")
+			(uuid "22f7c600-2ada-5fcb-9414-8e42e88da6b2")
 		)
 		(instances
 			(project "cryocooler"
