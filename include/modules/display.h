@@ -1,12 +1,14 @@
 /**
  * @file display.h
- * @brief Status screen on the Phoenix 2.4" touch display (ST7789V, 320 x 240).
+ * @brief Touch dashboard on the Phoenix 2.4" touch display (ST7789V, 320 x 240).
  *
  * The display sits in the lid of the UCS 125-87-F-GD-D2,4 housing and hangs
  * off the shared SPI bus (CS from the decoder, D/C GPIO48, RESET GPIO46; 4-wire SPI
  * half duplex, so it never drives MISO). Its backlight is switched by the
- * MCP23S08 expander pin GP4. This first version only prints a few status lines;
- * touch positions are not read from the TSC2046 yet, only its pen-down flag.
+ * MCP23S08 expander pin GP4, and touch positions come from the TSC2046 on the
+ * same bus. Five pages (Home, Trends, System, IMU, Control) are picked from
+ * the bar at the bottom; the Control page runs console commands (start, stop,
+ * off, clear fault, reboot, shutdown, set vout). See docs/display.md.
  */
 
 #ifndef DISPLAY_H
@@ -18,16 +20,18 @@ namespace display {
 
 /**
  * Reset and initialise the ST7789V with the Phoenix panel settings (datasheet
- * 109921, section 7), turn the backlight on and draw the static layout.
+ * 109921, section 7), turn the backlight on and blank the screen. Loads the touch
+ * calibration from NVS.
  * Blocking (reset delays); called from setup() only.
- * @return MODULE_INIT_SUCCESS always (the panel cannot be read back).
+ * @return MODULE_INIT_SUCCESS (the panel cannot be read back), or
+ *         MODULE_INIT_UNKNOWN_ERROR if the text canvas could not be allocated.
  */
 module::InitStatus init();
 
 /**
- * Redraw the status lines whose text changed, at most once per
- * DISPLAY_REFRESH_MS. Returns quickly when nothing is due.
- * @return MODULE_SERVICE_OK after a refresh, MODULE_SERVICE_SKIPPED otherwise.
+ * Read the touch panel and draw at most one changed item of the current page.
+ * Returns quickly when nothing is due.
+ * @return MODULE_SERVICE_OK after drawing, MODULE_SERVICE_SKIPPED otherwise.
  */
 module::ServiceStatus service();
 
@@ -47,6 +51,13 @@ void setBacklight(bool on);
  * @endcode
  */
 bool touchPressed();
+
+/**
+ * Start the three-tap touch calibration (also started by the first touch when
+ * none is stored). The result is saved in NVS; it times out after 30 s.
+ * @return true always.
+ */
+bool startTouchCalibration();
 
 // ── Module interface ──────────────────────────────────────────────────────────
 

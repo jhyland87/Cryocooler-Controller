@@ -25,6 +25,7 @@ together. Conventions are in `firmware-cpp.md`, `firmware-modules.md`,
 - `docs/telemetry.md`: add a telemetry field end-to-end.
 - `docs/state_machine.md`: FSM states and transitions.
 - `docs/acs37800.md`: ACS37800 SPI frame, probe, and bring-up gotchas.
+- `docs/display.md`: touch display pages, controls, and touch calibration.
 
 ## Architecture
 

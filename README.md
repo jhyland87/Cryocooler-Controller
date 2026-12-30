@@ -278,6 +278,12 @@ Keeps the last 6 h of 33 measured telemetry channels, plus the FSM state, in a r
 
 ---
 
+### display
+
+Touch dashboard on the 2.4" lid display (ST7789V, 320 x 240, TSC2046 touch), with five pages picked from the bar at the bottom: **Home** (cold-head temperature, cooldown progress, drive gauge, V / A / W), **Trends** (10-minute charts of temperature and power), **System** (coolant, fan, pump, supply, rails), **IMU** (level, acceleration, angles, vibration chart) and **Control** (START / STOP / OFF, clear fault, reboot, shut down and a drive slider). The header shows the FSM state and the WiFi link (signal bars, IP address, RSSI). The Control page runs the same console commands as the serial port (`start`, `stop`, `off`, `clear fault`, `reboot`, `shutdown`, `set vout <n>%`, `set vout auto`). The first touch on an uncalibrated panel starts the touch calibration. Details: [`docs/display.md`](docs/display.md).
+
+---
+
 ### ota
 
 HTTP OTA firmware update endpoint. `GET /ota` serves an upload form; `POST /ota` flashes new firmware. Enabled with `ENABLE_OTA true` in `config.h`. Every `/ota` request needs the OTA login; see [Passwords](#passwords).
@@ -343,6 +349,7 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 | `clear dashboard logins` | End every dashboard login, including remembered ones |
 | `run reinit` | Re-initialise all or named modules |
 | `run wifi retry` | Start a new WiFi connection attempt now |
+| `run touch calibration` | Calibrate the display touch panel (tap three crosses) |
 | `run ota update` | Flash new firmware via HTTP upload |
 | `help` | List all commands |
 

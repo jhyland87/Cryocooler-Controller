@@ -32,6 +32,7 @@
 #include "cooling.h"
 #include "config.h"
 #include "dashboard.h"
+#include "display.h"
 #include "wifi_credentials.h"
 #include "web_auth.h"
 #ifdef ARDUINO
@@ -608,6 +609,12 @@ static void handleCoolingOff(const char* /*args*/, Print& out) {
 }
 
 #ifdef ARDUINO
+/** `run touch calibration`: start the three-tap calibration on the display. */
+static void handleTouchCalibration(const char* /*args*/, Print& out) {
+    display::startTouchCalibration();
+    out.println(F("[OK] Tap the three crosses on the display"));
+}
+
 static void handleVoutGet(const char* /*args*/, Print& out) {
     uint16_t val = amplifier::getLastRmsVoltage();
     char buf[48];
@@ -1515,6 +1522,7 @@ static const Command commandMap[] = {
     {"disable mock",             handleMockDisable,        "Return to real sensors"},
 
     {"run reinit",               handleReinit,             "Re-initialize modules: 'run reinit' (all) or 'run reinit <name> [name...]'"},
+    {"run touch calibration",    handleTouchCalibration,   "Calibrate the display touch panel (tap three crosses)"},
     {"run wifi retry",           handleWifiRetry,          "Start a new WiFi connection attempt now"},
     {"run ota update",           handleUpdateImage,        "Flash new firmware via HTTP upload (prompts for confirmation)"},
 #endif
