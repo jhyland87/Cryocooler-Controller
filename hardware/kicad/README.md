@@ -161,8 +161,9 @@ and a 45° entry onto a short bus that ends in one global `{SPI}` label. `SPI` i
 ATX power-supply wire colours: 3.3 V orange (`Power`), 5 V and USB_5V red (`Power5V`), 12 V input, USB VBUS and PD_12V yellow
 (`Power12V`), negative analog rails blue (`PowerAnalogNeg`), and by extension +15 V / +16.5 V dark red
 (`PowerAnalogPos`) and the isolated 5 V purple (`PowerIso`, after ATX's separate 5 V standby). Schematic shades
-are darker for the light sheet. Signals keep the default colour so colour means power; their classes (SPI,
-Usb, Analog, Control) stay for filtering. Grounds (`Ground`) are grey on the PCB only. A legend sits at the
+are darker for the light sheet. The status signals read by expander U25 (faults, power-good, alerts) are
+turquoise (#4AE1C4) in the schematic and on the PCB (`Status`). Other signals keep the default colour; their classes
+(SPI, Usb, Analog, Control) stay for filtering. Grounds (`Ground`) are grey on the PCB only. A legend sits at the
 top of the root sheet. `NET_CLASSES` in `tools/gen_schematic.py` holds both colours and the name patterns and
 writes them to `cryocooler.kicad_pro`. The split-off power classes copy Power's copper rules and the rest copy
 Default's, so none of them change the board. The PCB editor shows class colours on copper only with

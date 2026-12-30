@@ -6094,8 +6094,9 @@ PINNED_FIELDS = {
 # whose copper rules a new class copies). Power rails follow the ATX supply wire
 # colours (3.3 V orange, 5 V red, 12 V yellow, negative blue, standby-style
 # isolated 5 V purple); the schematic shades are darker for the light sheet.
-# Signals stay the default colour so colour means power; Ground is grey on the
-# PCB only. Power (3.3 V), Power12V and Usb come from gen_pcb.py; the power
+# Signals stay the default colour, except the status signals read by expander
+# U25 (turquoise, schematic and PCB); Ground is grey on the PCB only. Power
+# (3.3 V), Power12V and Usb come from gen_pcb.py; the power
 # classes split off Power copy its rules and the rest copy Default's, so the
 # board is unchanged. Patterns are KiCad wildcards on the full net name; a
 # pattern listed here is moved out of any other class.
@@ -6166,8 +6167,18 @@ NET_CLASSES = [
         None,
         ['*_PWM', '*_TACH', 'AMP_REM_EN', 'COMP_RELAY_EN', 'PWR_KILL', 'AUX_IO*',
          '*/IO*_HDR', '*/IO*_SENSE',
-         'PWR_INT', 'IMU_INT?', 'INA239_ALERT', 'CAN_TX', 'CAN_RX', 'PG_15V*',
-         'PG?_15V', 'ESP_EN', 'ESP_BOOT', 'STATUS_RGB'],
+         'PWR_INT', 'IMU_INT?', 'CAN_TX', 'CAN_RX', 'PG_15V*',
+         'ESP_EN', 'ESP_BOOT', 'STATUS_RGB'],
+        'Default',
+    ),
+    (
+        'Status',
+        (74, 225, 196),
+        (74, 225, 196),
+        'Status inputs of expander U25: faults, power-good, alerts (turquoise)',
+        ['*/PD_FAULT', '*/PD_FAULT_OUT', '*/PG?_15V', '*/PG_3V3', '*/~{PWR_ON_USB}',
+         '*/~{USB_5V_FLT}', '*/~{AMBIENT_INT}', '*/~{AMBIENT_CT}', '*/~{IO_EXP_INT}',
+         '*/~{IO_ADC_DRDY}', '*/~{INA239_ALERT}'],
         'Default',
     ),
     ('Ground', None, (110, 110, 110), None, ['GND', 'ISO_GND'],
@@ -6221,10 +6232,10 @@ def set_net_classes(project):
 def colour_legend(sh, x, y):
     """One line per schematic-coloured net class, in its wire colour."""
     shown = [(text, color) for _, color, _, text, _, _ in NET_CLASSES if color]
-    sh.note('POWER WIRE COLOURS (ATX SUPPLY CODE)', x, y)
+    sh.note('WIRE COLOURS (POWER: ATX SUPPLY CODE)', x, y)
     for index, (text, color) in enumerate(shown):
         sh.note(text, x, y + 4 + index * 3, 1.5, color)
-    sh.note('Signals and grounds: default colour', x, y + 4 + len(shown) * 3, 1.5)
+    sh.note('Other signals and grounds: default colour', x, y + 4 + len(shown) * 3, 1.5)
 
 
 # Parts whose reference and value the automatic placer puts beside a neighbour:

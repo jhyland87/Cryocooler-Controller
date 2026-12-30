@@ -1711,6 +1711,9 @@
 			(embedded_fonts no)
 		)
 		(symbol "cryocooler:ESD2CAN24DBZ"
+			(pin_names
+				(offset 0.508)
+			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2666,6 +2669,30 @@
 		(uuid "0e09746a-c869-5e4b-838a-9484fe363dd2")
 	)
 	(rectangle
+		(start 307.34 64.77)
+		(end 317.5 77.47)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "be6f9096-d73b-5f7e-89ba-8cea54844290")
+	)
+	(rectangle
+		(start 320.04 63.5)
+		(end 336.55 82.55)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f334d9e3-41f5-5841-850a-358e60361548")
+	)
+	(rectangle
 		(start 304.8 86.36)
 		(end 311.15 92.71)
 		(stroke
@@ -2676,6 +2703,30 @@
 			(type none)
 		)
 		(uuid "5028b257-0fc5-5ed4-a9c7-46dee5fe52cf")
+	)
+	(rectangle
+		(start 307.34 96.52)
+		(end 311.15 100.33)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f32fd26e-7691-5b7b-bfce-cefbed8ed2c2")
+	)
+	(rectangle
+		(start 307.34 102.87)
+		(end 311.15 106.68)
+		(stroke
+			(width 0.25)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b8a006bc-e411-59bc-a702-c1d5796cbc6c")
 	)
 	(rectangle
 		(start 353.06 86.36)
@@ -2700,54 +2751,6 @@
 			(type none)
 		)
 		(uuid "743b6b10-e5e1-5ffc-9aa2-890ff82a5cc3")
-	)
-	(rectangle
-		(start 307.34 102.87)
-		(end 311.15 106.68)
-		(stroke
-			(width 0.25)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "b8a006bc-e411-59bc-a702-c1d5796cbc6c")
-	)
-	(rectangle
-		(start 307.34 64.77)
-		(end 317.5 77.47)
-		(stroke
-			(width 0.25)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "be6f9096-d73b-5f7e-89ba-8cea54844290")
-	)
-	(rectangle
-		(start 307.34 96.52)
-		(end 311.15 100.33)
-		(stroke
-			(width 0.25)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "f32fd26e-7691-5b7b-bfce-cefbed8ed2c2")
-	)
-	(rectangle
-		(start 320.04 63.5)
-		(end 336.55 82.55)
-		(stroke
-			(width 0.25)
-			(type default)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "f334d9e3-41f5-5841-850a-358e60361548")
 	)
 	(text "CAN CLAMP GROUND (D101 SITS BESIDE J15 ON THE BOARD)"
 		(exclude_from_sim no)
@@ -2776,7 +2779,7 @@
 		(at 354.457 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2787,7 +2790,7 @@
 		(at 336.677 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2798,7 +2801,7 @@
 		(at 356.997 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2809,7 +2812,7 @@
 		(at 339.217 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2820,7 +2823,7 @@
 		(at 341.757 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2831,7 +2834,7 @@
 		(at 359.537 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2886,7 +2889,7 @@
 		(at 346.837 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2941,7 +2944,7 @@
 		(at 349.377 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2952,7 +2955,7 @@
 		(at 362.077 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2963,7 +2966,7 @@
 		(at 329.057 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -2985,7 +2988,7 @@
 		(at 367.157 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3018,7 +3021,7 @@
 		(at 351.917 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3040,7 +3043,7 @@
 		(at 364.617 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3051,7 +3054,7 @@
 		(at 331.597 108.585 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3095,7 +3098,7 @@
 		(at 344.297 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3106,7 +3109,7 @@
 		(at 334.137 105.41 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left top)
 		)
@@ -3381,7 +3384,7 @@
 	)
 	(wire
 		(pts
-			(xy 236.22 96.52) (xy 256.54 96.52)
+			(xy 236.22 96.52) (xy 238.76 96.52)
 		)
 		(stroke
 			(width 0)
@@ -3451,13 +3454,23 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 93.98) (xy 256.54 93.98)
+			(xy 226.06 93.98) (xy 238.76 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "6026bb90-e7d9-5c87-9e81-3007999f3739")
+	)
+	(wire
+		(pts
+			(xy 238.76 93.98) (xy 256.54 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "631e044b-7a0f-5a75-ad7f-2e842ed9c8e4")
 	)
 	(wire
 		(pts
@@ -3508,6 +3521,16 @@
 			(type default)
 		)
 		(uuid "802396d1-b88a-5bbe-8151-6842cf611f63")
+	)
+	(wire
+		(pts
+			(xy 238.76 96.52) (xy 256.54 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d8a1b85-59e5-5c0e-829f-2a8d2b9fad4e")
 	)
 	(wire
 		(pts
@@ -3905,7 +3928,7 @@
 		(at 251.46 91.44 180)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right bottom)
 		)
@@ -3927,7 +3950,7 @@
 		(at 91.44 170.18 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
@@ -3971,7 +3994,7 @@
 		(at 251.46 88.9 180)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right bottom)
 		)
@@ -3993,7 +4016,7 @@
 		(at 353.06 125.73 270)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right bottom)
 		)
@@ -4037,7 +4060,7 @@
 		(at 358.14 125.73 270)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right bottom)
 		)
@@ -4081,7 +4104,7 @@
 		(at 91.44 144.78 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left bottom)
 		)
@@ -4104,7 +4127,7 @@
 		(at 30.48 170.18 180)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right)
 		)

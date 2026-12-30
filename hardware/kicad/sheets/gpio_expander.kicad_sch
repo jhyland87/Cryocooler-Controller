@@ -1223,6 +1223,53 @@
 			(embedded_fonts no)
 		)
 	)
+	(bus
+		(pts
+			(xy 76.2 76.2) (xy 81.28 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "604ac480-0d38-5957-b91e-a0e0814fe163")
+	)
+	(bus
+		(pts
+			(xy 81.28 76.2) (xy 81.28 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61720554-f9e2-597c-ba05-fdc7472f5115")
+	)
+	(bus_entry
+		(at 83.82 88.9)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "86920b8b-774d-5752-b0b5-41d5e67c68a1")
+	)
+	(bus_entry
+		(at 83.82 91.44)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4a20eb2-81b4-5e25-ac33-f9c41d96817f")
+	)
+	(bus_entry
+		(at 83.82 93.98)
+		(size -2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c003179-e90e-5443-8462-55343963fa49")
+	)
 	(text "All pins power up as inputs. Port A: GPA0 USB 5 V guard fault, GPA1 3.3 V power-good, GPA2 logic on USB power (TPS2116 ST), GPA4 USB PD fault (high: no 12 V contract), GPA5-6 the +-15 V power-goods, GPA7 ADT7320 INT."
 		(exclude_from_sim no)
 		(at 20 21 0)
@@ -1313,32 +1360,15 @@
 		(at 129.54 119.38)
 		(uuid "b3b63a06-6d58-52dc-9002-b7f1e83c01c3")
 	)
-	(bus_entry
-		(at 83.82 93.98)
-		(size -2.54 -2.54)
+	(wire
+		(pts
+			(xy 96.52 91.44) (xy 99.06 91.44)
+		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6c003179-e90e-5443-8462-55343963fa49")
-	)
-	(bus_entry
-		(at 83.82 88.9)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86920b8b-774d-5752-b0b5-41d5e67c68a1")
-	)
-	(bus_entry
-		(at 83.82 91.44)
-		(size -2.54 -2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a4a20eb2-81b4-5e25-ac33-f9c41d96817f")
+		(uuid "022a5f89-1066-525d-a048-e709cf981a66")
 	)
 	(wire
 		(pts
@@ -1432,6 +1462,16 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 93.98) (xy 99.06 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c92a6a8-7929-5c8b-931b-3fa9469f9deb")
+	)
+	(wire
+		(pts
 			(xy 111.76 144.78) (xy 111.76 147.32)
 		)
 		(stroke
@@ -1450,29 +1490,9 @@
 		)
 		(uuid "5eed9249-eedc-5c79-a942-67c83e82c100")
 	)
-	(bus
-		(pts
-			(xy 76.2 76.2) (xy 81.28 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "604ac480-0d38-5957-b91e-a0e0814fe163")
-	)
-	(bus
-		(pts
-			(xy 81.28 76.2) (xy 81.28 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "61720554-f9e2-597c-ba05-fdc7472f5115")
-	)
 	(wire
 		(pts
-			(xy 83.82 93.98) (xy 99.06 93.98)
+			(xy 83.82 93.98) (xy 96.52 93.98)
 		)
 		(stroke
 			(width 0)
@@ -1492,7 +1512,17 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 91.44) (xy 99.06 91.44)
+			(xy 96.52 88.9) (xy 99.06 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0ab37f4-0985-5c00-83c0-6eb29898c67a")
+	)
+	(wire
+		(pts
+			(xy 83.82 91.44) (xy 96.52 91.44)
 		)
 		(stroke
 			(width 0)
@@ -1602,7 +1632,7 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 88.9) (xy 99.06 88.9)
+			(xy 83.82 88.9) (xy 96.52 88.9)
 		)
 		(stroke
 			(width 0)
@@ -1787,7 +1817,7 @@
 		(at 137.16 111.76 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -1810,7 +1840,7 @@
 		(at 137.16 116.84 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -1833,7 +1863,7 @@
 		(at 137.16 88.9 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -1925,7 +1955,7 @@
 		(at 137.16 106.68 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -1971,7 +2001,7 @@
 		(at 137.16 93.98 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -1994,7 +2024,7 @@
 		(at 137.16 114.3 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -2017,7 +2047,7 @@
 		(at 137.16 109.22 0)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify left)
 		)
@@ -2040,7 +2070,7 @@
 		(at 91.44 96.52 180)
 		(effects
 			(font
-				(size 1 1)
+				(size 1.0 1.0)
 			)
 			(justify right)
 		)
