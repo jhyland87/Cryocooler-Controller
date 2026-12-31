@@ -224,7 +224,8 @@ float getActivePowerWatts();
 
 /**
  * Most recently measured power factor (active / apparent power), -1 to 1.
- * NaN when the sensor is unavailable.
+ * NaN when the sensor is unavailable or the RMS current is below
+ * POWER_FACTOR_MIN_CURRENT_A.
  */
 float getPowerFactor();
 

@@ -212,6 +212,10 @@
 // is reported and the electrical checks cannot trip.
 #define BACK_EMF_MIN_CURRENT_A  static_cast<float>(0.3f)
 
+// Below this RMS current no power factor is reported: the reading is a ratio
+// of noise and jumps between 0 and -1.
+#define POWER_FACTOR_MIN_CURRENT_A  static_cast<float>(0.3f)
+
 // Maximum number of backoff events before the state machine enters Fault.
 // Cumulative DAC reduction at this point = BACKOFF_MAX_COUNT × BACKOFF_DAC_STEP.
 #define BACKOFF_MAX_COUNT  static_cast<uint8_t>(10)

@@ -699,7 +699,8 @@ module::ServiceStatus service() {
     lastRmsVoltage_     = static_cast<float>(acs_.rmsVoltageMillivolts) / 1000.0f;
     lastRmsCurrent_     = static_cast<float>(acs_.rmsCurrentMilliamps)  / 1000.0f;
     lastApparentPowerW_ = static_cast<float>(acs_.readApparentPowerMilliwatts()) / 1000.0f;
-    lastPowerFactor_    = acs_.powerFactor;
+    // At idle the chip's power factor is a ratio of noise: report none.
+    lastPowerFactor_    = lastRmsCurrent_ >= POWER_FACTOR_MIN_CURRENT_A ? acs_.powerFactor : NAN;
     lastActivePowerW_   = static_cast<float>(acs_.readActivePowerMilliwatts()) / 1000.0f;
     updateBackEmf();
     lastFrequency_  = imu::getFrequency();

@@ -3,7 +3,10 @@
  * @brief Numeric tiles for the latest telemetry values, in labelled groups.
  */
 
+import { useState } from 'preact/hooks';
 import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
+import Popover from '@mui/material/Popover';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import type { QuickReadProps, TileConfig, TileTarget } from '../types/components';
@@ -15,6 +18,7 @@ import { linePath } from '../utils/linePath';
 import type { PathPoint } from '../utils/linePath';
 import { useChartCurve } from '../hooks/useChartSmoothing';
 import * as sx from '../theme/styles';
+import { HelpIcon } from './icons';
 
 // ─── Trend background ─────────────────────────────────────────────────────────
 
@@ -79,9 +83,60 @@ function TileTrend({ points, color, nowMs, windowMs, scale }: {
   );
 }
 
+// ─── Tile help ────────────────────────────────────────────────────────────────
+
+/** How a tile's trend line is scaled, in words. */
+function trendScaleText(scale: AxisScale | undefined, unit: string): string {
+  if (scale?.bounds) return `Its scale is fixed from ${scale.bounds.min} to ${scale.bounds.max}.`;
+
+  const rules: string[] = [];
+  if (scale?.includeZero) rules.push('always includes zero');
+  if (scale?.minSpan !== undefined) rules.push(`never spans less than ${scale.minSpan} ${unit}`.trimEnd());
+  if (rules.length === 0) return 'Its scale fits the data.';
+  return `Its scale fits the data, but ${rules.join(' and ')}, so small changes are not stretched to full height.`;
+}
+
+/** Corner button that opens an explanation of the tile's value and trend line. */
+function TileHelp({ title, tile }: { title: string; tile: TileConfig }) {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const open = anchor !== null;
+
+  return (
+    <>
+      <ButtonBase
+        sx={sx.tileHelpButton(open)}
+        onClick={(event) => setAnchor(event.currentTarget)}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={`About ${title}`}
+      >
+        <HelpIcon fontSize="inherit" />
+      </ButtonBase>
+
+      <Popover
+        open={open}
+        anchorEl={anchor}
+        onClose={() => setAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+      >
+        <Box sx={sx.tileHelpPopover}>
+          <Typography variant="caption" sx={sx.quickReadGroupTitle}>{title}</Typography>
+          <Typography sx={sx.tileHelpText}>{tile.help}</Typography>
+          <Typography sx={sx.tileHelpChartText}>
+            The line behind the value is this reading over the selected time range, newest on the
+            right. Gaps are times with no reading. {trendScaleText(tile.scale, tile.unit)}
+          </Typography>
+        </Box>
+      </Popover>
+    </>
+  );
+}
+
 // ─── Tiles ────────────────────────────────────────────────────────────────────
 
 interface TileProps {
+  title: string;
   tile: TileConfig;
   data: TelemetryData;
   points: DataPoint[];
@@ -137,7 +192,7 @@ function TileTargetView({ target, data, color }: TileTargetProps) {
 }
 
 /** One value tile; a dash when the field has no reading. */
-function Tile({ tile, data, points, windowMs, nowMs, loading }: TileProps) {
+function Tile({ title, tile, data, points, windowMs, nowMs, loading }: TileProps) {
   if (loading) {
     return (
       <Box sx={sx.quickReadTile}>
@@ -158,6 +213,7 @@ function Tile({ tile, data, points, windowMs, nowMs, loading }: TileProps) {
       <Typography variant="caption" sx={sx.tileUnit}>{tile.unit}</Typography>
       {tile.target && <TileTargetView target={tile.target} data={data} color={tile.color} />}
       <Typography variant="caption" sx={sx.tileLabel}>{tile.label}</Typography>
+      <TileHelp title={title} tile={tile} />
     </Box>
   );
 }
@@ -173,6 +229,7 @@ export function QuickRead({ groups, data, trend, windowMs, nowMs, loading }: Qui
             {group.tiles.map((tile) => (
               <Tile
                 key={tile.key}
+                title={`${group.title} · ${tile.label}`}
                 tile={tile}
                 data={data}
                 points={trend(tile.key)}

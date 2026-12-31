@@ -29,6 +29,8 @@ export interface TileConfig {
   scale?: AxisScale;
   /** Commanded value ("Set …") shown with the reading, when the tile has one. */
   target?: TileTarget;
+  /** What the reading is and how to read it, shown from the tile's help button. */
+  help: string;
 }
 
 /** A titled set of Quick Read tiles. */

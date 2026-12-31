@@ -137,8 +137,8 @@ export const quickReadTile: SxProps<Theme> = {
   textAlign: 'center',
   position: 'relative',
   overflow: 'hidden',
-  // Text sits above the trend background.
-  '& > :not(svg)': { position: 'relative' },
+  // Text sits above the trend background; the help button keeps its corner.
+  '& > :not(svg):not(button)': { position: 'relative' },
 };
 
 /** Quick-read tile faintly tinted with its series colour. */
@@ -156,6 +156,44 @@ export const quickReadTrend: SxProps<Theme> = {
   height: '100%',
   opacity: 0.22,
   pointerEvents: 'none',
+};
+
+/**
+ * Help button in a tile's corner: faint while its tile is hovered, clear when
+ * hovered, focused or open, and always faint on touch screens.
+ */
+export const tileHelpButton = (open: boolean): SxProps<Theme> => ({
+  position: 'absolute',
+  top: 2,
+  right: 2,
+  p: 0.25,
+  borderRadius: '50%',
+  color: 'text.secondary',
+  fontSize: '0.95rem',
+  opacity: open ? 1 : 0,
+  transition: 'opacity 120ms',
+  '*:hover > &': { opacity: open ? 1 : 0.45 },
+  '@media (hover: none)': { opacity: open ? 1 : 0.45 },
+  '&&:hover, &&:focus-visible': { opacity: 1 },
+  '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main' },
+});
+
+export const tileHelpPopover: SxProps<Theme> = {
+  p: 1.5,
+  maxWidth: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 0.75,
+};
+
+export const tileHelpText: SxProps<Theme> = {
+  fontSize: '0.8rem',
+  lineHeight: 1.45,
+};
+
+export const tileHelpChartText: SxProps<Theme> = {
+  ...tileHelpText as object,
+  color: 'text.secondary',
 };
 
 /** CSS Grid cell — children fill the cell regardless of their own flex/minWidth. */
