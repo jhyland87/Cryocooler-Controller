@@ -66,11 +66,11 @@ export function StatePipeline({ data }: { data: TelemetryData }) {
           label="Time remaining"
           value={formatMinutes(minutesToTarget(coldHead?.temp_c, coldHead?.target_temp_c, coldHead?.cooling_rate))}
         />
+        <Box sx={sx.pipelineStatus}>
+          <Typography variant="caption" sx={sx.sectionLabel}>FSM status</Typography>
+          <Typography sx={sx.pipelineStatusText(fault)}>{data.state?.status_text || '-'}</Typography>
+        </Box>
       </Box>
-
-      {data.state?.status_text && (
-        <Typography variant="body2" sx={sx.pipelineStatusText(fault)}>{data.state.status_text}</Typography>
-      )}
 
       {/* Wide screens: the whole path. */}
       <Stepper activeStep={step} alternativeLabel sx={sx.pipelineStepper}>

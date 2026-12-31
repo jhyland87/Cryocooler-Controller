@@ -212,27 +212,26 @@ interface TileTargetProps {
 
 /**
  * What the firmware is commanding for a tile: a progress bar toward the target
- * when the tile has a progress field, otherwise a "Set …" chip. Nothing at all
- * while there is no target.
+ * when the tile has a progress field, otherwise a "Set …" chip. While there is
+ * no target its space stays reserved, so the tile keeps its height.
  */
 function TileTargetView({ target, data, color }: TileTargetProps) {
   const value = finiteField(data, target.key);
-  if (value === null || (target.zeroMeansNone && value === 0)) return null;
-
-  const text = `${(value * (target.scale ?? 1)).toFixed(target.dp)} ${target.unit}`;
+  const absent = value === null || (target.zeroMeansNone === true && value === 0);
+  const text = absent ? '' : `${(value * (target.scale ?? 1)).toFixed(target.dp)} ${target.unit}`;
   const progress = target.progressKey === undefined ? null : finiteField(data, target.progressKey);
 
-  if (progress === null) {
+  if (target.progressKey === undefined || (!absent && progress === null)) {
     return (
-      <Box>
+      <Box sx={sx.tileTargetSlot(absent)} aria-hidden={absent}>
         <Box component="span" sx={sx.tileTargetChip}>Set {text}</Box>
       </Box>
     );
   }
 
-  const percent = Math.min(100, Math.max(0, progress));
+  const percent = Math.min(100, Math.max(0, progress ?? 0));
   return (
-    <Box sx={sx.tileProgress}>
+    <Box sx={sx.tileProgress(absent)} aria-hidden={absent}>
       <Box sx={sx.tileProgressTrack}>
         <Box sx={sx.tileProgressFill(color, percent)} />
       </Box>

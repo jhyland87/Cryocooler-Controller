@@ -103,32 +103,30 @@ export function Header({
         )}
 
         {/* Cooldown bar */}
-        {cooldownPct !== undefined && (
-          <Box sx={sx.headerCooldownGroup}>
-            <Typography variant="caption" sx={sx.headerCooldownLabel}>Cooldown</Typography>
-            <Box sx={sx.headerCooldownTrack}>
+        <Box sx={sx.headerCooldownGroup}>
+          <Typography variant="caption" sx={sx.headerCooldownLabel}>Cooldown</Typography>
+          <Box sx={sx.headerCooldownTrack}>
+            {cooldownPct !== undefined && (
               <Box sx={sx.headerCooldownBarFill(Math.min(100, Math.max(0, cooldownPct)))} />
-            </Box>
-            <Typography variant="caption" sx={sx.headerCooldownPct}>{cooldownPct.toFixed(0)}%</Typography>
+            )}
           </Box>
-        )}
+          <Typography variant="caption" sx={sx.headerCooldownPct}>
+            {cooldownPct === undefined ? '-' : `${cooldownPct.toFixed(0)}%`}
+          </Typography>
+        </Box>
 
         <Box sx={sx.headerSpacer} />
 
         {/* On duration & time in state */}
         <Box sx={sx.headerDurationGroup}>
-          {onDuration && (
-            <Box sx={sx.headerDurationBlock}>
-              <Typography variant="caption" sx={sx.headerDurationLabel}>On Duration</Typography>
-              <Typography variant="caption" sx={sx.headerDurationValue}>{onDuration}</Typography>
-            </Box>
-          )}
-          {timeInState && (
-            <Box sx={sx.headerDurationBlock}>
-              <Typography variant="caption" sx={sx.headerDurationLabel}>In State</Typography>
-              <Typography variant="caption" sx={sx.headerDurationValue}>{timeInState}</Typography>
-            </Box>
-          )}
+          <Box sx={sx.headerDurationBlock}>
+            <Typography variant="caption" sx={sx.headerDurationLabel}>On Duration</Typography>
+            <Typography variant="caption" sx={sx.headerDurationValue}>{onDuration || '-'}</Typography>
+          </Box>
+          <Box sx={sx.headerDurationBlock}>
+            <Typography variant="caption" sx={sx.headerDurationLabel}>In State</Typography>
+            <Typography variant="caption" sx={sx.headerDurationValue}>{timeInState || '-'}</Typography>
+          </Box>
         </Box>
 
         {/* Frame counter */}

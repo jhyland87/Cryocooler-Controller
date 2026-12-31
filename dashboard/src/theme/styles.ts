@@ -316,8 +316,17 @@ export const tileTargetChip: SxProps<Theme> = {
   lineHeight: 1.6,
 };
 
-/** Progress bar toward a tile's target, with its two labels. */
-export const tileProgress: SxProps<Theme> = { mt: 0.75, mb: 0.5 };
+/** Row holding a "Set …" chip; hidden keeps its height while there is no target. */
+export const tileTargetSlot = (hidden: boolean): SxProps<Theme> => ({
+  visibility: hidden ? 'hidden' : 'visible',
+});
+
+/** Progress bar toward a tile's target, with its two labels; hidden keeps its height. */
+export const tileProgress = (hidden: boolean): SxProps<Theme> => ({
+  mt: 0.75,
+  mb: 0.5,
+  visibility: hidden ? 'hidden' : 'visible',
+});
 
 export const tileProgressTrack: SxProps<Theme> = {
   height: 4,
@@ -919,6 +928,7 @@ export const headerDurationGroup: SxProps<Theme> = {
 };
 
 export const headerDurationBlock: SxProps<Theme> = {
+  minWidth: 64,
   textAlign: 'right',
 };
 
@@ -1194,6 +1204,7 @@ export const pipelineSummary: SxProps<Theme> = {
 };
 
 export const pipelineFigure: SxProps<Theme> = {
+  minWidth: 96,
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'flex-start',
@@ -1206,9 +1217,23 @@ export const pipelineFigureValue: SxProps<Theme> = {
   fontVariantNumeric: 'tabular-nums',
 };
 
+/** State description; takes the rest of the summary row. */
+export const pipelineStatus: SxProps<Theme> = {
+  ...pipelineFigure as object,
+  flex: '1 1 240px',
+  minWidth: 0,
+};
+
+/** One bold line the height of the other figures, cut short when it does not fit. */
 export const pipelineStatusText = (fault: boolean): SxProps<Theme> => ({
-  mb: 1.5,
+  maxWidth: '100%',
+  fontSize: '0.875rem',
+  fontWeight: 700,
+  lineHeight: '1.875rem',
   color: fault ? 'error.main' : 'text.secondary',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
 });
 
 export const pipelineStepper: SxProps<Theme> = {
