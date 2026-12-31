@@ -182,25 +182,39 @@ function historyBody(): Uint8Array {
   return body;
 }
 
-/** The recent log lines: state changes and a periodic reading. */
+/** Lines the mock board keeps, like logger::CAPACITY. */
+const LOG_CAPACITY = 64;
+
+/** When the mock commands were typed: shortly before the page loaded. */
+const COMMANDS_S = Math.floor((Date.now() - BOOT_EPOCH_MS) / 1000) - 100;
+
+/** The newest log lines: state changes, a periodic reading and two commands. */
 function logs(): LogEntry[] {
   const nowS = Math.floor((Date.now() - BOOT_EPOCH_MS) / 1000);
-  const entry = (s: number, text: string, cmd = 0): LogEntry =>
-    ({ ms: s * 1000, epoch: Math.floor((BOOT_EPOCH_MS + s * 1000) / 1000), text, cmd });
-  const lines = SCHEDULE.filter(([, s]) => s <= nowS).map(([id, s]) => entry(s, `State -> ${STATE_NAMES[id]}`));
-  for (let s = Math.floor(nowS / LOG_PERIOD_S) * LOG_PERIOD_S; s > nowS - 300; s -= LOG_PERIOD_S) {
-    lines.push(entry(s, `Cold head ${temperature(s).toFixed(2)} C`));
+  const line = (s: number, text: string, cmd = 0, cut = false) => ({ s, text, cmd, cut });
+  const lines = SCHEDULE.map(([id, s]) => line(s, `State -> ${STATE_NAMES[id]}`));
+  for (let s = 0; s <= nowS; s += LOG_PERIOD_S) {
+    lines.push(line(s, `Cold head ${temperature(s).toFixed(2)} C`));
   }
-  // Two commands with their replies, the second split by an unrelated line.
+  // Two commands with their replies, the second split by an unrelated line, and a line cut short.
   lines.push(
-    entry(70, '[commands] Received > set cooling fan 50%', 1),
-    entry(70, '[OK] Fan set to 50 %', 1),
-    entry(80, '[commands] Received > show wifi status', 2),
-    entry(80, 'WiFi: connected', 2),
-    entry(80, '[dashboard] client connected'),
-    entry(80, 'RSSI: -52 dBm', 2),
+    line(COMMANDS_S - 100, '[commands] Received > set cooling fan 50%', 1),
+    line(COMMANDS_S - 100, '[OK] Fan set to 50 %', 1),
+    line(COMMANDS_S, '[commands] Received > show wifi status', 2),
+    line(COMMANDS_S, 'WiFi: connected', 2),
+    line(COMMANDS_S, '[dashboard] client connected'),
+    line(COMMANDS_S, 'RSSI: -52 dBm', 2),
+    line(COMMANDS_S + 50, `[cooling] LUT ${'ch0: row 3 duty=128 tempC=31.2; '.repeat(4)}`.slice(0, 127), 0, true),
   );
-  return lines.filter((line) => line.ms <= nowS * 1000).sort((a, b) => a.ms - b.ms);
+  // Numbered from boot, so a line keeps its number from one fetch to the next.
+  return lines
+    .filter((entry) => entry.s >= 0 && entry.s <= nowS)
+    .sort((a, b) => a.s - b.s)
+    .map((entry, index): LogEntry => ({
+      ms: entry.s * 1000, epoch: Math.floor((BOOT_EPOCH_MS + entry.s * 1000) / 1000),
+      text: entry.text, cmd: entry.cmd, seq: index + 1, cut: entry.cut,
+    }))
+    .slice(-LOG_CAPACITY);
 }
 
 /** One cleared fault from shortly after boot. */

@@ -27,6 +27,7 @@ static Entry   buf_[CAPACITY];
 static uint8_t head_  = 0;   ///< Index of the next write slot
 static uint8_t count_ = 0;   ///< Number of valid entries (≤ CAPACITY)
 
+static uint32_t lastSequence_ = 0;   ///< Sequence number of the newest line; survives clear()
 static uint16_t lastCommand_  = 0;   ///< Number given to the latest command
 static uint8_t  commandDepth_ = 0;   ///< Open CommandScope objects
 #ifdef ARDUINO
@@ -63,11 +64,13 @@ void push(const char* text) {
     push(text, strlen(text));
 }
 
-void push(const char* text, size_t len) {
-    Entry& entry  = buf_[head_];
-    entry.ms      = millis();
-    entry.epoch   = static_cast<int64_t>(time(nullptr));
-    entry.command = activeCommand();
+void push(const char* text, size_t len, bool truncated) {
+    Entry& entry    = buf_[head_];
+    entry.ms        = millis();
+    entry.epoch     = static_cast<int64_t>(time(nullptr));
+    entry.command   = activeCommand();
+    entry.sequence  = ++lastSequence_;
+    entry.truncated = truncated || len > static_cast<size_t>(MAX_MSG_LEN - 1);
 
     const size_t copy_len = (len < static_cast<size_t>(MAX_MSG_LEN - 1))
                             ? len
@@ -119,7 +122,9 @@ void fillJson(JsonArray arr, uint8_t maxEntries) {
         obj["ms"]        = entry.ms;
         obj["epoch"]     = entry.epoch;
         obj["text"]      = entry.text;
+        obj["seq"]       = entry.sequence;
         if (entry.command != 0) { obj["cmd"] = entry.command; }
+        if (entry.truncated)    { obj["cut"] = true; }
     }
 }
 
@@ -145,6 +150,8 @@ size_t LogStream::write(uint8_t character) {
 
     if (pos_ < static_cast<uint8_t>(sizeof(line_) - 1u)) {
         line_[pos_++] = static_cast<char>(character);
+    } else if (character != '\n') {
+        cut_ = true;
     }
 
     if (character == '\n') {
@@ -170,18 +177,19 @@ void LogStream::flushLine() {
         // exceeds MAX_MSG_LEN.
         char prefixed[logger::MAX_MSG_LEN];
         const int written = snprintf(prefixed, sizeof(prefixed), "[%s] %s", prefix_, line_);
-        const size_t len = (written > 0 && written < static_cast<int>(logger::MAX_MSG_LEN))
-                           ? static_cast<size_t>(written)
-                           : static_cast<size_t>(logger::MAX_MSG_LEN - 1u);
+        const bool   fits = written > 0 && written < static_cast<int>(logger::MAX_MSG_LEN);
+        const size_t len  = fits ? static_cast<size_t>(written)
+                                 : static_cast<size_t>(logger::MAX_MSG_LEN - 1u);
 #ifdef ARDUINO
         // prefixed already contains the trailing '\n' (stored in line_ before
         // flushLine() was called), so no extra write is needed.
         Serial.print(prefixed);
 #endif
-        logger::push(prefixed, len);
+        logger::push(prefixed, len, cut_ || !fits);
     } else {
-        logger::push(line_, pos_);
+        logger::push(line_, pos_, cut_);
     }
 
     pos_ = 0;
+    cut_ = false;
 }

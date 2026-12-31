@@ -23,6 +23,7 @@ static Entry sEntries[CAPACITY];
 static uint8_t sCount = 0;
 static uint8_t sHead  = 0;   // next write position
 
+static uint32_t sLastSequence = 0;
 static uint16_t sLastCommand  = 0;
 static uint8_t  sCommandDepth = 0;
 
@@ -39,11 +40,13 @@ void push(const char* text) {
     push(text, strlen(text));
 }
 
-void push(const char* text, size_t len) {
+void push(const char* text, size_t len, bool truncated) {
     Entry& entry = sEntries[sHead];
     entry.ms    = millis();
     entry.epoch = static_cast<int64_t>(time(nullptr));
     entry.command = sCommandDepth == 0 ? 0 : sLastCommand;
+    entry.sequence  = ++sLastSequence;
+    entry.truncated = truncated || len > MAX_MSG_LEN - 1u;
     if (len >= MAX_MSG_LEN - 1u) len = MAX_MSG_LEN - 2u;
     memcpy(entry.text, text, len);
     entry.text[len] = '\0';
@@ -84,7 +87,9 @@ void fillJson(JsonArray arr, uint8_t maxEntries) {
         obj["ms"]    = entry.ms;
         obj["epoch"] = entry.epoch;
         obj["text"]  = entry.text;
+        obj["seq"]   = entry.sequence;
         if (entry.command != 0) obj["cmd"] = entry.command;
+        if (entry.truncated) obj["cut"] = true;
     }
 }
 
@@ -101,6 +106,8 @@ LogStream LogStream::createChildLogger(const char* name) const {
 size_t LogStream::write(uint8_t character) {
     if (pos_ < sizeof(line_) - 1u) {
         line_[pos_++] = static_cast<char>(character);
+    } else if (character != '\n') {
+        cut_ = true;
     }
     if (character == '\n') {
         flushLine();
@@ -120,9 +127,10 @@ void LogStream::flushLine() {
     if (prefix_) {
         char prefixed[logger::MAX_MSG_LEN];
         snprintf(prefixed, sizeof(prefixed), "[%s] %s", prefix_, line_);
-        logger::push(prefixed);
+        logger::push(prefixed, strlen(prefixed), cut_);
     } else {
-        logger::push(line_, pos_);
+        logger::push(line_, pos_, cut_);
     }
     pos_ = 0;
+    cut_ = false;
 }

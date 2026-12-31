@@ -25,6 +25,12 @@ export interface LogEntry {
   text: string;
   /** Number of the console command that logged the line; 0 = none. */
   cmd: number;
+  /** Counts every line the board logged since boot, from 1. */
+  seq: number;
+  /** True when the board cut the line because it was too long. */
+  cut: boolean;
+  /** Lines the board dropped just before this one, when there were any. */
+  lost?: number;
 }
 
 // ─── useCommandList ──────────────────────────────────────────────────────────

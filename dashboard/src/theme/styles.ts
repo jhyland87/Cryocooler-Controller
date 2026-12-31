@@ -786,6 +786,14 @@ export const consoleMessage = (color: string): SxProps<Theme> => ({
   minWidth: 0,
 });
 
+/** A remark the console adds to the log: a cut line, or lines that were lost. */
+export const consoleNote: SxProps<Theme> = {
+  color: colors.terminal.muted,
+  fontFamily: 'inherit',
+  fontSize: 'inherit',
+  fontStyle: 'italic',
+};
+
 /** A sent command the log has not answered yet. */
 export const consolePending: SxProps<Theme> = {
   color: colors.terminal.muted,

@@ -71,6 +71,8 @@ struct Entry {
     int64_t  epoch;             ///< Unix epoch seconds (UTC) from time(); 0 if clock not yet synced
     char     text[MAX_MSG_LEN]; ///< NUL-terminated message (may include '\n')
     uint16_t command;           ///< number of the console command that logged it; 0 = none
+    uint32_t sequence;          ///< counts every line since boot, from 1; a gap means lines were lost
+    bool     truncated;         ///< true if the line was longer than the buffer and was cut
 };
 
 // ── Command grouping ──────────────────────────────────────────────────────────
@@ -101,8 +103,9 @@ void push(const char* text);
 /**
  * Push exactly @p len bytes (not necessarily NUL-terminated).
  * A NUL terminator is appended automatically.
+ * @param truncated  The caller already dropped part of the line.
  */
-void push(const char* text, size_t len);
+void push(const char* text, size_t len, bool truncated = false);
 
 /** Return the number of valid entries currently held (0 … CAPACITY). */
 uint8_t count();
@@ -122,8 +125,9 @@ int64_t getLastLogEpoch();
 
 /**
  * Append up to @p maxEntries of the most-recent log lines to @p arr.
- * Each element: `{"ms": <uint32>, "epoch": <int64>, "text": "<string>"}`,
- * plus `"cmd": <uint16>` on a line logged by a console command.
+ * Each element: `{"ms": <uint32>, "epoch": <int64>, "text": "<string>",
+ * `"seq": <uint32>`, plus `"cmd": <uint16>` on a line logged by a console
+ * command and `"cut": true` on a line that was cut short.
  * @param arr        Target ArduinoJson JsonArray (appended to, not cleared).
  * @param maxEntries Maximum entries to emit.  0 = include all (up to CAPACITY).
  */
@@ -187,6 +191,7 @@ private:
 
     char        line_[logger::MAX_MSG_LEN]; ///< Accumulation buffer for the current line
     uint8_t     pos_    = 0;                ///< Next write position in line_
+    bool        cut_    = false;            ///< A character of the current line did not fit
     const char* prefix_ = nullptr;          ///< Optional "[name] " prefix; null = no prefix
 
     void flushLine(); ///< Flush line_[0..pos_] to Serial + ring buffer, then reset pos_

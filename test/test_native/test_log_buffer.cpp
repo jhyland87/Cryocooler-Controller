@@ -199,6 +199,48 @@ void test_lb_fillJson_all_entries(void) {
     TEST_ASSERT_EQUAL_STRING("line2\n", arr[1]["text"].as<const char*>());
 }
 
+void test_lb_sequence_counts_every_line(void) {
+    setUp_log();
+
+    logger::push("one\n");
+    logger::push("two\n");
+    const uint32_t first = logger::get(0).sequence;
+    TEST_ASSERT_EQUAL_UINT32(first + 1u, logger::get(1).sequence);
+
+    // clear() empties the buffer but the count goes on, so a reader sees no restart.
+    logger::clear();
+    logger::push("three\n");
+    TEST_ASSERT_EQUAL_UINT32(first + 2u, logger::get(0).sequence);
+}
+
+void test_lb_truncated_only_when_cut(void) {
+    setUp_log();
+
+    char longMsg[logger::MAX_MSG_LEN + 32];
+    memset(longMsg, 'A', sizeof(longMsg) - 1);
+    longMsg[sizeof(longMsg) - 1] = '\0';
+
+    logger::push("short\n");
+    logger::push(longMsg);
+    for (uint16_t characterIndex = 0; characterIndex < static_cast<uint16_t>(logger::MAX_MSG_LEN) + 20u; ++characterIndex) {
+        Log.write(static_cast<uint8_t>('B'));
+    }
+    Log.print("\n");
+    Log.print("short again\n");
+
+    TEST_ASSERT_FALSE(logger::get(0).truncated);
+    TEST_ASSERT_TRUE(logger::get(1).truncated);
+    TEST_ASSERT_TRUE(logger::get(2).truncated);
+    TEST_ASSERT_FALSE(logger::get(3).truncated);
+
+    JsonDocument doc;
+    JsonArray arr = doc["log"].to<JsonArray>();
+    logger::fillJson(arr);
+    TEST_ASSERT_EQUAL_UINT32(logger::get(0).sequence, arr[0]["seq"].as<uint32_t>());
+    TEST_ASSERT_TRUE(arr[0]["cut"].isNull());
+    TEST_ASSERT_TRUE(arr[1]["cut"].as<bool>());
+}
+
 void test_lb_command_scope_marks_lines(void) {
     setUp_log();
 
@@ -364,6 +406,8 @@ void run_log_tests() {
     RUN_TEST(test_lb_fillJson_empty);
     RUN_TEST(test_lb_fillJson_all_entries);
     RUN_TEST(test_lb_fillJson_respects_maxEntries);
+    RUN_TEST(test_lb_sequence_counts_every_line);
+    RUN_TEST(test_lb_truncated_only_when_cut);
     RUN_TEST(test_lb_command_scope_marks_lines);
     RUN_TEST(test_lb_fillJson_command_only_when_set);
 

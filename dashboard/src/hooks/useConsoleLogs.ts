@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'preact/hooks';
 import type { LogEntry } from '../types/hooks';
 import { deviceFetch } from '../utils/esp32Host';
+import { newLogEntries } from '../utils/logBatch';
+import type { LogPosition } from '../utils/logBatch';
 
 // Re-export for existing consumers
 export type { LogEntry } from '../types/hooks';
@@ -9,11 +11,6 @@ export type { LogEntry } from '../types/hooks';
 
 /** Maximum number of log entries retained in the browser. */
 const MAX_ENTRIES = 500;
-
-/** Stable fingerprint for deduplication: ms + first 60 chars of text. */
-function fingerprint(e: LogEntry): string {
-  return `${e.ms}:${e.text.slice(0, 60)}`;
-}
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
@@ -33,8 +30,8 @@ export function useConsoleLogs(logEpoch: number | undefined): { entries: LogEntr
 
   const mountedRef       = useRef(true);
   const lastFetchedEpoch = useRef<number>(0);
-  /** Fingerprints of every entry returned by the most-recent successful fetch. */
-  const prevBatchRef     = useRef<Set<string>>(new Set());
+  /** Newest line taken from the board; kept across clear() so cleared lines stay gone. */
+  const lastLineRef      = useRef<LogPosition | undefined>(undefined);
 
   const fetchLogs = useCallback(async () => {
     if (!mountedRef.current) return;
@@ -54,15 +51,13 @@ export function useConsoleLogs(logEpoch: number | undefined): { entries: LogEntr
         const epoch = typeof e['epoch'] === 'number' ? e['epoch'] : 0;
         const text  = typeof e['text']  === 'string' ? e['text']  : '';
         const cmd   = typeof e['cmd']   === 'number' ? e['cmd']   : 0;
-        return [{ ms, epoch, text, cmd }];
+        const seq   = typeof e['seq']   === 'number' ? e['seq']   : 0;
+        return [{ ms, epoch, text, cmd, seq, cut: e['cut'] === true }];
       });
 
-      // Diff: keep only entries absent from the previous batch.
-      const currentBatchPrints = new Set(batch.map(fingerprint));
-      const newEntries = batch.filter(e => !prevBatchRef.current.has(fingerprint(e)));
-
-      // Always advance the window — even if nothing is new this tick.
-      prevBatchRef.current = currentBatchPrints;
+      const newEntries = newLogEntries(batch, lastLineRef.current);
+      const newest = batch[batch.length - 1];
+      lastLineRef.current = { seq: newest.seq, ms: newest.ms };
 
       if (newEntries.length === 0) return;
 
@@ -92,7 +87,6 @@ export function useConsoleLogs(logEpoch: number | undefined): { entries: LogEntr
 
   const clear = useCallback(() => {
     setEntries([]);
-    prevBatchRef.current = new Set();
   }, []);
 
   return { entries, clear };

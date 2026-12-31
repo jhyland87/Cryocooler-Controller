@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useRef, useEffect, useState, useCallback, useMemo } from 'preact/hooks';
 import Box from '@mui/material/Box';
 import Skeleton from '@mui/material/Skeleton';
@@ -336,35 +337,50 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
             const message = (
               <Typography component="span" sx={sx.consoleMessage(lineColor(entry.text))}>
                 {entry.text.replace(/\n$/, '')}
+                {entry.cut && <Box component="span" sx={sx.consoleNote}> … truncated</Box>}
               </Typography>
+            );
+            const plainState = picked === undefined ? 'plain' : 'dimmed';
+            const lostNote = entry.lost !== undefined && (
+              <Box sx={sx.consoleEntryRow(plainState)}>
+                <Typography component="span" sx={sx.consoleTimestamp} />
+                <Typography component="span" sx={sx.consoleNote}>
+                  … {entry.lost} {entry.lost === 1 ? 'line' : 'lines'} lost
+                </Typography>
+              </Box>
             );
             if (block === undefined) {
               return (
-                <Box key={`${entry.ms}-${i}`} sx={sx.consoleEntryRow(picked === undefined ? 'plain' : 'dimmed')}>
-                  {time}{message}
-                </Box>
+                <Fragment key={`${entry.ms}-${i}`}>
+                  {lostNote}
+                  <Box sx={sx.consoleEntryRow(plainState)}>
+                    {time}{message}
+                  </Box>
+                </Fragment>
               );
             }
             // The first line of a block is its keyboard handle.
             const first = blocks.indexOf(block) === i;
             return (
-              <Box
-                key={`${entry.ms}-${i}`}
-                sx={sx.consoleEntryRow(picked === undefined ? 'block' : picked === block ? 'picked' : 'dimmed')}
-                onClick={(ev: MouseEvent) => { ev.stopPropagation(); pickBlock(block); }}
-                {...(first && {
-                  role: 'button',
-                  tabIndex: 0,
-                  'aria-pressed': picked === block,
-                  onKeyDown: (ev: KeyboardEvent) => {
-                    if (ev.key !== 'Enter' && ev.key !== ' ') return;
-                    ev.preventDefault();
-                    pickBlock(block);
-                  },
-                })}
-              >
-                {time}{message}
-              </Box>
+              <Fragment key={`${entry.ms}-${i}`}>
+                {lostNote}
+                <Box
+                  sx={sx.consoleEntryRow(picked === undefined ? 'block' : picked === block ? 'picked' : 'dimmed')}
+                  onClick={(ev: MouseEvent) => { ev.stopPropagation(); pickBlock(block); }}
+                  {...(first && {
+                    role: 'button',
+                    tabIndex: 0,
+                    'aria-pressed': picked === block,
+                    onKeyDown: (ev: KeyboardEvent) => {
+                      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                      ev.preventDefault();
+                      pickBlock(block);
+                    },
+                  })}
+                >
+                  {time}{message}
+                </Box>
+              </Fragment>
             );
           })
         )}
