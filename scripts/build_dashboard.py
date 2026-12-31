@@ -19,11 +19,13 @@ Skip conditions:
     when iterating on firmware-only changes.
 """
 
-Import("env")  # noqa: F821  — PlatformIO injects this
+# pyright: reportUndefinedVariable=false
 
-import os  # noqa: E402
-import subprocess  # noqa: E402
-import sys  # noqa: E402
+import os
+import subprocess
+import sys
+
+Import("env")  # noqa: F821  — PlatformIO injects this
 
 PROJECT_DIR = env["PROJECT_DIR"]  # noqa: F821
 DASHBOARD_DIR = os.path.join(PROJECT_DIR, "dashboard")
@@ -33,7 +35,7 @@ SKIP_VAR = "SKIP_DASHBOARD_BUILD"
 def _run(cmd: list[str], cwd: str) -> None:
     """Run *cmd* in *cwd*, streaming output.  Aborts the build on failure."""
     print(f"[build_dashboard] $ {' '.join(cmd)}")
-    result = subprocess.run(cmd, cwd=cwd)
+    result = subprocess.run(cmd, cwd=cwd, check=False)
     if result.returncode != 0:
         print(
             f"[build_dashboard] ERROR: command exited with code "

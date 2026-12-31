@@ -14,12 +14,16 @@ Skip conditions:
   - Skips regeneration when .proto/.options are older than the generated files.
 """
 
-Import("env")  # noqa: F821  — PlatformIO injects this
+# pyright: reportUndefinedVariable=false, reportMissingModuleSource=false
 
-import os  # noqa: E402
-import sys  # noqa: E402
-import glob  # noqa: E402
-import subprocess  # noqa: E402
+from __future__ import annotations
+
+import glob
+import os
+import subprocess
+import sys
+
+Import("env")  # noqa: F821  — PlatformIO injects this
 
 PROJECT_DIR = env["PROJECT_DIR"]  # noqa: F821
 PROTO_DIR = os.path.join(PROJECT_DIR, "proto")
@@ -148,7 +152,7 @@ def compile_proto() -> None:
     ]
 
     print(f"[compile_proto] $ {' '.join(cmd)}")
-    result = subprocess.run(cmd, cwd=PROJECT_DIR)
+    result = subprocess.run(cmd, cwd=PROJECT_DIR, check=False)
     if result.returncode != 0:
         print(
             f"[compile_proto] ERROR: nanopb_generator exited with code "
