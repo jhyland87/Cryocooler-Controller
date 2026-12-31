@@ -105,9 +105,10 @@ static void drawNavigation() {
             sPanel.fillRect(tabX, NAV_TOP_PX, NAV_TAB_WIDTH, SCREEN_HEIGHT - NAV_TOP_PX, COLOUR_PANEL);
             sPanel.fillRect(tabX, NAV_TOP_PX, NAV_TAB_WIDTH, 3, COLOUR_ACCENT);
         }
-        const int16_t labelWidthPx = static_cast<int16_t>(strlen(PAGES[page]->name)) * GLYPH_WIDTH * 2;
-        drawLabel(tabX + (NAV_TAB_WIDTH - labelWidthPx) / 2, NAV_TOP_PX + 11, PAGES[page]->name,
-                  active ? COLOUR_TEXT : COLOUR_DIM, 2);
+        const Point centre = {static_cast<int16_t>(tabX + NAV_TAB_WIDTH / 2),
+                              static_cast<int16_t>(NAV_TOP_PX + 18)};
+        PAGES[page]->drawIcon(centre, active ? COLOUR_TEXT : COLOUR_DIM,
+                              active ? COLOUR_PANEL : COLOUR_BACKGROUND);
     }
 }
 

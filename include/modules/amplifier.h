@@ -182,7 +182,8 @@ float getCommandedVoltage();
 /**
  * Manual vout override — prevents the FSM tick from re-applying its
  * computed cooldown target each cycle.  Call setVoutOverride() with the
- * desired fraction immediately after a manual setOutput() call.
+ * desired fraction immediately before the manual setOutput() call, so it can
+ * record the level the output had.
  * The override is cleared automatically when the FSM enters Idle,
  * Shutdown, or Fault.
  *
@@ -190,6 +191,8 @@ float getCommandedVoltage();
  */
 void  setVoutOverride(float fraction);
 void  clearVoutOverride();
+/** Clears the override and sets the output back to the level it had before it. */
+void  releaseVoutOverride();
 bool  hasVoutOverride();
 float getVoutOverride();
 

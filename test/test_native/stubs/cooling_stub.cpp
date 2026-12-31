@@ -40,5 +40,9 @@ void setFanSpeed(uint8_t percentage, bool force) {
 void setFanDutyCycle(uint8_t /*duty*/) {}
 void setPumpSpeed(uint8_t /*percentage*/) {}
 void setPumpDutyCycle(uint8_t /*duty*/) {}
+void setFanAuto() {}
+void setPumpAuto() {}
+bool isFanAuto()  { return true; }
+bool isPumpAuto() { return true; }
 
 } // namespace cooling

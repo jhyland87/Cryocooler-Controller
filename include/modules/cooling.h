@@ -41,6 +41,15 @@ void setFanSpeed(uint8_t speedPercentage, bool force = false);
 void setFanDutyCycle(uint8_t duty);
 void setPumpSpeed(uint8_t percentage);
 void setPumpDutyCycle(uint8_t duty);
+
+/** Puts the fan back on its temperature LUT after a manual speed or duty. */
+void setFanAuto();
+/** Puts the pump back on its temperature LUT after a manual speed or duty. */
+void setPumpAuto();
+/** @return true while the fan follows its LUT, false after a manual setting. */
+bool isFanAuto();
+/** @return true while the pump follows its LUT, false after a manual setting. */
+bool isPumpAuto();
 uint16_t getFanRPM();
 
 uint8_t  getPumpSpeed();

@@ -952,7 +952,9 @@ Output update(float    tempC,
         dacTarget = backedOffDacTarget(fraction);
         amplifier::rampTo(static_cast<float>(dacTarget) /
                           static_cast<float>(AMPLIFIER_RESOLUTION));
-    } else if (currentState == State::Shutdown) {
+    } else if (currentState == State::Shutdown ||
+               (!running && !amplifier::hasVoutOverride())) {
+        // Also ramps down a manual level released while stopped.
         amplifier::rampTowardShutdown();
     }
 

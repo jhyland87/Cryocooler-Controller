@@ -180,7 +180,7 @@ The temperature is reported (telemetry, dashboard, run history, display) only on
 Drives the AD9837 DDS (60 Hz sine wave, through the MD_AD9833 library set to a 16 MHz clock), the AD5453 14-bit multiplying SPI DAC (amplifier amplitude), the amplifier relay (GPIO 6) and the ACS37800 current sensor. Provides two ramp modes:
 
 - `rampToVoltage(target)` — smooth ramp at ±`DAC_MAX_STEP_PER_INTERVAL` per tick
-- `rampTowardShutdown(target)` — fast ramp at ±`DAC_SHUTDOWN_STEP_PER_INTERVAL` per tick
+- `rampTowardShutdown()` — fast ramp to 0, full scale in `AMPLIFIER_SHUTDOWN_RAMP_MS`
 
 **Electrical overstroke detection:** the module estimates the motor back-EMF from the ACS37800 voltage, current, real power and lead/lag bit, using the coil constants `MOTOR_COIL_RESISTANCE_OHM` / `MOTOR_COIL_INDUCTANCE_H` (`include/back_emf.h`). `hasElectricalOverstroke()` fires when the smoothed estimate exceeds `BACK_EMF_LIMIT_VRMS`, or the load impedance drops by `BACK_EMF_IMPEDANCE_DROP_FRACTION` below its baseline. Both thresholds are 0 (off) until set from measured runs; the estimate is reported as `amplifier.back_emf_v`. See [`docs/state_machine.md`](docs/state_machine.md).
 
@@ -280,7 +280,7 @@ Keeps the last 6 h of 33 measured telemetry channels, plus the FSM state, in a r
 
 ### display
 
-Touch dashboard on the 2.4" lid display (ST7789V, 320 x 240, TSC2046 touch), with six pages picked from the bar at the bottom: **Home** (cold-head temperature, cooldown progress, drive gauge, V / A / W), **Trends** (10-minute charts of temperature and power), **System** (coolant, fan, pump, supply, rails), **IMU** (overstroke interrupt and count, vibration chart) **Control** (START / STOP / OFF, clear fault, reboot, shut down and a drive slider) and **Log** (the tail of the console log). The code is in `src/display/`, one file per page. The header shows the FSM state and the WiFi link (signal bars, IP address, RSSI). The Control page runs the same console commands as the serial port (`start`, `stop`, `off`, `clear fault`, `reboot`, `shutdown`, `set vout <n>%`, `set vout auto`). The first touch on an uncalibrated panel starts the touch calibration. Ten quick taps on empty screen start it again. Details: [`docs/display.md`](docs/display.md).
+Touch dashboard on the 2.4" lid display (ST7789V, 320 x 240, TSC2046 touch), with six pages picked from the bar at the bottom: **Home** (cold-head temperature, cooldown progress, drive gauge, V / A / W), **Trends** (10-minute charts of temperature and power), **System** (coolant, fan, pump, supply, rails), **IMU** (overstroke interrupt and count, vibration chart) **Control** (START / STOP / OFF, clear fault, reboot, shut down, and drive, fan and pump sliders) and **Log** (the tail of the console log). The code is in `src/display/`, one file per page. The header shows the FSM state and the WiFi link (signal bars, network name, RSSI); the dashboard address and IP are on the System page. The Control page runs the same console commands as the serial port (`start`, `stop`, `off`, `clear fault`, `reboot`, `shutdown`, `set vout`, `set cooling fan`, `set cooling pump`, each with `<n>%` or `auto`). The first touch on an uncalibrated panel starts the touch calibration. Ten quick taps on empty screen start it again. Details: [`docs/display.md`](docs/display.md).
 
 ---
 
@@ -323,8 +323,8 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 | `show ota` | Print OTA partition and firmware version info |
 | `show mock` | Print the sensor mock values |
 | `set fault <reason>` | Push a fault record |
-| `set cooling fan <N>` | Set fan: raw duty (0–255) or percent (0–100%) |
-| `set cooling pump <N>` | Set pump: raw duty (0–255) or percent (0–100%) |
+| `set cooling fan <N>` | Set fan: raw duty (0–255), percent (0–100%), or `auto` to resume the LUT |
+| `set cooling pump <N>` | Set pump: raw duty (0–255), percent (0–100%), or `auto` to resume the LUT |
 | `set wifi network <ssid>` | Save a network; the passphrase is asked for on the next line |
 | `set wifi onboot <on\|off>` | Save whether WiFi starts at boot (also `true`/`false`/`1`/`0`); no argument prints the setting |
 | `set wifi txpower <dBm>` | Set max WiFi TX power until reboot; retries if not connected |

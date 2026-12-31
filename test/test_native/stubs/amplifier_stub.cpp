@@ -44,6 +44,7 @@ void  setOutput(float)              {}
 uint16_t getDacCurrent()            { return sDacCurrent; }
 void  setVoutOverride(float volts)      { sVoutOverride = volts; }
 void  clearVoutOverride()           { sVoutOverride = -1.0f; }
+void  releaseVoutOverride()         { sVoutOverride = -1.0f; }
 bool  hasVoutOverride()             { return sVoutOverride >= 0.0f; }
 float getVoutOverride()             { return sVoutOverride >= 0.0f ? sVoutOverride : 0.0f; }
 float getLastRmsVoltage()           { return sLastRmsVoltage; }

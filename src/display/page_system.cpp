@@ -3,20 +3,26 @@
  * @brief System page: tiles for cooling, supply and amplifier readings.
  */
 
+#include <Fonts/FreeSansBold9pt7b.h>
+
 #include "display_internal.h"
 #include "amplifier.h"
+#include "config.h"
 #include "cooling.h"
 #include "sysinfo.h"
 
 namespace display {
 
-static constexpr uint8_t TILE_COUNT       = 10;
-static constexpr int16_t TILE_ROW_PITCH   = 36;
+static constexpr uint8_t TILE_COUNT       = 12;
+static constexpr uint8_t TILE_DASHBOARD   = 10;
+static constexpr uint8_t TILE_IP_ADDRESS  = 11;
+static constexpr int16_t TILE_ROW_PITCH   = 29;
 static constexpr int16_t TILE_TOP_PX      = 30;
 static constexpr int16_t TILE_COLUMN_X[2] = {8, 164};
 static constexpr const char* TILE_LABELS[TILE_COUNT] = {
     "COOLANT TEMP", "COOLANT FLOW", "FAN", "PUMP", "SUPPLY VOLTAGE",
     "SUPPLY POWER", "DRIVE FREQUENCY", "BACK-EMF", "+/-15 V RAILS", "FREE HEAP",
+    "DASHBOARD", "IP ADDRESS",
 };
 static TextCell sTileCells[TILE_COUNT];
 
@@ -52,9 +58,15 @@ static bool stepTile(uint8_t tile) {
             }
             break;
         }
-        default:
+        case 9:
             snprintf(text, sizeof(text), "%lu kB",
                      static_cast<unsigned long>(sysinfo::getFreeHeapBytes() / 1024));
+            break;
+        case TILE_DASHBOARD:   // the mDNS name, reachable only while on WiFi
+            strlcpy(text, wifiInfo().connected ? HOSTNAME ".local" : "--", sizeof(text));
+            break;
+        default:
+            strlcpy(text, wifiInfo().connected ? wifiInfo().ip : "--", sizeof(text));
             break;
     }
     return updateCell(sTileCells[tile], text, colour);
@@ -63,12 +75,14 @@ static bool stepTile(uint8_t tile) {
 static constexpr DrawStep SYSTEM_STEPS[] = {
     {stepTile, 0}, {stepTile, 1}, {stepTile, 2}, {stepTile, 3}, {stepTile, 4},
     {stepTile, 5}, {stepTile, 6}, {stepTile, 7}, {stepTile, 8}, {stepTile, 9},
+    {stepTile, TILE_DASHBOARD}, {stepTile, TILE_IP_ADDRESS},
 };
 
 static void setupSystem() {
+    // 21 rows under the label: room for the font's descenders, clear of the next label
     for (uint8_t tile = 0; tile < TILE_COUNT; ++tile) {
-        sTileCells[tile] = {{tileX(tile), static_cast<int16_t>(tileY(tile) + 11), 148, 16},
-                            nullptr, 2, Align::Left};
+        sTileCells[tile] = {{tileX(tile), static_cast<int16_t>(tileY(tile) + 8), 148, 21},
+                            &FreeSansBold9pt7b, 1, Align::Left};
     }
 }
 
@@ -76,8 +90,18 @@ static void invalidateSystem() {
     for (TextCell& cell : sTileCells) { cell.drawn = false; }
 }
 
+/** Tab icon: a chip with pins on all four sides. */
+static void drawSystemIcon(Point centre, uint16_t colour, uint16_t background) {
+    for (int16_t pinOffset = -4; pinOffset <= 4; pinOffset += 4) {
+        sPanel.fillRect(centre.xPx - 10, centre.yPx + pinOffset - 1, 21, 2, colour);
+        sPanel.fillRect(centre.xPx + pinOffset - 1, centre.yPx - 10, 2, 21, colour);
+    }
+    sPanel.fillRect(centre.xPx - 7, centre.yPx - 7, 15, 15, colour);
+    sPanel.fillRect(centre.xPx - 3, centre.yPx - 3, 7, 7, background);
+}
+
 const PageDef SYSTEM_PAGE = {
-    "SYS", setupSystem, nullptr, nullptr, invalidateSystem, drawSystemStatic,
+    drawSystemIcon, setupSystem, nullptr, nullptr, invalidateSystem, drawSystemStatic,
     SYSTEM_STEPS, countOf(SYSTEM_STEPS), nullptr, nullptr, nullptr, nullptr,
 };
 

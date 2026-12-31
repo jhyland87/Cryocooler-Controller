@@ -25,6 +25,7 @@
 #include "state_machine.h"
 #include "state_machine_history.h"
 #include "telemetry.h"
+#include "amplifier.h"
 #include "cold_head.h"
 //#include "rms.h"
 //#include "dac.h"
@@ -41,7 +42,6 @@
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
 #include "mock_commands.h"
-#include "amplifier.h"
 #include "sensor_mock.h"
 #include "ota.h"
 #include "compressor.h"
@@ -268,6 +268,25 @@ static void handleReinit(const char* args, Print& out) {
 }
 #endif
 
+/** Hands the drive level back to the state machine after a manual "set vout". */
+static void releaseManualVout() {
+    const state_machine::State state = state_machine::getState();
+    // These states ramp the output themselves on the next update.
+    if (state == state_machine::State::CoarseCooldown ||
+        state == state_machine::State::FineCooldown ||
+        state == state_machine::State::Shutdown) {
+        amplifier::clearVoutOverride();
+        return;
+    }
+    // The other running states hold the level they were entered with.
+    if (state_machine::isRunning()) {
+        amplifier::releaseVoutOverride();
+        return;
+    }
+    // Stopped: update() ramps the output down once the override is gone.
+    amplifier::clearVoutOverride();
+}
+
 static void handleStop(const char* /*args*/, Print& out) {
     if (state_machine::getState() == state_machine::State::Fault) {
         // Defer the stop — will suppress auto-start on next fault clear.
@@ -276,7 +295,12 @@ static void handleStop(const char* /*args*/, Print& out) {
         return;
     }
     if (!state_machine::isRunning()) {
-        out.println(F("[ERR] Not currently running"));
+        if (!amplifier::hasVoutOverride()) {
+            out.println(F("[ERR] Not currently running"));
+            return;
+        }
+        releaseManualVout();
+        out.println(F("[OK] Manual drive level released - ramping to 0"));
         return;
     }
     state_machine::stop();
@@ -293,7 +317,12 @@ static void handleReboot(const char* /*args*/, Print& out) {
 
 static void handleOff(const char* /*args*/, Print& out) {
     if (state_machine::getState() == state_machine::State::Off) {
-        out.println(F("[ERR] System is already off"));
+        if (!amplifier::hasVoutOverride()) {
+            out.println(F("[ERR] System is already off"));
+            return;
+        }
+        releaseManualVout();
+        out.println(F("[OK] Manual drive level released - ramping to 0"));
         return;
     }
     state_machine::off();
@@ -662,7 +691,7 @@ static void handleVoutSet(const char* args, Print& out) {
     // "auto" clears the manual override and resumes FSM-driven output.
     if (strncmp(args, "auto", 4) == 0 &&
         (args[4] == '\0' || args[4] == ' ' || args[4] == '\t')) {
-        amplifier::clearVoutOverride();
+        releaseManualVout();
         out.println(F("[OK] Vout override cleared - resumed FSM control"));
         return;
     }
@@ -711,8 +740,8 @@ static void handleVoutSet(const char* args, Print& out) {
             return;
         }
         const float fraction = static_cast<float>(val) / 100.0f;
-        amplifier::setOutput(fraction);
         amplifier::setVoutOverride(fraction);
+        amplifier::setOutput(fraction);
         char buf[48];
         snprintf(buf, sizeof(buf), "[OK] Voltage set to %u%%", static_cast<unsigned>(val));
         out.println(buf);
@@ -727,8 +756,8 @@ static void handleVoutSet(const char* args, Print& out) {
             return;
         }
         const float fraction = static_cast<float>(val) / AMPLIFIER_MAX_VOLTAGE_VAC;
-        amplifier::setOutput(fraction);
         amplifier::setVoutOverride(fraction);
+        amplifier::setOutput(fraction);
         char buf[48];
         snprintf(buf, sizeof(buf), "[OK] Voltage set to %uV", static_cast<unsigned>(val));
         out.println(buf);
@@ -771,10 +800,16 @@ static void handleDacRaw(const char* args, Print& out) {
 
 static void handleCoolingFan(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: set cooling fan <0-255> | <0-100%>"));
+        out.println(F("[ERR] Usage: set cooling fan <0-255> | <0-100%> | auto"));
         out.println(F("       Plain number  = raw duty cycle (0-255)"));
         out.println(F("       With '%'      = fan speed 0-100%%"));
         out.println(F("       'enable cooling' = restore LUT control"));
+        return;
+    }
+
+    if (strcmp(args, "auto") == 0) {
+        cooling::setFanAuto();
+        out.println(F("[OK] Fan back on LUT control"));
         return;
     }
 
@@ -834,10 +869,16 @@ static void handleCoolingFan(const char* args, Print& out) {
 
 static void handleCoolingPump(const char* args, Print& out) {
     if (*args == '\0') {
-        out.println(F("[ERR] Usage: set cooling pump <0-255> | <0-100%>"));
+        out.println(F("[ERR] Usage: set cooling pump <0-255> | <0-100%> | auto"));
         out.println(F("       Plain number  = raw duty cycle (0-255)"));
         out.println(F("       With '%'      = pump speed 0-100%% (normalised)"));
         out.println(F("       'enable cooling' = restore LUT control"));
+        return;
+    }
+
+    if (strcmp(args, "auto") == 0) {
+        cooling::setPumpAuto();
+        out.println(F("[OK] Pump back on LUT control"));
         return;
     }
 
@@ -1475,8 +1516,8 @@ static const Command commandMap[] = {
     {"show passwords",           handlePasswordStatus,     "Show whether the dashboard and OTA passwords are set"},
 
     {"set fault",                handleFaultPush,          "Push a fault record: set fault <reason>"},
-    {"set cooling fan",          handleCoolingFan,         "Set fan: <0-255> raw duty or <0-100%> percent. 'enable cooling' restores LUT."},
-    {"set cooling pump",         handleCoolingPump,        "Set pump: <0-255> raw duty or <0-100%> percent. 'enable cooling' restores LUT."},
+    {"set cooling fan",          handleCoolingFan,         "Set fan: <0-255> raw duty, <0-100%> percent, or 'auto' to resume the LUT."},
+    {"set cooling pump",         handleCoolingPump,        "Set pump: <0-255> raw duty, <0-100%> percent, or 'auto' to resume the LUT."},
     {"set wifi network",         handleWifiSet,            "Save a network: set wifi network <ssid>, then enter the passphrase when asked"},
     {"set wifi onboot",          handleWifiOnBoot,         "Start WiFi at boot: <true|false|1|0|on|off>; no argument prints the setting"},
     {"set dashboard password",   handleDashboardPassword,  "Set or remove the dashboard password (asked for on the next line)"},

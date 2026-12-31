@@ -84,6 +84,7 @@ uint16_t dacCurrent_ = 0u;
 // Cleared automatically when the FSM enters Idle, Shutdown, or Fault.
 static bool  voutOverrideActive_ = false;
 static float voutOverride_       = 0.0f;
+static uint16_t dacBeforeOverride_ = 0u;   // DAC value when the override began
 
 // Set-points
 float frequency_ = 0.0f;   // waveform frequency set-point (Hz)
@@ -546,7 +547,12 @@ void hardStop() {
 
 void rampTowardShutdown() {
     if (dacCurrent_ == 0u) return;
-    dacRampInternal(0u, static_cast<uint16_t>(AMPLIFIER_DAC_SHUTDOWN_STEP_PER_INTERVAL));
+    // DAC counts per LOOP_INTERVAL_MS tick, rounded up, at least 1
+    static constexpr uint32_t STEP_COUNTS =
+        (static_cast<uint32_t>(AMPLIFIER_RESOLUTION) * LOOP_INTERVAL_MS +
+         AMPLIFIER_SHUTDOWN_RAMP_MS - 1u) / AMPLIFIER_SHUTDOWN_RAMP_MS;
+    dacRampInternal(0u, static_cast<uint16_t>(
+        STEP_COUNTS > AMPLIFIER_RESOLUTION ? AMPLIFIER_RESOLUTION : (STEP_COUNTS == 0u ? 1u : STEP_COUNTS)));
 }
 
 void setOutput(float fraction) {
@@ -568,12 +574,21 @@ float getCommandedVoltage() {
 }
 
 void setVoutOverride(float fraction) {
+    if (!voutOverrideActive_) {
+        dacBeforeOverride_ = dacCurrent_;
+    }
     voutOverrideActive_ = true;
     voutOverride_       = fraction;
 }
 
 void clearVoutOverride() {
     voutOverrideActive_ = false;
+}
+
+void releaseVoutOverride() {
+    if (!voutOverrideActive_) return;
+    voutOverrideActive_ = false;
+    setOutput(static_cast<float>(dacBeforeOverride_) / static_cast<float>(AMPLIFIER_RESOLUTION));
 }
 
 bool hasVoutOverride() {

@@ -11,6 +11,7 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
 
+#include "dashboard.h"
 #include "display.h"
 #include "display_ui.h"
 #include "logger.h"
@@ -49,7 +50,7 @@ constexpr uint16_t COLOUR_GRID       = rgb565(45, 56, 76);
 
 constexpr int16_t CONTENT_TOP_PX = 26;
 constexpr int16_t NAV_TOP_PX     = 206;
-constexpr int16_t NAV_TAB_WIDTH  = 53;   // six tabs
+constexpr int16_t NAV_TAB_WIDTH  = 53;   // six tabs; an icon fits in 24 x 20 px
 constexpr uint8_t GLYPH_WIDTH    = 6;   // built-in font, per text size step
 constexpr uint8_t GLYPH_HEIGHT   = 8;
 
@@ -140,7 +141,7 @@ constexpr uint8_t countOf(const DrawStep (&)[COUNT]) { return static_cast<uint8_
 
 /** One screen: the main file draws and feeds whichever is showing. Unused hooks are nullptr. */
 struct PageDef {
-    const char*     name;                        // navigation tab label
+    void          (*drawIcon)(Point centre, uint16_t colour, uint16_t background);  // navigation tab
     void          (*setup)();                    // once from init()
     void          (*background)(uint32_t nowMs); // every service(), showing or not
     void          (*onPassStart)(uint32_t nowMs); // when a redraw pass starts, showing or not
@@ -199,6 +200,9 @@ void invalidateHeader();
 
 /** @param nowMs Time now; re-reads the WiFi state when it is due. */
 void refreshWifi(uint32_t nowMs);
+
+/** @return The WiFi link as last read by refreshWifi(). */
+const dashboard::WifiInfo& wifiInfo();
 
 // ─── Charts (charts.cpp) ──────────────────────────────────────────────────────
 

@@ -65,8 +65,21 @@ static void invalidateImu() {
     sInterruptCountCell.drawn = false;
 }
 
+/** Tab icon: a vibration pulse. */
+static void drawImuIcon(Point centre, uint16_t colour, uint16_t /*background*/) {
+    static constexpr Point PULSE[] = {{-11, 0}, {-6, 0}, {-3, -9}, {1, 9}, {4, -5}, {6, 0}, {11, 0}};
+    for (uint8_t pointIndex = 1; pointIndex < 7; ++pointIndex) {
+        for (int16_t thickness = 0; thickness < 2; ++thickness) {
+            sPanel.drawLine(centre.xPx + PULSE[pointIndex - 1].xPx + thickness,
+                            centre.yPx + PULSE[pointIndex - 1].yPx,
+                            centre.xPx + PULSE[pointIndex].xPx + thickness,
+                            centre.yPx + PULSE[pointIndex].yPx, colour);
+        }
+    }
+}
+
 const PageDef IMU_PAGE = {
-    "IMU", nullptr, trackInterrupt, nullptr, invalidateImu, drawImuStatic,
+    drawImuIcon, nullptr, trackInterrupt, nullptr, invalidateImu, drawImuStatic,
     IMU_STEPS, countOf(IMU_STEPS), nullptr, nullptr, nullptr, nullptr,
 };
 

@@ -119,8 +119,21 @@ static void invalidateConsole() {
     sRowsBuilt = false;
 }
 
+/** Tab icon: a terminal window with a prompt. */
+static void drawConsoleIcon(Point centre, uint16_t colour, uint16_t background) {
+    sPanel.fillRoundRect(centre.xPx - 12, centre.yPx - 10, 24, 20, 3, colour);
+    sPanel.fillRect(centre.xPx - 10, centre.yPx - 5, 20, 13, background);   // below the title bar
+    for (int16_t thickness = 0; thickness < 2; ++thickness) {               // ">"
+        sPanel.drawLine(centre.xPx - 7 + thickness, centre.yPx - 2, centre.xPx - 4 + thickness,
+                        centre.yPx + 1, colour);
+        sPanel.drawLine(centre.xPx - 4 + thickness, centre.yPx + 1, centre.xPx - 7 + thickness,
+                        centre.yPx + 4, colour);
+    }
+    sPanel.fillRect(centre.xPx, centre.yPx + 3, 6, 2, colour);              // "_"
+}
+
 const PageDef CONSOLE_PAGE = {
-    "LOG", setupConsole, nullptr, refreshConsole, invalidateConsole, nullptr,
+    drawConsoleIcon, setupConsole, nullptr, refreshConsole, invalidateConsole, nullptr,
     CONSOLE_STEPS, countOf(CONSOLE_STEPS), nullptr, nullptr, nullptr, nullptr,
 };
 

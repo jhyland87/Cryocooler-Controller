@@ -127,7 +127,10 @@ The DAC target is computed proportional to how far `tempK` has dropped from
 `AMBIENT_START_K` toward `SETPOINT_K`, less the accumulated overstroke backoff
 (see Behavioural Notes), and is only non-zero during
 CoarseCooldown and FineCooldown.  The amplifier ramps toward the target each
-tick; Shutdown uses a faster ramp rate via `amplifier::rampTowardShutdown()`.
+tick; Shutdown uses a faster ramp rate via `amplifier::rampTowardShutdown()`
+(full scale to 0 in `AMPLIFIER_SHUTDOWN_RAMP_MS`). The same ramp brings the output
+to 0 in a stopped state once a manual `set vout` level is released (`set vout auto`,
+`stop` or `off`).
 
 ---
 

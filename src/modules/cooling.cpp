@@ -563,6 +563,25 @@ static module::InitStatus channelsInit() {
 }
 
 // ---------------------------------------------------------------------------
+// lutTemperatureC — coolant temperature the LUTs use; a disconnected sensor
+// (reading 0) maps to the lowest fan row
+// ---------------------------------------------------------------------------
+static float lutTemperatureC() {
+    return (coolantTemperature_ > 0.0f) ? coolantTemperature_
+                                        : static_cast<float>(fanLut_.entries[0].tempC);
+}
+
+// ---------------------------------------------------------------------------
+// resumeLut — put a channel back on its LUT, starting from row 0 as at boot
+// ---------------------------------------------------------------------------
+static void resumeLut(SoftLUT& lut, uint8_t channel) {
+    lut.enabled     = true;
+    lut.activeIndex = -1;
+    setChannelDuty(lut.entries[0].duty, channel);
+    evaluateLUT(lut, lutTemperatureC(), channel);
+}
+
+// ---------------------------------------------------------------------------
 // init
 // ---------------------------------------------------------------------------
 module::InitStatus init() {
@@ -670,9 +689,7 @@ module::ServiceStatus service() {
     // Use the averaged coolant temperature for both fan and pump LUTs.
     // If the sensor is disconnected (coolantTemperature_ == 0), use a
     // safe default that maps to the lowest LUT entry.
-    const float lutTemp = (coolantTemperature_ > 0.0f)
-                          ? coolantTemperature_
-                          : static_cast<float>(fanLut_.entries[0].tempC);
+    const float lutTemp = lutTemperatureC();
 
     if (fanLut_.enabled) {
         evaluateLUT(fanLut_, lutTemp, FAN_CHANNEL);
@@ -826,6 +843,22 @@ void setPumpDutyCycle(uint8_t duty) {
     pumpLut_.enabled = false;
     setChannelDuty(duty, PUMP_CHANNEL);
 }
+
+void setFanAuto() {
+    _Log.println(F("setFanAuto(): fan back on LUT control"));
+    forceFanSpeed_ = false;
+    fanSpeed_      = 0;
+    fanTracker_.reset();
+    resumeLut(fanLut_, FAN_CHANNEL);
+}
+
+void setPumpAuto() {
+    _Log.println(F("setPumpAuto(): pump back on LUT control"));
+    resumeLut(pumpLut_, PUMP_CHANNEL);
+}
+
+bool isFanAuto()  { return fanLut_.enabled; }
+bool isPumpAuto() { return pumpLut_.enabled; }
 
 // ---------------------------------------------------------------------------
 // enable / disable

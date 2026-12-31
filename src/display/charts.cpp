@@ -51,15 +51,15 @@ static Chart sCharts[CHART_COUNT] = {
     {"COLD HEAD", "%.1f C", "10 min", readColdHeadTempC, TREND_SAMPLE_MS,
      {8, 40, PLOT_WIDTH_PX, PLOT_HEIGHT_PX}, 2.0f,
      COLOUR_ACCENT, COLOUR_COLD_FILL,
-     {{8, 28, 170, 10}, nullptr, 1, Align::Left}, {{180, 28, 132, 10}, nullptr, 1, Align::Right}},
+     {{8, 28, 150, 10}, nullptr, 1, Align::Left}, {{160, 28, 152, 10}, nullptr, 1, Align::Right}},
     {"POWER", "%.1f W", "10 min", amplifier::getActivePowerWatts, TREND_SAMPLE_MS,
      {8, 130, PLOT_WIDTH_PX, PLOT_HEIGHT_PX}, 5.0f,
      COLOUR_AMBER, COLOUR_AMBER_FILL,
-     {{8, 118, 170, 10}, nullptr, 1, Align::Left}, {{180, 118, 132, 10}, nullptr, 1, Align::Right}},
+     {{8, 118, 150, 10}, nullptr, 1, Align::Left}, {{160, 118, 152, 10}, nullptr, 1, Align::Right}},
     {"VIBRATION", "%.2f m/s2", "1 min", readVibration, VIBRATION_SAMPLE_MS,
      {8, 102, PLOT_WIDTH_PX, PLOT_HEIGHT_MAX_PX}, 1.0f,
      COLOUR_GREEN, COLOUR_GREEN_FILL,
-     {{8, 90, 170, 10}, nullptr, 1, Align::Left}, {{180, 90, 132, 10}, nullptr, 1, Align::Right}},
+     {{8, 90, 150, 10}, nullptr, 1, Align::Left}, {{160, 90, 152, 10}, nullptr, 1, Align::Right}},
 };
 
 /** Adds a sample to every chart whose period has passed. */

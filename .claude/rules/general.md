@@ -53,7 +53,8 @@ WiFi credentials live in NVS flash, set with the `set wifi network` serial comma
 (`include/wifi_credentials.h`). Never put a network name or passphrase in source,
 commits, chat, or docs. In firmware, the passphrase is never printed. Network names
 stay out of `Log`; the only place the dashboard shows one is the header network menu, which
-gets the joined network from telemetry (`network.ssid`).
+gets the joined network from telemetry (`network.ssid`). The touch display shows the
+joined network's name in its header.
 
 The dashboard and OTA passwords (`include/web_auth.h`) follow the same rule: set only
 from the serial console, stored in NVS, never printed, logged, or sent in telemetry.

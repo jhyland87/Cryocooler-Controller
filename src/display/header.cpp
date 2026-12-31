@@ -63,7 +63,12 @@ static bool stepWifiBars(uint8_t /*unused*/) {
 }
 
 static bool stepWifiText(uint8_t /*unused*/) {
-    if (sWifi.connected) { return updateCell(sWifiTextCell, sWifi.ip, COLOUR_TEXT); }
+    if (sWifi.connected) {
+        // the joined network, cut to what the cell holds
+        char name[CELL_TEXT_LENGTH];
+        snprintf(name, sizeof(name), "%.*s", sWifiTextCell.box.widthPx / GLYPH_WIDTH, sWifi.ssid);
+        return updateCell(sWifiTextCell, name, COLOUR_TEXT);
+    }
     if (!dashboard::isWifiEnabled()) { return updateCell(sWifiTextCell, "WiFi off", COLOUR_DIM); }
     return updateCell(sWifiTextCell, "WiFi not connected", COLOUR_AMBER);
 }
@@ -90,6 +95,8 @@ void invalidateHeader() {
     sClockCell.drawn    = false;
     sWifiBarsShown      = -1;
 }
+
+const dashboard::WifiInfo& wifiInfo() { return sWifi; }
 
 void refreshWifi(uint32_t nowMs) {
     if (static_cast<uint32_t>(nowMs - sLastWifiMs) < WIFI_REFRESH_MS && sLastWifiMs != 0) { return; }

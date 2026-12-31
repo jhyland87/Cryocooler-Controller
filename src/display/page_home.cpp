@@ -203,8 +203,16 @@ static void invalidateHome() {
     sGaugeDrawn      = 0;
 }
 
+/** Tab icon: a house. */
+static void drawHomeIcon(Point centre, uint16_t colour, uint16_t background) {
+    sPanel.fillTriangle(centre.xPx - 11, centre.yPx - 1, centre.xPx, centre.yPx - 10,
+                        centre.xPx + 11, centre.yPx - 1, colour);
+    sPanel.fillRect(centre.xPx - 7, centre.yPx - 1, 15, 10, colour);
+    sPanel.fillRect(centre.xPx - 2, centre.yPx + 3, 5, 6, background);   // door
+}
+
 const PageDef HOME_PAGE = {
-    "HOME", nullptr, nullptr, nullptr, invalidateHome, drawHomeStatic,
+    drawHomeIcon, nullptr, nullptr, nullptr, invalidateHome, drawHomeStatic,
     HOME_STEPS, countOf(HOME_STEPS), nullptr, nullptr, nullptr, nullptr,
 };
 

@@ -17,29 +17,33 @@ calibration maths, slider value, chart history and scaling) are in
 | `touch.cpp` | Touch reading, calibration, and passing touches to the page |
 | `display_internal.h` | What those files share; private to the folder |
 
-Each page file exports one `PageDef` (tab label, draw steps, optional touch and
+Each page file exports one `PageDef` (tab icon, draw steps, optional touch and
 timing hooks). To add a page, write a `page_*.cpp`, declare its `PageDef` in
 `display_internal.h`, and add it to `Page` and to `PAGES` in `display.cpp`.
 
 ![The display pages](display-pages.png)
 
 *Host render of the drawing code with made-up readings (Home, Plot, Sys, IMU,
-Ctrl, Log), not a photo of the panel.*
+Ctrl, Log), not a photo of the panel. Regenerate it with
+`scripts/display_preview/render.sh`, which compiles `src/display/` against host
+stubs (run a firmware build first so the libraries are in `.pio/libdeps`).*
 
 ## Pages
 
-A bar at the bottom switches between six pages. The header is on every page:
-the FSM state (coloured by state), WiFi signal bars, the IP address (or
-`WiFi off` / `WiFi not connected`), RSSI and uptime. The network name is never
-shown.
+A bar at the bottom switches between six pages. Each tab is an icon drawn by its
+page (`drawIcon`, about 24 x 20 px): house, chart, chip, pulse, sliders and terminal
+for HOME, PLOT, SYS, IMU, CTRL and LOG. The header is on every page:
+the FSM state (coloured by state), WiFi signal bars, the name of the joined
+network, cut to 19 characters (or `WiFi off` / `WiFi not connected`), RSSI and
+uptime. The dashboard address and the IP are on the SYS page.
 
 | Page | Shows |
 |------|-------|
 | HOME | Cold-head temperature (C and K), cooldown progress to the setpoint, cooling rate, run time, a gauge of the commanded drive level, measured output V / A / W. The fault reasons appear here in the Fault state. |
 | PLOT | Scrolling charts of cold-head temperature and output power. One sample every 2 s, 304 columns, so about 10 minutes. A missing reading is a gap. |
-| SYS | Coolant temperature and flow, fan and pump speed, supply voltage and power, drive frequency, back-EMF, +/-15 V rail flags, free heap. |
+| SYS | Coolant temperature and flow, fan and pump speed, supply voltage and power, drive frequency, back-EMF, +/-15 V rail flags, free heap, and the dashboard address (`<HOSTNAME>.local`) with the IP address (both `--` when not connected). |
 | IMU | The overstroke interrupt (the IMU's tap detector on INT1): a box that turns red and reads `TRIGGERED` for 3 s after each new interrupt, and the count since boot. Below it, a 1-minute chart of the acceleration magnitude (one sample every 200 ms). Shows `IMU NOT FOUND` and `--` when the IMU is absent. |
-| CTRL | START, STOP, OFF, CLEAR FAULT, REBOOT, SHUT DOWN, the drive slider and AUTO. |
+| CTRL | START, STOP, OFF, CLEAR FAULT, REBOOT, SHUT DOWN, and a slider with an AUTO button each for the drive output, the fan and the pump. A value is amber while a manual level is held. |
 | LOG | The newest lines of the firmware log (the same 64-line buffer the web console shows): 17 rows of 52 characters, newest at the bottom, long lines wrapped. Errors are red, warnings amber, `[OK]` replies green, received commands blue. No scrolling and no input. |
 
 A missing reading (NaN) is shown as `--`, never as 0.
@@ -58,13 +62,23 @@ command's `[OK]` / `[ERR]` reply is shown on the page for 4 s.
 | CLEAR FAULT | `clear fault` |
 | REBOOT | `reboot` (second tap needed) |
 | SHUT DOWN | `shutdown` (second tap needed; cuts power until a manual power-on) |
-| Slider | `set vout <0-100>%` |
-| AUTO | `set vout auto` |
+| DRIVE slider | `set vout <0-100>%` |
+| DRIVE AUTO | `set vout auto` |
+| FAN slider | `set cooling fan <0-100>%` |
+| FAN AUTO | `set cooling fan auto` |
+| PUMP slider | `set cooling pump <0-100>%` (normalised, 100 % is `COOLING_PUMP_MAX_DUTY_PCT`) |
+| PUMP AUTO | `set cooling pump auto` |
 
 A button acts when the finger lifts while still on it; sliding off cancels.
 REBOOT and SHUT DOWN turn into `SURE?` on the first tap and run only on a second
-tap within 3 s. The
+tap within 3 s. A
 slider sends its command once, on release, not while dragging.
+
+AUTO hands the level back: the fan and pump return to their temperature tables at
+once. The drive output returns to what the state machine wants: its cooldown
+target in the cooldown states, the level it had before the manual one in the other
+running states, and a ramp to 0 when stopped. STOP and OFF also release a manual
+drive level when the state machine is already stopped.
 
 ## Touch calibration
 

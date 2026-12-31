@@ -70,9 +70,10 @@
 #define AMPLIFIER_RAMP_RATE_SLOW              static_cast<uint16_t>(128)
 #define AMPLIFIER_RAMP_RATE_VERY_SLOW         static_cast<uint16_t>(192)
 
-// DAC step size during the shutdown ramp (ramps down much faster than up).
-// At LOOP_INTERVAL_MS = 200 ms, 832 counts/tick → full-scale in ~4 s.
-#define AMPLIFIER_DAC_SHUTDOWN_STEP_PER_INTERVAL  static_cast<uint16_t>(832)
+// Time the shutdown ramp takes from full scale to 0 (STOP, and a manual level
+// released while stopped); a lower starting level takes proportionally less.
+// Keep it below SHUTDOWN_DURATION_MS so the ramp ends before the relay opens.
+#define AMPLIFIER_SHUTDOWN_RAMP_MS  static_cast<uint32_t>(2500)
 
 // Output stage swing at full DAC code: 10 Vpp into the amplifier input
 // (set on the bench, see hardware/kicad/DESIGN_REVIEW.md).
