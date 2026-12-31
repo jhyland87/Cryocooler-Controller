@@ -1054,12 +1054,28 @@ export const consoleTitle: SxProps<Theme> = {
   flex: 1,
 };
 
-export const consoleEntryRow: SxProps<Theme> = {
+/** How a console line shows: on its own, part of a command block, picked, or dimmed by a pick. */
+export type ConsoleRowState = 'plain' | 'block' | 'picked' | 'dimmed';
+
+export const consoleEntryRow = (state: ConsoleRowState): SxProps<Theme> => ({
   display: 'flex',
   gap: '10px',
   alignItems: 'baseline',
   minWidth: 0,
-};
+  // Reaches into the terminal's padding so the picked bar clears the text.
+  mx: '-8px',
+  px: '8px',
+  ...(state === 'dimmed' && { opacity: 0.4 }),
+  ...(state !== 'plain' && { cursor: 'pointer' }),
+  ...(state === 'block' && {
+    '&:hover': { bgcolor: `color-mix(in srgb, ${colors.terminal.command} 8%, transparent)` },
+  }),
+  ...(state === 'picked' && {
+    bgcolor: `color-mix(in srgb, ${colors.terminal.command} 14%, transparent)`,
+    boxShadow: `inset 2px 0 0 ${colors.terminal.command}`,
+  }),
+  '&:focus-visible': { outline: `1px solid ${colors.terminal.command}` },
+});
 
 // ─── Fault history panel (additional) ───────────────────────────────────────
 

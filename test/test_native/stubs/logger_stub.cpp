@@ -23,6 +23,18 @@ static Entry sEntries[CAPACITY];
 static uint8_t sCount = 0;
 static uint8_t sHead  = 0;   // next write position
 
+static uint16_t sLastCommand  = 0;
+static uint8_t  sCommandDepth = 0;
+
+CommandScope::CommandScope() {
+    if (sCommandDepth++ > 0) return;
+    if (++sLastCommand == 0) sLastCommand = 1;
+}
+
+CommandScope::~CommandScope() {
+    --sCommandDepth;
+}
+
 void push(const char* text) {
     push(text, strlen(text));
 }
@@ -31,6 +43,7 @@ void push(const char* text, size_t len) {
     Entry& entry = sEntries[sHead];
     entry.ms    = millis();
     entry.epoch = static_cast<int64_t>(time(nullptr));
+    entry.command = sCommandDepth == 0 ? 0 : sLastCommand;
     if (len >= MAX_MSG_LEN - 1u) len = MAX_MSG_LEN - 2u;
     memcpy(entry.text, text, len);
     entry.text[len] = '\0';
@@ -71,6 +84,7 @@ void fillJson(JsonArray arr, uint8_t maxEntries) {
         obj["ms"]    = entry.ms;
         obj["epoch"] = entry.epoch;
         obj["text"]  = entry.text;
+        if (entry.command != 0) obj["cmd"] = entry.command;
     }
 }
 

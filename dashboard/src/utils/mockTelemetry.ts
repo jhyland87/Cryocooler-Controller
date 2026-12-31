@@ -185,13 +185,22 @@ function historyBody(): Uint8Array {
 /** The recent log lines: state changes and a periodic reading. */
 function logs(): LogEntry[] {
   const nowS = Math.floor((Date.now() - BOOT_EPOCH_MS) / 1000);
-  const entry = (s: number, text: string): LogEntry =>
-    ({ ms: s * 1000, epoch: Math.floor((BOOT_EPOCH_MS + s * 1000) / 1000), text });
+  const entry = (s: number, text: string, cmd = 0): LogEntry =>
+    ({ ms: s * 1000, epoch: Math.floor((BOOT_EPOCH_MS + s * 1000) / 1000), text, cmd });
   const lines = SCHEDULE.filter(([, s]) => s <= nowS).map(([id, s]) => entry(s, `State -> ${STATE_NAMES[id]}`));
   for (let s = Math.floor(nowS / LOG_PERIOD_S) * LOG_PERIOD_S; s > nowS - 300; s -= LOG_PERIOD_S) {
     lines.push(entry(s, `Cold head ${temperature(s).toFixed(2)} C`));
   }
-  return lines.sort((a, b) => a.ms - b.ms);
+  // Two commands with their replies, the second split by an unrelated line.
+  lines.push(
+    entry(70, '[commands] Received > set cooling fan 50%', 1),
+    entry(70, '[OK] Fan set to 50 %', 1),
+    entry(80, '[commands] Received > show wifi status', 2),
+    entry(80, 'WiFi: connected', 2),
+    entry(80, '[dashboard] client connected'),
+    entry(80, 'RSSI: -52 dBm', 2),
+  );
+  return lines.filter((line) => line.ms <= nowS * 1000).sort((a, b) => a.ms - b.ms);
 }
 
 /** One cleared fault from shortly after boot. */

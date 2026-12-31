@@ -59,10 +59,10 @@ static constexpr uint8_t MAX_MSG_LEN = 128;
 
 /**
  * Maximum number of entries included in the telemetry "logs" JSON array.
- * Limits the JSON payload size when the buffer is fully populated.
+ * The whole buffer, so a long reply such as `help` reaches the dashboard complete.
  * Pass 0 to fillJson() to include all entries (up to CAPACITY).
  */
-static constexpr uint8_t TELEMETRY_MAX_ENTRIES = 32;
+static constexpr uint8_t TELEMETRY_MAX_ENTRIES = CAPACITY;
 
 // ── Entry ─────────────────────────────────────────────────────────────────────
 
@@ -70,6 +70,23 @@ struct Entry {
     uint32_t ms;                ///< millis() when the line was flushed
     int64_t  epoch;             ///< Unix epoch seconds (UTC) from time(); 0 if clock not yet synced
     char     text[MAX_MSG_LEN]; ///< NUL-terminated message (may include '\n')
+    uint16_t command;           ///< number of the console command that logged it; 0 = none
+};
+
+// ── Command grouping ──────────────────────────────────────────────────────────
+
+/**
+ * Marks the lines logged while a console command runs, so a reader can tell a
+ * command's echo and output from the rest of the log. Each outermost scope
+ * takes the next command number; a nested scope keeps its parent's. Only
+ * lines pushed from the task that opened the scope are marked.
+ */
+class CommandScope {
+public:
+    CommandScope();
+    ~CommandScope();
+    CommandScope(const CommandScope&)            = delete;
+    CommandScope& operator=(const CommandScope&) = delete;
 };
 
 // ── Ring buffer operations ────────────────────────────────────────────────────
@@ -105,7 +122,8 @@ int64_t getLastLogEpoch();
 
 /**
  * Append up to @p maxEntries of the most-recent log lines to @p arr.
- * Each element: `{"ms": <uint32>, "epoch": <int64>, "text": "<string>"}`
+ * Each element: `{"ms": <uint32>, "epoch": <int64>, "text": "<string>"}`,
+ * plus `"cmd": <uint16>` on a line logged by a console command.
  * @param arr        Target ArduinoJson JsonArray (appended to, not cleared).
  * @param maxEntries Maximum entries to emit.  0 = include all (up to CAPACITY).
  */

@@ -199,6 +199,50 @@ void test_lb_fillJson_all_entries(void) {
     TEST_ASSERT_EQUAL_STRING("line2\n", arr[1]["text"].as<const char*>());
 }
 
+void test_lb_command_scope_marks_lines(void) {
+    setUp_log();
+
+    logger::push("before\n");
+    {
+        const logger::CommandScope outer;
+        logger::push("echo\n");
+        {
+            const logger::CommandScope nested;
+            logger::push("output\n");
+        }
+    }
+    logger::push("after\n");
+    {
+        const logger::CommandScope next;
+        logger::push("second\n");
+    }
+
+    const uint16_t first = logger::get(1).command;
+    TEST_ASSERT_EQUAL_UINT16(0, logger::get(0).command);
+    TEST_ASSERT_NOT_EQUAL(0, first);
+    TEST_ASSERT_EQUAL_UINT16(first, logger::get(2).command);
+    TEST_ASSERT_EQUAL_UINT16(0, logger::get(3).command);
+    TEST_ASSERT_NOT_EQUAL(0, logger::get(4).command);
+    TEST_ASSERT_NOT_EQUAL(first, logger::get(4).command);
+}
+
+void test_lb_fillJson_command_only_when_set(void) {
+    setUp_log();
+
+    logger::push("plain\n");
+    {
+        const logger::CommandScope scope;
+        logger::push("from a command\n");
+    }
+
+    JsonDocument doc;
+    JsonArray arr = doc["log"].to<JsonArray>();
+    logger::fillJson(arr);
+
+    TEST_ASSERT_TRUE(arr[0]["cmd"].isNull());
+    TEST_ASSERT_EQUAL_UINT16(logger::get(1).command, arr[1]["cmd"].as<uint16_t>());
+}
+
 void test_lb_fillJson_respects_maxEntries(void) {
     setUp_log();
 
@@ -320,6 +364,8 @@ void run_log_tests() {
     RUN_TEST(test_lb_fillJson_empty);
     RUN_TEST(test_lb_fillJson_all_entries);
     RUN_TEST(test_lb_fillJson_respects_maxEntries);
+    RUN_TEST(test_lb_command_scope_marks_lines);
+    RUN_TEST(test_lb_fillJson_command_only_when_set);
 
     // LogStream
     RUN_TEST(test_logstream_single_line_stored);

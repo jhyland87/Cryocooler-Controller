@@ -53,7 +53,8 @@ export function useConsoleLogs(logEpoch: number | undefined): { entries: LogEntr
         const ms    = typeof e['ms']    === 'number' ? e['ms']    : 0;
         const epoch = typeof e['epoch'] === 'number' ? e['epoch'] : 0;
         const text  = typeof e['text']  === 'string' ? e['text']  : '';
-        return [{ ms, epoch, text }];
+        const cmd   = typeof e['cmd']   === 'number' ? e['cmd']   : 0;
+        return [{ ms, epoch, text, cmd }];
       });
 
       // Diff: keep only entries absent from the previous batch.

@@ -27,6 +27,36 @@ static Entry   buf_[CAPACITY];
 static uint8_t head_  = 0;   ///< Index of the next write slot
 static uint8_t count_ = 0;   ///< Number of valid entries (≤ CAPACITY)
 
+static uint16_t lastCommand_  = 0;   ///< Number given to the latest command
+static uint8_t  commandDepth_ = 0;   ///< Open CommandScope objects
+#ifdef ARDUINO
+static TaskHandle_t commandTask_ = nullptr;   ///< Task running the command
+#endif
+
+// ── CommandScope ──────────────────────────────────────────────────────────────
+
+CommandScope::CommandScope() {
+    if (commandDepth_++ > 0) { return; }
+    // 0 means "no command", so the number skips it when it wraps.
+    if (++lastCommand_ == 0) { lastCommand_ = 1; }
+#ifdef ARDUINO
+    commandTask_ = xTaskGetCurrentTaskHandle();
+#endif
+}
+
+CommandScope::~CommandScope() {
+    --commandDepth_;
+}
+
+/** Command number for a line pushed now; 0 outside a command or on another task. */
+static uint16_t activeCommand() {
+    if (commandDepth_ == 0) { return 0; }
+#ifdef ARDUINO
+    if (xTaskGetCurrentTaskHandle() != commandTask_) { return 0; }
+#endif
+    return lastCommand_;
+}
+
 // ── push ─────────────────────────────────────────────────────────────────────
 
 void push(const char* text) {
@@ -37,6 +67,7 @@ void push(const char* text, size_t len) {
     Entry& entry  = buf_[head_];
     entry.ms      = millis();
     entry.epoch   = static_cast<int64_t>(time(nullptr));
+    entry.command = activeCommand();
 
     const size_t copy_len = (len < static_cast<size_t>(MAX_MSG_LEN - 1))
                             ? len
@@ -88,6 +119,7 @@ void fillJson(JsonArray arr, uint8_t maxEntries) {
         obj["ms"]        = entry.ms;
         obj["epoch"]     = entry.epoch;
         obj["text"]      = entry.text;
+        if (entry.command != 0) { obj["cmd"] = entry.command; }
     }
 }
 

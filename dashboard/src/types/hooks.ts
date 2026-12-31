@@ -23,6 +23,8 @@ export interface LogEntry {
   epoch: number;
   /** Log message text (may include a trailing newline). */
   text: string;
+  /** Number of the console command that logged the line; 0 = none. */
+  cmd: number;
 }
 
 // ─── useCommandList ──────────────────────────────────────────────────────────

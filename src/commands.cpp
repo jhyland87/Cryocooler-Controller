@@ -1706,6 +1706,7 @@ void processLine(const char* line, Print& out) {
         return;
     }
 #endif
+    const logger::CommandScope commandScope;
 
     // Skip leading whitespace.
     while (*line == ' ' || *line == '\t') { ++line; }
@@ -1791,6 +1792,7 @@ void processLine(const char* line, Print& out) {
 void processWebLine(const char* line, Print& out) {
     while (*line == ' ' || *line == '\t') { ++line; }
     if (*line == '\0') { return; }
+    const logger::CommandScope commandScope;
 
     // An open prompt belongs to the serial console: a web line must not answer it.
     if (promptPending()) {

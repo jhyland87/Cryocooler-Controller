@@ -86,6 +86,19 @@ function lineColor(text: string): string {
   return colors.terminal.text;
 }
 
+/**
+ * A key per entry, shared by the lines one command logged; undefined for the
+ * rest. Command numbers restart when the board reboots, which shows as its
+ * uptime going backwards.
+ */
+function blockKeys(entries: LogEntry[]): (string | undefined)[] {
+  let boot = 0;
+  return entries.map((entry, index) => {
+    if (index > 0 && entry.ms < entries[index - 1].ms) boot += 1;
+    return entry.cmd === 0 ? undefined : `${boot}:${entry.cmd}`;
+  });
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, connected, commands }: ConsoleLogProps) {
@@ -102,6 +115,26 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
   const [pending, setPending] = useState<string[]>([]);
   /** Newest log entry when the oldest pending command was sent. */
   const lastEntryRef = useRef<LogEntry | undefined>(undefined);
+
+  const blocks = useMemo(() => blockKeys(entries), [entries]);
+  /** Command block picked out by a click; the other lines are dimmed. */
+  const [pickedBlock, setPickedBlock] = useState<string>();
+  const picked = pickedBlock !== undefined && blocks.includes(pickedBlock) ? pickedBlock : undefined;
+
+  const pickBlock = useCallback((block: string) => {
+    // A drag that selected text is not a click on the line.
+    if (window.getSelection()?.isCollapsed === false) return;
+    setPickedBlock((current) => (current === block ? undefined : block));
+  }, []);
+
+  useEffect(() => {
+    if (picked === undefined) return undefined;
+    const handleKey = (ev: KeyboardEvent) => {
+      if (ev.key === 'Escape') setPickedBlock(undefined);
+    };
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [picked]);
 
   const [autocomplete, setAutocomplete] = useState(readAutocomplete);
   /** Set by Escape; typing again brings the list back. */
@@ -234,7 +267,7 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
         </Box>
         <Box sx={sx.consoleTerminal(fill)}>
           {Array.from({ length: 8 }).map((_, i) => (
-            <Box key={i} sx={sx.consoleEntryRow}>
+            <Box key={i} sx={sx.consoleEntryRow('plain')}>
               <Skeleton variant="text" width={60} height={14} sx={sx.skeletonConsoleDarkTimestamp} />
               <Skeleton variant="text" height={14} sx={sx.skeletonConsoleDarkLine} />
             </Box>
@@ -282,28 +315,61 @@ export function ConsoleLog({ entries, onClear, fill = false, loading, onSend, co
       </Box>
 
       {/* ── Terminal body ────────────────────────────────────────────────── */}
-      <Box ref={scrollRef} onScroll={handleScroll} sx={sx.consoleTerminal(fill)}>
+      <Box
+        ref={scrollRef}
+        onScroll={handleScroll}
+        onClick={() => setPickedBlock(undefined)}
+        sx={sx.consoleTerminal(fill)}
+      >
         {entries.length === 0 && pending.length === 0 ? (
           <Typography sx={sx.consoleEmpty}>
             Waiting for log entries…
           </Typography>
         ) : (
-          entries.map((entry, i) => (
-            <Box
-              key={`${entry.ms}-${i}`}
-              sx={sx.consoleEntryRow}
-            >
+          entries.map((entry, i) => {
+            const block = blocks[i];
+            const time = (
               <Typography component="span" sx={sx.consoleTimestamp}>
                 {formatTime(entry)}
               </Typography>
+            );
+            const message = (
               <Typography component="span" sx={sx.consoleMessage(lineColor(entry.text))}>
                 {entry.text.replace(/\n$/, '')}
               </Typography>
-            </Box>
-          ))
+            );
+            if (block === undefined) {
+              return (
+                <Box key={`${entry.ms}-${i}`} sx={sx.consoleEntryRow(picked === undefined ? 'plain' : 'dimmed')}>
+                  {time}{message}
+                </Box>
+              );
+            }
+            // The first line of a block is its keyboard handle.
+            const first = blocks.indexOf(block) === i;
+            return (
+              <Box
+                key={`${entry.ms}-${i}`}
+                sx={sx.consoleEntryRow(picked === undefined ? 'block' : picked === block ? 'picked' : 'dimmed')}
+                onClick={(ev: MouseEvent) => { ev.stopPropagation(); pickBlock(block); }}
+                {...(first && {
+                  role: 'button',
+                  tabIndex: 0,
+                  'aria-pressed': picked === block,
+                  onKeyDown: (ev: KeyboardEvent) => {
+                    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                    ev.preventDefault();
+                    pickBlock(block);
+                  },
+                })}
+              >
+                {time}{message}
+              </Box>
+            );
+          })
         )}
         {pending.map((line, i) => (
-          <Box key={`pending-${i}`} sx={sx.consoleEntryRow}>
+          <Box key={`pending-${i}`} sx={sx.consoleEntryRow('plain')}>
             <Typography component="span" sx={sx.consoleTimestamp}>sending</Typography>
             <Typography component="span" sx={sx.consolePending}>{line}…</Typography>
           </Box>
