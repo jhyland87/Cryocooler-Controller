@@ -3,7 +3,6 @@
  * @brief State pipeline, Quick Read tiles, cold head temperature, health, events and faults.
  */
 
-import Box from '@mui/material/Box';
 import Grid from '@mui/material/Grid';
 import { CollapsiblePanel } from '../components/CollapsiblePanel';
 import { CommandButtons } from '../components/CommandButtons';
@@ -14,7 +13,6 @@ import { QuickRead } from '../components/QuickRead';
 import { StatePipeline } from '../components/StatePipeline';
 import { TemperatureChart } from '../components/TemperatureChart';
 import { TILE_GROUPS } from '../config/dashboard';
-import * as sx from '../theme/styles';
 import type { CommandAction, ViewProps } from '../types/components';
 
 // ─── Configuration ────────────────────────────────────────────────────────────
@@ -72,21 +70,23 @@ export function OverviewView({
         <CollapsiblePanel title="Health">
           <HealthPanel data={data} />
         </CollapsiblePanel>
-        <Box sx={sx.faultHistorySpacer}>
-          <CollapsiblePanel title="Events">
-            <EventsList events={events} nowMs={nowMs} />
-          </CollapsiblePanel>
-        </Box>
-        <Box sx={sx.faultHistorySpacer}>
-          <CollapsiblePanel
-            title="Fault History"
-            defaultExpanded={false}
-            expanded={faultActive ? true : undefined}
-            actions={<CommandButtons actions={faultActions} onSend={sendCommand} connected={connected} />}
-          >
-            <FaultHistoryPanel faults={faults} loading={loading || faultsLoading} />
-          </CollapsiblePanel>
-        </Box>
+      </Grid>
+
+      <Grid size={{ xs: 12, lg: 6 }}>
+        <CollapsiblePanel title="Events">
+          <EventsList events={events} nowMs={nowMs} />
+        </CollapsiblePanel>
+      </Grid>
+
+      <Grid size={{ xs: 12, lg: 6 }}>
+        <CollapsiblePanel
+          title="Fault History"
+          defaultExpanded={false}
+          expanded={faultActive ? true : undefined}
+          actions={<CommandButtons actions={faultActions} onSend={sendCommand} connected={connected} />}
+        >
+          <FaultHistoryPanel faults={faults} loading={loading || faultsLoading} />
+        </CollapsiblePanel>
       </Grid>
     </Grid>
   );

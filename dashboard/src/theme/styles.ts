@@ -138,7 +138,7 @@ export const quickReadTile: SxProps<Theme> = {
   position: 'relative',
   overflow: 'hidden',
   // Text sits above the trend background; the help button keeps its corner.
-  '& > :not(svg):not(button)': { position: 'relative' },
+  '& > :not(svg):not(button):not([data-trend-marker])': { position: 'relative' },
 };
 
 /** Quick-read tile faintly tinted with its series colour. */
@@ -156,6 +156,50 @@ export const quickReadTrend: SxProps<Theme> = {
   height: '100%',
   opacity: 0.22,
   pointerEvents: 'none',
+};
+
+/** Dot on a tile's trend line, placed in percent of the tile. */
+export const trendMarkerDot = (color: string, xPercent: number, yPercent: number): SxProps<Theme> => ({
+  position: 'absolute',
+  left: `${xPercent}%`,
+  top: `${yPercent}%`,
+  width: 7,
+  height: 7,
+  ml: '-3.5px',
+  mt: '-3.5px',
+  borderRadius: '50%',
+  bgcolor: color,
+  border: '1px solid',
+  borderColor: 'background.paper',
+  pointerEvents: 'none',
+});
+
+export const trendMarkerPopper: SxProps<Theme> = {
+  zIndex: 'tooltip',
+  pointerEvents: 'none',
+};
+
+/** Value and time of the hovered sample. */
+export const trendMarkerLabel: SxProps<Theme> = {
+  display: 'flex',
+  gap: 1,
+  mb: 0.75,
+  px: 1,
+  py: 0.5,
+  borderRadius: 1,
+  border: '1px solid',
+  borderColor: 'divider',
+  bgcolor: 'background.paper',
+  boxShadow: 2,
+  color: 'text.secondary',
+  fontFamily: 'monospace',
+  fontSize: '0.7rem',
+  whiteSpace: 'nowrap',
+};
+
+export const trendMarkerValue: SxProps<Theme> = {
+  color: 'text.primary',
+  fontWeight: 700,
 };
 
 /**
@@ -820,10 +864,6 @@ export const accelGrid: SxProps<Theme> = {
 };
 
 // ─── App layout ─────────────────────────────────────────────────────────────
-
-export const faultHistorySpacer: SxProps<Theme> = {
-  mt: 2,
-};
 
 /** Stack of titled tile groups in the Quick Read panel. */
 export const quickReadGroups: SxProps<Theme> = {

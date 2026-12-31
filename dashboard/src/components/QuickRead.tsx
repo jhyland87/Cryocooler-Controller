@@ -7,6 +7,7 @@ import { useState } from 'preact/hooks';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Popover from '@mui/material/Popover';
+import Popper from '@mui/material/Popper';
 import Skeleton from '@mui/material/Skeleton';
 import Typography from '@mui/material/Typography';
 import type { QuickReadProps, TileConfig, TileTarget } from '../types/components';
@@ -28,23 +29,46 @@ const TREND_SIZE = 100;
 /** Share of the tile height left clear above and below the line. */
 const TREND_MARGIN = 0.12;
 
+/** How a tile's points map onto the trend viewBox. */
+interface TrendFrame {
+  startMs: number;
+  spanMs: number;
+  min: number;
+  range: number;
+}
+
+/** A point with a reading. */
+interface Sample {
+  t: number;
+  v: number;
+}
+
+/** Time and value scaling for a trend; undefined with fewer than two readings. */
+function trendFrame(
+  points: DataPoint[], nowMs: number, windowMs?: number, scale?: AxisScale,
+): TrendFrame | undefined {
+  const values = points.flatMap((point) => (point.v === null ? [] : [point.v]));
+  if (values.length < 2) return undefined;
+
+  const startMs = windowMs === undefined ? points[0].t : nowMs - windowMs;
+  const { min, max } = scaledRange(Math.min(...values), Math.max(...values), scale);
+  return { startMs, spanMs: Math.max(1, nowMs - startMs), min, range: max - min };
+}
+
+/** Where a sample sits in the viewBox. A flat series sits on the centre line. */
+function trendPosition(frame: TrendFrame, sample: Sample): PathPoint {
+  const level = frame.range === 0 ? 0.5 : (sample.v - frame.min) / frame.range;
+  return {
+    x: ((sample.t - frame.startMs) / frame.spanMs) * TREND_SIZE,
+    y: TREND_SIZE * (1 - TREND_MARGIN) - level * TREND_SIZE * (1 - 2 * TREND_MARGIN),
+  };
+}
+
 /**
  * SVG path for a trend line, scaled to the viewBox. Null points break the line,
  * so missing readings show as gaps like in the main charts, smooth or not.
  */
-function trendPath(
-  points: DataPoint[], nowMs: number, smooth: boolean, windowMs?: number, scale?: AxisScale,
-): string {
-  const values = points.flatMap((point) => (point.v === null ? [] : [point.v]));
-  if (values.length < 2) return '';
-
-  const endMs = nowMs;
-  const startMs = windowMs === undefined ? points[0].t : endMs - windowMs;
-  const spanMs = Math.max(1, endMs - startMs);
-  const { min, max } = scaledRange(Math.min(...values), Math.max(...values), scale);
-  const range = max - min;
-  const usable = TREND_SIZE * (1 - 2 * TREND_MARGIN);
-
+function trendPath(points: DataPoint[], frame: TrendFrame, smooth: boolean): string {
   let path = '';
   let run: PathPoint[] = [];
   for (const point of points) {
@@ -53,22 +77,28 @@ function trendPath(
       run = [];
       continue;
     }
-    // A flat series sits on the centre line.
-    const level = range === 0 ? 0.5 : (point.v - min) / range;
-    run.push({
-      x: ((point.t - startMs) / spanMs) * TREND_SIZE,
-      y: TREND_SIZE * (1 - TREND_MARGIN) - level * usable,
-    });
+    run.push(trendPosition(frame, { t: point.t, v: point.v }));
   }
   return path + linePath(run, smooth);
 }
 
+/**
+ * The sample nearest in time to a horizontal position on the tile (0 = left
+ * edge, 1 = right). Undefined over a gap.
+ */
+function sampleAt(points: DataPoint[], frame: TrendFrame, fraction: number): Sample | undefined {
+  const targetMs = frame.startMs + fraction * frame.spanMs;
+  let nearest = points[0];
+  for (const point of points) {
+    if (Math.abs(point.t - targetMs) < Math.abs(nearest.t - targetMs)) nearest = point;
+  }
+  return nearest.v === null ? undefined : { t: nearest.t, v: nearest.v };
+}
+
 /** Faint history line behind a tile's value. */
-function TileTrend({ points, color, nowMs, windowMs, scale }: {
-  points: DataPoint[]; color: string; nowMs: number; windowMs?: number; scale?: AxisScale;
-}) {
+function TileTrend({ points, frame, color }: { points: DataPoint[]; frame: TrendFrame; color: string }) {
   const smooth = useChartCurve() === 'monotoneX';
-  const path = trendPath(points, nowMs, smooth, windowMs, scale);
+  const path = trendPath(points, frame, smooth);
   if (path === '') return null;
   return (
     <Box
@@ -80,6 +110,29 @@ function TileTrend({ points, color, nowMs, windowMs, scale }: {
     >
       <path d={path} fill="none" stroke={color} stroke-width={2} vector-effect="non-scaling-stroke" />
     </Box>
+  );
+}
+
+/** Dot on the trend at the hovered sample, with its value and time above the tile. */
+function TrendMarker({ frame, sample, tile }: { frame: TrendFrame; sample: Sample; tile: TileConfig }) {
+  const [dot, setDot] = useState<HTMLElement | null>(null);
+  const position = trendPosition(frame, sample);
+  const time = new Date(sample.t).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  return (
+    <>
+      <Box
+        ref={(element: unknown) => setDot(element instanceof HTMLElement ? element : null)}
+        data-trend-marker
+        sx={sx.trendMarkerDot(tile.color, position.x, position.y)}
+      />
+      {/* Keyed on the sample so the label follows the dot. */}
+      <Popper key={sample.t} open={dot !== null} anchorEl={dot} placement="top" sx={sx.trendMarkerPopper}>
+        <Box sx={sx.trendMarkerLabel}>
+          <Box component="span" sx={sx.trendMarkerValue}>{`${sample.v.toFixed(tile.dp)} ${tile.unit}`.trimEnd()}</Box>
+          <span>{time}</span>
+        </Box>
+      </Popper>
+    </>
   );
 }
 
@@ -193,6 +246,9 @@ function TileTargetView({ target, data, color }: TileTargetProps) {
 
 /** One value tile; a dash when the field has no reading. */
 function Tile({ title, tile, data, points, windowMs, nowMs, loading }: TileProps) {
+  /** Pointer position across the tile, 0 to 1; undefined when not over it. */
+  const [hoverFraction, setHoverFraction] = useState<number>();
+
   if (loading) {
     return (
       <Box sx={sx.quickReadTile}>
@@ -204,9 +260,27 @@ function Tile({ title, tile, data, points, windowMs, nowMs, loading }: TileProps
   }
 
   const value = getField(data, tile.key);
+  const frame = trendFrame(points, nowMs, windowMs, tile.scale);
+  const hovered = frame === undefined || hoverFraction === undefined
+    ? undefined
+    : sampleAt(points, frame, hoverFraction);
+
+  const trackPointer = (event: PointerEvent) => {
+    if (!(event.currentTarget instanceof HTMLElement)) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    setHoverFraction((event.clientX - bounds.left) / bounds.width);
+  };
+
   return (
-    <Box sx={sx.quickReadTileTinted(tile.color)}>
-      <TileTrend points={points} color={tile.color} nowMs={nowMs} windowMs={windowMs} scale={tile.scale} />
+    <Box
+      sx={sx.quickReadTileTinted(tile.color)}
+      onPointerDown={trackPointer}
+      onPointerMove={trackPointer}
+      onPointerLeave={() => setHoverFraction(undefined)}
+      onPointerCancel={() => setHoverFraction(undefined)}
+    >
+      {frame && <TileTrend points={points} frame={frame} color={tile.color} />}
+      {frame && hovered && <TrendMarker frame={frame} sample={hovered} tile={tile} />}
       <Typography sx={sx.tileValueColored(tile.color)}>
         {typeof value === 'number' ? value.toFixed(tile.dp) : 'N/A'}
       </Typography>
