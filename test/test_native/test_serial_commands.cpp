@@ -223,32 +223,35 @@ void test_sc_status_shows_running_no_when_stopped() {
 // help
 // ---------------------------------------------------------------------------
 
-void test_sc_help_lists_all_commands() {
+void test_sc_help_lists_verbs_and_items() {
     resetAll();
     Print output;
     serial_commands::processLine("help", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
-    TEST_ASSERT_TRUE(output.contains("start"));
-    TEST_ASSERT_TRUE(output.contains("stop"));
-    TEST_ASSERT_TRUE(output.contains("off"));
-    TEST_ASSERT_TRUE(output.contains("show status"));
-    TEST_ASSERT_TRUE(output.contains("show board"));
-    TEST_ASSERT_TRUE(output.contains("help"));
+    TEST_ASSERT_TRUE(output.contains("\n  start"));
+    TEST_ASSERT_TRUE(output.contains("\n  off\n"));
+    TEST_ASSERT_TRUE(output.contains("status | summary | board"));
+    // Items sharing a first word are merged; brackets when the word runs alone.
+    TEST_ASSERT_TRUE(output.contains("cooling fan|pump"));
+    TEST_ASSERT_TRUE(output.contains("telemetry [serial|delta]"));
+    // The descriptions are left to 'help <verb>'.
+    TEST_ASSERT_FALSE(output.contains("Print current state"));
 }
 
-/** Every entry `help` prints starts with a verb; `help` itself is the exception. */
+/** Every `help` line starts with a verb, or continues the line above it. */
 void test_sc_help_entries_start_with_a_verb() {
     static const char* const allowedWords[] = {"start", "stop", "off", "reboot", "shutdown", "show", "set",
-                                               "enable", "disable", "clear", "run", "help"};
+                                               "enable", "disable", "clear", "run"};
     resetAll();
     Print output;
     serial_commands::processLine("help", output);
     TEST_ASSERT_LESS_THAN_UINT32(Print::kCapacity - 1, output.length());  // nothing truncated
 
-    // Entries are the lines indented by two spaces.
+    // Entries are the lines indented by exactly two spaces.
     size_t entryCount = 0;
     for (const char* entry = strstr(output.str(), "\n  "); entry != nullptr; entry = strstr(entry + 1, "\n  ")) {
-        const char*  word    = entry + 3;
+        const char* word = entry + 3;
+        if (*word == ' ') { continue; }  // continuation line
         const size_t wordLen = strcspn(word, " \n");
         bool isAllowed = false;
         for (const char* allowedWord : allowedWords) {
@@ -258,6 +261,38 @@ void test_sc_help_entries_start_with_a_verb() {
         ++entryCount;
     }
     TEST_ASSERT_GREATER_THAN_UINT32(0, entryCount);
+}
+
+/** A log line holds 127 characters, so no help line may be longer. */
+void test_sc_help_lines_fit_a_log_line() {
+    static const char* const lines[] = {"help", "help show", "help set"};
+    for (const char* line : lines) {
+        resetAll();
+        Print output;
+        serial_commands::processLine(line, output);
+        for (const char* start = output.str(); *start != '\0';) {
+            const size_t lineLen = strcspn(start, "\n");
+            TEST_ASSERT_LESS_THAN_UINT32_MESSAGE(128, lineLen, start);
+            start += lineLen + (start[lineLen] == '\n' ? 1 : 0);
+        }
+    }
+}
+
+void test_sc_help_verb_lists_its_commands_in_full() {
+    resetAll();
+    Print output;
+    serial_commands::processLine("help show", output);
+    TEST_ASSERT_TRUE(output.contains("[OK] show commands:"));
+    TEST_ASSERT_TRUE(output.contains("show status"));
+    TEST_ASSERT_TRUE(output.contains("Print current state and running flag"));
+    TEST_ASSERT_FALSE(output.contains("set fault"));
+}
+
+void test_sc_help_unknown_verb_is_an_error() {
+    resetAll();
+    Print output;
+    serial_commands::processLine("help bogus", output);
+    TEST_ASSERT_TRUE(output.contains("[ERR] 'bogus' is not a verb"));
 }
 
 void test_sc_bare_or_unknown_item_prints_verb_usage() {
@@ -308,13 +343,6 @@ void test_sc_summary_shows_running_status() {
     serial_commands::processLine("show summary", output);
     TEST_ASSERT_TRUE(output.contains("[OK]"));
     TEST_ASSERT_TRUE(output.contains("yes"));  // running: yes
-}
-
-void test_sc_help_lists_summary() {
-    resetAll();
-    Print output;
-    serial_commands::processLine("help", output);
-    TEST_ASSERT_TRUE(output.contains("show summary"));
 }
 
 // ---------------------------------------------------------------------------
@@ -946,9 +974,11 @@ void run_serial_command_tests() {
     RUN_TEST(test_sc_status_shows_running_no_when_stopped);
 
     // help
-    RUN_TEST(test_sc_help_lists_all_commands);
-    RUN_TEST(test_sc_help_lists_summary);
+    RUN_TEST(test_sc_help_lists_verbs_and_items);
     RUN_TEST(test_sc_help_entries_start_with_a_verb);
+    RUN_TEST(test_sc_help_lines_fit_a_log_line);
+    RUN_TEST(test_sc_help_verb_lists_its_commands_in_full);
+    RUN_TEST(test_sc_help_unknown_verb_is_an_error);
     RUN_TEST(test_sc_bare_or_unknown_item_prints_verb_usage);
 
     // show board

@@ -1504,7 +1504,7 @@ static const Command commandMap[] = {
     {"stop",                     handleStop,               "Abort the process and return to Idle"},
     {"off",                      handleOff,                "Power off the system entirely"},
     {"reboot",                   handleReboot,             "Reboot the system"},
-    {"help",                     handleHelp,               "Show available commands"},
+    {"help",                     handleHelp,               "List the verbs and their items; 'help <verb>' for one verb in full"},
 
     {"show status",              handleStatus,             "Print current state and running flag"},
     {"show summary",             handleSummary,            "Print a full snapshot of all system values"},
@@ -1573,17 +1573,132 @@ static const Command commandMap[] = {
 #endif
 };
 
-static const uint8_t commandCount =
-    static_cast<uint8_t>(sizeof(commandMap) / sizeof(commandMap[0]));
+// ─── Help ─────────────────────────────────────────────────────────────────────
 
-static void handleHelp(const char* /*args*/, Print& out) {
-    out.println(F("[OK] Available commands:"));
-    for (uint8_t commandIndex = 0; commandIndex < commandCount; ++commandIndex) {
-        char line[128];
-        snprintf(line, sizeof(line), "  %-24s  %s",
-                 commandMap[commandIndex].name, commandMap[commandIndex].help);
-        out.println(line);
+/** Widest help line; a log line holds logger::MAX_MSG_LEN - 1 characters. */
+static constexpr uint8_t HELP_LINE_CHARS = 100;
+
+/** Column the items start in, after the verb. */
+static constexpr uint8_t HELP_ITEM_COLUMN = 12;
+
+/** @return the part of @p name after "<verb> ", or nullptr if it is not one of the verb's commands. */
+static const char* itemOfVerb(const char* name, const char* verb, size_t verbLen) {
+    if (strncmp(name, verb, verbLen) != 0 || name[verbLen] != ' ') { return nullptr; }
+    return name + verbLen + 1;
+}
+
+/** @return true if @p name is one of the verbs. */
+static bool isVerb(const char* name, size_t nameLen) {
+    for (const Verb& verb : verbs) {
+        if (strlen(verb.name) == nameLen && strncmp(verb.name, name, nameLen) == 0) { return true; }
     }
+    return false;
+}
+
+/**
+ * Write the items of @p verb that share the first word of @p item as one
+ * entry: "wifi network|onboot|txpower", or "telemetry [serial|delta]" when
+ * the word is also a command by itself.
+ */
+static void formatItemGroup(const char* verb, size_t verbLen, const char* item, char* text, size_t textSize) {
+    const size_t wordLen = strcspn(item, " ");
+    char   tails[72]   = "";
+    bool   wordAlone   = false;
+    for (const Command& candidate : commandMap) {
+        const char* other = itemOfVerb(candidate.name, verb, verbLen);
+        if (other == nullptr || strcspn(other, " ") != wordLen || strncmp(other, item, wordLen) != 0) { continue; }
+        if (other[wordLen] == '\0') { wordAlone = true; continue; }
+        const size_t used = strlen(tails);
+        snprintf(tails + used, sizeof(tails) - used, "%s%s", used > 0 ? "|" : "", other + wordLen + 1);
+    }
+
+    if (tails[0] == '\0') {
+        snprintf(text, textSize, "%.*s", static_cast<int>(wordLen), item);
+    } else if (wordAlone) {
+        snprintf(text, textSize, "%.*s [%s]", static_cast<int>(wordLen), item, tails);
+    } else {
+        snprintf(text, textSize, "%.*s %s", static_cast<int>(wordLen), item, tails);
+    }
+}
+
+/** @return true if an earlier command of @p verb has the same first item word as @p item. */
+static bool itemGroupSeen(const char* verb, size_t verbLen, const Command& command, const char* item) {
+    const size_t wordLen = strcspn(item, " ");
+    for (const Command& earlier : commandMap) {
+        if (&earlier == &command) { return false; }
+        const char* other = itemOfVerb(earlier.name, verb, verbLen);
+        if (other != nullptr && strcspn(other, " ") == wordLen && strncmp(other, item, wordLen) == 0) { return true; }
+    }
+    return false;
+}
+
+/**
+ * Print a verb and the items it takes on one line, wrapped at
+ * HELP_LINE_CHARS. The items are in brackets when the verb also runs alone.
+ */
+static void printVerbOverview(const Verb& verb, Print& out) {
+    const size_t verbLen = strlen(verb.name);
+    bool runsAlone = false;
+    bool hasItems  = false;
+    for (const Command& candidate : commandMap) {
+        if (strcmp(candidate.name, verb.name) == 0) { runsAlone = true; }
+        if (itemOfVerb(candidate.name, verb.name, verbLen) != nullptr) { hasItems = true; }
+    }
+
+    if (!hasItems) {
+        out.printf("  %s\n", verb.name);
+        return;
+    }
+
+    char line[HELP_LINE_CHARS + 1];
+    snprintf(line, sizeof(line), "  %-*s", HELP_ITEM_COLUMN - 2, verb.name);
+
+    bool firstGroup = true;
+    for (const Command& candidate : commandMap) {
+        const char* item = itemOfVerb(candidate.name, verb.name, verbLen);
+        if (item == nullptr || itemGroupSeen(verb.name, verbLen, candidate, item)) { continue; }
+
+        char group[96];
+        formatItemGroup(verb.name, verbLen, item, group, sizeof(group));
+        const char* lead = firstGroup ? (runsAlone ? "[" : "") : " | ";
+        if (strlen(line) + strlen(lead) + strlen(group) + 1 > HELP_LINE_CHARS) {
+            out.println(line);
+            snprintf(line, sizeof(line), "%*s", HELP_ITEM_COLUMN, "");
+            lead = "| ";
+        }
+        const size_t used = strlen(line);
+        snprintf(line + used, sizeof(line) - used, "%s%s", lead, group);
+        firstGroup = false;
+    }
+    const size_t used = strlen(line);
+    snprintf(line + used, sizeof(line) - used, "%s", runsAlone ? "]" : "");
+    out.println(line);
+}
+
+/** Print every command of @p verb with its description. */
+static void printVerbCommands(const char* verb, size_t verbLen, Print& out) {
+    for (const Command& candidate : commandMap) {
+        const bool isBare = strlen(candidate.name) == verbLen && strncmp(candidate.name, verb, verbLen) == 0;
+        if (!isBare && (strncmp(candidate.name, verb, verbLen) != 0 || candidate.name[verbLen] != ' ')) { continue; }
+        out.printf("  %-24s  %s\n", candidate.name, candidate.help);
+    }
+}
+
+/** "help": one line per verb. "help <verb>": that verb's commands in full. */
+static void handleHelp(const char* args, Print& out) {
+    const size_t verbLen = strcspn(args, " \t");
+    if (verbLen == 0) {
+        out.println(F("[OK] Commands. 'help <verb>' lists a verb's commands in full:"));
+        for (const Verb& verb : verbs) { printVerbOverview(verb, out); }
+        out.println("");
+        return;
+    }
+    if (!isVerb(args, verbLen)) {
+        out.printf("[ERR] '%.*s' is not a verb  (type 'help')\n", static_cast<int>(verbLen), args);
+        return;
+    }
+    out.printf("[OK] %.*s commands:\n", static_cast<int>(verbLen), args);
+    printVerbCommands(args, verbLen, out);
     out.println("");
 }
 
@@ -1683,15 +1798,11 @@ static bool isSerialOnly(const Command& command) {
  * @return false if the first word of @p line is not a verb.
  */
 static bool printVerbUsage(const char* line, size_t tokenLen, Print& out) {
-    bool isVerb = false;
-    for (const Verb& verb : verbs) {
-        if (strlen(verb.name) == tokenLen && strncmp(verb.name, line, tokenLen) == 0) { isVerb = true; }
-    }
-    if (!isVerb) { return false; }
+    if (!isVerb(line, tokenLen)) { return false; }
 
     out.printf("[ERR] Usage: %.*s <item>, one of:\n", static_cast<int>(tokenLen), line);
     for (const Command& candidate : commandMap) {
-        if (strncmp(candidate.name, line, tokenLen) != 0 || candidate.name[tokenLen] != ' ') { continue; }
+        if (itemOfVerb(candidate.name, line, tokenLen) == nullptr) { continue; }
         out.printf("  %-24s  %s\n", candidate.name, candidate.help);
     }
     return true;

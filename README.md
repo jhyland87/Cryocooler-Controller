@@ -351,7 +351,7 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 | `run wifi retry` | Start a new WiFi connection attempt now |
 | `run touch calibration` | Calibrate the display touch panel (tap three crosses) |
 | `run ota update` | Flash new firmware via HTTP upload |
-| `help` | List all commands |
+| `help` | List the verbs and their items; `help <verb>` lists one verb's commands in full |
 
 ---
 
