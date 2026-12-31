@@ -82,6 +82,10 @@ static constexpr uint32_t TACH_PULSES_PER_REV = 2u;              // Intel 4-wire
 static uint8_t commandedDuty_[2] = {0u, 0u};  // 0-255 drive requested on each channel
 static bool    channelsReady_    = false;
 
+// Start kick: full drive for COOLING_START_KICK_MS when a channel starts from 0.
+static bool     kickActive_[2]  = {false, false};
+static uint32_t kickStartMs_[2] = {0u, 0u};
+
 // Tach-based stall detection: a channel with non-zero drive and no tach pulses.
 static bool     fanFaultActive_ = false;
 static bool     stallTimerOn_   = false;
@@ -284,12 +288,45 @@ static TrackingMonitor<float> flowTracker_(TrackingMonitor<float>::Config{
 });
 
 // ---------------------------------------------------------------------------
+// Start kick helpers — full drive while a kick runs, else the commanded duty
+// ---------------------------------------------------------------------------
+static void beginStartKick(uint8_t channel) {
+    const bool kickEnabled = (channel == FAN_CHANNEL) ? COOLING_FAN_START_KICK_ENABLED
+                                                      : COOLING_PUMP_START_KICK_ENABLED;
+    if (!kickEnabled) return;
+    kickActive_[channel]  = true;
+    kickStartMs_[channel] = millis();
+}
+
+static uint8_t outputDuty(uint8_t channel) {
+    return kickActive_[channel] ? PWM_FULL_SCALE : commandedDuty_[channel];
+}
+
+// ---------------------------------------------------------------------------
 // setChannelDuty — request 0–255 drive; the output is inverted for the BSS138
 // ---------------------------------------------------------------------------
 static void setChannelDuty(uint8_t duty, uint8_t channel) {
+    const bool starting = (commandedDuty_[channel] == 0u) && (duty > 0u);
     commandedDuty_[channel] = duty;
     if (!channelsReady_) return;
-    ledcWrite(CHANNELS[channel].ledcChannel, PWM_FULL_SCALE - duty);
+    if (duty == 0u) {
+        kickActive_[channel] = false;
+    } else if (starting) {
+        beginStartKick(channel);
+    }
+    ledcWrite(CHANNELS[channel].ledcChannel, PWM_FULL_SCALE - outputDuty(channel));
+}
+
+// ---------------------------------------------------------------------------
+// serviceStartKick — drop each channel to its commanded duty once its kick ends
+// ---------------------------------------------------------------------------
+static void serviceStartKick(uint32_t nowMs) {
+    for (uint8_t channel = 0u; channel < 2u; ++channel) {
+        if (!kickActive_[channel]) continue;
+        if ((nowMs - kickStartMs_[channel]) < COOLING_START_KICK_MS) continue;
+        kickActive_[channel] = false;
+        ledcWrite(CHANNELS[channel].ledcChannel, PWM_FULL_SCALE - outputDuty(channel));
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -484,9 +521,17 @@ static module::InitStatus channelsInit() {
             _Log.printf("LEDC setup failed on channel %u\n", pins.ledcChannel);
             return module::MODULE_INIT_CONFIG_ERROR;
         }
-        // Set the duty before attaching so the pin never drives a stale value.
-        ledcWrite(pins.ledcChannel, PWM_FULL_SCALE - commandedDuty_[channel]);
+        // ledcAttachPin() reconfigures the channel with the duty it reads back,
+        // which is still 0 (full drive) within a PWM cycle of the first write,
+        // so write the duty again after attaching.
+        kickActive_[channel] = false;
+        if (commandedDuty_[channel] > 0u) {
+            beginStartKick(channel);
+        }
+        const uint32_t pinDuty = PWM_FULL_SCALE - outputDuty(channel);
+        ledcWrite(pins.ledcChannel, pinDuty);
         ledcAttachPin(pins.pwmPin, pins.ledcChannel);
+        ledcWrite(pins.ledcChannel, pinDuty);
 
         pinMode(pins.tachPin, INPUT);
         pcnt_config_t tachConfig = {};
@@ -575,6 +620,8 @@ module::ServiceStatus service() {
 
     const uint32_t nowMs = millis();
     bool didWork = false;
+
+    serviceStartKick(nowMs);
 
     // ── 100 ms flow-sensor sampling ─────────────────────────────────────
     if (!sensor_mock::isActive() &&

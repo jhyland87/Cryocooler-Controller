@@ -198,6 +198,13 @@
 // stall flag is raised.
 #define COOLING_TACH_STALL_MS  static_cast<uint32_t>(5000)
 
+// true: that channel gets full drive for COOLING_START_KICK_MS each time it
+// starts from 0 (boot included), then drops to the commanded duty.  The kick is
+// 100 %, so on the pump it goes past COOLING_PUMP_MAX_DUTY_PCT.
+#define COOLING_FAN_START_KICK_ENABLED   false
+#define COOLING_PUMP_START_KICK_ENABLED  false
+#define COOLING_START_KICK_MS            static_cast<uint32_t>(1000)
+
 // =============================================================================
 // Pump — duty-cycle normalisation & software LUT configuration
 // =============================================================================

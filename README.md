@@ -213,7 +213,7 @@ Reads the 12 V rail voltage, current and power from the INA239 power monitor ove
 
 ### cooling
 
-Controls the cooling fan and pump directly from the ESP32: LEDC generates 25 kHz PWM and PCNT counts the tach pulses. Also samples the Alphacool ES flow sensor and NTC coolant temperature.
+Controls the cooling fan and pump directly from the ESP32: LEDC generates 25 kHz PWM and PCNT counts the tach pulses. With `COOLING_FAN_START_KICK_ENABLED` or `COOLING_PUMP_START_KICK_ENABLED` (in `config_advanced.h`, both off by default) that channel gets full drive for `COOLING_START_KICK_MS` each time it starts from 0. Also samples the Alphacool ES flow sensor and NTC coolant temperature.
 
 **Software LUT:** Each channel has an independently-configured temperature-to-duty lookup table with hysteresis, evaluated once per second from coolant temperature. Entries are sorted ascending by temperature; the evaluator only writes to the chip when the active row changes.
 
