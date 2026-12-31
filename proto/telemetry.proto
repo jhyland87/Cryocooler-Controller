@@ -129,6 +129,7 @@ message Firmware {
   string build_date      = 2;
   int64  ota_flash_ts    = 3;
   string ota_flash_local = 4;
+  string dashboard_build = 5;
 }
 
 message Network {

@@ -187,6 +187,7 @@ export function decodeTelemetryFrame(buffer: Uint8Array): TelemetryData {
       build_date:      f.firmware.buildDate ?? undefined,
       ota_flash_ts:    toLong(f.firmware.otaFlashTs),
       ota_flash_local: f.firmware.otaFlashLocal ?? undefined,
+      dashboard_build: f.firmware.dashboardBuild || undefined,
     };
   }
 

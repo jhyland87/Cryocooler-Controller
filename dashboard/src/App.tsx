@@ -8,6 +8,7 @@ import { colors, theme } from './theme/theme';
 import * as sx from './theme/styles';
 import { useTelemetry } from './hooks/useTelemetry';
 import { useHistoryBuffer } from './hooks/useHistoryBuffer';
+import { useDashboardReload } from './hooks/useDashboardReload';
 import { useRunHistory } from './hooks/useRunHistory';
 import { useFaultHistory } from './hooks/useFaultHistory';
 import { useSession } from './hooks/useSession';
@@ -61,6 +62,7 @@ export function App() {
   // Held here so the log survives view changes.
   const { entries: logs, clear: clearLogs } = useConsoleLogs(data.log_epoch);
   const commands = useCommandList(connectionCount);
+  useDashboardReload(data.firmware?.dashboard_build);
   const { smooth, toggleSmooth } = useChartSmoothing();
   const view = useHashView();
   const View = VIEWS[view];

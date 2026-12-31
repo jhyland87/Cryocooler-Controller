@@ -530,6 +530,8 @@ Skip with `SKIP_DASHBOARD_BUILD=1 pio run`.
 
 Embeds `data/*.html/css/js` as `PROGMEM const char[]` arrays in `include/web_content.h`. The SPA is served directly from flash — no filesystem needed.
 
+The script also hashes the dashboard's own files (`index.html`, `app.js`, `style.css`) into a build ID. It stamps the ID into the page and the firmware reports it in telemetry as `firmware.dashboard_build`. An open dashboard reloads itself once when the board reports a different ID, so an OTA update that changed the dashboard shows up without a manual refresh; a firmware-only update keeps the ID and causes no reload.
+
 ### Quick firmware iteration
 
 ```bash

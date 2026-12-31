@@ -78,6 +78,7 @@ static const char* const kPassiveFields[] = {
     "firmware.build_date",
     "firmware.ota_flash_local",
     "firmware.ota_flash_ts",
+    "firmware.dashboard_build",
 };
 static constexpr uint8_t kPassiveFieldCount =
     static_cast<uint8_t>(sizeof(kPassiveFields) / sizeof(kPassiveFields[0]));
@@ -455,7 +456,8 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("firmware.version",         "%s",   ota::getFirmwareVersion())
             .field("firmware.build_date",       "%s",   ota::getFirmwareBuildDate())
             .field("firmware.ota_flash_ts",     "%lld", flashTs)
-            .field("firmware.ota_flash_local",  "%s",   flashBuf);
+            .field("firmware.ota_flash_local",  "%s",   flashBuf)
+            .field("firmware.dashboard_build",  "%s",   dashboard::getBuildId());
     }
 
     // ── Network (always real) ────────────────────────────────────────────────
@@ -675,7 +677,8 @@ void emit(const state_machine::Output& out)
             .field("firmware.version",         "%s",   ota::getFirmwareVersion())
             .field("firmware.build_date",       "%s",   ota::getFirmwareBuildDate())
             .field("firmware.ota_flash_ts",     "%lld", flashTs)
-            .field("firmware.ota_flash_local",  "%s",   flashBuf);
+            .field("firmware.ota_flash_local",  "%s",   flashBuf)
+            .field("firmware.dashboard_build",  "%s",   dashboard::getBuildId());
     }
 
     // ── Network (always real) ────────────────────────────────────────────────

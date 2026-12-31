@@ -820,4 +820,8 @@ bool setupServer() {
     return true;
 }
 
+const char* getBuildId() {
+    return dashboard_build_id;
+}
+
 } // namespace dashboard

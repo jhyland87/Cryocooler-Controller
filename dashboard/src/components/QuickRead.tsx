@@ -246,7 +246,6 @@ function TileTargetView({ target, data, color }: TileTargetProps) {
 
 /** One value tile; a dash when the field has no reading. */
 function Tile({ title, tile, data, points, windowMs, nowMs, loading }: TileProps) {
-  /** Pointer position across the tile, 0 to 1; undefined when not over it. */
   const [hoverFraction, setHoverFraction] = useState<number>();
 
   if (loading) {

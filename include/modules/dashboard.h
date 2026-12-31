@@ -91,6 +91,12 @@ struct WifiInfo {
  */
 void getWifiInfo(WifiInfo& info);
 
+/**
+ * @return Hash of the embedded dashboard files (scripts/embed_web.py). It
+ *         changes only when the dashboard itself does.
+ */
+const char* getBuildId();
+
 // Internal — called from init() and the dashboard task; defined in dashboard.cpp.
 bool setupWifi();
 bool setupServer();

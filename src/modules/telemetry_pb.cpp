@@ -246,6 +246,8 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
             ota::getFirmwareVersion());
     copyStr(frame.firmware.build_date, sizeof(frame.firmware.build_date),
             ota::getFirmwareBuildDate());
+    copyStr(frame.firmware.dashboard_build, sizeof(frame.firmware.dashboard_build),
+            dashboard::getBuildId());
     frame.firmware.ota_flash_ts = ota::getLastFlashTime();
     {
         const int64_t flashTs = ota::getLastFlashTime();

@@ -13,14 +13,21 @@ In text files, {{HOSTNAME}} and {{REMEMBER_DAYS}} are replaced with HOSTNAME
 and DASHBOARD_REMEMBER_DAYS from include/config/config.h.  (app.js gets the
 hostname from dashboard/vite.config.ts.)
 
+{{DASHBOARD_BUILD}} is replaced with a hash of the dashboard's own files, also
+emitted as dashboard_build_id.  The firmware reports it in telemetry and the
+page reloads when it differs from the one it was loaded with.
+
 Rebuild firmware after editing any file in data/ to pick up the changes.
 """
 
-Import("env")  # noqa: F821  (PlatformIO injects this)
+# pyright: reportUndefinedVariable=false
 
-import gzip  # noqa: E402
-import os  # noqa: E402
-import re  # noqa: E402
+import gzip
+import hashlib
+import os
+import re
+
+Import("env")  # noqa: F821  (PlatformIO injects this)
 
 PROJECT_DIR = env["PROJECT_DIR"]  # noqa: F821
 DATA_DIR = os.path.join(PROJECT_DIR, "data")
@@ -46,6 +53,10 @@ WEB_FILES = [
     ("login_html", "login.html", False),
 ]
 
+# Files that make up the dashboard page; their hash is its build ID.
+DASHBOARD_FILES = ["index.html", "app.js", "style.css"]
+BUILD_ID_LENGTH = 12
+
 # Raw-string delimiter — must not appear inside any of the source files.
 DELIM = "WEBFILE"
 
@@ -53,20 +64,41 @@ BYTES_PER_LINE = 16
 
 
 def _config_values():
-    """Return {token: value} from config.h, or abort the build if one is missing."""
+    """Return {token: value} from config.h.
+
+    Aborts the build if one is missing.
+    """
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         config = f.read()
     values = {}
     for token, name in CONFIG_TOKENS.items():
-        match = re.search(rf'^#define\s+{name}\s+"?([^"\s]+)"?', config, re.M)
+        match = re.search(
+            rf'^#define\s+{name}\s+"?([^"\s]+)"?', config, re.MULTILINE
+        )
         if not match:
             print(f"[embed_web] ERROR: {name} not found in {CONFIG_PATH}")
             env.Exit(1)  # noqa: F821
-        values[token] = match.group(1)
+        else:
+            values[token] = match.group(1)
     return values
 
 
+def _dashboard_build_id():
+    """Return a short hash of the dashboard files, before substitution."""
+    digest = hashlib.sha256()
+    for filename in DASHBOARD_FILES:
+        src = os.path.join(DATA_DIR, filename)
+        if not os.path.exists(src):
+            continue
+        digest.update(filename.encode("utf-8"))
+        with open(src, "rb") as f:
+            digest.update(f.read())
+    return digest.hexdigest()[:BUILD_ID_LENGTH]
+
+
+DASHBOARD_BUILD_ID = _dashboard_build_id()
 CONFIG_VALUES = _config_values()
+CONFIG_VALUES["{{DASHBOARD_BUILD}}"] = DASHBOARD_BUILD_ID
 
 
 def _emit_raw(h, sym, filename, src):
@@ -118,6 +150,10 @@ with open(OUT_PATH, "w", encoding="utf-8") as h:
     h.write("#pragma once\n")
     h.write("#include <cstddef>   // size_t\n")
     h.write("#include <cstdint>   // uint8_t\n\n")
+    h.write("// Hash of the dashboard files; changes only when they do.\n")
+    h.write(
+        f'static const char dashboard_build_id[] = "{DASHBOARD_BUILD_ID}";\n\n'
+    )
 
     for sym, filename, use_gzip in WEB_FILES:
         src = os.path.join(DATA_DIR, filename)
@@ -149,3 +185,4 @@ with open(OUT_PATH, "w", encoding="utf-8") as h:
             print(f"[embed_web] {filename} → {sym}  ({sz:,} bytes)")
 
 print(f"[embed_web] Generated {OUT_PATH}")
+print(f"[embed_web] Dashboard build {DASHBOARD_BUILD_ID}")

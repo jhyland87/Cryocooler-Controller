@@ -111,6 +111,7 @@ export interface TelemetryData {
     build_date?: string;
     ota_flash_ts?: number;
     ota_flash_local?: string;
+    dashboard_build?: string;
   };
 
   network?: {
