@@ -36,7 +36,7 @@
 
 namespace telemetry {
 
-static bool         enabled      = true;
+static bool         enabled      = TELEMETRY_ENABLED;
 static bool         deltaEnabled = true;
 static bool         serialEnabled = false;  // Serial frame dump; off by default
 static FrameBuilder lastFrame_;   // always holds the most recently emitted frame
@@ -570,6 +570,9 @@ void emit(const state_machine::Output& out)
 {
 #ifdef ARDUINO
     if (!enabled) return;
+
+    static state_machine::State lastSentState = state_machine::State::Off;
+    if (!frameDue(out.state, lastSentState)) return;
 
     //const uint16_t dacActual = dac::getCurrent();
 

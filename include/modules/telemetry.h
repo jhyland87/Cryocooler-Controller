@@ -54,8 +54,29 @@
 #include "frame_builder.h"
 #include "state_machine.h"
 #include "module.h"
+#include "config.h"
 
 namespace telemetry {
+/**
+ * Decide whether a frame goes out in this state.  With @p emitWhenIdle false,
+ * Idle sends only the first frame after entering it, so a viewer still sees the
+ * change to Idle.
+ *
+ * @param state          Current state.
+ * @param lastSentState  The caller's record of the state last sent; updated here.
+ * @param emitWhenIdle   Defaults to EMIT_TELEMETRY_WHEN_IDLE.
+ * @return true to send the frame.
+ */
+inline bool frameDue(state_machine::State state, state_machine::State& lastSentState,
+                     bool emitWhenIdle = EMIT_TELEMETRY_WHEN_IDLE) {
+    const bool idleRepeat = state == state_machine::State::Idle && lastSentState == state;
+    if (idleRepeat && !emitWhenIdle) {
+        return false;
+    }
+    lastSentState = state;
+    return true;
+}
+
 /**
  * Build one telemetry frame, store it as the last frame
  * (accessible via getLastFrame() / fillJson()), and dump it to Serial when
@@ -128,8 +149,11 @@ void fillJsonSafe(JsonDocument& doc, bool includeLogs = true);
  */
 void emitSafe();
 
+/** Stop telemetry output.  The power-up default is TELEMETRY_ENABLED. */
 void disable();
+/** Resume telemetry output. */
 void enable();
+/** Return true while telemetry output is on. */
 bool isEnabled();
 
 /**

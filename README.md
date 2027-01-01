@@ -361,6 +361,8 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 
 Snapshots all module values each tick into a `FrameBuilder`. The WebSocket path encodes frames as Protobuf binary via Nanopb; the HTTP `/api/telemetry` endpoint returns JSON. The schema source of truth is `proto/telemetry.proto`.
 
+`TELEMETRY_ENABLED` (in `config.h`) sets whether telemetry output is on at power-up; `enable telemetry` / `disable telemetry` change it until the next reset. With `EMIT_TELEMETRY_WHEN_IDLE` false, the Idle state sends one frame on entry and then nothing until the state changes, so a dashboard opened while Idle shows no data. Neither setting affects the run recorder or the ESP-NOW link.
+
 ---
 
 ### frame_builder

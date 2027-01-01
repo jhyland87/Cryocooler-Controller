@@ -108,7 +108,7 @@ static bool             wifiScanRunning_     = false;
 static char             wifiSsid_[wifi_credentials::SSID_MAX_CHARS + 1]             = "";
 static char             wifiPassphrase_[wifi_credentials::PASSPHRASE_MAX_CHARS + 1] = "";
 
-static volatile bool    enabled_ = true;
+static volatile bool    enabled_ = TELEMETRY_ENABLED;
 static AsyncWebServer   httpServer(HTTP_API_PORT);
 #if DASHBOARD_WEBSOCKET_ENABLED
 static AsyncWebSocket   wsServer_("/ws");   // WebSocket endpoint for SPA
@@ -580,7 +580,10 @@ static void dashboardTask(void* /*arg*/) {
         // full snapshot, so the next one replaces it, and a pending fault
         // history push waits for the next tick instead of being dropped.
         if (wsServer_.count() > 0 && wsServer_.availableForWriteAll()) {
-            const size_t pbLen = telemetry::encodeProtobuf(pbBuf, pbBufSize);
+            static state_machine::State lastSentState = state_machine::State::Off;
+            const size_t pbLen = telemetry::frameDue(state_machine::getState(), lastSentState)
+                                     ? telemetry::encodeProtobuf(pbBuf, pbBufSize)
+                                     : 0;
             if (pbLen > 0) {
                 wsServer_.binaryAll(pbBuf, pbLen);
             }

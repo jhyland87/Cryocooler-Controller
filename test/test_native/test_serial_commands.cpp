@@ -945,7 +945,23 @@ void test_sc_web_command_list_leaves_out_serial_only_commands() {
 // Entry point called by the shared test runner in test_state_machine.cpp
 // ---------------------------------------------------------------------------
 
+void test_frame_due_every_state_by_default(void) {
+    state_machine::State lastSent = state_machine::State::Off;
+    TEST_ASSERT_TRUE(telemetry::frameDue(state_machine::State::Idle, lastSent, true));
+    TEST_ASSERT_TRUE(telemetry::frameDue(state_machine::State::Idle, lastSent, true));
+}
+
+void test_frame_due_idle_sends_once_when_idle_off(void) {
+    state_machine::State lastSent = state_machine::State::Shutdown;
+    TEST_ASSERT_TRUE(telemetry::frameDue(state_machine::State::Idle, lastSent, false));
+    TEST_ASSERT_FALSE(telemetry::frameDue(state_machine::State::Idle, lastSent, false));
+    TEST_ASSERT_TRUE(telemetry::frameDue(state_machine::State::CoarseCooldown, lastSent, false));
+    TEST_ASSERT_TRUE(telemetry::frameDue(state_machine::State::CoarseCooldown, lastSent, false));
+}
+
 void run_serial_command_tests() {
+    RUN_TEST(test_frame_due_every_state_by_default);
+    RUN_TEST(test_frame_due_idle_sends_once_when_idle_off);
     // Dispatch / parsing
     RUN_TEST(test_sc_empty_line_produces_no_output);
     RUN_TEST(test_sc_whitespace_only_produces_no_output);

@@ -108,10 +108,13 @@
 // Telemetry
 // =============================================================================
 
+// Telemetry output at power-up (frame snapshot, serial dump, WebSocket broadcast).
+// `enable telemetry` / `disable telemetry` change it until the next reset.
 #define TELEMETRY_ENABLED        true
 
-// Emit telemetry frames even while the cryocooler is in the Idle state.
-// Requires TELEMETRY_ENABLED true.
+// true: send telemetry frames in every state.
+// false: in Idle, send one frame on entering it and then stop until the state changes.
+// Requires telemetry to be enabled.
 #define EMIT_TELEMETRY_WHEN_IDLE true
 
 // =============================================================================
