@@ -63,8 +63,8 @@
 // +12 V on the compressor relay terminal (130 mA max).
 #define COMPRESSOR_RELAY_PIN 16
 
-// LTC2954 power button handshake. INT# pulses low (32 ms minimum, 10 kOhm
-// pull-up R8) when the button asks for power-off; driving KILL# low releases
+// LTC2954 power button handshake. INT# is low while the button is held (10 kOhm
+// pull-up R8); firmware powers off after POWER_HOLD_MS. Driving KILL# low releases
 // the supply, and it is floated again afterwards in case USB keeps the ESP32
 // running. The LTC2954 cuts power by itself if the button is held about 3 s.
 #define PWR_INT_PIN       1

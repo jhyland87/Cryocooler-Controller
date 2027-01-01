@@ -22,7 +22,7 @@ Firmware for an ESP32-S3 DevKit that automates the cooldown sequence of a cryoge
 | Coolant temperature | NTC thermistor | ADC | GPIO 4 | Coolant temp via voltage divider |
 | Status LED | WS2812B-2020 RGB | GPIO | GPIO 38 | Fault / Ready indication |
 | Expander | MCP23S08 | SPI (main bus) | CS: decoder Y3 | ±15 V flags, backlight, INA239 ALERT, touch IRQ, 3 spare pins |
-| Power button | LTC2954 INT# / KILL# | GPIO | GPIO 1 / GPIO 10 | Button press ramps down, then cuts system power |
+| Power button | LTC2954 INT# / KILL# | GPIO | GPIO 1 / GPIO 10 | Tap turns on; a 0.5 s hold ramps down, then cuts system power |
 | General-purpose I/O | 2-pin headers J16-J20 (signal, GND), each with an LED that follows the pin voltage | GPIO; ADC on IO5 / IO7 only | GPIO 5, 7, 11, 12, 13 | Spare 3.3 V inputs or outputs (sensors, relay triggers, LEDs) |
 
 **I2C:** none. Every peripheral is on SPI or a GPIO.

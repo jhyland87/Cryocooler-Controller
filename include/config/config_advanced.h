@@ -45,8 +45,13 @@
 #define ACS37800_RISO_OHMS        static_cast<uint32_t>(4000000UL)
 #define ACS37800_RSENSE_OHMS      static_cast<uint32_t>(4020)
 
-// Longest wait for the amplitude to reach zero after the power button asks for
-// power-off.  Stays under the LTC2954 forced-off time (about 3 s with C41 = 470 nF).
+// How long the power button must be held (INT# low) before power-off starts.
+// A shorter press is ignored.
+#define POWER_HOLD_MS             static_cast<uint32_t>(500)
+
+// Longest wait for the amplitude to reach zero once power-off has started.
+// POWER_HOLD_MS plus this is about the LTC2954 forced-off time (3.1 s with
+// C41 = 470 nF), which cuts power by itself if the button stays held.
 #define POWER_OFF_TIMEOUT_MS      static_cast<uint32_t>(2500)
 
 // How long KILL# is held low before it is released.  On USB power the ESP32
