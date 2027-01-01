@@ -6,12 +6,14 @@ import type { MultiSparkCardProps } from '../types/components';
 import * as sx from '../theme/styles';
 import { scaledPointRange } from '../utils/axisScale';
 
+const LANE_HEIGHT_PX = 40;
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export function MultiSparkCard({ label, series, unit, dp = 1, scale }: MultiSparkCardProps) {
   const curve = useChartCurve();
   return (
-    <Box sx={sx.sparkCardRoot}>
+    <Box sx={sx.multiSparkCardRoot}>
       {/* ── Header ────────────────────────────────────────────────────────── */}
       <Box sx={sx.cardHeader}>
         <Typography variant="caption" sx={sx.sectionLabel}>
@@ -37,22 +39,21 @@ export function MultiSparkCard({ label, series, unit, dp = 1, scale }: MultiSpar
         })}
       </Box>
 
-      {/* ── Stacked sparklines ────────────────────────────────────────────── */}
-      <Box sx={sx.overlayContainer}>
-        {series.map((s, i) => {
+      {/* ── One lane per series, each on its own scale ────────────────────── */}
+      <Box sx={sx.sparkLanes}>
+        {series.map((s) => {
           // Nulls stay in the list so gaps show; MUI types the data as numbers only.
           const values = s.data.map((p) => p.v) as number[];
           return (
-            <Box key={s.label} sx={sx.overlayLayer(i === 0)}>
-              <SparkLineChart
-                curve={curve}
-                data={values}
-                yAxis={scaledPointRange(s.data, scale)}
-                height={60}
-                colors={[s.color]}
-                sx={sx.sparklineOverlayStyles}
-              />
-            </Box>
+            <SparkLineChart
+              key={s.label}
+              curve={curve}
+              data={values}
+              yAxis={scaledPointRange(s.data, scale)}
+              height={LANE_HEIGHT_PX}
+              colors={[s.color]}
+              sx={sx.sparklineStroke}
+            />
           );
         })}
       </Box>

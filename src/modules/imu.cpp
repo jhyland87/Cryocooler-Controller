@@ -36,6 +36,7 @@
 #include "pin_config.h"
 #include "logger.h"
 #include "spi_device.h"
+#include "windowed_rms.h"
 
 namespace imu {
 
@@ -47,6 +48,7 @@ static constexpr float    ACCEL_THRESHOLD_MPS2 = 2.0f;   // m/s² deviation from
 static constexpr uint32_t MOTION_TIMEOUT_MS    = 2000u;  // clear motion flag after this ms of stillness
 static constexpr uint16_t ACCEL_CAL_SAMPLES    = 1000u;  // number of valid samples for calibration
 static constexpr float    FILTER_ALPHA         = 0.1f;   // low-pass filter coefficient (0–1)
+static constexpr uint16_t VIB_RMS_WINDOW_SAMPLES = 167u; // about 200 ms at the 833 Hz FIFO rate
 
 // Raw-to-engineering-unit scale factors for the configured ranges.
 // 8 g accel: sensitivity = 0.244 mg/LSB → 0.000244 g/LSB
@@ -108,6 +110,11 @@ static float gyroBiasX_    = 0.0f, gyroBiasY_    = 0.0f, gyroBiasZ_    = 0.0f;
 
 // Low-pass filter state
 static float filtAccelX_ = 0.0f, filtAccelY_ = 0.0f, filtAccelZ_ = 0.0f;
+
+// Per-axis vibration: RMS of each sample's deviation from the low-pass value
+static WindowedRms vibRmsX_(VIB_RMS_WINDOW_SAMPLES);
+static WindowedRms vibRmsY_(VIB_RMS_WINDOW_SAMPLES);
+static WindowedRms vibRmsZ_(VIB_RMS_WINDOW_SAMPLES);
 
 // Latest processed readings — updated each service() call
 static float roll_     = 0.0f;
@@ -613,6 +620,9 @@ static void clearReadings() {
     filtAccelX_      = NAN;
     filtAccelY_      = NAN;
     filtAccelZ_      = NAN;
+    vibRmsX_.reset();
+    vibRmsY_.reset();
+    vibRmsZ_.reset();
     accelMag_        = NAN;
     imuTemp_         = NAN;
     imuTempPlausible_ = false;
@@ -691,6 +701,10 @@ module::ServiceStatus service() {
                 filtAccelY_ = ay;
                 filtAccelZ_ = az;
             }
+            // The low-pass value holds gravity; what is left is vibration.
+            vibRmsX_.add(ax - filtAccelX_);
+            vibRmsY_.add(ay - filtAccelY_);
+            vibRmsZ_.add(az - filtAccelZ_);
             filtAccelX_ = FILTER_ALPHA * ax + (1.0f - FILTER_ALPHA) * filtAccelX_;
             filtAccelY_ = FILTER_ALPHA * ay + (1.0f - FILTER_ALPHA) * filtAccelY_;
             filtAccelZ_ = FILTER_ALPHA * az + (1.0f - FILTER_ALPHA) * filtAccelZ_;
@@ -838,6 +852,9 @@ float getAccelX()        { return filtAccelX_;      }
 float getAccelY()        { return filtAccelY_;      }
 float getAccelZ()        { return filtAccelZ_;      }
 float getAccelMag()      { return accelMag_;        }
+float getVibrationRmsX() { return vibRmsX_.value(); }
+float getVibrationRmsY() { return vibRmsY_.value(); }
+float getVibrationRmsZ() { return vibRmsZ_.value(); }
 float getTemperature()         { return imuTemp_;          }
 bool  isTemperaturePlausible() { return imuTempPlausible_; }
 

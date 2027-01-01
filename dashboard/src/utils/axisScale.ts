@@ -35,6 +35,7 @@ export const POWER_FACTOR_SCALE: AxisScale = { bounds: { min: -1, max: 1 } };
 export const TEMPERATURE_SCALE: AxisScale = { minSpan: 2 };
 export const COOL_RATE_SCALE: AxisScale = { minSpan: 0.5 };
 export const ACCEL_SCALE: AxisScale = { minSpan: 1 };
+export const VIBRATION_RMS_SCALE: AxisScale = { includeZero: true, minSpan: 0.5 };
 export const FREQUENCY_SCALE: AxisScale = { includeZero: true, minSpan: 10 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

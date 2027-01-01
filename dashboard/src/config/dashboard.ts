@@ -26,9 +26,6 @@ export const HISTORY_KEYS = [
   'cooling.fan_speed',
   'cooling.temp_c',
   'cooling.flow_rate_lpm',
-  'imu.x',
-  'imu.y',
-  'imu.z',
   'imu.accel_mag',
   'imu.freq_hz',
   'system.cpu_usage_percent',
@@ -48,6 +45,9 @@ export const HISTORY_KEYS = [
   'cooling.pump_speed',
   'cooling.pump_rpm',
   'network.rssi_dbm',
+  'imu.vib_x_rms',
+  'imu.vib_y_rms',
+  'imu.vib_z_rms',
   'state.id',
 ] as const;
 

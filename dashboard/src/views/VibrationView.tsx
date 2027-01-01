@@ -12,9 +12,9 @@ export function VibrationView({ data, recent }: ViewProps) {
   return (
     <CollapsiblePanel title="Accelerometer">
       <AccelSparklines
-        accelX={recent('imu.x')}
-        accelY={recent('imu.y')}
-        accelZ={recent('imu.z')}
+        vibX={recent('imu.vib_x_rms')}
+        vibY={recent('imu.vib_y_rms')}
+        vibZ={recent('imu.vib_z_rms')}
         accelMag={recent('imu.accel_mag')}
         freqHz={recent('imu.freq_hz')}
         motion={typeof data.imu?.motion === 'number' ? data.imu.motion : undefined}

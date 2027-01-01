@@ -157,7 +157,7 @@ export interface MultiSparkCardProps {
   series: SeriesConfig[];
   unit:   string;
   dp?:    number;
-  /** Y-axis rule applied to each sparkline; none = fit the data. */
+  /** Y-axis rule applied to each lane; none = fit the data. */
   scale?: AxisScale;
 }
 
@@ -249,9 +249,9 @@ export interface CoolingChartProps {
 // ─── Sparkline panels ────────────────────────────────────────────────────────
 
 export interface AccelSparklinesProps {
-  accelX:   DataPoint[];
-  accelY:   DataPoint[];
-  accelZ:   DataPoint[];
+  vibX:     DataPoint[];
+  vibY:     DataPoint[];
+  vibZ:     DataPoint[];
   accelMag: DataPoint[];
   freqHz:   DataPoint[];
   motion:   number | undefined;

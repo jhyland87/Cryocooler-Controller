@@ -131,6 +131,9 @@ export function mockFrame(uptimeMs: number): TelemetryData {
       y: 0.2 * wave(s, 5),
       z: 9.81 + 0.3 * wave(s, 4),
       freq_hz: driving ? 60 + 0.2 * wave(s, 9) : undefined,
+      vib_x_rms: driving ? 0.6 + 0.1 * wave(s, 7) : 0.02,
+      vib_y_rms: driving ? 0.4 + 0.1 * wave(s, 5) : 0.02,
+      vib_z_rms: driving ? 2.5 + 0.3 * wave(s, 4) : 0.03,
     },
     cooling: {
       status: 1,

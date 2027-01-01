@@ -2,13 +2,12 @@ import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import { SparkCard } from './SparkCard';
 import { MultiSparkCard } from './MultiSparkCard';
-import { VibrationWave } from './VibrationWave';
 import type { AccelSparklinesProps } from '../types/components';
 import * as sx from '../theme/styles';
 import { colors } from '../theme/theme';
-import { ACCEL_SCALE, FREQUENCY_SCALE } from '../utils/axisScale';
+import { ACCEL_SCALE, FREQUENCY_SCALE, VIBRATION_RMS_SCALE } from '../utils/axisScale';
 
-export function AccelSparklines({ accelX, accelY, accelZ, accelMag, freqHz, motion }: AccelSparklinesProps) {
+export function AccelSparklines({ vibX, vibY, vibZ, accelMag, freqHz, motion }: AccelSparklinesProps) {
   return (
     <Box>
       {/* Motion chip */}
@@ -21,22 +20,21 @@ export function AccelSparklines({ accelX, accelY, accelZ, accelMag, freqHz, moti
       </Box>
 
       <Box sx={sx.accelGrid}>
-        <Box sx={sx.gridCell}>
+        <Box sx={sx.accelTallCell}>
           <MultiSparkCard
-            label="Accel X / Y / Z"
+            label="Vibration X / Y / Z"
             series={[
-              { label: 'X', data: accelX, color: colors.chart.red },
-              { label: 'Y', data: accelY, color: colors.chart.blue },
-              { label: 'Z', data: accelZ, color: colors.chart.green },
+              { label: 'X', data: vibX, color: colors.chart.red },
+              { label: 'Y', data: vibY, color: colors.chart.blue },
+              { label: 'Z', data: vibZ, color: colors.chart.green },
             ]}
-            scale={ACCEL_SCALE}
-            unit="m/s²"
+            scale={VIBRATION_RMS_SCALE}
+            unit="m/s² RMS"
             dp={3}
           />
         </Box>
         <Box sx={sx.gridCell}><SparkCard label="Magnitude" data={accelMag} color={colors.chart.orange} unit="m/s²" dp={3} scale={ACCEL_SCALE} /></Box>
         <Box sx={sx.gridCell}><SparkCard label="Vibration" data={freqHz} color={colors.chart.violet} unit="Hz" dp={1} scale={FREQUENCY_SCALE} /></Box>
-        <Box sx={sx.gridCell}><VibrationWave accelMag={accelMag} freqHz={freqHz} /></Box>
       </Box>
     </Box>
   );

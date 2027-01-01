@@ -538,17 +538,11 @@ export const legendDot = (color: string): SxProps<Theme> => ({
   flexShrink: 0,
 });
 
-export const overlayLayer = (isFirst: boolean): SxProps<Theme> => ({
-  position: isFirst ? 'relative' : 'absolute',
-  top: 0,
-  left: 0,
-  width: '100%',
-  height: '100%',
-});
-
-export const sparklineOverlayStyles: SxProps<Theme> = {
-  '& .MuiLineElement-root': { strokeWidth: 1.5 },
-  '& .MuiAreaElement-root': { opacity: 0 },
+/** Multi-spark card: a column so the lanes take the height left over. */
+export const multiSparkCardRoot: SxProps<Theme> = {
+  ...sparkCardRoot as object,
+  display: 'flex',
+  flexDirection: 'column',
 };
 
 // ─── Telemetry line chart ───────────────────────────────────────────────────
@@ -880,6 +874,12 @@ export const accelGrid: SxProps<Theme> = {
   gap: 1,
 };
 
+/** Grid cell that fills both rows. */
+export const accelTallCell: SxProps<Theme> = {
+  ...gridCell as object,
+  gridRow: 'span 2',
+};
+
 // ─── App layout ─────────────────────────────────────────────────────────────
 
 /** Stack of titled tile groups in the Quick Read panel. */
@@ -985,9 +985,13 @@ export const legendChipValue = (color: string): SxProps<Theme> => ({
   fontWeight: 700,
 });
 
-export const overlayContainer: SxProps<Theme> = {
-  position: 'relative',
-  height: 60,
+/** One lane per series, spread over the card's height. */
+export const sparkLanes: SxProps<Theme> = {
+  flex: 1,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-around',
+  gap: 0.5,
 };
 
 // ─── Vibration wave (additional) ────────────────────────────────────────────

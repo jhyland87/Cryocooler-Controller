@@ -181,6 +181,9 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
         frame.imu.x         = imu::getAccelX();
         frame.imu.y         = imu::getAccelY();
         frame.imu.z         = imu::getAccelZ();
+        frame.imu.vib_x_rms = imu::getVibrationRmsX();
+        frame.imu.vib_y_rms = imu::getVibrationRmsY();
+        frame.imu.vib_z_rms = imu::getVibrationRmsZ();
         {
             const float freq = imu::getFrequency();
             frame.imu.freq_hz = isnan(freq) ? 0.0f : freq;
@@ -195,6 +198,9 @@ void fillFrame(cryocooler_TelemetryFrame& frame) {
         frame.imu.x         = NAN;
         frame.imu.y         = NAN;
         frame.imu.z         = NAN;
+        frame.imu.vib_x_rms = NAN;
+        frame.imu.vib_y_rms = NAN;
+        frame.imu.vib_z_rms = NAN;
         frame.imu.freq_hz   = NAN;
     }
 

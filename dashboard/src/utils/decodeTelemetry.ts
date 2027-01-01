@@ -139,6 +139,9 @@ export function decodeTelemetryFrame(buffer: Uint8Array): TelemetryData {
       y:         f.imu.y ?? undefined,
       z:         f.imu.z ?? undefined,
       freq_hz:   f.imu.freqHz ?? undefined,
+      vib_x_rms: f.imu.vibXRms ?? undefined,
+      vib_y_rms: f.imu.vibYRms ?? undefined,
+      vib_z_rms: f.imu.vibZRms ?? undefined,
     };
   }
 

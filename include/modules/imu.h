@@ -74,6 +74,9 @@ float getAccelX();       ///< Filtered acceleration on X axis in m/s² (calibrat
 float getAccelY();       ///< Filtered acceleration on Y axis in m/s² (calibrated)
 float getAccelZ();       ///< Filtered acceleration on Z axis in m/s² (calibrated)
 float getAccelMag();     ///< Acceleration magnitude in m/s² (calibrated, unfiltered)
+float getVibrationRmsX(); ///< Vibration on X axis in m/s² RMS, gravity removed; NaN until the first window
+float getVibrationRmsY(); ///< Vibration on Y axis in m/s² RMS, gravity removed; NaN until the first window
+float getVibrationRmsZ(); ///< Vibration on Z axis in m/s² RMS, gravity removed; NaN until the first window
 //float getGyroMag();      ///< Gyroscope magnitude in deg/s   (calibrated, unfiltered)
 float getTemperature();         ///< IMU die temperature in °C
 bool  isTemperaturePlausible(); ///< True when the last reading was within [MIN_PLAUSIBLE_AMBIENT_TEMP_C, MAX_PLAUSIBLE_AMBIENT_TEMP_C]

@@ -57,9 +57,6 @@ static const Channel CHANNELS[] = {
     {"cooling.fan_speed",          [](const cryocooler_TelemetryFrame& frame) { return frame.cooling.fan_speed; }},
     {"cooling.temp_c",             [](const cryocooler_TelemetryFrame& frame) { return frame.cooling.temp_c; }},
     {"cooling.flow_rate_lpm",      [](const cryocooler_TelemetryFrame& frame) { return frame.cooling.flow_rate_lpm; }},
-    {"imu.x",                      [](const cryocooler_TelemetryFrame& frame) { return frame.imu.x; }},
-    {"imu.y",                      [](const cryocooler_TelemetryFrame& frame) { return frame.imu.y; }},
-    {"imu.z",                      [](const cryocooler_TelemetryFrame& frame) { return frame.imu.z; }},
     {"imu.accel_mag",              [](const cryocooler_TelemetryFrame& frame) { return frame.imu.accel_mag; }},
     {"imu.freq_hz",                [](const cryocooler_TelemetryFrame& frame) { return frame.imu.freq_hz; }},
     {"system.cpu_usage_percent",   [](const cryocooler_TelemetryFrame& frame) { return frame.system.cpu_usage_percent; }},
@@ -85,6 +82,9 @@ static const Channel CHANNELS[] = {
     {"amplifier.active_power_w",        [](const cryocooler_TelemetryFrame& frame) { return frame.amplifier.active_power_w; }},
     {"amplifier.power_factor",          [](const cryocooler_TelemetryFrame& frame) { return frame.amplifier.power_factor; }},
     {"amplifier.back_emf_v",            [](const cryocooler_TelemetryFrame& frame) { return frame.amplifier.back_emf_v; }},
+    {"imu.vib_x_rms",                   [](const cryocooler_TelemetryFrame& frame) { return frame.imu.vib_x_rms; }},
+    {"imu.vib_y_rms",                   [](const cryocooler_TelemetryFrame& frame) { return frame.imu.vib_y_rms; }},
+    {"imu.vib_z_rms",                   [](const cryocooler_TelemetryFrame& frame) { return frame.imu.vib_z_rms; }},
 };
 
 static_assert(sizeof(CHANNELS) / sizeof(CHANNELS[0]) == run_history::CHANNEL_COUNT,

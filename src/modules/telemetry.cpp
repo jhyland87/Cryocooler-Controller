@@ -391,7 +391,10 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("imu.motion",    "%u",   static_cast<uint8_t>(imu::isMotionDetected()))
             .field("imu.x",         "%.3f", imu::getAccelX())
             .field("imu.y",         "%.3f", imu::getAccelY())
-            .field("imu.z",         "%.3f", imu::getAccelZ());
+            .field("imu.z",         "%.3f", imu::getAccelZ())
+            .field("imu.vib_x_rms", "%.3f", imu::getVibrationRmsX())
+            .field("imu.vib_y_rms", "%.3f", imu::getVibrationRmsY())
+            .field("imu.vib_z_rms", "%.3f", imu::getVibrationRmsZ());
     } else {
         frame
             .field("imu.roll_deg",  "%s", "")
@@ -404,6 +407,9 @@ static void buildStartupFrame(FrameBuilder& frame)
             .field("imu.x",         "%s", "")
             .field("imu.y",         "%s", "")
             .field("imu.z",         "%s", "")
+            .field("imu.vib_x_rms", "%s", "")
+            .field("imu.vib_y_rms", "%s", "")
+            .field("imu.vib_z_rms", "%s", "")
             .field("cold_head.ambient_temp_c",  "%s", "");
     }
 
@@ -647,6 +653,9 @@ void emit(const state_machine::Output& out)
         .field("imu.x",                             "%.3f", imu::getAccelX())
         .field("imu.y",                             "%.3f", imu::getAccelY())
         .field("imu.z",                             "%.3f", imu::getAccelZ())
+        .field("imu.vib_x_rms",                     "%.3f", imu::getVibrationRmsX())
+        .field("imu.vib_y_rms",                     "%.3f", imu::getVibrationRmsY())
+        .field("imu.vib_z_rms",                     "%.3f", imu::getVibrationRmsZ())
         .field("imu.freq_hz",                       "%.2f", isnan(imu::getFrequency()) ? 0.0f : imu::getFrequency())
         .field("cooling.status",                    "%d",   cooling::isEnabled())
         .field("cooling.pump_on",                   "%d",   cooling::isCoolingPumpOn())

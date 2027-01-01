@@ -91,6 +91,9 @@ message Imu {
   float  y         = 8;
   float  z         = 9;
   float  freq_hz   = 10;  // Z-axis vibration frequency from FFT (Hz), 0 = no signal
+  float  vib_x_rms = 11;  // Per-axis vibration, gravity removed (m/s² RMS)
+  float  vib_y_rms = 12;
+  float  vib_z_rms = 13;
 }
 
 message Cooling {

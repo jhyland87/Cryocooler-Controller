@@ -71,6 +71,9 @@ export interface TelemetryData {
     y?: number;
     z?: number;
     freq_hz?: number;
+    vib_x_rms?: number;
+    vib_y_rms?: number;
+    vib_z_rms?: number;
   };
 
   cooling?: {
