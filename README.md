@@ -179,7 +179,7 @@ The temperature is reported (telemetry, dashboard, run history, display) only on
 
 Drives the AD9837 DDS (60 Hz sine wave, through the MD_AD9833 library set to a 16 MHz clock), the AD5453 14-bit multiplying SPI DAC (amplifier amplitude), the amplifier relay (GPIO 6) and the ACS37800 current sensor. Provides two ramp modes:
 
-- `rampToVoltage(target)` — smooth ramp at ±`DAC_MAX_STEP_PER_INTERVAL` per tick
+- `rampTo(fraction, rampRate)` — smooth ramp, `rampRate` DAC counts per tick (default `AMPLIFIER_RAMP_RATE_SLOW`)
 - `rampTowardShutdown()` — fast ramp to 0, full scale in `AMPLIFIER_SHUTDOWN_RAMP_MS`
 
 **Electrical overstroke detection:** the module estimates the motor back-EMF from the ACS37800 voltage, current, real power and lead/lag bit, using the coil constants `MOTOR_COIL_RESISTANCE_OHM` / `MOTOR_COIL_INDUCTANCE_H` (`include/back_emf.h`). `hasElectricalOverstroke()` fires when the smoothed estimate exceeds `BACK_EMF_LIMIT_VRMS`, or the load impedance drops by `BACK_EMF_IMPEDANCE_DROP_FRACTION` below its baseline. Both thresholds are 0 (off) until set from measured runs; the estimate is reported as `amplifier.back_emf_v`. See [`docs/state_machine.md`](docs/state_machine.md).

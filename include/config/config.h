@@ -47,8 +47,6 @@
 // scripts/embed_web.py, scripts/ota-update.sh), so keep it a plain quoted string. Lowercase letters, digits and hyphens only.
 #define HOSTNAME      "cryocooler"
 
-#define ENABLE_LOGGER false
-
 // Enable HTTP OTA firmware updates (GET /ota — upload form, POST /ota — flash).
 // Requires an OTA-capable partition table (partitions.csv) and WiFi connectivity.
 // Set false to compile out the OTA endpoint entirely.
@@ -120,8 +118,6 @@
 // =============================================================================
 // RTD Sensor (ADS1220 + PT1000)
 // =============================================================================
-
-#define ANALOG_RESOLUTION static_cast<uint8_t>(12)
 
 // Reference resistor value in ohms (external precision resistor between
 // REFP0 and REFN0 on the ADS1220).  Adjust to your measured value.
@@ -265,14 +261,6 @@
 // Cold-stage is considered "at setpoint" when within this many Celsius of
 // SETPOINT_C (used for overshoot / settle transitions).
 #define SETPOINT_TOLERANCE_C    static_cast<float>(3.0f)
-
-// =============================================================================
-// Cooldown Rate Limiting
-// =============================================================================
-
-// Maximum allowable cooling rate (C/min).
-// If the measured rate exceeds this the DAC is held (not incremented).
-#define MAX_COOLDOWN_RATE_C_PER_MIN  static_cast<float>(20.0f)
 
 // =============================================================================
 // Temperature Stall Detection

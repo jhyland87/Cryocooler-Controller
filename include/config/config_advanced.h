@@ -32,9 +32,6 @@
 // ADC read resolution in bits (9–12 on ESP32).
 #define ADC_RESOLUTION    static_cast<uint8_t>(12)
 
-// ADC readings below this raw count are treated as 0 (noise floor / off).
-#define ADC_MIN_VOLTAGE   static_cast<uint8_t>(15)
-
 // 14-bit DAC full scale (0–16383).  Fixed by the AD5453 hardware.
 // Voltage resolution is ~0.007 V/step (120 V / 16383).
 #define AMPLIFIER_RESOLUTION  static_cast<uint16_t>(16383)
@@ -65,24 +62,14 @@
 // Four times the former 12-bit values, which keeps the same wall-clock ramp speed
 // at 14-bit resolution.
 
-// Maximum DAC increment per main-loop tick (soft ramp-rate cap).
 // At LOOP_INTERVAL_MS = 200 ms, 64 counts/tick → full-scale in ~51 s.
-#define AMPLIFIER_MAX_STEP_PER_INTERVAL       static_cast<uint16_t>(64)
-
-#define AMPLIFIER_RAMP_RATE_VERY_FAST         static_cast<uint16_t>(64)
-#define AMPLIFIER_RAMP_RATE_FAST              static_cast<uint16_t>(64)
 #define AMPLIFIER_RAMP_RATE_MEDIUM            static_cast<uint16_t>(64)
 #define AMPLIFIER_RAMP_RATE_SLOW              static_cast<uint16_t>(128)
-#define AMPLIFIER_RAMP_RATE_VERY_SLOW         static_cast<uint16_t>(192)
 
 // Time the shutdown ramp takes from full scale to 0 (STOP, and a manual level
 // released while stopped); a lower starting level takes proportionally less.
 // Keep it below SHUTDOWN_DURATION_MS so the ramp ends before the relay opens.
 #define AMPLIFIER_SHUTDOWN_RAMP_MS  static_cast<uint32_t>(2500)
-
-// Output stage swing at full DAC code: 10 Vpp into the amplifier input
-// (set on the bench, see hardware/kicad/DESIGN_REVIEW.md).
-#define AMPLIFIER_DAC_MAX_OUTPUT_VOLTAGE_V   static_cast<float>(10.0f)
 
 // =============================================================================
 // Overstroke detection — algorithm internals
@@ -222,11 +209,6 @@
 //   user 0 %   → hardware 0      user 50 % → hardware ~26
 //   user 100 % → hardware 51
 #define COOLING_PUMP_MAX_DUTY_PCT  static_cast<uint8_t>(51)
-
-// Initial safe pump duty (normalised 0–100 %) applied at startup before
-// the software LUT evaluates its first temperature update.
-// 30 % normalised → ~5 hw duty → ~2360 RPM (steady).
-#define COOLING_PUMP_INITIAL_DUTY_PCT  static_cast<uint8_t>(30)
 
 // Software LUT hysteresis for the fan (°C).
 // Temperature must drop this many degrees below a threshold before the
