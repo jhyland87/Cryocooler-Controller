@@ -25,7 +25,8 @@
  *   - Configure PWM and tach counting for both channels on init().
  *   - Evaluate the fan and pump software LUTs every COOLING_CHECK_CYCLE_MS
  *     using the averaged coolant temperature.
- *   - Track the pump enable state.
+ *   - Run the loop only while the cooler runs, or until the coolant has cooled
+ *     to COOLING_OFF_BELOW_COOLANT_TEMP afterwards.
  *   - Expose enable()/disable() for the cooling system.
  *   - Allow manual fan override via setFanSpeed(pct, force=true), which
  *     disables the software LUT for the fan.  enable() re-activates it.
@@ -42,6 +43,7 @@
 #include "conversions.h"
 #include "esp_log.h"
 #include "sensor_mock.h"
+#include "state_machine.h"
 #include "module.h"
 #include "pin_config.h"
 #include "tracking.h"
@@ -117,13 +119,13 @@ struct SoftLUT {
 // ---------------------------------------------------------------------------
 // Fan software LUT
 //
-// Eight entries mapping coolant temperature (°C) → fan PWM duty (0–255).
+// Entries mapping coolant temperature (°C) → fan PWM duty (0–255).
 // Duty is 0–255 raw, not percentage.
 // ---------------------------------------------------------------------------
 static SoftLUT fanLut_ = {
     .numEntries  = 5,
     .entries     = {
-        {  0,  13 },   //  0 °C → ~5 %  (testing — keep fan slow)
+        {  0,   0 },   // below 30 °C → off
         { 30,  20 },   // 30 °C → ~8 %
         { 40,  30 },   // 40 °C → ~12 %
         { 50,  40 },   // 50 °C → ~16 %
@@ -237,7 +239,7 @@ static RunningAverage pumpRpmAvg_(
 // Module state
 // ---------------------------------------------------------------------------
 static volatile bool    enabled_            = false;
-static volatile bool    coolingPumpOn_      = false;
+static bool             demand_             = true;   // loop wanted: cooler running or coolant still warm
 static volatile float   coolantTemperature_ = 0.0f;
 static volatile float   coolantFlowRate_    = 0.0f;
 static volatile uint8_t fanSpeed_           = 0;      // only meaningful in manual-override mode
@@ -511,8 +513,8 @@ static float readCoolantTemp() {
 // ---------------------------------------------------------------------------
 static module::InitStatus channelsInit() {
     channelsReady_ = false;
-    commandedDuty_[FAN_CHANNEL]  = fanLut_.entries[0].duty;
-    commandedDuty_[PUMP_CHANNEL] = pumpLut_.entries[0].duty;
+    commandedDuty_[FAN_CHANNEL]  = 0u;
+    commandedDuty_[PUMP_CHANNEL] = 0u;
 
     for (uint8_t channel = 0u; channel < 2u; ++channel) {
         const FanChannel& pins = CHANNELS[channel];
@@ -572,13 +574,65 @@ static float lutTemperatureC() {
 }
 
 // ---------------------------------------------------------------------------
-// resumeLut — put a channel back on its LUT, starting from row 0 as at boot
+// coolerActive — true in the states that drive the compressor or ramp it down
+// ---------------------------------------------------------------------------
+static bool coolerActive() {
+    switch (state_machine::getState()) {
+        case state_machine::State::CoarseCooldown:
+        case state_machine::State::FineCooldown:
+        case state_machine::State::Overshoot:
+        case state_machine::State::Settle:
+        case state_machine::State::Baseline:
+        case state_machine::State::Operating:
+        case state_machine::State::Shutdown:
+            return true;
+        default:
+            return false;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// updateDemand — the loop is wanted while the cooler runs, and afterwards until
+// the coolant is below COOLING_OFF_BELOW_COOLANT_TEMP.  It starts wanted at
+// boot, so a board that powers up with warm coolant cools it down first.
+// ---------------------------------------------------------------------------
+static void updateDemand() {
+    if (coolerActive()) {
+        demand_ = true;
+        return;
+    }
+    if (coolantTemperature_ < COOLING_OFF_BELOW_COOLANT_TEMP) {
+        demand_ = false;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// applyLut — drive one channel from its LUT, or stop it when the loop is not
+// wanted.  The pump never goes below its lowest row while the loop is wanted:
+// the coolant sensor only sees the compressor's heat when coolant is moving.
+// ---------------------------------------------------------------------------
+static void applyLut(SoftLUT& lut, uint8_t channel) {
+    if (!demand_) {
+        if (lut.activeIndex != -1 || commandedDuty_[channel] != 0u) {
+            lut.activeIndex = -1;
+            setChannelDuty(0u, channel);
+        }
+        return;
+    }
+    float tempC = lutTemperatureC();
+    if (channel == PUMP_CHANNEL) {
+        tempC = fmaxf(tempC, static_cast<float>(pumpLut_.entries[0].tempC));
+    }
+    evaluateLUT(lut, tempC, channel);
+}
+
+// ---------------------------------------------------------------------------
+// resumeLut — put a channel back on its LUT
 // ---------------------------------------------------------------------------
 static void resumeLut(SoftLUT& lut, uint8_t channel) {
     lut.enabled     = true;
     lut.activeIndex = -1;
-    setChannelDuty(lut.entries[0].duty, channel);
-    evaluateLUT(lut, lutTemperatureC(), channel);
+    applyLut(lut, channel);
 }
 
 // ---------------------------------------------------------------------------
@@ -614,7 +668,7 @@ module::InitStatus init() {
     lastCheckCycleMs = nowMs;
 
     enabled_       = true;
-    coolingPumpOn_ = true;
+    demand_        = true;
     fanSpeed_      = 0u;   // LUT-controlled; track as 0 in manual-mode terms
     forceFanSpeed_ = false;
     fanLut_.enabled  = true;
@@ -686,16 +740,14 @@ module::ServiceStatus service() {
     lastCheckCycleMs = nowMs;
 
     // ── Software LUT evaluation ─────────────────────────────────────────
-    // Use the averaged coolant temperature for both fan and pump LUTs.
-    // If the sensor is disconnected (coolantTemperature_ == 0), use a
-    // safe default that maps to the lowest LUT entry.
-    const float lutTemp = lutTemperatureC();
+    // Both LUTs use the averaged coolant temperature, gated by the run state.
+    updateDemand();
 
     if (fanLut_.enabled) {
-        evaluateLUT(fanLut_, lutTemp, FAN_CHANNEL);
+        applyLut(fanLut_, FAN_CHANNEL);
     }
     if (pumpLut_.enabled) {
-        evaluateLUT(pumpLut_, lutTemp, PUMP_CHANNEL);
+        applyLut(pumpLut_, PUMP_CHANNEL);
     }
 
     // ── Tach readings ───────────────────────────────────────────────────
@@ -735,7 +787,7 @@ module::ServiceStatus service() {
     // Flow rate tracker: setpoint scales with current pump speed.
     // COOLING_FLOW_NOMINAL_LPM is the expected flow at 100 % normalised speed;
     // at lower speeds the expected flow is proportionally lower.
-    if (coolingPumpOn_ && coolantFlowRate_ > 0.0f) {
+    if (isCoolingPumpOn() && coolantFlowRate_ > 0.0f) {
         const float normPumpPct = static_cast<float>(pumpHwToNorm(commandedDuty_[PUMP_CHANNEL]));
         const float expectedFlowLpm = COOLING_FLOW_NOMINAL_LPM * normPumpPct / 100.0f;
         flowTracker_.update(expectedFlowLpm, coolantFlowRate_);
@@ -749,8 +801,8 @@ module::ServiceStatus service() {
 // ---------------------------------------------------------------------------
 // Accessors
 // ---------------------------------------------------------------------------
-bool    isCoolingPumpOn()       { return coolingPumpOn_; }
-// isCoolingFanOn uses the commanded duty rather than RPM because the tach
+bool    isCoolingPumpOn()       { return commandedDuty_[PUMP_CHANNEL] > 0; }
+// Both use the commanded duty rather than RPM because the tach
 // signal may not be connected.
 bool    isCoolingFanOn()        { return commandedDuty_[FAN_CHANNEL] > 0; }
 float   getCoolantTemperature() { return coolantTemperature_; }
@@ -865,14 +917,13 @@ bool isPumpAuto() { return pumpLut_.enabled; }
 // ---------------------------------------------------------------------------
 
 /**
- * Activate the cooling system: turn on the pump and re-engage the software
- * LUTs so both fan and pump are temperature-controlled.
+ * Activate the cooling system: re-engage the software LUTs so the fan and pump
+ * follow coolant temperature whenever the loop is wanted (see updateDemand()).
  * Safe to call when already enabled.
  */
 void enable() {
-    ESP_LOGI(TAG, "enable(): pump on, software LUT control active");
+    ESP_LOGI(TAG, "enable(): software LUT control active");
     enabled_       = true;
-    coolingPumpOn_ = true;
     forceFanSpeed_ = false;
 
     // Re-enable both software LUTs and reset their active indices so the
@@ -892,7 +943,6 @@ void enable() {
 void disable() {
     ESP_LOGI(TAG, "disable(): pump off, fan stopped");
     enabled_       = false;
-    coolingPumpOn_ = false;
     forceFanSpeed_ = false;
 
     // Disable software LUTs

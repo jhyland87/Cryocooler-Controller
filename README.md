@@ -217,6 +217,8 @@ Controls the cooling fan and pump directly from the ESP32: LEDC generates 25 kHz
 
 **Software LUT:** Each channel has an independently-configured temperature-to-duty lookup table with hysteresis, evaluated once per second from coolant temperature. Entries are sorted ascending by temperature; the evaluator only writes to the chip when the active row changes.
 
+**Run-state gating:** The pump and fan run only while the state machine is in a cooling state or Shutdown, and afterwards until the coolant is below `COOLING_OFF_BELOW_COOLANT_TEMP` (30 °C). While they are wanted the pump never drops below its lowest LUT row, so coolant keeps moving past the temperature sensor; the fan stays off below 30 °C. At power-up they stay off unless the coolant is already at 30 °C or more. A manual fan or pump speed is not gated.
+
 **Fault detection:** A channel with drive applied and no tach pulses for `COOLING_TACH_STALL_MS` raises `hasFanFault()`. It is reported in telemetry and logs and does not fault the state machine.
 
 **Pump normalisation:** User-facing pump speeds are 0–100 % normalised, mapped to 0–`COOLING_PUMP_MAX_DUTY_PCT` (raw 0–255) at the hardware boundary. The pump stalls above ~16 % effective duty (~4400 RPM).

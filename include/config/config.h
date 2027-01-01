@@ -316,14 +316,8 @@
 // Cooling — behaviour
 // =============================================================================
 
-// Start the cooling pump and fan automatically on system initialisation.
-#define COOLING_AUTOSTART_ENABLED  true
-
-// Maximum fan speed allowed (percent).
-//#define COOLING_FAN_MAX_SPEED  20
-
-// If the cryocooler is in an OFF state and the coolant temperature drops
-// below this value, turn off the fans and pump to save power.
+// While the cryocooler is not running, the fan and pump stop once the coolant
+// is below this value (°C).  They run again when the cooler starts.
 #define COOLING_OFF_BELOW_COOLANT_TEMP  static_cast<float>(30.0f)
 
 // =============================================================================
