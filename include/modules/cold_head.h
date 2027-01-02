@@ -9,6 +9,7 @@
 #define COLD_HEAD_H
 
 #include <stdint.h>
+#include <optional>
 #include "config.h"
 #include "module.h"
 #include "tracking.h"
@@ -89,6 +90,21 @@ bool hasValidTemp();
  * Returns 0.0f before the first successful read.
  */
 float getLastTempC();
+
+/** One PT1000 measurement, before and after the PT1000_R0 correction. */
+struct Pt1000Reading {
+    int32_t rawCount;        ///< ADS1220 result, signed 24-bit
+    float   measuredOhms;    ///< Resistance from the raw count
+    float   measuredTempC;   ///< Temperature without the correction
+    float   correctedOhms;   ///< Resistance scaled by PT1000_R0
+    float   correctedTempC;  ///< Temperature the firmware uses
+};
+
+/**
+ * Return the latest PT1000 measurement, for calibration.
+ * @return nullopt if the ADS1220 gave no reading or the temperature is mocked.
+ */
+std::optional<Pt1000Reading> getPt1000Reading();
 
 /**
  * Return the current cooling rate in Celsius per minute (positive = cooling).

@@ -411,7 +411,7 @@ static void onEnterOff(){
     // Relay is cut first; DAC is zeroed immediately — no ramp needed here
     // because the load is already disconnected.  Shutdown handles the
     // graceful ramp for the normal stop path (running → Shutdown → Idle).
-    amplifier::setRelayState(false);
+    amplifier::setRelayState(OFF);
     amplifier::hardStop();
 }
 static void onEnterInitialize() {
@@ -433,13 +433,13 @@ static void onEnterIdle() {
     // ramp; by the time the normal stop path reaches Idle the DAC is already
     // 0.  For paths that bypass Shutdown (clearFault → Idle, reinit → Idle)
     // hardStop() guarantees the DAC is zeroed immediately.
-    amplifier::setRelayState(false);
+    amplifier::setRelayState(OFF);
     amplifier::hardStop();
 }
 static void onEnterCoarseCooldown() {
     setStateEntry(State::CoarseCooldown);
     cold_head::setTargetTempC(SETPOINT_C);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
     amplifier::initCoarseCooldown();
 #ifdef ARDUINO
     checkRunningModules();
@@ -447,7 +447,7 @@ static void onEnterCoarseCooldown() {
 }
 static void onEnterFineCooldown() {
     setStateEntry(State::FineCooldown);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
     amplifier::initFineCooldown();
 #ifdef ARDUINO
     checkRunningModules();
@@ -455,28 +455,28 @@ static void onEnterFineCooldown() {
 }
 static void onEnterOvershoot() {
     setStateEntry(State::Overshoot);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
 #ifdef ARDUINO
     checkRunningModules();
 #endif
 }
 static void onEnterSettle() {
     setStateEntry(State::Settle);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
 #ifdef ARDUINO
     checkRunningModules();
 #endif
 }
 static void onEnterBaseline() {
     setStateEntry(State::Baseline);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
 #ifdef ARDUINO
     checkRunningModules();
 #endif
 }
 static void onEnterOperating() {
     setStateEntry(State::Operating);
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
     cold_head::startTemperatureTracking();
 #ifdef ARDUINO
     checkRunningModules();
@@ -493,7 +493,7 @@ static void onEnterShutdown()       {
     amplifier::rampTowardShutdown();
     // Relay stays ON so the load sees the ramp-down.  The relay is turned
     // off only after the DAC reaches 0, when we transition to Idle.
-    amplifier::setRelayState(true);
+    amplifier::setRelayState(ON);
 }
 
 static void onEnterDelay() {
@@ -510,7 +510,7 @@ static void onEnterFault() {
     // disconnected, so there is no reason to leave the DAC at the pre-fault
     // level.  This also ensures that if clearFault() → start() resumes into
     // a running state, the ramp begins cleanly from 0.
-    amplifier::setRelayState(false);
+    amplifier::setRelayState(OFF);
     amplifier::hardStop();
     running = false;
     if (offStateMs == 0) offStateMs = sNowMs;

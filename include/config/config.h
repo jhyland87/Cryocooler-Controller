@@ -126,7 +126,9 @@
 // ADC gain setting.  Gain 1 with PGA disabled for PT1000 (high signal).
 #define PT1000_GAIN     static_cast<float>(1.0f)
 
-// Nominal 0 °C resistance of the PT1000 RTD element.
+// Ice-point calibration: the resistance `show pt1000` reports with the sensor at
+// 0 °C (ice bath). Readings are scaled by 1000 / PT1000_R0; 1000 = no correction.
+// Redo it after changing the sensor, the board or PT1000_REF_R.
 #define PT1000_R0       static_cast<float>(1000.0f)
 
 // 24-bit ADC full-scale value (2^23 for signed).

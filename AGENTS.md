@@ -35,6 +35,7 @@ your area. New rules go in the file for their area.
 | [`firmware-overview.md`](.claude/rules/firmware-overview.md) | firmware, dashboard, proto, scripts, tests | Key docs, architecture, build pipeline and commands, Doxygen, skills |
 | [`firmware-cpp.md`](.claude/rules/firmware-cpp.md) | `src/`, `include/`, `test/`, `lib/` | No blocking in `loop()`, timing, naming and units, numeric literals, Doxygen style, build and test before done |
 | [`firmware-modules.md`](.claude/rules/firmware-modules.md) | `src/modules/`, `include/modules/`, `main.cpp` | ModuleBase CRTP pattern, registration, SPI device helpers |
+| [`firmware-commands.md`](.claude/rules/firmware-commands.md) | `src/commands.cpp`, command tests | One command table, verb names, argument checks, serial-only commands, tests per command |
 | [`telemetry.md`](.claude/rules/telemetry.md) | `proto/`, telemetry encoders, TS decoder | Two output paths, never renumber proto fields |
 | [`safety-limits.md`](.claude/rules/safety-limits.md) | state machine, cold head / compressor / amplifier / cooling, `include/config/` | Never loosen a limit or interlock silently; fail safe |
 | [`dashboard.md`](.claude/rules/dashboard.md) | `dashboard/` | Live data display (scrolling charts, gaps, no default values), Preact/TS conventions, preview server, type-check and build |
@@ -58,6 +59,7 @@ changed sheets in any schematic project against the drawing rules (used by the
 | `hardware/` | KiCad schematic, PCB, generators and fab output (see `hardware-overview.md`). |
 | `proto/` | `telemetry.proto` (+ `.options`) — single source of truth for telemetry wire format. |
 | `scripts/` | PlatformIO pre-build steps + helper shell scripts. |
+| `.githooks/` | Git hooks; enable with `git config core.hooksPath .githooks`. |
 | `docs/` | Subsystem guides + generated Doxygen output (`docs/doxygen/`, gitignored). |
 | `data/` | Vite build output + OTA static files, embedded into firmware. |
 | `test/` | Unity tests (`test_embedded`, `test_native`). |

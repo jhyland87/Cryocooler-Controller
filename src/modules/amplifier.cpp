@@ -54,7 +54,7 @@ static LogStream _Log = Log.createChildLogger("amplifier");
 static bool sDacAvailable = false;
 
 /// True while the relay output is energised (cached).
-static bool sRelayOn = false;
+static bool sRelayState = OFF;
 
 /// Debounced +-15 V power-good level (PG_15V_N_PIN is active LOW).
 static PowerGoodMonitor sPowerGood(AMPLIFIER_POWER_GOOD_DEBOUNCE_MS);
@@ -136,8 +136,8 @@ static std::optional<TrackingMonitor<float>> voltTracker_;
  * Drive the relay via a GPIO pin (HIGH = closed, LOW = open).
  */
 static void setRelay(bool on) {
-    if (on == sRelayOn) return;
-    sRelayOn = on;
+    if (on == sRelayState) return;
+    sRelayState = on;
     digitalWrite(AMPLIFIER_RELAY_PIN, on ? HIGH : LOW);
     ESP_LOGD(TAG, "Relay → %s", on ? "ON" : "OFF");
 }
@@ -413,7 +413,7 @@ module::InitStatus initRelay() {
 
     pinMode(AMPLIFIER_RELAY_PIN, OUTPUT);
     digitalWrite(AMPLIFIER_RELAY_PIN, LOW);
-    sRelayOn = false;
+    sRelayState = OFF;
 
     ESP_LOGI(TAG, "Amplifier relay initialised - relay OFF");
     return module::MODULE_INIT_SUCCESS;
@@ -452,7 +452,7 @@ void setRelayState(bool on) {
 }
 
 bool getRelayState() {
-    return sRelayOn;
+    return sRelayState;
 }
 
 bool isEnabled() {

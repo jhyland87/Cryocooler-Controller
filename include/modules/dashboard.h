@@ -56,9 +56,9 @@ void requestWifiScan();
 /**
  * Turn the WiFi radio on or off, applied by the dashboard task. Not stored: the
  * state at boot comes from wifi_credentials::loadOnBoot().
- * @param enabled true to turn WiFi on.
+ * @param on  ON to turn WiFi on, OFF to turn it off.
  */
-void setWifiEnabled(bool enabled);
+void setWifiRadio(bool on);
 
 /** @return true if WiFi is set to on (it may still be disconnected). */
 bool isWifiEnabled();

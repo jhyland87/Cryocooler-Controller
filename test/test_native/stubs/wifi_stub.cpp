@@ -86,9 +86,9 @@ bool saveOnBoot(bool onBoot) {
 
 namespace dashboard {
 
-void reloadWifiCredentials()      { s_reloadRequested = true; }
-void requestWifiScan()            { s_scanRequested = true; }
-void setWifiEnabled(bool enabled) { s_wifiEnabled = enabled; }
-bool isWifiEnabled()              { return s_wifiEnabled; }
+void reloadWifiCredentials()    { s_reloadRequested = true; }
+void requestWifiScan()          { s_scanRequested = true; }
+void setWifiRadio(bool on)      { s_wifiEnabled = on; }
+bool isWifiEnabled()            { return s_wifiEnabled; }
 
 } // namespace dashboard

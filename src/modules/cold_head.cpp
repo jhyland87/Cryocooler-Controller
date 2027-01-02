@@ -57,6 +57,10 @@ static ADS1220_WE ads1220(&hardware::spi(), sAdcChipSelect.chipSelectId(), -1, f
 // Single-shot conversion at 20 SPS takes 204850 / 4.096 MHz = 50 ms.
 static constexpr uint32_t ADS1220_CONVERSION_MS = 60;
 
+// A wrong ice-point value would shift every temperature, including the limits.
+static_assert(PT1000_R0 >= 990.0f && PT1000_R0 <= 1010.0f,
+              "PT1000_R0 is more than 1 % from 1000 ohms; check the sensor and PT1000_REF_R");
+
 // Ring buffer - fixed size determined by TEMP_HISTORY_SIZE
 static TempSample  sHistory[TEMP_HISTORY_SIZE];
 static uint8_t     sHead         = 0;   // index of next write position
@@ -84,6 +88,8 @@ static float sLocalMockTempC   = 26.85f;
 // MAX_PLAUSIBLE_COLDHEAD_TEMP_C].
 // Self-clears on the next clean read.  Exposed via hasSensorFault().
 static bool sRtdFaultActive = false;
+// Latest real conversion; empty when mocked or the ADS1220 does not answer.
+static std::optional<cold_head::Pt1000Reading> sPt1000Reading;
 // Debounced PT1000 presence. Starts "absent", so an unplugged sensor stays
 // silent; only found/dropped transitions are logged.
 static StateChangeMonitor sPt1000Presence(COLD_HEAD_PRESENCE_DEBOUNCE_MS);
@@ -137,6 +143,19 @@ static const TempSample& sampleAt(uint8_t index) {
     auto idx = static_cast<uint8_t>(
         (sHead + TEMP_HISTORY_SIZE - sCount + index) % TEMP_HISTORY_SIZE);
     return sHistory[idx];
+}
+
+/** Convert a raw ADC count to resistance and temperature (ratiometric). */
+static cold_head::Pt1000Reading convertPt1000(int32_t rawCount) {
+    cold_head::Pt1000Reading reading{};
+    reading.rawCount = rawCount;
+    // R_pt1000 = (ADC / 2^23) * R_ref / gain
+    reading.measuredOhms   = (static_cast<float>(rawCount) / ADS1220_ADC_FULL_SCALE)
+                             * PT1000_REF_R / PT1000_GAIN;
+    reading.measuredTempC  = conversions::resistanceToTemperaturePT1000(reading.measuredOhms);
+    reading.correctedOhms  = conversions::correctPt1000Resistance(reading.measuredOhms, PT1000_R0);
+    reading.correctedTempC = conversions::resistanceToTemperaturePT1000(reading.correctedOhms);
+    return reading;
 }
 
 /**
@@ -259,6 +278,7 @@ module::ServiceStatus service() {
         sLastRmsVoltageV  = amplifier::getLastRmsVoltage();
         sLastRmsCurrentA  = amplifier::getLastRmsCurrent();
         sLastAmbientTempC = imu::getTemperature();
+        sPt1000Reading.reset();
         return module::MODULE_SERVICE_SKIPPED;
     }
 
@@ -328,16 +348,14 @@ module::ServiceStatus service() {
     // All-zero or all-one frames mean no device is driving MISO.
     if (signed_raw == 0 || signed_raw == -1) {
         sRtdFaultActive = true;
+        sPt1000Reading.reset();
         sTempSettled.reset();
         updatePt1000Presence(false, NAN, nowMs);
         return module::MODULE_SERVICE_ERROR;
     }
 
-    // Convert ADC counts to PT1000 resistance (ratiometric).
-    // R_pt1000 = (ADC / 2^23) * R_ref / gain
-    const float resistance = (static_cast<float>(signed_raw) / ADS1220_ADC_FULL_SCALE)
-                             * PT1000_REF_R / PT1000_GAIN;
-    const float tempC      = conversions::resistanceToTemperaturePT1000(resistance);
+    sPt1000Reading    = convertPt1000(signed_raw);
+    const float tempC = sPt1000Reading->correctedTempC;
 
     // --- plausibility check ---
     const bool anyFault = tempC < static_cast<float>(MIN_PLAUSIBLE_COLDHEAD_TEMP_C) ||
@@ -382,6 +400,7 @@ void setLastReadings(float tempC,
     sMockCoolingRate   = coolingRateCPerMin;
     sMockStalled       = stalled;
     sMockInjected      = true;
+    sPt1000Reading.reset();
     sTempSettled.forceStable();  // injected values need no settling
     sLastRmsVoltageV   = rmsVoltageV;
     sLastRmsCurrentA   = rmsCurrentA;
@@ -405,6 +424,10 @@ void checkFaults() {
 
 float getLastTempC() {
     return sLastTempC;
+}
+
+std::optional<Pt1000Reading> getPt1000Reading() {
+    return sPt1000Reading;
 }
 
 bool hasSensorFault() {

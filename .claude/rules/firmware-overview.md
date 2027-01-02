@@ -74,5 +74,5 @@ files and `dashboard/` are excluded. Merges to `main` run
 - **Dev server:** `dashboard-dev` in `.claude/launch.json` (`npm run dev`, port 5173,
   cwd `dashboard/`). Run it with the preview tools, not a raw shell.
 - **Skills:** `firmware-build` (build / flash / monitor / test), `add-module`
-  (scaffold a ModuleBase module), `add-telemetry-field` (telemetry field
-  end-to-end), `generate-docs` (Doxygen).
+  (scaffold a ModuleBase module), `add-command` (console command with tests),
+  `add-telemetry-field` (telemetry field end-to-end), `generate-docs` (Doxygen).

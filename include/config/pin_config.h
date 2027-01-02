@@ -95,11 +95,11 @@
 // Each pin has a 100 Ohm series resistor, 200 kOhm to ground, an ESD clamp and an
 // indicator LED whose brightness follows the pin voltage. Only GPIO5 and GPIO7 are
 // ADC1 and can read analog with WiFi on; GPIO11 to GPIO13 are ADC2.
-#define AUX_IO5_PIN        5
-#define AUX_IO7_PIN        7
-#define AUX_IO11_PIN       11
-#define AUX_IO12_PIN       12
-#define AUX_IO13_PIN       13
+#define AUX_IO5_PIN        5  // unused-ok: free header pin
+#define AUX_IO7_PIN        7  // unused-ok: free header pin
+#define AUX_IO11_PIN       11  // unused-ok: free header pin
+#define AUX_IO12_PIN       12  // unused-ok: free header pin
+#define AUX_IO13_PIN       13  // unused-ok: free header pin
 
 // =============================================================================
 // Alphacool ES High Flow + Temperature Sensor

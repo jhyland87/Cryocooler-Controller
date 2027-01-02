@@ -19,6 +19,9 @@ void  setTargetTempC(float)         {}
 void  startTemperatureTracking()    {}
 void  stopTemperatureTracking()     {}
 float getLastTempC()                { return 0.0f; }
+std::optional<Pt1000Reading> getPt1000Reading() {
+    return Pt1000Reading{2179166, 1001.17f, 0.299f, 1000.00f, 0.001f};
+}
 float getCoolingRateCPerMin()       { return 0.0f; }
 float getTemperatureToPercent()     { return 0.0f; }
 

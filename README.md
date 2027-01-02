@@ -162,6 +162,8 @@ The core of the controller. Ingests sensor readings every tick and outputs a com
 
 Reads the PT1000 RTD via the ADS1220 24-bit ADC over SPI (mode 1, chip select GPIO 44). The ADC is configured for 4-wire ratiometric measurement (gain 1, PGA bypassed, 20 SPS with simultaneous 50/60 Hz rejection) with 250 µA IDAC excitation and a 3854 Ω external reference resistor. Raw ADC counts are converted to resistance, then to temperature via the Callendar-Van Dusen equation (above 0 °C) and AN709 polynomial (below 0 °C).
 
+**Ice-point calibration:** put the sensor in a stirred bath of crushed ice and a little water (distilled, contacts kept dry), wait for `show pt1000` to settle, then set `PT1000_R0` in `config.h` to the *Measured* resistance and reflash. Every reading is then scaled by `1000 / PT1000_R0`, including the one the setpoint and fault checks use. This removes a scale error (sensor tolerance, reference resistor) at all temperatures, but not a fixed offset. The build rejects a value outside 990 to 1010 Ω.
+
 Uses a non-blocking two-phase state machine: start single-shot conversion → wait out the 50 ms conversion time (DRDY is not wired) → read the 24-bit result. Maintains a ring buffer of `TEMP_HISTORY_SIZE` timestamped samples for cooling-rate calculation (°C/min), stall detection, and cooldown progress (0–100 %).
 
 The temperature is reported (telemetry, dashboard, run history, display) only once it has settled: `COLD_HEAD_STABLE_READINGS` consecutive readings, each within `COLD_HEAD_STABLE_BAND_C` of the one before (about 2 s after boot, and again after any sensor fault). Until then it is sent as "no reading" instead of 0. This gate is for reporting only; the state machine's sensor-fault check is unchanged.
@@ -315,6 +317,7 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 | `show fsm` | Print current FSM state with time-in-state |
 | `show fsm history` | Print recent FSM state transitions |
 | `show fault history` | Print fault log with reason and clear method |
+| `show pt1000` | Print the PT1000 raw ADC count, and its resistance and temperature before and after the ice-point correction |
 | `show wifi` | Print WiFi on/off state, saved settings, link, signal, TX power and last disconnect reason |
 | `show wifi networks` | List visible networks with RSSI, channel and security (serial port only) |
 | `show passwords` | Show whether each password is set (never prints them) |
@@ -324,7 +327,7 @@ Commands are verb-first (`<verb> <item> [value]`), with single spaces between wo
 | `show compressor` | Show compressor state and remaining time |
 | `show ota` | Print OTA partition and firmware version info |
 | `show mock` | Print the sensor mock values |
-| `set fault <reason>` | Push a fault record |
+| `set fault <reason>` | Push a fault record: a reason name or a bit mask 1–255 |
 | `set cooling fan <N>` | Set fan: raw duty (0–255), percent (0–100%), or `auto` to resume the LUT |
 | `set cooling pump <N>` | Set pump: raw duty (0–255), percent (0–100%), or `auto` to resume the LUT |
 | `set wifi network <ssid>` | Save a network; the passphrase is asked for on the next line |
@@ -662,6 +665,25 @@ encrypted either, so both passwords are plaintext in flash.
 ### Key tuning parameters
 
 All application-level constants live in `config.h`. Hardware pin assignments live in `pin_config.h`. Internal algorithm parameters live in `config_advanced.h`. None have hardware includes, so all are safe to include in native unit tests.
+
+### Git hooks
+
+Turn the hooks on once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+`pre-commit` runs `scripts/check_config_usage.py`, which blocks a commit that leaves a
+setting in `include/config/` that no code in `src/`, `include/` or `lib/` reads, whether
+the setting is new or its last use was removed. Comments, strings and tests do not count
+as use. To keep an unused setting, end its line with `// unused-ok: <reason>`. Run the
+script without arguments to check the working tree.
+
+It then runs the host unit tests (`pio test -e native`) and blocks the commit if one
+fails. They need no board. The run is skipped when the commit stages nothing under
+`src/`, `include/`, `lib/`, `test/`, `proto/` or `platformio.ini`. The tests run on the
+working tree, so unstaged edits are included.
 
 ---
 

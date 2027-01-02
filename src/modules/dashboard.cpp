@@ -477,8 +477,8 @@ void requestWifiScan() {
     wifiScanRequested_ = true;
 }
 
-void setWifiEnabled(bool enabled) {
-    wifiEnabled_ = enabled;
+void setWifiRadio(bool on) {
+    wifiEnabled_ = on;
 }
 
 bool isWifiEnabled() {

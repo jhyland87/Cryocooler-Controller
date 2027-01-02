@@ -27,8 +27,16 @@ extern "C" void stub_amplifier_setRmsCurrent(float a);
 extern "C" float stub_amplifier_lastRampFraction();
 extern "C" void stub_amplifier_reset();
 
-// Serial command tests (defined in test_serial_commands.cpp)
-void run_serial_command_tests();
+// Serial command tests (defined in test_commands_*.cpp)
+void run_commands_dispatch_tests();
+void run_commands_run_tests();
+void run_commands_show_tests();
+void run_commands_fault_tests();
+void run_commands_telemetry_tests();
+void run_commands_cooling_tests();
+void run_commands_wifi_tests();
+void run_commands_passwords_tests();
+void run_commands_console_tests();
 
 // FrameBuilder tests (defined in test_frame_builder.cpp)
 void run_frame_builder_tests();
@@ -1902,7 +1910,15 @@ int main(int argc, char **argv) {
     RUN_TEST(test_history_cause_clear_fault_records_clearFault);
 
     // Serial command handler
-    run_serial_command_tests();
+    run_commands_dispatch_tests();
+    run_commands_run_tests();
+    run_commands_show_tests();
+    run_commands_fault_tests();
+    run_commands_telemetry_tests();
+    run_commands_cooling_tests();
+    run_commands_wifi_tests();
+    run_commands_passwords_tests();
+    run_commands_console_tests();
 
     // FrameBuilder
     run_frame_builder_tests();

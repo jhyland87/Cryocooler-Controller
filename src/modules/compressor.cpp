@@ -27,7 +27,7 @@ static constexpr char TAG[] = "compressor";
 // ---------------------------------------------------------------------------
 
 /// True while the relay output is energised.
-static bool     sRelayOn       = false;
+static bool     sRelayState    = OFF;
 
 /// millis() value when the current timed run started; 0 when idle.
 static uint32_t sRunStartMs    = 0;
@@ -40,8 +40,8 @@ static uint32_t sRunDurationMs = 0;
 // ---------------------------------------------------------------------------
 
 static void setRelay(bool on) {
-    if (on == sRelayOn) return;
-    sRelayOn = on;
+    if (on == sRelayState) return;
+    sRelayState = on;
     digitalWrite(COMPRESSOR_RELAY_PIN, on ? HIGH : LOW);
     ESP_LOGD(TAG, "Relay → %s", on ? "ON" : "OFF");
 }
@@ -55,8 +55,8 @@ module::InitStatus init() {
 
     pinMode(COMPRESSOR_RELAY_PIN, OUTPUT);
     // Force the guard inside setRelay() to fire so the pin is driven low.
-    sRelayOn = true;
-    setRelay(false);
+    sRelayState = ON;
+    setRelay(OFF);
     sRunStartMs    = 0;
     sRunDurationMs = 0;
 
@@ -79,13 +79,13 @@ void startRun(uint32_t durationMs) {
              static_cast<unsigned long>(durationMs));
     sRunStartMs    = nowMs;
     sRunDurationMs = durationMs;
-    setRelay(true);
+    setRelay(ON);
 }
 
 void stopRun() {
-    if (!sRelayOn && sRunStartMs == 0u) return;   // already stopped
+    if (sRelayState == OFF && sRunStartMs == 0u) return;   // already stopped
     ESP_LOGI(TAG, "Stopping compressor run");
-    setRelay(false);
+    setRelay(OFF);
     sRunStartMs    = 0u;
     sRunDurationMs = 0u;
 }
@@ -100,7 +100,7 @@ void service() {
 }
 
 bool getStatus() {
-    return sRelayOn;
+    return sRelayState;
 }
 
 void setRelayState(bool on) {
@@ -108,7 +108,7 @@ void setRelayState(bool on) {
 }
 
 bool isTimedRunActive() {
-    return sRelayOn && sRunStartMs != 0u;
+    return sRelayState == ON && sRunStartMs != 0u;
 }
 
 uint32_t getElapsedMs() {

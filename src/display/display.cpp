@@ -120,7 +120,7 @@ module::InitStatus init() {
     beginTouch();
 
     initPanel();
-    setBacklight(true);
+    setBacklight(ON);
 
     if (!initCanvas()) {
         _Log.println(F("Display: no memory for the text canvas"));

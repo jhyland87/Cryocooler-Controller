@@ -72,6 +72,13 @@ the base indentation.
 Guard code that calls `millis()` or other Arduino APIs with `#ifdef ARDUINO` so the
 `native` test build still compiles.
 
+## Config settings
+
+Every setting in `include/config/` must be read by firmware code. The pre-commit hook
+(`scripts/check_config_usage.py`) blocks a commit that leaves one unused. Mark a
+deliberate exception with `// unused-ok: <reason>` on its line, and don't add a marker
+just to get past the hook.
+
 ## Drivers and registers
 
 Register addresses, bit fields, and timing constants come from the datasheet, with

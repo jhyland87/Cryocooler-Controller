@@ -16,6 +16,19 @@
 
 namespace conversions {
 
+/// Standard PT1000 resistance at 0 °C.
+constexpr float PT1000_NOMINAL_OHMS = 1000.0f;
+
+/**
+ * Scale a measured PT1000 resistance so the sensor reads 1000 ohms at 0 °C.
+ * @param measuredOhms  Resistance as measured.
+ * @param icePointOhms  Resistance measured with the sensor at 0 °C.
+ * @return Corrected resistance in ohms.
+ */
+inline float correctPt1000Resistance(float measuredOhms, float icePointOhms) {
+    return measuredOhms * (PT1000_NOMINAL_OHMS / icePointOhms);
+}
+
 /**
  * Convert PT1000 resistance to temperature using Callendar-Van Dusen equation.
  *
@@ -26,7 +39,7 @@ namespace conversions {
  * @return   Temperature in Celsius (NAN if discriminant < 0)
  */
 inline float resistanceToTemperaturePT1000(float resistanceOhms) {
-    constexpr float R0            = 1000.0f;   // PT1000 nominal at 0 °C
+    constexpr float R0            = PT1000_NOMINAL_OHMS;
     constexpr float COEFFICIENT_A = 3.9083e-3f;
     constexpr float COEFFICIENT_B = -5.775e-7f;
 

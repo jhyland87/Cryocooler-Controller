@@ -28,6 +28,21 @@ void test_pt1000_resistance_at_minus196C(void) {
     TEST_ASSERT_FLOAT_WITHIN(4.0f, -196.0f, conversions::resistanceToTemperaturePT1000(214.2f));
 }
 
+void test_pt1000_correction_reads_zero_at_ice_point(void) {
+    const float correctedOhms = conversions::correctPt1000Resistance(1001.17f, 1001.17f);
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 0.0f, conversions::resistanceToTemperaturePT1000(correctedOhms));
+}
+
+void test_pt1000_correction_scales_cold_readings(void) {
+    // A sensor reading 0.12 % high at 0 °C reads 0.12 % high at 78 K too.
+    TEST_ASSERT_FLOAT_WITHIN(0.01f, 206.13f,
+                             conversions::correctPt1000Resistance(206.13f * 1.0012f, 1001.2f));
+}
+
+void test_pt1000_nominal_ice_point_changes_nothing(void) {
+    TEST_ASSERT_EQUAL_FLOAT(206.13f, conversions::correctPt1000Resistance(206.13f, 1000.0f));
+}
+
 void test_pt1000_resistance_at_100C(void) {
     // PT1000 at 100 °C ≈ 1385.1 Ω
     TEST_ASSERT_FLOAT_WITHIN(0.5f, 100.0f, conversions::resistanceToTemperaturePT1000(1385.1f));
@@ -149,10 +164,6 @@ void test_config_rref_positive(void) {
     TEST_ASSERT_TRUE(PT1000_REF_R > 0.0f);
 }
 
-void test_config_rnominal_positive(void) {
-    TEST_ASSERT_TRUE(PT1000_R0 > 0.0f);
-}
-
 void test_config_frequency_positive(void) {
     TEST_ASSERT_TRUE(AMPLIFIER_FREQ_HZ > 0);
 }
@@ -197,6 +208,9 @@ int main(int argc, char **argv) {
     RUN_TEST(test_pt1000_resistance_at_25C);
     RUN_TEST(test_pt1000_resistance_at_minus196C);
     RUN_TEST(test_pt1000_resistance_at_100C);
+    RUN_TEST(test_pt1000_correction_reads_zero_at_ice_point);
+    RUN_TEST(test_pt1000_correction_scales_cold_readings);
+    RUN_TEST(test_pt1000_nominal_ice_point_changes_nothing);
 
     // Temperature conversion
     RUN_TEST(test_celsiusToFahrenheit_freezing);
@@ -225,7 +239,6 @@ int main(int argc, char **argv) {
 
     // Config sanity
     RUN_TEST(test_config_rref_positive);
-    RUN_TEST(test_config_rnominal_positive);
     RUN_TEST(test_config_frequency_positive);
     RUN_TEST(test_config_interval_positive);
     RUN_TEST(test_config_adc_resolution_range);

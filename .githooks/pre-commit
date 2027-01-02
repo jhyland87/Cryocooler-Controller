@@ -1,0 +1,22 @@
+#!/bin/sh
+# Checks run before every commit. Enable once per clone:
+#   git config core.hooksPath .githooks
+python3 scripts/check_config_usage.py --staged || exit 1
+
+# Host unit tests, only when the commit touches something they compile.
+# They run on the working tree and need no board.
+git diff --cached --quiet -- src include lib test proto platformio.ini && exit 0
+
+PIO=$(command -v pio || echo "$HOME/.platformio/penv/bin/pio")
+if [ ! -x "$PIO" ]; then
+    echo "pre-commit: pio not found, cannot run the native tests" >&2
+    exit 1
+fi
+
+echo "pre-commit: running the native tests"
+if ! OUTPUT=$("$PIO" test -e native 2>&1); then
+    echo "$OUTPUT" | grep -E "FAILED|rror|test cases" >&2
+    echo "pre-commit: native tests failed (pio test -e native)" >&2
+    exit 1
+fi
+echo "$OUTPUT" | grep "test cases"

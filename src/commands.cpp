@@ -399,6 +399,26 @@ static void handleTelemetryOn(const char* /*args*/, Print& out) {
     out.println(F("[OK] Telemetry enabled"));
 }
 
+/** Print the latest PT1000 measurement, for an ice-point calibration. */
+static void handlePt1000(const char* /*args*/, Print& out) {
+    const auto reading = cold_head::getPt1000Reading();
+    if (!reading) {
+        out.println(F("[ERR] No PT1000 reading (ADS1220 not answering, or temperature mocked)"));
+        return;
+    }
+    char buf[80];
+    out.println(cold_head::hasSensorFault() ? F("[OK] PT1000 (out of range, check the sensor):")
+                                            : F("[OK] PT1000:"));
+    snprintf(buf, sizeof(buf), "  Raw count : %ld", static_cast<long>(reading->rawCount));
+    out.println(buf);
+    snprintf(buf, sizeof(buf), "  Measured  : %.2f ohm = %.3f C",
+             reading->measuredOhms, reading->measuredTempC);
+    out.println(buf);
+    snprintf(buf, sizeof(buf), "  Corrected : %.2f ohm = %.3f C (PT1000_R0 = %.2f)",
+             reading->correctedOhms, reading->correctedTempC, PT1000_R0);
+    out.println(buf);
+}
+
 #ifdef ARDUINO
 static void handleWifiStatus(const char* /*args*/, Print& out) {
     dashboard::printWifiStatus(out);
@@ -543,12 +563,12 @@ static void handleWifiForget(const char* /*args*/, Print& out) {
 }
 
 static void handleWifiOn(const char* /*args*/, Print& out) {
-    dashboard::setWifiEnabled(true);
+    dashboard::setWifiRadio(ON);
     out.println(F("[OK] WiFi on"));
 }
 
 static void handleWifiOff(const char* /*args*/, Print& out) {
-    dashboard::setWifiEnabled(false);
+    dashboard::setWifiRadio(OFF);
     out.println(F("[OK] WiFi off until reboot or 'enable wifi' ('set wifi onboot' sets the boot state)"));
 }
 
@@ -951,7 +971,14 @@ static void handleFaultPush(const char* args, Print& out) {
     }
     state_machine::FaultReason reason;
     if (isdigit(static_cast<unsigned char>(*args))) {
-        reason = static_cast<state_machine::FaultReason>(strtoul(args, nullptr, 10));
+        char* end = nullptr;
+        const unsigned long mask = strtoul(args, &end, 10);
+        while (*end == ' ' || *end == '\t') ++end;
+        if (*end != '\0' || mask == 0u || mask > UINT8_MAX) {
+            out.printf("[ERR] set fault: mask must be 1-255, got '%s'\n", args);
+            return;
+        }
+        reason = static_cast<state_machine::FaultReason>(mask);
     } else {
         reason = state_machine::parseFaultReason(args);
         if (reason == state_machine::FaultReason::None) {
@@ -1333,10 +1360,10 @@ static void handleRelayStatus(const char* /*args*/, Print& out) {
 
 static void handleRelayAmplifier(const char* args, Print& out) {
     if (strncmp(args, "on",  2) == 0 && (args[2] == '\0' || args[2] == ' ' || args[2] == '\t')) {
-        amplifier::setRelayState(true);
+        amplifier::setRelayState(ON);
         out.println(F("[OK] relay.amplifier = ON"));
     } else if (strncmp(args, "off", 3) == 0 && (args[3] == '\0' || args[3] == ' ' || args[3] == '\t')) {
-        amplifier::setRelayState(false);
+        amplifier::setRelayState(OFF);
         out.println(F("[OK] relay.amplifier = off"));
     } else {
         out.println(F("[ERR] Usage: set relay amplifier <on|off>"));
@@ -1345,10 +1372,10 @@ static void handleRelayAmplifier(const char* args, Print& out) {
 
 static void handleRelayCompressor(const char* args, Print& out) {
     if (strncmp(args, "on",  2) == 0 && (args[2] == '\0' || args[2] == ' ' || args[2] == '\t')) {
-        compressor::setRelayState(true);
+        compressor::setRelayState(ON);
         out.println(F("[OK] relay.compressor = ON"));
     } else if (strncmp(args, "off", 3) == 0 && (args[3] == '\0' || args[3] == ' ' || args[3] == '\t')) {
-        compressor::setRelayState(false);
+        compressor::setRelayState(OFF);
         out.println(F("[OK] relay.compressor = off"));
     } else {
         out.println(F("[ERR] Usage: set relay compressor <on|off>"));
@@ -1512,6 +1539,7 @@ static const Command commandMap[] = {
     {"show fsm",                 handleFsmState,           "Print current FSM state with time-in-state and status"},
     {"show fsm history",         handleFsmHistory,         "Print recent FSM state transitions (newest first)"},
     {"show fault history",       handleFaultHistory,       "Print fault log with reason and clear method (newest first)"},
+    {"show pt1000",              handlePt1000,             "Print the PT1000 raw count, resistance and temperature"},
     {"show wifi networks",       handleWifiScan,           "List visible WiFi networks (serial port only)"},
     {"show passwords",           handlePasswordStatus,     "Show whether the dashboard and OTA passwords are set"},
 
